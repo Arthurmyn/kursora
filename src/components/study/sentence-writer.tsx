@@ -39,7 +39,7 @@ export function SentenceWriter({
 
   return (
     <section aria-labelledby="sw-h" className="space-y-3">
-      <h3 id="sw-h" className="font-serif text-xl font-semibold">
+      <h3 id="sw-h" className="text-xl font-semibold">
         Write your own sentence using <span className="rounded-md bg-accent-soft px-1.5 text-accent-ink">{item.term}</span>
       </h3>
       {editing && <p className="text-[13px] text-muted">Editing a saved sentence from {new Date(editing.createdAt).toLocaleDateString("en-GB")}.</p>}
@@ -68,11 +68,11 @@ export function SentenceWriter({
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl bg-surface-2 p-4">
               <p className="mb-1.5 text-xs font-medium text-subtle">Example</p>
-              <p className="font-serif text-[17px] leading-relaxed">{item.example ? <TermHighlight text={item.example} term={item.term} /> : <span className="text-subtle">No example stored.</span>}</p>
+              <p className="text-[17px] leading-relaxed">{item.example ? <TermHighlight text={item.example} term={item.term} /> : <span className="text-subtle">No example stored.</span>}</p>
             </div>
             <div className="rounded-xl border border-accent/40 bg-accent-soft/40 p-4">
               <p className="mb-1.5 text-xs font-medium text-subtle">Your sentence · {words} words</p>
-              <p className="font-serif text-[17px] leading-relaxed"><TermHighlight text={text} term={item.term} /></p>
+              <p className="text-[17px] leading-relaxed"><TermHighlight text={text} term={item.term} /></p>
             </div>
           </div>
           <p className={cn("flex items-center gap-2 text-[13px]", found ? "text-accent-ink" : "text-warn")}>

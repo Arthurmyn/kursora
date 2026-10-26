@@ -1,53 +1,63 @@
 @import "tailwindcss";
 
-/* Palette: warm neutral paper, one teal accent. Defined in OKLCH. */
+/* Palette sampled from the references: Pathly (stepup.website) for the shell, ink and
+   indigo accent; Coursera for selected rows, the lavender goal box and the green "done" check. */
 :root {
-  --bg: oklch(0.975 0.005 90);
-  --surface: oklch(0.995 0.003 90);
-  --surface-2: oklch(0.955 0.006 90);
-  --line: oklch(0.905 0.008 90);
-  --line-strong: oklch(0.82 0.01 90);
-  --fg: oklch(0.23 0.012 260);
-  --muted: oklch(0.46 0.012 260);
-  --subtle: oklch(0.58 0.01 260);
-  --accent: oklch(0.47 0.09 178);
-  --accent-hover: oklch(0.41 0.09 178);
-  --accent-fg: oklch(0.985 0.01 178);
-  --accent-soft: oklch(0.94 0.03 178);
-  --accent-ink: oklch(0.38 0.08 178);
-  --warn: oklch(0.52 0.12 70);
-  --warn-soft: oklch(0.95 0.04 80);
-  --danger: oklch(0.52 0.18 25);
-  --danger-soft: oklch(0.95 0.03 25);
-  --mark: oklch(0.9 0.09 95);
-  --shadow: 0 1px 2px oklch(0.2 0.02 260 / 0.05), 0 6px 20px -8px oklch(0.2 0.02 260 / 0.12);
+  --shell: #f4f4f1;
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f8;
+  --line: #e2e5ec;
+  --line-strong: #c3cbdb;
+  --fg: #0f1013;
+  --muted: #5b636e;
+  --subtle: #6b7382;
+  --accent: #3745ff;
+  --accent-hover: #2a36e6;
+  --accent-fg: #ffffff;
+  --accent-soft: #ecf3ff;
+  --accent-ink: #2531d6;
+  --tint: #f7f2ff;
+  --success: #196d0f;
+  --success-soft: #e8f4e6;
+  --warn: #8a5a00;
+  --warn-soft: #fdf3dc;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --mark: #ffe99a;
+  --shadow: 0 1px 2px rgb(15 16 19 / 0.04), 0 10px 28px -14px rgb(15 16 19 / 0.14);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --bg: oklch(0.185 0.008 260);
-  --surface: oklch(0.225 0.009 260);
-  --surface-2: oklch(0.265 0.01 260);
-  --line: oklch(0.31 0.011 260);
-  --line-strong: oklch(0.4 0.012 260);
-  --fg: oklch(0.94 0.006 90);
-  --muted: oklch(0.74 0.01 260);
-  --subtle: oklch(0.62 0.01 260);
-  --accent: oklch(0.76 0.1 178);
-  --accent-hover: oklch(0.82 0.1 178);
-  --accent-fg: oklch(0.2 0.03 178);
-  --accent-soft: oklch(0.3 0.04 178);
-  --accent-ink: oklch(0.84 0.09 178);
-  --warn: oklch(0.8 0.12 80);
-  --warn-soft: oklch(0.3 0.05 80);
-  --danger: oklch(0.72 0.15 25);
-  --danger-soft: oklch(0.3 0.05 25);
-  --mark: oklch(0.42 0.08 95);
-  --shadow: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -8px oklch(0 0 0 / 0.5);
+  --shell: #0c0d11;
+  --bg: #13151a;
+  --surface: #1a1d24;
+  --surface-2: #232733;
+  --line: #2a2f3b;
+  --line-strong: #3d4454;
+  --fg: #f2f3f6;
+  --muted: #a6adba;
+  --subtle: #8d95a4;
+  --accent: #4d5aff;
+  --accent-hover: #3f4bf2;
+  --accent-fg: #ffffff;
+  --accent-soft: #1d2349;
+  --accent-ink: #a8b0ff;
+  --tint: #1f1d33;
+  --success: #5fcf6d;
+  --success-soft: #162b1a;
+  --warn: #f0b957;
+  --warn-soft: #33270f;
+  --danger: #ff8f85;
+  --danger-soft: #3a1a18;
+  --mark: #5c4c10;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px -12px rgb(0 0 0 / 0.55);
   color-scheme: dark;
 }
 
 @theme inline {
+  --color-shell: var(--shell);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -61,23 +71,25 @@
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
+  --color-tint: var(--tint);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-display), ui-serif, Georgia, serif;
   --shadow-card: var(--shadow);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
-  background: var(--bg);
+  background: var(--shell);
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--bg);
+  background: var(--shell);
   color: var(--fg);
   font-family: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
   font-size: 15px;
@@ -92,10 +104,10 @@ input, textarea, select { caret-color: var(--accent); accent-color: var(--accent
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 a { text-underline-offset: 3px; }
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; }
 p { text-wrap: pretty; }
 .num { font-variant-numeric: tabular-nums; }
-.ipa { font-family: var(--font-display), "Noto Sans", "Segoe UI", sans-serif; letter-spacing: 0.01em; }
+.ipa { letter-spacing: 0.01em; }
 mark.hl { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2px; }
 
 /* Native dialog as modal / mobile bottom sheet */
@@ -105,7 +117,7 @@ dialog.sheet {
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--fg);
-  border-radius: 20px;
+  border-radius: 24px;
   box-shadow: var(--shadow);
   width: min(560px, calc(100vw - 32px));
   max-height: min(88dvh, 880px);
@@ -117,7 +129,7 @@ dialog.sheet {
 dialog.sheet[open] { opacity: 1; transform: none; }
 @starting-style { dialog.sheet[open] { opacity: 0; transform: translateY(8px) scale(0.985); } }
 dialog.sheet::backdrop {
-  background: oklch(0.15 0.01 260 / 0.45);
+  background: rgb(12 13 17 / 0.5);
   opacity: 0;
   transition: opacity 0.25s ease, overlay 0.25s allow-discrete, display 0.25s allow-discrete;
 }

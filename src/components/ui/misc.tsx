@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 export function Card({ className, children, ...rest }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("rounded-2xl border border-line bg-surface", className)} {...rest}>
+    <div className={cn("rounded-[20px] border border-line bg-surface", className)} {...rest}>
       {children}
     </div>
   );
@@ -11,10 +11,10 @@ export function Card({ className, children, ...rest }: React.HTMLAttributes<HTML
 
 export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
   return (
-    <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <header className="mb-8 mt-2 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="font-serif text-[2rem] font-semibold leading-tight tracking-tight sm:text-4xl">{title}</h1>
-        {description && <p className="mt-1.5 max-w-[60ch] text-[15px] text-muted">{description}</p>}
+        <h1 className="text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl">{title}</h1>
+        {description && <p className="mt-2 max-w-[60ch] text-base text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </header>
@@ -23,9 +23,9 @@ export function PageHeader({ title, description, actions }: { title: string; des
 
 export function EmptyState({ icon, title, description, actions }: { icon?: ReactNode; title: string; description?: string; actions?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center rounded-2xl border border-dashed border-line-strong px-6 py-14 text-center">
+    <div className="flex flex-col items-center rounded-[20px] border border-dashed border-line-strong px-6 py-14 text-center">
       {icon && <div className="mb-4 text-subtle [&_svg]:size-7">{icon}</div>}
-      <h3 className="font-serif text-lg font-semibold">{title}</h3>
+      <h3 className="text-lg font-semibold">{title}</h3>
       {description && <p className="mt-1.5 max-w-[46ch] text-sm text-muted">{description}</p>}
       {actions && <div className="mt-5 flex flex-wrap justify-center gap-2">{actions}</div>}
     </div>
@@ -52,7 +52,7 @@ export function Segmented<T extends string>({
   value, onChange, options, label, className,
 }: { value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; label: string; className?: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className={cn("inline-flex rounded-xl bg-surface-2 p-1", className)}>
+    <div role="radiogroup" aria-label={label} className={cn("inline-flex rounded-full bg-surface-2 p-1", className)}>
       {options.map((o) => (
         <button
           key={o.value}
@@ -61,7 +61,7 @@ export function Segmented<T extends string>({
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "h-8 rounded-lg px-3.5 text-[13px] font-medium transition-colors",
+            "h-8 rounded-full px-4 text-[13px] font-medium transition-colors",
             value === o.value ? "bg-surface text-fg shadow-sm ring-1 ring-line" : "text-muted hover:text-fg",
           )}
         >

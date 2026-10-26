@@ -11,7 +11,7 @@ export function Badge({ children, tone = "neutral", className }: { children: Rea
     danger: "bg-danger-soft text-danger",
   };
   return (
-    <span className={cn("inline-flex h-6 items-center rounded-full px-2.5 text-xs font-medium", tones[tone], className)}>
+    <span className={cn("inline-flex h-6 items-center rounded-md px-2 text-xs font-medium", tones[tone], className)}>
       {children}
     </span>
   );

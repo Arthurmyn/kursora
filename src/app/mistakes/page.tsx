@@ -41,10 +41,10 @@ export default function MistakesPage() {
               <li key={s.id}>
                 <Card className="p-5 sm:p-6">
                   <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-                    <p><span className="font-serif text-xl font-semibold">{item?.term ?? "Deleted word"}</span>{item && <span className="ml-3 text-sm text-muted">{item.translation}</span>}</p>
+                    <p><span className="text-xl font-semibold">{item?.term ?? "Deleted word"}</span>{item && <span className="ml-3 text-sm text-muted">{item.translation}</span>}</p>
                     <span className="text-xs text-subtle">{formatDate(s.createdAt)}{s.resolved && s.resolvedAt ? ` · resolved ${formatDate(s.resolvedAt)}` : ""}</span>
                   </div>
-                  <p className="rounded-xl bg-surface-2 p-4 font-serif text-lg leading-relaxed">{s.text}</p>
+                  <p className="rounded-xl bg-surface-2 p-4 text-lg leading-relaxed">{s.text}</p>
                   <label className="mt-4 block text-[13px] font-medium text-muted" htmlFor={`n-${s.id}`}>My notes</label>
                   <Textarea id={`n-${s.id}`} rows={2} defaultValue={s.note} onBlur={(e) => e.target.value !== s.note && actions.setSentenceNote(s.id, e.target.value)} placeholder="What do you want to fix or remember?" className="mt-1.5" />
                   <div className="mt-4 flex flex-wrap gap-2">

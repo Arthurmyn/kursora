@@ -2,15 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useState, type ReactNode } from "react";
-import { AlertCircle, Ellipsis, Moon, Sun } from "lucide-react";
+import { Suspense, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { AlertCircle, Bell, Database, Ellipsis, Flame, PanelLeft, Settings as SettingsIcon, Sparkles, Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { dueItems } from "@/lib/stats";
+import { dueItems, streaks } from "@/lib/stats";
 import { actions, useApp } from "@/hooks/use-app";
 import { Dialog } from "@/components/ui/dialog";
 import { PageSkeleton } from "@/components/ui/misc";
 import { Toaster } from "@/components/ui/toast";
-import { NAV } from "./nav";
+import { NAV, NAV_GROUPS } from "./nav";
 
 function useResolvedTheme(theme: "system" | "light" | "dark") {
   useEffect(() => {
@@ -25,70 +25,155 @@ function useResolvedTheme(theme: "system" | "light" | "dark") {
   }, [theme]);
 }
 
+// Sidebar collapsed state: a per-viewer convenience, kept in localStorage.
+const SB_KEY = "lexis:ui:sidebar";
+const sbSubs = new Set<() => void>();
+const readCollapsed = () => {
+  try {
+    return window.localStorage.getItem(SB_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+function useCollapsed() {
+  const value = useSyncExternalStore(
+    (cb) => {
+      sbSubs.add(cb);
+      return () => sbSubs.delete(cb);
+    },
+    readCollapsed,
+    () => false,
+  );
+  const toggle = () => {
+    try {
+      window.localStorage.setItem(SB_KEY, value ? "0" : "1");
+    } catch {
+      /* not persisted */
+    }
+    sbSubs.forEach((s) => s());
+  };
+  return [value, toggle] as const;
+}
+
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+
+function crumbs(path: string): string[] {
+  if (path === "/") return ["Home"];
+  if (path === "/library/import") return ["Library", "Import"];
+  const hit = NAV.find((n) => n.href !== "/" && path.startsWith(n.href));
+  return [hit?.label ?? "Lexis"];
+}
 
 export function AppShell({ children }: { children: ReactNode }) {
   const app = useApp();
   const path = usePathname();
   const [more, setMore] = useState(false);
+  const [collapsed, toggleCollapsed] = useCollapsed();
   useResolvedTheme(app.settings.theme);
 
   const due = app.ready ? dueItems(app).length : 0;
+  const streak = app.ready ? streaks(app.activity).current : 0;
   const toggleTheme = () => {
     const dark = document.documentElement.dataset.theme === "dark";
     actions.updateSettings({ theme: dark ? "light" : "dark" });
   };
+  const trail = crumbs(path);
 
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[248px_1fr]">
+    <div className="min-h-dvh bg-shell md:flex md:gap-3 md:p-3">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line px-4 py-6 md:flex">
-        <Link href="/" className="mb-8 flex items-baseline gap-2 px-3">
-          <span className="font-serif text-2xl font-semibold tracking-tight">Lexis</span>
-          <span className="text-xs text-subtle">IELTS vocabulary</span>
-        </Link>
-        <nav className="flex flex-1 flex-col gap-0.5" aria-label="Main">
-          {NAV.map((n) => {
-            const active = isActive(path, n.href);
-            return (
-              <Link
-                key={n.href}
-                href={n.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors",
-                  active ? "bg-accent-soft text-accent-ink" : "text-muted hover:bg-surface-2 hover:text-fg",
-                )}
-              >
-                <n.icon className="size-[18px]" strokeWidth={1.75} />
-                <span className="flex-1">{n.label}</span>
-                {n.href === "/review" && due > 0 && (
-                  <span className="num rounded-full bg-accent px-2 text-xs font-semibold leading-5 text-accent-fg">{due}</span>
-                )}
-              </Link>
-            );
-          })}
-        </nav>
-        <div className="flex items-center justify-between gap-2 px-3 pt-4 text-xs text-subtle">
-          <span>Saved in this browser only</span>
-          <button onClick={toggleTheme} className="rounded-lg p-2 text-muted hover:bg-surface-2 hover:text-fg" aria-label="Toggle light and dark theme">
-            <Sun className="hidden size-4 [[data-theme=dark]_&]:block" />
-            <Moon className="size-4 [[data-theme=dark]_&]:hidden" />
+      <aside
+        className={cn(
+          "sticky top-3 hidden h-[calc(100dvh-1.5rem)] shrink-0 flex-col py-3 transition-[width] duration-300 ease-[var(--ease-out-expo)] md:flex",
+          collapsed ? "w-[64px] px-1.5" : "w-[232px] px-3",
+        )}
+      >
+        <div className={cn("mb-6 flex items-center", collapsed ? "flex-col gap-3" : "justify-between px-2")}>
+          <Link href="/" className="flex items-center gap-2.5" aria-label="Lexis home">
+            <span className="grid size-9 place-items-center rounded-[11px] bg-accent text-accent-fg"><Sparkles className="size-[18px]" strokeWidth={2.2} /></span>
+            {!collapsed && <span className="text-[19px] font-semibold tracking-[-0.03em]">Lexis</span>}
+          </Link>
+          <button onClick={toggleCollapsed} className="rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-fg" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
+            <PanelLeft className="size-[18px]" strokeWidth={1.75} />
           </button>
         </div>
+        <nav className="flex flex-1 flex-col gap-5 overflow-y-auto" aria-label="Main">
+          {NAV_GROUPS.map((g) => (
+            <div key={g.label}>
+              {!collapsed && <p className="mb-1.5 px-3 text-[11px] font-medium uppercase tracking-[0.1em] text-subtle">{g.label}</p>}
+              <div className="flex flex-col gap-0.5">
+                {g.items.map((n) => {
+                  const active = isActive(path, n.href);
+                  return (
+                    <Link
+                      key={n.href}
+                      href={n.href}
+                      title={collapsed ? n.label : undefined}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "relative flex h-10 items-center rounded-xl text-[14.5px] font-medium transition-colors",
+                        collapsed ? "justify-center" : "gap-3 px-3",
+                        active ? "bg-surface text-fg shadow-[0_0_0_1px_var(--line)]" : "text-muted hover:bg-black/[0.04] hover:text-fg dark:hover:bg-white/[0.05]",
+                      )}
+                    >
+                      <n.icon className={cn("size-[19px] shrink-0", active && "text-accent")} strokeWidth={1.75} />
+                      {!collapsed && <span className="flex-1">{n.label}</span>}
+                      {n.href === "/review" && due > 0 && (
+                        collapsed
+                          ? <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-accent" />
+                          : <span className="num rounded-full bg-accent px-2 text-xs font-semibold leading-5 text-accent-fg">{due}</span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </nav>
+        <Link
+          href="/settings"
+          title="Everything is stored in this browser"
+          className={cn("flex h-10 items-center rounded-xl text-[13px] text-muted hover:bg-black/[0.04] hover:text-fg dark:hover:bg-white/[0.05]", collapsed ? "justify-center" : "gap-3 px-3")}
+        >
+          <Database className="size-[18px] shrink-0" strokeWidth={1.75} />
+          {!collapsed && "Saved in this browser"}
+        </Link>
       </aside>
 
-      <div className="min-w-0">
-        {/* Mobile top bar */}
-        <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-bg/90 px-4 backdrop-blur md:hidden">
-          <Link href="/" className="font-serif text-xl font-semibold">Lexis</Link>
-          <button onClick={toggleTheme} className="rounded-lg p-2 text-muted" aria-label="Toggle light and dark theme">
-            <Sun className="hidden size-5 [[data-theme=dark]_&]:block" />
-            <Moon className="size-5 [[data-theme=dark]_&]:hidden" />
-          </button>
+      {/* Content panel */}
+      <div className="min-w-0 flex-1 bg-bg md:min-h-[calc(100dvh-1.5rem)] md:rounded-[28px] md:border md:border-line">
+        {/* Top bar */}
+        <div className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-bg/90 px-4 backdrop-blur sm:px-8 md:static md:h-[72px] md:rounded-t-[28px] md:border-b-0 md:bg-transparent md:px-10 md:backdrop-blur-none">
+          <div className="flex items-center gap-2 text-sm font-medium">
+            <Link href="/" className="flex items-center gap-2 md:hidden">
+              <span className="grid size-7 place-items-center rounded-lg bg-accent text-accent-fg"><Sparkles className="size-3.5" strokeWidth={2.2} /></span>
+            </Link>
+            {trail.map((c, i) => (
+              <span key={c} className={cn(i < trail.length - 1 ? "text-subtle" : "text-fg")}>
+                {c}{i < trail.length - 1 && <span className="mx-2 text-subtle">/</span>}
+              </span>
+            ))}
+          </div>
+          <div className="flex items-center gap-1">
+            <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[13px] sm:flex" title="Days in a row with study activity">
+              <Flame className={cn("size-4", streak > 0 ? "text-warn" : "text-subtle")} />
+              <span className="num font-semibold">{streak}</span><span className="text-muted">day streak</span>
+            </span>
+            <Link href="/review" className="relative rounded-full p-2.5 text-muted hover:bg-surface-2 hover:text-fg" aria-label={due > 0 ? `${due} words due for review` : "Review"}>
+              <Bell className="size-5" strokeWidth={1.75} />
+              {due > 0 && <span className="absolute right-2 top-2 size-2 rounded-full bg-accent ring-2 ring-bg" />}
+            </Link>
+            <button onClick={toggleTheme} className="rounded-full p-2.5 text-muted hover:bg-surface-2 hover:text-fg" aria-label="Toggle light and dark theme">
+              <Sun className="hidden size-5 [[data-theme=dark]_&]:block" strokeWidth={1.75} />
+              <Moon className="size-5 [[data-theme=dark]_&]:hidden" strokeWidth={1.75} />
+            </button>
+            <Link href="/settings" className="hidden rounded-full p-2.5 text-muted hover:bg-surface-2 hover:text-fg sm:block" aria-label="Settings">
+              <SettingsIcon className="size-5" strokeWidth={1.75} />
+            </Link>
+          </div>
         </div>
 
-        <main className="mx-auto w-full max-w-[1040px] px-4 pb-28 pt-6 sm:px-8 md:pb-16 md:pt-12">
+        <main className="mx-auto w-full max-w-[1080px] px-4 pb-28 pt-4 sm:px-8 md:px-10 md:pb-16 md:pt-4">
           {app.storageError && (
             <div role="alert" className="mb-6 flex items-start gap-3 rounded-xl border border-danger/40 bg-danger-soft px-4 py-3 text-sm text-danger">
               <AlertCircle className="mt-0.5 size-4 shrink-0" />
@@ -104,7 +189,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {NAV.filter((n) => n.primary).map((n) => {
           const active = isActive(path, n.href);
           return (
-            <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={cn("relative flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium", active ? "text-accent-ink" : "text-muted")}>
+            <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={cn("relative flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium", active ? "text-accent" : "text-muted")}>
               <n.icon className="size-5" strokeWidth={active ? 2.1 : 1.75} />
               {n.label}
               {n.href === "/review" && due > 0 && <span className="num absolute right-[22%] top-1.5 rounded-full bg-accent px-1.5 text-[10px] font-semibold leading-4 text-accent-fg">{due}</span>}

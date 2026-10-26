@@ -58,7 +58,7 @@ export default function PracticePage() {
                 return (
                   <li key={i.id} className="border-b border-line last:border-b-0">
                     <button onClick={() => select(i.id)} aria-current={selected?.id === i.id} className={cn("flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-surface-2", selected?.id === i.id && "bg-accent-soft")}>
-                      <span className="min-w-0"><span className="block truncate font-serif text-base font-semibold">{i.term}</span><span className="block truncate text-xs text-subtle">{i.topic}</span></span>
+                      <span className="min-w-0"><span className="block truncate text-base font-semibold">{i.term}</span><span className="block truncate text-xs text-subtle">{i.topic}</span></span>
                       {n > 0 && <Badge className="num">{n}</Badge>}
                     </button>
                   </li>
@@ -73,12 +73,12 @@ export default function PracticePage() {
             ) : (
               <Card className="space-y-6 p-6 sm:p-8">
                 <div>
-                  <h2 className="font-serif text-4xl font-semibold tracking-tight">{selected.term}</h2>
+                  <h2 className="text-4xl font-semibold tracking-tight">{selected.term}</h2>
                   {selected.ipa && <p className="ipa mt-1 text-muted">{selected.ipa}</p>}
                   <div className="mt-3">
-                    {showTr ? <p className="font-serif text-xl text-accent-ink">{selected.translation}</p> : <Button size="sm" onClick={() => setShowTr(true)}><Eye className="size-4" />Show translation</Button>}
+                    {showTr ? <p className="text-xl text-accent-ink">{selected.translation}</p> : <Button size="sm" onClick={() => setShowTr(true)}><Eye className="size-4" />Show translation</Button>}
                   </div>
-                  {selected.example && <p className="mt-4 rounded-xl bg-surface-2 p-4 font-serif text-lg leading-relaxed"><TermHighlight text={selected.example} term={selected.term} /></p>}
+                  {selected.example && <p className="mt-4 rounded-xl bg-surface-2 p-4 text-lg leading-relaxed"><TermHighlight text={selected.example} term={selected.term} /></p>}
                 </div>
                 <SentenceWriter key={`${selected.id}-${editing?.id ?? "new"}`} item={selected} editing={editing} onSaved={() => setEditing(null)} onCancelEdit={() => setEditing(null)} />
                 <SentenceList sentences={attempts} onEdit={setEditing} />

@@ -68,7 +68,7 @@ export default function ImportPage() {
             className={`flex w-full flex-col items-center rounded-2xl border border-dashed px-6 py-14 text-center transition-colors ${dragging ? "border-accent bg-accent-soft" : "border-line-strong hover:bg-surface-2"}`}
           >
             {phase.kind === "working" ? <LoaderCircle className="mb-3 size-7 animate-spin text-accent" /> : mode === "pdf" ? <FileText className="mb-3 size-7 text-subtle" /> : <FileUp className="mb-3 size-7 text-subtle" />}
-            <span className="font-serif text-lg font-semibold">{phase.kind === "working" ? phase.label : `Choose a ${mode.toUpperCase()} file`}</span>
+            <span className="text-lg font-semibold">{phase.kind === "working" ? phase.label : `Choose a ${mode.toUpperCase()} file`}</span>
             {phase.kind !== "working" && <span className="mt-1 text-sm text-muted">or drop it here</span>}
           </button>
           {phase.kind === "error" && (

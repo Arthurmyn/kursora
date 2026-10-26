@@ -39,12 +39,12 @@ export function ItemDetailDialog({
             <Badge>{live.topic}</Badge>
             {live.day && <Badge tone="accent">Day {live.day}</Badge>}
           </div>
-          <p className="font-serif text-2xl">{live.translation}</p>
+          <p className="text-2xl">{live.translation}</p>
           <dl className="mt-5">
             {live.definition && <Row label="Definition">{live.definition}</Row>}
             {live.example && (
               <Row label="Example">
-                <p className="font-serif text-[17px] leading-relaxed"><TermHighlight text={live.example} term={live.term} /></p>
+                <p className="text-[17px] leading-relaxed"><TermHighlight text={live.example} term={live.term} /></p>
                 {live.exampleTranslation && <p className="mt-1 text-muted">{live.exampleTranslation}</p>}
               </Row>
             )}

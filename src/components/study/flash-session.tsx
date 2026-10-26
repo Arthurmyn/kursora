@@ -76,7 +76,7 @@ export function FlashSession({
     return (
       <Card className="rise mx-auto max-w-xl p-8 text-center sm:p-12">
         <Trophy className="mx-auto mb-4 size-8 text-accent" strokeWidth={1.5} />
-        <h2 className="font-serif text-3xl font-semibold">{answered ? "Session complete" : "Nothing reviewed"}</h2>
+        <h2 className="text-3xl font-semibold">{answered ? "Session complete" : "Nothing reviewed"}</h2>
         <p className="mt-2 text-muted">{answered ? `You rated ${answered} ${answered === 1 ? "card" : "cards"}. Schedules are saved.` : "You left before rating any cards."}</p>
         {answered > 0 && (
           <dl className="num mx-auto mt-8 grid max-w-sm grid-cols-3 divide-x divide-line rounded-xl border border-line">
@@ -149,12 +149,12 @@ function Front({ item, direction }: { item: VocabItem; direction: Direction }) {
     <div className="my-auto text-center">
       {direction === "en-ru" ? (
         <>
-          <p className="font-serif text-4xl font-semibold leading-tight sm:text-5xl">{item.term}</p>
+          <p className="text-4xl font-semibold leading-tight sm:text-5xl">{item.term}</p>
           {item.ipa && <p className="ipa mt-2 text-lg text-muted">{item.ipa}</p>}
           <div className="mt-2"><SpeakButton text={item.term} /></div>
         </>
       ) : (
-        <p className="font-serif text-3xl font-semibold leading-snug sm:text-4xl">{item.translation}</p>
+        <p className="text-3xl font-semibold leading-snug sm:text-4xl">{item.translation}</p>
       )}
       <p className="mt-4 text-xs text-subtle">{item.pos}{item.pos && item.level ? " · " : ""}{item.level}</p>
     </div>
@@ -166,18 +166,18 @@ function Back({ item, direction }: { item: VocabItem; direction: Direction }) {
     <div className="my-auto space-y-4 text-center">
       {direction === "en-ru" ? (
         <>
-          <p className="font-serif text-3xl font-semibold text-accent-ink sm:text-4xl">{item.translation}</p>
+          <p className="text-3xl font-semibold text-accent-ink sm:text-4xl">{item.translation}</p>
           {item.definition && <p className="text-[15px] text-muted">{item.definition}</p>}
         </>
       ) : (
         <>
-          <p className="font-serif text-4xl font-semibold sm:text-5xl">{item.term}</p>
+          <p className="text-4xl font-semibold sm:text-5xl">{item.term}</p>
           {item.ipa && <p className="ipa text-lg text-muted">{item.ipa}</p>}
           <SpeakButton text={item.term} />
         </>
       )}
       {item.example && (
-        <p className="mx-auto max-w-[44ch] rounded-xl bg-surface-2 px-4 py-3 text-left font-serif text-lg leading-relaxed">
+        <p className="mx-auto max-w-[44ch] rounded-xl bg-surface-2 px-4 py-3 text-left text-lg leading-relaxed">
           <TermHighlight text={item.example} term={item.term} />
         </p>
       )}

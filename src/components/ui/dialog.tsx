@@ -42,7 +42,7 @@ export function Dialog({
         <div className="flex max-h-[inherit] flex-col">
           <div className="flex items-start justify-between gap-4 px-6 pb-3 pt-5">
             <div>
-              <h2 id="dlg-title" className="font-serif text-xl font-semibold tracking-tight">{title}</h2>
+              <h2 id="dlg-title" className="text-xl font-semibold tracking-tight">{title}</h2>
               {description && <p className="mt-1 text-sm text-muted">{description}</p>}
             </div>
             <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close">

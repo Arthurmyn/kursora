@@ -2,11 +2,11 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { BookOpenCheck, Check, ChevronLeft, ChevronRight, Eye, EyeOff, PartyPopper, Plus, RotateCcw, Star } from "lucide-react";
+import { BookOpenCheck, Check, ChevronLeft, ChevronRight, Eye, EyeOff, PartyPopper, RotateCcw, Star } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { LEVELS } from "@/lib/constants";
 import { currentPlanDay, planDays } from "@/lib/plan";
-import { allTopics, statusOf } from "@/lib/stats";
+import { allTopics, statusOf, todayCounts } from "@/lib/stats";
 import type { Sentence } from "@/lib/types";
 import { actions, useApp } from "@/hooks/use-app";
 import { Badge, StatusBadge, TypeBadge } from "@/components/ui/badge";
@@ -59,6 +59,7 @@ export default function LearnPage() {
   const p = item ? app.progress[item.id] : undefined;
   const status = item ? statusOf(app, item.id) : "new";
   const showRu = reveal ?? app.settings.showTranslation;
+  const today = useMemo(() => todayCounts(app).learned, [app]);
   const sentences = item ? app.sentences.filter((s) => s.itemId === item.id) : [];
 
   const go = (delta: number) => {
@@ -110,6 +111,8 @@ export default function LearnPage() {
     );
   }
 
+  const goalMet = today >= app.settings.dailyNewGoal && app.settings.dailyNewGoal > 0;
+
   return (
     <>
       <PageHeader title="Learn" description="One word at a time: read it, understand it, then use it in a sentence of your own." />
@@ -123,28 +126,77 @@ export default function LearnPage() {
           actions={<><LinkButton href="/review" variant="primary">Go to review</LinkButton><Button onClick={() => setScope("all")}>Show all words</Button></>}
         />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <div className="space-y-6">
-            <Card className="rise p-6 sm:p-8" key={item.id}>
-              <div className="mb-5 flex flex-wrap items-center gap-2">
+        <div className="grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+          {/* Word list, like a course outline */}
+          <aside className="hidden lg:block">
+            <div className="sticky top-4 flex max-h-[calc(100dvh-2rem)] flex-col rounded-[20px] border border-line bg-surface">
+              <div className="flex items-start justify-between gap-2 px-5 pb-3 pt-5">
+                <div>
+                  <h2 className="text-lg font-semibold leading-tight">{day ? `Day ${day}` : "All words"}</h2>
+                  <p className="num mt-0.5 text-[13px] text-muted">{queue.length} {queue.length === 1 ? "word" : "words"}</p>
+                </div>
+                {scope === "new" && <Button variant="ghost" size="icon" onClick={() => setRebuild((n) => n + 1)} aria-label="Refresh list" title="Refresh list"><RotateCcw className="size-4" /></Button>}
+              </div>
+              <div className="mx-4 mb-3 flex items-center gap-3 rounded-xl border border-line bg-tint px-4 py-2.5 text-sm">
+                <span className="font-medium">Today&apos;s goal</span>
+                <span className="num text-muted">{Math.min(today, app.settings.dailyNewGoal)}/{app.settings.dailyNewGoal} words</span>
+                {goalMet && <Check className="ml-auto size-4 text-success" strokeWidth={2.5} />}
+              </div>
+              <ul className="min-h-0 flex-1 overflow-y-auto border-t border-line px-2 py-2" aria-label="Words in this list">
+                {queue.map((id, n) => {
+                  const w = app.items.find((x) => x.id === id);
+                  if (!w) return null;
+                  const st = statusOf(app, id);
+                  const current = n === index;
+                  return (
+                    <li key={id}>
+                      <button
+                        ref={current ? (el) => el?.scrollIntoView({ block: "nearest" }) : undefined}
+                        onClick={() => { setIndex(n); setReveal(null); setEditing(null); }}
+                        aria-current={current ? "true" : undefined}
+                        className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors", current ? "bg-accent-soft" : "hover:bg-surface-2")}
+                      >
+                        <span className={cn("grid size-6 shrink-0 place-items-center rounded-full", st !== "new" ? "bg-success text-white" : "bg-surface-2 ring-1 ring-line-strong")}>
+                          {st !== "new" && <Check className="size-3.5" strokeWidth={3} />}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-medium">{w.term}</span>
+                          <span className="block truncate text-xs text-muted">{w.translation}</span>
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </aside>
+
+          <div className="min-w-0 space-y-6">
+            <Card className="rise p-6 sm:p-10" key={item.id}>
+              <div className="mb-6 flex flex-wrap items-center gap-2">
                 <TypeBadge type={item.type} />
                 {item.pos && <Badge>{item.pos}</Badge>}
                 {item.level && <Badge tone="accent">{item.level}</Badge>}
                 <Badge>{item.topic}</Badge>
                 {item.day && <Badge tone="accent">Day {item.day}</Badge>}
-                <span className="ml-auto"><StatusBadge status={status} /></span>
+                <span className="ml-auto flex items-center gap-1">
+                  <StatusBadge status={status} />
+                  <Button variant="ghost" size="icon" onClick={() => actions.toggleFavorite(item.id)} aria-pressed={item.favorite} aria-label={item.favorite ? "Remove from favourites" : "Add to favourites"}>
+                    <Star className={cn("size-[18px]", item.favorite && "fill-warn text-warn")} />
+                  </Button>
+                </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-3">
-                <h2 className="font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">{item.term}</h2>
+                <h2 className="text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-6xl">{item.term}</h2>
                 <SpeakButton text={item.term} />
               </div>
-              {item.ipa && <p className="ipa mt-1 text-lg text-muted">{item.ipa}</p>}
+              {item.ipa && <p className="ipa mt-2 text-lg text-muted">{item.ipa}</p>}
 
               <div className="mt-6 min-h-14">
                 {showRu ? (
                   <div className="flex flex-wrap items-center gap-3">
-                    <p className="font-serif text-2xl text-accent-ink sm:text-3xl">{item.translation}</p>
+                    <p className="text-2xl font-medium tracking-[-0.02em] text-accent-ink sm:text-3xl">{item.translation}</p>
                     <Button variant="ghost" size="sm" onClick={() => setReveal(false)}><EyeOff className="size-4" />Hide</Button>
                   </div>
                 ) : (
@@ -152,11 +204,11 @@ export default function LearnPage() {
                 )}
               </div>
 
-              {item.definition && <p className="mt-5 text-[15px] text-muted">{item.definition}</p>}
+              {item.definition && <p className="mt-5 text-base text-muted">{item.definition}</p>}
 
               {item.example ? (
-                <figure className="mt-6 rounded-xl bg-surface-2 p-5">
-                  <blockquote className="font-serif text-xl leading-relaxed"><TermHighlight text={item.example} term={item.term} /></blockquote>
+                <figure className="mt-6 rounded-2xl bg-surface-2 p-5 sm:p-6">
+                  <blockquote className="text-xl leading-relaxed tracking-[-0.01em]"><TermHighlight text={item.example} term={item.term} /></blockquote>
                   {showRu && item.exampleTranslation && <figcaption className="mt-2 text-sm text-muted">{item.exampleTranslation}</figcaption>}
                 </figure>
               ) : (
@@ -178,39 +230,27 @@ export default function LearnPage() {
               {item.notes && <p className="mt-5 rounded-xl bg-warn-soft px-4 py-3 text-sm text-warn"><strong className="font-semibold">Note: </strong>{item.notes}</p>}
             </Card>
 
+            {/* Action bar */}
+            <div className="flex flex-wrap items-center gap-3">
+              {status === "new" ? (
+                <Button variant="primary" size="lg" onClick={learned}><Check className="size-4" />Mark as learned</Button>
+              ) : (
+                <span className="inline-flex items-center gap-2 font-medium text-success"><Check className="size-5" strokeWidth={2.5} />Learned</span>
+              )}
+              {status !== "new" && status !== "mastered" && p && p.successes === 0 && p.failures === 0 && (
+                <Button variant="ghost" size="sm" onClick={() => actions.undoLearned(item.id)}><RotateCcw className="size-4" />Undo</Button>
+              )}
+              <span className="num ml-auto hidden text-sm text-muted sm:inline">{Math.min(index + 1, queue.length)} of {queue.length}</span>
+              <Button onClick={() => go(-1)} disabled={index <= 0} aria-label="Previous word"><ChevronLeft className="size-4" />Previous</Button>
+              <Button variant="primary" onClick={() => go(1)} disabled={index >= queue.length - 1}>Go to next item<ChevronRight className="size-4" /></Button>
+            </div>
+            <p className="-mt-3 text-xs text-subtle">Learned means you have studied the word. Mastery comes only from successful reviews over time. <Kbd>←</Kbd> <Kbd>→</Kbd> move between words.</p>
+
             <Card className="space-y-6 p-6 sm:p-8">
               <SentenceWriter key={`${item.id}-${editing?.id ?? "new"}`} item={item} editing={editing} onSaved={() => setEditing(null)} onCancelEdit={() => setEditing(null)} />
               <SentenceList sentences={sentences} onEdit={setEditing} />
             </Card>
           </div>
-
-          <aside className="space-y-4 lg:sticky lg:top-8 lg:self-start">
-            <Card className="p-4">
-              <p className="num mb-3 text-center text-sm text-muted">{Math.min(index + 1, queue.length)} of {queue.length}</p>
-              <div className="grid grid-cols-2 gap-2">
-                <Button onClick={() => go(-1)} disabled={index <= 0}><ChevronLeft className="size-4" />Previous</Button>
-                <Button onClick={() => go(1)} disabled={index >= queue.length - 1}>Next<ChevronRight className="size-4" /></Button>
-              </div>
-              <p className="mt-3 text-center text-xs text-subtle"><Kbd>←</Kbd> <Kbd>→</Kbd> to move</p>
-            </Card>
-            <Card className="space-y-2 p-4">
-              {status === "new" ? (
-                <Button variant="primary" size="lg" className="w-full" onClick={learned}><Check className="size-4" />Mark as learned</Button>
-              ) : (
-                <>
-                  <div className="flex items-center justify-between rounded-xl bg-accent-soft px-4 py-2.5 text-sm font-medium text-accent-ink"><span className="flex items-center gap-2"><Check className="size-4" />Learned</span><StatusBadge status={status} /></div>
-                  {status !== "mastered" && p && p.successes === 0 && p.failures === 0 && (
-                    <Button variant="ghost" size="sm" className="w-full" onClick={() => actions.undoLearned(item.id)}><RotateCcw className="size-4" />Undo</Button>
-                  )}
-                </>
-              )}
-              <Button className="w-full" onClick={() => actions.toggleFavorite(item.id)} aria-pressed={item.favorite}>
-                <Star className={cn("size-4", item.favorite && "fill-warn text-warn")} />{item.favorite ? "In favourites" : "Add to favourites"}
-              </Button>
-              <p className="px-1 pt-1 text-xs text-subtle">Learned means you have studied the word. Mastery comes only from successful reviews over time.</p>
-            </Card>
-            {scope === "new" && <Button variant="ghost" size="sm" className="w-full" onClick={() => setRebuild((n) => n + 1)}><Plus className="size-4" />Refresh queue</Button>}
-          </aside>
         </div>
       )}
     </>

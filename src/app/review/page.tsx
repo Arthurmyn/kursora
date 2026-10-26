@@ -34,7 +34,7 @@ export default function ReviewPage() {
         <div className="space-y-6">
           <Card className="flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
             <div>
-              <p className="num font-serif text-4xl font-semibold">{due.length}</p>
+              <p className="num text-4xl font-semibold">{due.length}</p>
               <p className="text-sm text-muted">{due.length === 1 ? "word is" : "words are"} due</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -46,7 +46,7 @@ export default function ReviewPage() {
             {due.slice(0, 100).map((i) => (
               <li key={i.id} className="flex items-center justify-between gap-4 border-b border-line px-4 py-3 last:border-b-0">
                 <Link href={`/learn?word=${i.id}`} className="min-w-0 hover:underline">
-                  <span className="font-serif text-lg font-semibold">{i.term}</span>
+                  <span className="text-lg font-semibold">{i.term}</span>
                   <span className="ml-3 text-sm text-muted">{i.translation}</span>
                 </Link>
                 <div className="flex shrink-0 items-center gap-4">

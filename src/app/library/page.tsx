@@ -160,7 +160,7 @@ export default function LibraryPage() {
                       <button onClick={() => setDetail(i)} className="grid min-w-0 flex-1 gap-x-4 gap-y-1 px-4 py-3.5 text-left sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1.3fr)_auto] sm:items-center">
                         <div className="min-w-0">
                           <div className="flex items-baseline gap-2">
-                            <span className="truncate font-serif text-lg font-semibold">{i.term}</span>
+                            <span className="truncate text-lg font-semibold">{i.term}</span>
                             {i.ipa && <span className="ipa hidden shrink-0 text-[13px] text-subtle lg:inline">{i.ipa}</span>}
                           </div>
                           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-subtle">

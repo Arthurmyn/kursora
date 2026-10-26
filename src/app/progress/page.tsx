@@ -42,7 +42,7 @@ export default function ProgressPage() {
       <PageHeader title="Progress" description="Calculated from the activity stored in this browser. Nothing is estimated." actions={<Segmented label="Range" value={range} onChange={setRange} options={[{ value: "7", label: "7 days" }, { value: "30", label: "30 days" }]} />} />
 
       <Card className="mb-6 p-6">
-        <h2 className="mb-4 font-serif text-xl font-semibold">Vocabulary by status</h2>
+        <h2 className="mb-4 text-xl font-semibold">Vocabulary by status</h2>
         <div className="flex h-3 overflow-hidden rounded-full bg-surface-2" role="img" aria-label={STATUSES.map((s) => `${counts[s.value]} ${s.label}`).join(", ")}>
           {STATUSES.map((s) => counts[s.value] > 0 && <div key={s.value} className={cn("h-full", SEG[s.value])} style={{ width: `${(counts[s.value] / total) * 100}%` }} />)}
         </div>
@@ -50,7 +50,7 @@ export default function ProgressPage() {
           {STATUSES.map((s) => (
             <div key={s.value}>
               <dt className="flex items-center gap-2 text-[13px] text-muted"><span className={cn("size-2.5 rounded-full", SEG[s.value])} />{s.label}</dt>
-              <dd className="num font-serif text-3xl font-semibold">{counts[s.value]}</dd>
+              <dd className="num text-3xl font-semibold">{counts[s.value]}</dd>
             </div>
           ))}
         </dl>
@@ -58,11 +58,11 @@ export default function ProgressPage() {
 
       <div className="mb-6 grid gap-6 lg:grid-cols-2">
         <Card className="p-6">
-          <div className="mb-3 flex items-baseline justify-between"><h2 className="font-serif text-xl font-semibold">Words learned</h2><span className="num text-sm text-muted">{sum(learnedSeries)} in {n} days</span></div>
+          <div className="mb-3 flex items-baseline justify-between"><h2 className="text-xl font-semibold">Words learned</h2><span className="num text-sm text-muted">{sum(learnedSeries)} in {n} days</span></div>
           <BarChart data={learnedSeries} unit="words" />
         </Card>
         <Card className="p-6">
-          <div className="mb-3 flex items-baseline justify-between"><h2 className="font-serif text-xl font-semibold">Reviews</h2><span className="num text-sm text-muted">{sum(reviewSeries)} in {n} days</span></div>
+          <div className="mb-3 flex items-baseline justify-between"><h2 className="text-xl font-semibold">Reviews</h2><span className="num text-sm text-muted">{sum(reviewSeries)} in {n} days</span></div>
           <BarChart data={reviewSeries} unit="reviews" />
         </Card>
       </div>
@@ -75,12 +75,12 @@ export default function ProgressPage() {
           { label: "Current streak", value: current, note: "days" },
           { label: "Longest streak", value: longest, note: "days" },
         ].map((s) => (
-          <Card key={s.label} className="p-5"><p className="text-[13px] text-muted">{s.label}</p><p className="num font-serif text-3xl font-semibold">{s.value}</p><p className="text-xs text-subtle">{s.note}</p></Card>
+          <Card key={s.label} className="p-5"><p className="text-[13px] text-muted">{s.label}</p><p className="num text-3xl font-semibold">{s.value}</p><p className="text-xs text-subtle">{s.note}</p></Card>
         ))}
       </div>
 
       <Card className="p-6">
-        <h2 className="mb-5 font-serif text-xl font-semibold">Progress by topic</h2>
+        <h2 className="mb-5 text-xl font-semibold">Progress by topic</h2>
         <ul className="space-y-4">
           {topics.map((t) => (
             <li key={t.topic}>

@@ -88,7 +88,7 @@ export function ImportReview({
     return (
       <Card className="rise p-8 text-center">
         {result.ok ? <CheckCircle2 className="mx-auto mb-3 size-8 text-accent" /> : <XCircle className="mx-auto mb-3 size-8 text-danger" />}
-        <h2 className="font-serif text-2xl font-semibold">{result.ok ? `Imported ${result.count} ${result.count === 1 ? "entry" : "entries"}` : "Import did not complete"}</h2>
+        <h2 className="text-2xl font-semibold">{result.ok ? `Imported ${result.count} ${result.count === 1 ? "entry" : "entries"}` : "Import did not complete"}</h2>
         <p className="mt-2 text-sm text-muted">{result.ok ? `Saved to your library with “${fileName}” as the source.` : result.message}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <LinkButton href="/library" variant="primary">Open library</LinkButton>
@@ -162,7 +162,7 @@ function DraftRow({ d, dup, topics, onChange }: { d: Draft; dup: boolean; topics
       <div className="flex items-start gap-3">
         <input type="checkbox" checked={d.include} onChange={(e) => onChange({ include: e.target.checked })} className="mt-3 size-4" aria-label={`Include ${d.term || "entry"}`} />
         <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-2">
-          <Input value={d.term} onChange={(e) => onChange({ term: e.target.value })} placeholder="English term" aria-label="English term" className="font-serif text-base font-semibold" />
+          <Input value={d.term} onChange={(e) => onChange({ term: e.target.value })} placeholder="English term" aria-label="English term" className="text-base font-semibold" />
           <Input value={d.translation} onChange={(e) => onChange({ translation: e.target.value })} placeholder="Russian translation" aria-label="Russian translation" className={cn(!d.translation && "border-warn")} />
           <Input value={d.example} onChange={(e) => onChange({ example: e.target.value })} placeholder="Example sentence (optional)" aria-label="Example sentence" className="sm:col-span-2" />
         </div>

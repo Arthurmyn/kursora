@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Onest, Source_Serif_4 } from "next/font/google";
+import { Inter } from "next/font/google";
 import { AppShell } from "@/components/layout/app-shell";
 import "./globals.css";
 
-const ui = Onest({ variable: "--font-ui", subsets: ["latin", "cyrillic"], display: "swap" });
-const display = Source_Serif_4({ variable: "--font-display", subsets: ["latin", "latin-ext", "cyrillic"], display: "swap" });
+const ui = Inter({ variable: "--font-ui", subsets: ["latin", "latin-ext", "cyrillic"], display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Lexis · IELTS vocabulary", template: "%s · Lexis" },
@@ -15,8 +14,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f6f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#16181d" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f4f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0d11" },
   ],
 };
 
@@ -27,7 +26,7 @@ document.documentElement.dataset.theme=d?'dark':'light'}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${ui.variable} ${display.variable}`} suppressHydrationWarning>
+    <html lang="en" className={ui.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

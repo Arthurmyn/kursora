@@ -16,7 +16,7 @@ export function SentenceList({ sentences, onEdit }: { sentences: Sentence[]; onE
         {sentences.map((s) => (
           <li key={s.id} className="flex items-start gap-3 px-4 py-3">
             <div className="min-w-0 flex-1">
-              <p className="font-serif text-base leading-relaxed">{s.text}</p>
+              <p className="text-base leading-relaxed">{s.text}</p>
               <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-subtle">
                 <Badge tone={s.status === "confident" ? "accent" : s.resolved ? "neutral" : "warn"}>
                   {s.status === "confident" ? "Confident" : s.resolved ? "Resolved" : "Needs improvement"}

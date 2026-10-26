@@ -19,7 +19,7 @@ import { toast } from "@/components/ui/toast";
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
     <Card className="p-6 sm:p-7">
-      <h2 className="font-serif text-xl font-semibold">{title}</h2>
+      <h2 className="text-xl font-semibold">{title}</h2>
       {description && <p className="mt-1 max-w-[62ch] text-sm text-muted">{description}</p>}
       <div className="mt-5">{children}</div>
     </Card>
