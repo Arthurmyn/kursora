@@ -1,0 +1,176 @@
+import { BUILT_IN_TOPICS, LEVELS, SRS, TYPES } from "./constants";
+import { dayKey } from "./dates";
+import { newProgress } from "./srs";
+import type {
+  Activity, AppData, Level, Meta, Origin, Progress, Sentence, Settings, Status, VocabItem, VocabType,
+} from "./types";
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const str = (v: unknown, fallback = "") => (typeof v === "string" ? v : fallback);
+const num = (v: unknown, fallback = 0) => (typeof v === "number" && Number.isFinite(v) ? v : fallback);
+const strList = (v: unknown): string[] =>
+  Array.isArray(v) ? v.filter((x): x is string => typeof x === "string" && x.trim() !== "").map((x) => x.trim()) : [];
+const isIso = (v: unknown): v is string => typeof v === "string" && !Number.isNaN(Date.parse(v));
+
+const ORIGINS: Origin[] = ["sample", "manual", "pdf", "csv", "plan"];
+const STATUSES: Status[] = ["new", "learning", "review", "mastered"];
+
+export const defaultSettings: Settings = {
+  theme: "system",
+  dailyNewGoal: 10,
+  dailyReviewGoal: 20,
+  direction: "en-ru",
+  showTranslation: true,
+};
+
+export function emptyData(): AppData {
+  return {
+    items: [],
+    progress: {},
+    sentences: [],
+    activity: [],
+    customTopics: [],
+    settings: defaultSettings,
+    meta: { seeded: false, version: 1 },
+  };
+}
+
+export function sanitizeItem(raw: unknown): VocabItem | null {
+  if (!isObj(raw)) return null;
+  const term = str(raw.term).trim();
+  const translation = str(raw.translation).trim();
+  if (!term || !str(raw.id)) return null;
+  const level = LEVELS.includes(raw.level as Level) ? (raw.level as Level) : "";
+  const type = TYPES.some((t) => t.value === raw.type) ? (raw.type as VocabType) : "word";
+  const page = num(raw.sourcePage, 0);
+  return {
+    id: str(raw.id),
+    term,
+    translation,
+    ipa: str(raw.ipa),
+    pos: str(raw.pos),
+    level,
+    topic: str(raw.topic).trim() || "General",
+    type,
+    definition: str(raw.definition),
+    example: str(raw.example),
+    exampleTranslation: str(raw.exampleTranslation),
+    collocations: strList(raw.collocations),
+    synonyms: strList(raw.synonyms),
+    antonyms: strList(raw.antonyms),
+    notes: str(raw.notes),
+    source: str(raw.source),
+    sourcePage: page > 0 ? page : undefined,
+    day: Number.isInteger(raw.day) && (raw.day as number) > 0 && (raw.day as number) < 100 ? (raw.day as number) : undefined,
+    origin: ORIGINS.includes(raw.origin as Origin) ? (raw.origin as Origin) : "manual",
+    favorite: raw.favorite === true,
+    createdAt: isIso(raw.createdAt) ? raw.createdAt : new Date().toISOString(),
+  };
+}
+
+export function sanitizeItems(raw: unknown): VocabItem[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: VocabItem[] = [];
+  for (const r of raw) {
+    const item = sanitizeItem(r);
+    if (item && !seen.has(item.id)) {
+      seen.add(item.id);
+      out.push(item);
+    }
+  }
+  return out;
+}
+
+export function sanitizeProgress(raw: unknown): Record<string, Progress> {
+  if (!isObj(raw)) return {};
+  const out: Record<string, Progress> = {};
+  for (const [id, v] of Object.entries(raw)) {
+    if (!isObj(v)) continue;
+    const base = newProgress();
+    out[id] = {
+      status: STATUSES.includes(v.status as Status) ? (v.status as Status) : "new",
+      learnedAt: isIso(v.learnedAt) ? v.learnedAt : undefined,
+      lastReviewed: isIso(v.lastReviewed) ? v.lastReviewed : undefined,
+      nextReview: isIso(v.nextReview) ? v.nextReview : undefined,
+      successes: Math.max(0, num(v.successes)),
+      failures: Math.max(0, num(v.failures)),
+      streakFails: Math.max(0, num(v.streakFails)),
+      interval: Math.max(0, num(v.interval)),
+      ease: Math.max(SRS.minEase, num(v.ease, base.ease)),
+    };
+  }
+  return out;
+}
+
+export function sanitizeSentences(raw: unknown): Sentence[] {
+  if (!Array.isArray(raw)) return [];
+  const out: Sentence[] = [];
+  for (const v of raw) {
+    if (!isObj(v) || !str(v.id) || !str(v.itemId) || !str(v.text).trim()) continue;
+    const created = isIso(v.createdAt) ? v.createdAt : new Date().toISOString();
+    out.push({
+      id: str(v.id),
+      itemId: str(v.itemId),
+      text: str(v.text),
+      status: v.status === "needs-improvement" ? "needs-improvement" : "confident",
+      note: str(v.note),
+      createdAt: created,
+      updatedAt: isIso(v.updatedAt) ? v.updatedAt : created,
+      resolved: v.resolved === true,
+      resolvedAt: isIso(v.resolvedAt) ? v.resolvedAt : undefined,
+    });
+  }
+  return out;
+}
+
+const KINDS = ["learned", "review", "sentence", "session", "import"];
+
+export function sanitizeActivity(raw: unknown): Activity[] {
+  if (!Array.isArray(raw)) return [];
+  const out: Activity[] = [];
+  for (const v of raw) {
+    if (!isObj(v) || !str(v.id) || !isIso(v.at) || !KINDS.includes(str(v.kind))) continue;
+    out.push({
+      id: str(v.id),
+      at: v.at,
+      day: typeof v.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.day) ? v.day : dayKey(v.at),
+      kind: v.kind as Activity["kind"],
+      itemId: typeof v.itemId === "string" ? v.itemId : undefined,
+      rating: v.rating === "again" || v.rating === "hard" || v.rating === "easy" ? v.rating : undefined,
+      count: typeof v.count === "number" ? v.count : undefined,
+      detail: typeof v.detail === "string" ? v.detail : undefined,
+    });
+  }
+  return out;
+}
+
+export function sanitizeTopics(raw: unknown): string[] {
+  const builtIn = BUILT_IN_TOPICS.map((t) => t.toLowerCase());
+  const seen = new Set<string>();
+  return strList(raw).filter((t) => {
+    const k = t.toLowerCase();
+    if (seen.has(k) || builtIn.includes(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
+export function sanitizeSettings(raw: unknown): Settings {
+  const d = defaultSettings;
+  if (!isObj(raw)) return d;
+  const goal = (v: unknown, fb: number) => Math.min(500, Math.max(0, Math.round(num(v, fb))));
+  return {
+    theme: raw.theme === "light" || raw.theme === "dark" ? raw.theme : "system",
+    dailyNewGoal: goal(raw.dailyNewGoal, d.dailyNewGoal),
+    dailyReviewGoal: goal(raw.dailyReviewGoal, d.dailyReviewGoal),
+    direction: raw.direction === "ru-en" ? "ru-en" : "en-ru",
+    showTranslation: raw.showTranslation !== false,
+  };
+}
+
+export function sanitizeMeta(raw: unknown): Meta {
+  if (!isObj(raw)) return { seeded: false, version: 1 };
+  const plan = num(raw.plan, 0);
+  return { seeded: raw.seeded === true, version: 1, plan: plan > 0 ? plan : undefined };
+}

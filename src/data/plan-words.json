@@ -1,0 +1,3522 @@
+[
+{
+"term": "artificial intelligence",
+"translation": "искусственный интеллект",
+"example": "Artificial intelligence is changing how people work.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "AI-driven",
+"translation": "управляемый искусственным интеллектом",
+"example": "AI-driven tools can support medical diagnosis.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "algorithm",
+"translation": "алгоритм",
+"example": "The algorithm analyses large amounts of data.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "automate",
+"translation": "автоматизировать",
+"example": "Companies use software to automate repetitive tasks.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "automation",
+"translation": "автоматизация",
+"example": "Automation can improve efficiency but may affect jobs.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "autonomous",
+"translation": "автономный",
+"example": "Autonomous vehicles must be tested carefully.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "bias",
+"translation": "предвзятость; систематическое смещение",
+"example": "Biased data can lead to unfair decisions.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "discrimination",
+"translation": "дискриминация",
+"example": "AI systems should not reinforce discrimination.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "privacy concerns",
+"translation": "опасения по поводу конфиденциальности",
+"example": "Facial recognition raises privacy concerns.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "over-dependence",
+"translation": "чрезмерная зависимость",
+"example": "Over-dependence on technology may weaken independent thinking.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "filter out",
+"translation": "отфильтровывать",
+"example": "The system filters out irrelevant information.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "take measures",
+"translation": "принимать меры",
+"example": "Governments should take measures to protect users.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "retrain",
+"translation": "переобучать; проходить переподготовку",
+"example": "Workers may need to retrain as industries change.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "job loss",
+"translation": "потеря работы",
+"example": "Automation can lead to job loss in some sectors.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "on autopilot",
+"translation": "на автопилоте; автоматически",
+"example": "I sometimes do routine tasks on autopilot.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "open Pandora's box",
+"translation": "открыть ящик Пандоры",
+"example": "Poorly regulated AI could open Pandora's box.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "a slippery slope",
+"translation": "опасная тенденция, ведущая к худшему",
+"example": "Ignoring small privacy issues may be a slippery slope.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "put the cart before the horse",
+"translation": "делать что-то не в том порядке",
+"example": "Launching the system before testing it puts the cart before the horse.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "hold your horses",
+"translation": "не торопись",
+"example": "Hold your horses before trusting every AI-generated answer.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "bear in mind",
+"translation": "иметь в виду",
+"example": "We should bear in mind that algorithms can make mistakes.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "numerous benefits",
+"translation": "многочисленные преимущества",
+"example": "AI offers numerous benefits in healthcare.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "clear upside",
+"translation": "очевидное преимущество",
+"example": "One clear upside is faster data analysis.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "personalise learning",
+"translation": "персонализировать обучение",
+"example": "Adaptive software can personalise learning.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "ethical considerations",
+"translation": "этические соображения",
+"example": "Ethical considerations should guide AI development.",
+"topic": "AI & technology",
+"source": "@topic_based_vocabulary.pdf — Artificial Intelligence",
+"day": 1
+},
+{
+"term": "human oversight",
+"translation": "контроль со стороны человека",
+"example": "High-stakes decisions require human oversight.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "accountability",
+"translation": "подотчётность; ответственность",
+"example": "Developers should ensure accountability for automated decisions.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "data protection",
+"translation": "защита данных",
+"example": "Strong data protection builds public trust.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "technological advancement",
+"translation": "технологический прогресс",
+"example": "Technological advancement creates new opportunities.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "digital literacy",
+"translation": "цифровая грамотность",
+"example": "Digital literacy is essential for modern workers.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "algorithmic transparency",
+"translation": "прозрачность алгоритмов",
+"example": "Algorithmic transparency can help identify unfair outcomes.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "emerging technology",
+"translation": "новая, развивающаяся технология",
+"example": "Emerging technology often requires updated regulation.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "streamline a process",
+"translation": "оптимизировать процесс",
+"example": "Software can streamline administrative processes.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "cutting-edge",
+"translation": "передовой, новейший",
+"example": "The lab uses cutting-edge equipment.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "obsolete",
+"translation": "устаревший",
+"example": "Some skills may become obsolete as technology develops.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "disruptive innovation",
+"translation": "инновация, меняющая рынок",
+"example": "Disruptive innovation can transform entire industries.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "building",
+"translation": "здание",
+"example": "The old building has been converted into a library.",
+"topic": "General",
+"source": "Topic_based_vocabulary.pdf — Buildings & Architecture",
+"day": 1
+},
+{
+"term": "architecture",
+"translation": "архитектура",
+"example": "I admire the architecture of historic cities.",
+"topic": "General",
+"source": "Topic_based_vocabulary.pdf — Buildings & Architecture",
+"day": 1
+},
+{
+"term": "ornate",
+"translation": "богато украшенный",
+"example": "The building has an ornate ceiling.",
+"topic": "General",
+"source": "Topic_based_vocabulary.pdf — Buildings & Architecture",
+"day": 1
+},
+{
+"term": "architect",
+"translation": "архитектор",
+"example": "The architect designed an energy-efficient house.",
+"topic": "General",
+"source": "Topic_based_vocabulary.pdf — Buildings & Architecture",
+"day": 1
+},
+{
+"term": "feature",
+"translation": "особенность; характерная черта",
+"example": "The most striking feature is the glass roof.",
+"topic": "General",
+"source": "Topic_based_vocabulary.pdf — Buildings & Architecture",
+"day": 1
+},
+{
+"term": "façade",
+"translation": "фасад",
+"example": "The façade was carefully restored.",
+"topic": "General",
+"source": "Topic_based_vocabulary.pdf — Buildings & Architecture",
+"day": 1
+},
+{
+"term": "spire",
+"translation": "шпиль",
+"example": "The church has a tall stone spire.",
+"topic": "General",
+"source": "Topic_based_vocabulary.pdf — Buildings & Architecture",
+"day": 1
+},
+{
+"term": "Georgian architecture",
+"translation": "георгианская архитектура",
+"example": "The area is known for Georgian architecture.",
+"topic": "General",
+"source": "Topic_based_vocabulary.pdf — Buildings & Architecture",
+"day": 1
+},
+{
+"term": "historic building",
+"translation": "историческое здание",
+"example": "The historic building attracts many visitors.",
+"topic": "General",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "modern design",
+"translation": "современный дизайн",
+"example": "The office uses a simple modern design.",
+"topic": "General",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "structural integrity",
+"translation": "структурная целостность",
+"example": "Engineers checked the bridge's structural integrity.",
+"topic": "General",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "load-bearing wall",
+"translation": "несущая стена",
+"example": "A load-bearing wall must not be removed without advice.",
+"topic": "General",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "renovation",
+"translation": "ремонт; реконструкция",
+"example": "The renovation took six months.",
+"topic": "General",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "restoration",
+"translation": "реставрация",
+"example": "The restoration preserved the original details.",
+"topic": "General",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "urban landscape",
+"translation": "городской ландшафт",
+"example": "The new tower changed the urban landscape.",
+"topic": "General",
+"source": "Supplemental",
+"day": 1
+},
+{
+"term": "entrepreneur",
+"translation": "предприниматель",
+"example": "An entrepreneur identifies a problem and builds a business around it.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "freelancer",
+"translation": "фрилансер",
+"example": "A freelancer often works with several clients.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "consultant",
+"translation": "консультант",
+"example": "The company hired a consultant to improve its strategy.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "self-employed",
+"translation": "работающий на себя",
+"example": "She became self-employed after leaving her job.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "enterprise",
+"translation": "предприятие; компания",
+"example": "The enterprise expanded into international markets.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "firm",
+"translation": "фирма",
+"example": "The firm employs more than fifty people.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "venture",
+"translation": "предприятие; рискованное начинание",
+"example": "Starting a venture requires careful planning.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "start-up",
+"translation": "стартап",
+"example": "The start-up developed a new payment platform.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "industry",
+"translation": "отрасль",
+"example": "The technology industry changes rapidly.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "primary industry",
+"translation": "первичный сектор экономики",
+"example": "Agriculture is part of the primary industry.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "secondary industry",
+"translation": "вторичный сектор экономики",
+"example": "Car manufacturing belongs to the secondary industry.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "tertiary industry",
+"translation": "сфера услуг",
+"example": "Education is part of the tertiary industry.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "trade",
+"translation": "торговля",
+"example": "International trade supports economic activity.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 1
+},
+{
+"term": "buying and selling",
+"translation": "покупка и продажа",
+"example": "Online platforms simplify buying and selling.",
+"topic": "Business & entrepreneurship",
+"source": "Business @topic_based_vocabulary.pdf",
+"day": 2
+},
+{
+"term": "business leader",
+"translation": "руководитель бизнеса",
+"example": "A business leader must communicate clearly.",
+"topic": "Business & entrepreneurship",
+"source": "Business People.pdf",
+"day": 2
+},
+{
+"term": "entrepreneurial",
+"translation": "предпринимательский",
+"example": "Entrepreneurial skills can be developed through practice.",
+"topic": "Business & entrepreneurship",
+"source": "Business People.pdf",
+"day": 2
+},
+{
+"term": "take a calculated risk",
+"translation": "идти на просчитанный риск",
+"example": "Entrepreneurs often take calculated risks.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "business model",
+"translation": "бизнес-модель",
+"example": "The company changed its business model.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "revenue stream",
+"translation": "источник дохода",
+"example": "Subscriptions became the main revenue stream.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "profit margin",
+"translation": "маржа прибыли",
+"example": "The firm increased its profit margin.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "market share",
+"translation": "доля рынка",
+"example": "The brand gained market share.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "target audience",
+"translation": "целевая аудитория",
+"example": "The campaign was designed for a younger target audience.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "customer retention",
+"translation": "удержание клиентов",
+"example": "Good service improves customer retention.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "competitive advantage",
+"translation": "конкурентное преимущество",
+"example": "Innovation can provide a competitive advantage.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "scalable",
+"translation": "масштабируемый",
+"example": "The founders need a scalable solution.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "cash flow",
+"translation": "денежный поток",
+"example": "Small firms must monitor cash flow carefully.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "break even",
+"translation": "достичь точки безубыточности",
+"example": "The company hopes to break even next year.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "operational costs",
+"translation": "операционные расходы",
+"example": "Automation may reduce operational costs.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "allocate resources",
+"translation": "распределять ресурсы",
+"example": "Managers must allocate resources efficiently.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "sustainable growth",
+"translation": "устойчивый рост",
+"example": "The founders prioritise sustainable growth.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "stakeholder",
+"translation": "заинтересованная сторона",
+"example": "Every stakeholder should understand the plan.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "negotiate a deal",
+"translation": "заключить сделку путём переговоров",
+"example": "They negotiated a deal with a supplier.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "delegate responsibility",
+"translation": "делегировать ответственность",
+"example": "Effective managers know when to delegate responsibility.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "take initiative",
+"translation": "проявлять инициативу",
+"example": "Employees are encouraged to take initiative.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "set a precedent",
+"translation": "создать прецедент",
+"example": "The ruling could set a precedent for other firms.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "advertisement",
+"translation": "реклама",
+"example": "The advertisement caught my attention.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "advertising campaign",
+"translation": "рекламная кампания",
+"example": "The advertising campaign targeted young adults.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "memorable",
+"translation": "запоминающийся",
+"example": "A memorable slogan can make a brand stand out.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "appealing",
+"translation": "привлекательный",
+"example": "The advert uses appealing images.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "misleading",
+"translation": "вводящий в заблуждение",
+"example": "Misleading advertising can damage trust.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "catch someone's eye",
+"translation": "привлечь чей-либо взгляд",
+"example": "Bright colours can catch the viewer's eye.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "grab someone's attention",
+"translation": "привлечь чьё-либо внимание",
+"example": "The opening scene grabs the audience's attention.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "convey a message",
+"translation": "передавать сообщение",
+"example": "A good advert conveys a clear message.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "stand out from the crowd",
+"translation": "выделяться среди остальных",
+"example": "The brand uses unusual packaging to stand out from the crowd.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "go viral",
+"translation": "стать вирусным",
+"example": "The video went viral within a day.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "slogan",
+"translation": "слоган",
+"example": "The slogan is short and easy to remember.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "brand image",
+"translation": "образ бренда",
+"example": "Celebrity endorsements can influence a brand image.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "persuasive",
+"translation": "убедительный",
+"example": "Persuasive language can influence consumers.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "endorsement",
+"translation": "рекомендация; поддержка знаменитости",
+"example": "The product received an endorsement from an athlete.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "commercial",
+"translation": "рекламный ролик; коммерческий",
+"example": "The commercial appeared during the match.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "publicity",
+"translation": "публичность; реклама",
+"example": "The incident attracted a lot of publicity.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "promotion",
+"translation": "продвижение; акция",
+"example": "The shop is running a special promotion.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "consumer",
+"translation": "потребитель",
+"example": "Consumers are becoming more aware of online advertising.",
+"topic": "Advertisements & media",
+"source": "@Topic_based_vocabulary (2).pdf — Advertisements",
+"day": 2
+},
+{
+"term": "purchase decision",
+"translation": "решение о покупке",
+"example": "Reviews can affect a customer's purchase decision.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "brand loyalty",
+"translation": "лояльность к бренду",
+"example": "Consistent quality can build brand loyalty.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "product placement",
+"translation": "скрытая реклама в контенте",
+"example": "Product placement is common in films.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "sponsored content",
+"translation": "спонсируемый контент",
+"example": "Users should be able to identify sponsored content.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "advertising ethics",
+"translation": "этика рекламы",
+"example": "Advertising ethics matter when campaigns target children.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "emotional appeal",
+"translation": "эмоциональное воздействие",
+"example": "The advert relies on emotional appeal.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "visual identity",
+"translation": "визуальная идентичность",
+"example": "A consistent visual identity makes a company recognisable.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "call to action",
+"translation": "призыв к действию",
+"example": "The advert ends with a clear call to action.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "brand recognition",
+"translation": "узнаваемость бренда",
+"example": "Repeated exposure can improve brand recognition.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "exaggerated claims",
+"translation": "преувеличенные заявления",
+"example": "Exaggerated claims may mislead customers.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "media literacy",
+"translation": "медиаграмотность",
+"example": "Media literacy helps people evaluate adverts critically.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "attention span",
+"translation": "продолжительность концентрации внимания",
+"example": "Short videos may affect people's attention span.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "engaging content",
+"translation": "интересный, вовлекающий контент",
+"example": "Engaging content encourages people to share posts.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "audience engagement",
+"translation": "вовлечённость аудитории",
+"example": "Comments are one measure of audience engagement.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "word of mouth",
+"translation": "сарафанное радио",
+"example": "Word of mouth remains a powerful form of promotion.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "market a product",
+"translation": "продвигать продукт на рынке",
+"example": "It is expensive to market a product internationally.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 2
+},
+{
+"term": "species",
+"translation": "вид; разновидность",
+"example": "Several species are threatened by habitat loss.",
+"topic": "Animals & environment",
+"source": "Animals.pdf",
+"day": 2
+},
+{
+"term": "capture",
+"translation": "ловить; захватывать",
+"example": "Some animals are captured for illegal trade.",
+"topic": "Animals & environment",
+"source": "Animals.pdf",
+"day": 2
+},
+{
+"term": "in captivity",
+"translation": "в неволе",
+"example": "Some species struggle to reproduce in captivity.",
+"topic": "Animals & environment",
+"source": "Animals.pdf",
+"day": 2
+},
+{
+"term": "cage",
+"translation": "клетка",
+"example": "The animal was kept in a small cage.",
+"topic": "Animals & environment",
+"source": "Animals.pdf",
+"day": 2
+},
+{
+"term": "caged",
+"translation": "содержащийся в клетке",
+"example": "Caged animals may show signs of stress.",
+"topic": "Animals & environment",
+"source": "Animals.pdf",
+"day": 2
+},
+{
+"term": "endangered",
+"translation": "находящийся под угрозой исчезновения",
+"example": "Endangered species need effective protection.",
+"topic": "Animals & environment",
+"source": "Animals.pdf",
+"day": 2
+},
+{
+"term": "pet hate",
+"translation": "то, что особенно раздражает",
+"example": "One of my pet hates is people littering in parks.",
+"topic": "Animals & environment",
+"source": "Animals.pdf",
+"day": 2
+},
+{
+"term": "teacher's pet",
+"translation": "любимчик учителя",
+"example": "He was jokingly called the teacher's pet.",
+"topic": "Animals & environment",
+"source": "Animals.pdf",
+"day": 3
+},
+{
+"term": "adore",
+"translation": "обожать",
+"example": "Many people adore animals because they offer companionship.",
+"topic": "Animals & environment",
+"source": "Animals.pdf",
+"day": 3
+},
+{
+"term": "be into",
+"translation": "увлекаться",
+"example": "I'm really into wildlife documentaries.",
+"topic": "Animals & environment",
+"source": "Animals.pdf",
+"day": 3
+},
+{
+"term": "be a big fan of",
+"translation": "быть большим поклонником",
+"example": "I'm a big fan of rescue dogs.",
+"topic": "Animals & environment",
+"source": "Animals.pdf",
+"day": 3
+},
+{
+"term": "habitat",
+"translation": "среда обитания",
+"example": "Deforestation destroys the habitat of many species.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "biodiversity",
+"translation": "биоразнообразие",
+"example": "Biodiversity is essential for healthy ecosystems.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "conservation",
+"translation": "охрана природы",
+"example": "Wildlife conservation requires long-term funding.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "poaching",
+"translation": "браконьерство",
+"example": "Poaching threatens several rare species.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "wildlife sanctuary",
+"translation": "заповедник для животных",
+"example": "The sanctuary cares for injured animals.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "natural habitat",
+"translation": "естественная среда обитания",
+"example": "Animals should be protected in their natural habitat.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "animal welfare",
+"translation": "благополучие животных",
+"example": "Animal welfare should be considered in farming.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "ecosystem",
+"translation": "экосистема",
+"example": "Pollution can disrupt an entire ecosystem.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "food chain",
+"translation": "пищевая цепь",
+"example": "Removing one species can affect the food chain.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "extinction",
+"translation": "вымирание",
+"example": "Habitat destruction increases the risk of extinction.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "sustainable",
+"translation": "устойчивый",
+"example": "Sustainable farming can reduce environmental damage.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "renewable energy",
+"translation": "возобновляемая энергия",
+"example": "Renewable energy can reduce carbon emissions.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "carbon footprint",
+"translation": "углеродный след",
+"example": "Cycling to work can reduce your carbon footprint.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "climate change",
+"translation": "изменение климата",
+"example": "Climate change is affecting wildlife migration.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "deforestation",
+"translation": "вырубка лесов",
+"example": "Deforestation contributes to biodiversity loss.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "pollution",
+"translation": "загрязнение",
+"example": "Plastic pollution harms marine animals.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "habitat loss",
+"translation": "утрата среды обитания",
+"example": "Habitat loss is a major threat to wildlife.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "preserve",
+"translation": "сохранять",
+"example": "National parks help preserve rare habitats.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "restore",
+"translation": "восстанавливать",
+"example": "Volunteers are working to restore wetlands.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "thrive",
+"translation": "процветать; хорошо развиваться",
+"example": "Some species thrive in protected environments.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "adapt to",
+"translation": "адаптироваться к",
+"example": "Animals must adapt to changing conditions.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "vulnerable",
+"translation": "уязвимый",
+"example": "Young animals are particularly vulnerable.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "predator",
+"translation": "хищник",
+"example": "A predator plays an important role in the ecosystem.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "prey",
+"translation": "добыча хищника",
+"example": "The predator relies on smaller animals as prey.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "influencer marketing",
+"translation": "маркетинг через инфлюенсеров",
+"example": "Influencer marketing is popular among younger consumers.",
+"topic": "General",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "urbanisation",
+"translation": "урбанизация",
+"example": "Urbanisation has increased demand for housing.",
+"topic": "Cities & countryside",
+"source": "@topic_based_vocabulary (3).pdf — Cities",
+"day": 3
+},
+{
+"term": "urban sprawl",
+"translation": "разрастание городской территории",
+"example": "Urban sprawl can make commuting more difficult.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "public transport",
+"translation": "общественный транспорт",
+"example": "Reliable public transport reduces traffic congestion.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "commute",
+"translation": "ездить на работу или учёбу",
+"example": "My commute takes about forty minutes.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "congestion",
+"translation": "перегруженность; пробки",
+"example": "Traffic congestion is a major issue in large cities.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "amenities",
+"translation": "удобства; объекты инфраструктуры",
+"example": "The neighbourhood has excellent local amenities.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "infrastructure",
+"translation": "инфраструктура",
+"example": "The city needs investment in public infrastructure.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "high-rise building",
+"translation": "многоэтажное здание",
+"example": "High-rise buildings are common in city centres.",
+"topic": "Cities & countryside",
+"source": "Topic_based_vocabulary.pdf — Buildings & Architecture",
+"day": 3
+},
+{
+"term": "residential area",
+"translation": "жилой район",
+"example": "They moved to a quiet residential area.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "commercial district",
+"translation": "деловой район",
+"example": "The commercial district is busy during the week.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "landmark",
+"translation": "достопримечательность; ориентир",
+"example": "The tower has become a city landmark.",
+"topic": "Cities & countryside",
+"source": "@topic_based_vocabulary (3).pdf — Cities",
+"day": 3
+},
+{
+"term": "tourist attraction",
+"translation": "туристическая достопримечательность",
+"example": "The museum is a popular tourist attraction.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "cultural heritage",
+"translation": "культурное наследие",
+"example": "Historic buildings are part of the city's cultural heritage.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "vibrant",
+"translation": "оживлённый; энергичный",
+"example": "The city has a vibrant arts scene.",
+"topic": "Cities & countryside",
+"source": "@topic_based_vocabulary (3).pdf — Cities",
+"day": 3
+},
+{
+"term": "picturesque",
+"translation": "живописный",
+"example": "The village is surrounded by picturesque hills.",
+"topic": "Cities & countryside",
+"source": "Countryside.pdf",
+"day": 3
+},
+{
+"term": "remote",
+"translation": "отдалённый",
+"example": "Remote communities may have limited services.",
+"topic": "Cities & countryside",
+"source": "Countryside.pdf",
+"day": 3
+},
+{
+"term": "rural",
+"translation": "сельский",
+"example": "Rural areas often have lower population density.",
+"topic": "Cities & countryside",
+"source": "Countryside.pdf",
+"day": 3
+},
+{
+"term": "tranquil",
+"translation": "спокойный; умиротворённый",
+"example": "The countryside offers a tranquil environment.",
+"topic": "Cities & countryside",
+"source": "Countryside.pdf",
+"day": 3
+},
+{
+"term": "scenic",
+"translation": "живописный",
+"example": "We drove along a scenic coastal road.",
+"topic": "Cities & countryside",
+"source": "Countryside.pdf",
+"day": 3
+},
+{
+"term": "spacious",
+"translation": "просторный",
+"example": "Rural homes are often more spacious.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "overcrowded",
+"translation": "переполненный",
+"example": "Overcrowded public transport can be uncomfortable.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "cost of living",
+"translation": "стоимость жизни",
+"example": "The cost of living is higher in many capitals.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "affordable housing",
+"translation": "доступное жильё",
+"example": "Affordable housing is a major urban challenge.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "housing shortage",
+"translation": "нехватка жилья",
+"example": "Rapid population growth can cause a housing shortage.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "quality of life",
+"translation": "качество жизни",
+"example": "Access to green space can improve quality of life.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "green space",
+"translation": "зелёная зона",
+"example": "Green spaces provide places to exercise and relax.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "sense of community",
+"translation": "чувство общности",
+"example": "Local events can strengthen a sense of community.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "social isolation",
+"translation": "социальная изоляция",
+"example": "Older residents may experience social isolation.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "local facilities",
+"translation": "местные объекты инфраструктуры",
+"example": "The village has limited local facilities.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "economic opportunity",
+"translation": "экономическая возможность",
+"example": "Cities often offer more economic opportunities.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "employment prospects",
+"translation": "перспективы трудоустройства",
+"example": "Young people move to cities for better employment prospects.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "rural depopulation",
+"translation": "сокращение населения сельских районов",
+"example": "Rural depopulation can threaten local services.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "migration",
+"translation": "миграция",
+"example": "Migration can change the character of a city.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "sustainable urban planning",
+"translation": "устойчивое городское планирование",
+"example": "Sustainable urban planning prioritises public transport.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 3
+},
+{
+"term": "pedestrian-friendly",
+"translation": "удобный для пешеходов",
+"example": "The centre is pedestrian-friendly.",
+"topic": "Cities & countryside",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "migrate",
+"translation": "мигрировать",
+"example": "Some birds migrate thousands of kilometres.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "domesticated",
+"translation": "одомашненный",
+"example": "Domesticated animals depend on people for care.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "stray animal",
+"translation": "бездомное животное",
+"example": "The shelter provides care for stray animals.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "veterinary care",
+"translation": "ветеринарная помощь",
+"example": "Access to veterinary care is essential.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "ethical treatment",
+"translation": "этичное обращение",
+"example": "Ethical treatment of animals should be a priority.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "animal testing",
+"translation": "тестирование на животных",
+"example": "Animal testing remains a controversial issue.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "habitat fragmentation",
+"translation": "фрагментация среды обитания",
+"example": "Road construction can cause habitat fragmentation.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "invasive species",
+"translation": "инвазивные виды",
+"example": "Invasive species can damage local ecosystems.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "advise",
+"translation": "советовать",
+"example": "I would advise students to plan their revision early.",
+"topic": "Advice & decision-making",
+"source": "Advice.pdf",
+"day": 4
+},
+{
+"term": "advice",
+"translation": "совет; совет(ы) как неисчисляемое существительное",
+"example": "She gave me some useful advice.",
+"topic": "Advice & decision-making",
+"source": "Advice.pdf",
+"day": 4
+},
+{
+"term": "advisable",
+"translation": "целесообразный; рекомендуемый",
+"example": "It is advisable to compare several options.",
+"topic": "Advice & decision-making",
+"source": "Advice.pdf",
+"day": 4
+},
+{
+"term": "a piece of advice",
+"translation": "один совет",
+"example": "Let me give you a piece of advice.",
+"topic": "Advice & decision-making",
+"source": "Advice.pdf",
+"day": 4
+},
+{
+"term": "a bit of advice",
+"translation": "небольшой совет",
+"example": "He asked his mentor for a bit of advice.",
+"topic": "Advice & decision-making",
+"source": "Advice.pdf",
+"day": 4
+},
+{
+"term": "recommend",
+"translation": "рекомендовать",
+"example": "I recommend this book to anyone preparing for IELTS.",
+"topic": "Advice & decision-making",
+"source": "Advice.pdf",
+"day": 4
+},
+{
+"term": "suggest",
+"translation": "предлагать; советовать",
+"example": "I suggest practising a little every day.",
+"topic": "Advice & decision-making",
+"source": "Advice.pdf",
+"day": 4
+},
+{
+"term": "recommend doing something",
+"translation": "рекомендовать что-либо сделать",
+"example": "I recommend reviewing your mistakes after each test.",
+"topic": "Advice & decision-making",
+"source": "Advice.pdf",
+"day": 4
+},
+{
+"term": "suggest that someone do something",
+"translation": "предлагать, чтобы кто-то что-то сделал",
+"example": "She suggested that I take a short break.",
+"topic": "Advice & decision-making",
+"source": "Advice.pdf",
+"day": 4
+},
+{
+"term": "make a decision",
+"translation": "принять решение",
+"example": "It took me a week to make a decision.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "weigh the options",
+"translation": "взвесить варианты",
+"example": "You should weigh the options before accepting the offer.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "seek guidance",
+"translation": "обратиться за советом",
+"example": "Students can seek guidance from a tutor.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "sound judgement",
+"translation": "здравое суждение",
+"example": "Sound judgement comes with experience.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "informed choice",
+"translation": "обоснованный выбор",
+"example": "People need reliable information to make an informed choice.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "take into account",
+"translation": "принимать во внимание",
+"example": "You should take the cost into account.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "take into consideration",
+"translation": "учитывать",
+"example": "We must take individual needs into consideration.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "come to a conclusion",
+"translation": "прийти к выводу",
+"example": "After comparing the data, we came to a conclusion.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "reach a consensus",
+"translation": "достичь консенсуса",
+"example": "The team reached a consensus after discussion.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "second opinion",
+"translation": "второе мнение",
+"example": "She sought a second opinion before making a decision.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "expert advice",
+"translation": "совет эксперта",
+"example": "Expert advice can prevent costly mistakes.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "practical suggestion",
+"translation": "практическое предложение",
+"example": "He offered a practical suggestion.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "constructive criticism",
+"translation": "конструктивная критика",
+"example": "Constructive criticism can help people improve.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "be in two minds",
+"translation": "сомневаться между двумя вариантами",
+"example": "I'm in two minds about moving abroad.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "follow someone's advice",
+"translation": "последовать чьему-либо совету",
+"example": "He decided to follow his teacher's advice.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "ignore a warning",
+"translation": "проигнорировать предупреждение",
+"example": "They ignored the warning and continued.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "exercise caution",
+"translation": "проявлять осторожность",
+"example": "Investors should exercise caution in uncertain markets.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "assess the risks",
+"translation": "оценить риски",
+"example": "We need to assess the risks before proceeding.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "make an exception",
+"translation": "сделать исключение",
+"example": "The manager agreed to make an exception.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "have reservations about",
+"translation": "иметь сомнения относительно",
+"example": "I have reservations about this proposal.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "be inclined to",
+"translation": "быть склонным к чему-либо",
+"example": "I am inclined to agree with this view.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "a viable alternative",
+"translation": "жизнеспособная альтернатива",
+"example": "Online study is a viable alternative for some learners.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "a last resort",
+"translation": "крайняя мера",
+"example": "Borrowing money should be a last resort.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "avoid jumping to conclusions",
+"translation": "не делать поспешных выводов",
+"example": "We should avoid jumping to conclusions based on one example.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "take responsibility for",
+"translation": "нести ответственность за",
+"example": "People should take responsibility for their choices.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "make a compromise",
+"translation": "пойти на компромисс",
+"example": "Both sides had to make a compromise.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "cycle lane",
+"translation": "велодорожка",
+"example": "A protected cycle lane can improve road safety.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "urban renewal",
+"translation": "обновление городской среды",
+"example": "Urban renewal can revitalise neglected areas.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "historical architecture",
+"translation": "историческая архитектура",
+"example": "The city is known for its historical architecture.",
+"topic": "General",
+"source": "Topic_based_vocabulary.pdf — Buildings & Architecture",
+"day": 4
+},
+{
+"term": "architectural style",
+"translation": "архитектурный стиль",
+"example": "The district combines several architectural styles.",
+"topic": "General",
+"source": "Topic_based_vocabulary.pdf — Buildings & Architecture",
+"day": 4
+},
+{
+"term": "public spaces",
+"translation": "общественные пространства",
+"example": "Well-designed public spaces encourage social interaction.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "urban planning",
+"translation": "городское планирование",
+"example": "Urban planning shapes how residents use public spaces.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "rural lifestyle",
+"translation": "сельский образ жизни",
+"example": "Some people prefer a slower rural lifestyle.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "access to services",
+"translation": "доступ к услугам",
+"example": "Rural residents may have less access to services.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "natural landscape",
+"translation": "природный ландшафт",
+"example": "The region is famous for its natural landscape.",
+"topic": "General",
+"source": "Countryside.pdf",
+"day": 4
+},
+{
+"term": "peace and quiet",
+"translation": "тишина и спокойствие",
+"example": "People often move to the countryside for peace and quiet.",
+"topic": "General",
+"source": "Countryside.pdf",
+"day": 4
+},
+{
+"term": "communal facilities",
+"translation": "общественные объекты",
+"example": "Communal facilities can bring neighbours together.",
+"topic": "General",
+"source": "Supplemental",
+"day": 4
+},
+{
+"term": "painting",
+"translation": "картина; живопись",
+"example": "The painting depicts a quiet street.",
+"topic": "Art & books",
+"source": "Art @topic_based_vocabulary.pdf",
+"day": 4
+},
+{
+"term": "artist",
+"translation": "художник",
+"example": "The artist uses colour to create contrast.",
+"topic": "Art & books",
+"source": "Art @topic_based_vocabulary.pdf",
+"day": 4
+},
+{
+"term": "inspired",
+"translation": "вдохновлённый",
+"example": "I felt inspired after visiting the gallery.",
+"topic": "Art & books",
+"source": "Art @topic_based_vocabulary.pdf",
+"day": 4
+},
+{
+"term": "curiosity",
+"translation": "любопытство",
+"example": "The exhibition sparked my curiosity.",
+"topic": "Art & books",
+"source": "Art @topic_based_vocabulary.pdf",
+"day": 4
+},
+{
+"term": "warmth",
+"translation": "теплота",
+"example": "The painting gives me a feeling of warmth.",
+"topic": "Art & books",
+"source": "Art @topic_based_vocabulary.pdf",
+"day": 4
+},
+{
+"term": "happiness",
+"translation": "счастье",
+"example": "The artwork conveys a sense of happiness.",
+"topic": "Art & books",
+"source": "Art @topic_based_vocabulary.pdf",
+"day": 4
+},
+{
+"term": "gallery",
+"translation": "галерея",
+"example": "The gallery displays contemporary art.",
+"topic": "Art & books",
+"source": "Art @topic_based_vocabulary.pdf",
+"day": 4
+},
+{
+"term": "exhibition",
+"translation": "выставка",
+"example": "We went to an exhibition of local artists.",
+"topic": "Art & books",
+"source": "Art @topic_based_vocabulary.pdf",
+"day": 4
+},
+{
+"term": "depict",
+"translation": "изображать",
+"example": "The painting depicts everyday life.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "portray",
+"translation": "изображать; представлять",
+"example": "The novel portrays the struggles of a young family.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "evoke",
+"translation": "вызывать эмоции или воспоминания",
+"example": "The photograph evokes memories of childhood.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "interpretation",
+"translation": "интерпретация",
+"example": "A work of art can have more than one interpretation.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "abstract art",
+"translation": "абстрактное искусство",
+"example": "Some people find abstract art difficult to understand.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "contemporary art",
+"translation": "современное искусство",
+"example": "The museum focuses on contemporary art.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "masterpiece",
+"translation": "шедевр",
+"example": "The painting is considered a masterpiece.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "aesthetic appeal",
+"translation": "эстетическая привлекательность",
+"example": "The building has strong aesthetic appeal.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "artistic expression",
+"translation": "художественное самовыражение",
+"example": "Art provides a form of artistic expression.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "visual composition",
+"translation": "визуальная композиция",
+"example": "The visual composition draws the viewer's eye.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "literature",
+"translation": "литература; письменные произведения",
+"example": "Literature can reflect the values of a society.",
+"topic": "Art & books",
+"source": "Book @topic_based_vocabulary.pdf",
+"day": 5
+},
+{
+"term": "literacy",
+"translation": "грамотность; умение читать и писать",
+"example": "Reading programmes can improve literacy.",
+"topic": "Art & books",
+"source": "Book @topic_based_vocabulary.pdf",
+"day": 5
+},
+{
+"term": "literate",
+"translation": "грамотный",
+"example": "A literate population can access more information.",
+"topic": "Art & books",
+"source": "Book @topic_based_vocabulary.pdf",
+"day": 5
+},
+{
+"term": "fiction",
+"translation": "художественная литература",
+"example": "I prefer fiction because it allows me to imagine other worlds.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "non-fiction",
+"translation": "документальная литература",
+"example": "Non-fiction books can explain complex issues clearly.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "plot",
+"translation": "сюжет",
+"example": "The novel has a complex plot.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "character development",
+"translation": "развитие персонажа",
+"example": "Character development makes the story convincing.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "narrative",
+"translation": "повествование",
+"example": "The narrative switches between two time periods.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "protagonist",
+"translation": "главный герой",
+"example": "The protagonist faces several moral dilemmas.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "compelling storyline",
+"translation": "захватывающий сюжет",
+"example": "The film has a compelling storyline.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "turning point",
+"translation": "поворотный момент",
+"example": "The discovery becomes a turning point in the novel.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "reading habit",
+"translation": "привычка читать",
+"example": "A regular reading habit can expand vocabulary.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "avid reader",
+"translation": "заядлый читатель",
+"example": "My sister is an avid reader.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "broaden one's horizons",
+"translation": "расширять кругозор",
+"example": "Reading can broaden your horizons.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "thought-provoking",
+"translation": "заставляющий задуматься",
+"example": "The book raises thought-provoking questions.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "page-turner",
+"translation": "захватывающая книга",
+"example": "It was such a page-turner that I finished it in one day.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "book review",
+"translation": "рецензия на книгу",
+"example": "I read a book review before buying it.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "evidence-based decision",
+"translation": "решение, основанное на доказательствах",
+"example": "An evidence-based decision is more likely to be effective.",
+"topic": "General",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "personal preference",
+"translation": "личное предпочтение",
+"example": "The best choice often depends on personal preference.",
+"topic": "General",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "long-term consequence",
+"translation": "долгосрочное последствие",
+"example": "We should consider the long-term consequences.",
+"topic": "General",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "short-term solution",
+"translation": "краткосрочное решение",
+"example": "A short-term solution may not address the root problem.",
+"topic": "General",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "seek a second opinion",
+"translation": "получить второе мнение",
+"example": "It can be wise to seek a second opinion.",
+"topic": "General",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "offer reassurance",
+"translation": "успокоить; заверить",
+"example": "The teacher offered reassurance before the exam.",
+"topic": "General",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "give someone the benefit of the doubt",
+"translation": "не судить строго без доказательств",
+"example": "I decided to give him the benefit of the doubt.",
+"topic": "General",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "rush",
+"translation": "спешить",
+"example": "I often rush to work in the morning.",
+"topic": "Being busy & time",
+"source": "Being busy.pdf",
+"day": 5
+},
+{
+"term": "rush my lunch",
+"translation": "торопливо обедать",
+"example": "I sometimes rush my lunch when I am busy.",
+"topic": "Being busy & time",
+"source": "Being busy.pdf",
+"day": 5
+},
+{
+"term": "rush my work",
+"translation": "делать работу в спешке",
+"example": "If I rush my work, I tend to make mistakes.",
+"topic": "Being busy & time",
+"source": "Being busy.pdf",
+"day": 5
+},
+{
+"term": "be in a rush",
+"translation": "спешить",
+"example": "I was in a rush and forgot my keys.",
+"topic": "Being busy & time",
+"source": "Being busy.pdf",
+"day": 5
+},
+{
+"term": "slow down",
+"translation": "замедлиться",
+"example": "I need to slow down and get more sleep.",
+"topic": "Being busy & time",
+"source": "Being busy.pdf",
+"day": 5
+},
+{
+"term": "busy schedule",
+"translation": "насыщенный график",
+"example": "I have a busy schedule this week.",
+"topic": "Being busy & time",
+"source": "Being busy.pdf",
+"day": 5
+},
+{
+"term": "time management",
+"translation": "управление временем",
+"example": "Time management is essential during exam preparation.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "meet a deadline",
+"translation": "успеть к сроку",
+"example": "We worked late to meet the deadline.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "fall behind",
+"translation": "отставать",
+"example": "I fell behind with my revision last week.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "catch up on",
+"translation": "наверстать",
+"example": "I need to catch up on my reading.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "prioritise",
+"translation": "расставлять приоритеты",
+"example": "I prioritise the tasks with the closest deadlines.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "procrastinate",
+"translation": "откладывать дела",
+"example": "I tend to procrastinate when a task feels difficult.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "procrastination",
+"translation": "прокрастинация",
+"example": "Procrastination can increase stress before exams.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "overwhelmed",
+"translation": "перегруженный; подавленный",
+"example": "I felt overwhelmed by the amount of work.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "burnout",
+"translation": "эмоциональное выгорание",
+"example": "Constant overwork can lead to burnout.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "take a break",
+"translation": "сделать перерыв",
+"example": "I take a short break every hour.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "work-life balance",
+"translation": "баланс работы и личной жизни",
+"example": "Flexible working hours can improve work-life balance.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "time-consuming",
+"translation": "отнимающий много времени",
+"example": "Commuting can be time-consuming.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "make time for",
+"translation": "выделить время на",
+"example": "I try to make time for exercise.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "in the nick of time",
+"translation": "в самый последний момент",
+"example": "We arrived in the nick of time.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "around the clock",
+"translation": "круглосуточно; без перерыва",
+"example": "The team worked around the clock before launch.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "at short notice",
+"translation": "в короткий срок",
+"example": "They asked me to attend the meeting at short notice.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "ahead of schedule",
+"translation": "с опережением графика",
+"example": "We completed the project ahead of schedule.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "behind schedule",
+"translation": "с отставанием от графика",
+"example": "The construction work is behind schedule.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "a tight deadline",
+"translation": "сжатый срок",
+"example": "We had to work under a tight deadline.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "delegate tasks",
+"translation": "делегировать задачи",
+"example": "Managers should delegate tasks effectively.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "multitask",
+"translation": "выполнять несколько задач одновременно",
+"example": "Some people struggle to multitask effectively.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "mental fatigue",
+"translation": "умственная усталость",
+"example": "Mental fatigue can reduce concentration.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "recharge one's batteries",
+"translation": "восстановить силы",
+"example": "A quiet weekend helps me recharge my batteries.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 5
+},
+{
+"term": "be snowed under",
+"translation": "быть заваленным работой",
+"example": "I'm snowed under with assignments this week.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "get one's priorities straight",
+"translation": "правильно расставить приоритеты",
+"example": "I need to get my priorities straight before the exam.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "make the most of",
+"translation": "использовать по максимуму",
+"example": "I want to make the most of the time I have left.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "stick to a routine",
+"translation": "придерживаться распорядка",
+"example": "It is easier to study when I stick to a routine.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "a productive day",
+"translation": "продуктивный день",
+"example": "I had a productive day and finished three tasks.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "an unrealistic workload",
+"translation": "нереалистичная рабочая нагрузка",
+"example": "An unrealistic workload can lower the quality of work.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "engage the reader",
+"translation": "увлечь читателя",
+"example": "A strong opening can engage the reader.",
+"topic": "General",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "architectural heritage",
+"translation": "архитектурное наследие",
+"example": "Architectural heritage can attract tourism.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "sustainable materials",
+"translation": "экологичные материалы",
+"example": "The project uses sustainable materials.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "energy-efficient",
+"translation": "энергоэффективный",
+"example": "Energy-efficient buildings reduce heating costs.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "natural lighting",
+"translation": "естественное освещение",
+"example": "Natural lighting makes the room feel larger.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "open-plan layout",
+"translation": "открытая планировка",
+"example": "The flat has an open-plan layout.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "living space",
+"translation": "жилое пространство",
+"example": "The design makes better use of the living space.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "floor plan",
+"translation": "план этажа",
+"example": "We looked at the floor plan before buying the house.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "interior design",
+"translation": "дизайн интерьера",
+"example": "Interior design can influence mood.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "exterior",
+"translation": "внешняя часть здания",
+"example": "The exterior was painted white.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "foundation",
+"translation": "фундамент",
+"example": "The building needs a stronger foundation.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "construction site",
+"translation": "строительная площадка",
+"example": "The construction site is closed at night.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "building regulations",
+"translation": "строительные нормы",
+"example": "All new homes must meet building regulations.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "heritage conservation",
+"translation": "сохранение наследия",
+"example": "Heritage conservation can be expensive.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "adaptive reuse",
+"translation": "повторное использование здания с новой функцией",
+"example": "Adaptive reuse turns old factories into offices.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "demolition",
+"translation": "снос",
+"example": "The demolition of the old cinema caused debate.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "high-density housing",
+"translation": "высокоплотная жилая застройка",
+"example": "High-density housing can reduce urban sprawl.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "affordable construction",
+"translation": "доступное по стоимости строительство",
+"example": "Affordable construction is important in growing cities.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "public housing",
+"translation": "социальное жильё",
+"example": "Public housing can help low-income families.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "architectural landmark",
+"translation": "архитектурная достопримечательность",
+"example": "The bridge has become an architectural landmark.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "functional design",
+"translation": "функциональный дизайн",
+"example": "The building combines functional design with natural materials.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "human intervention",
+"translation": "вмешательство человека",
+"example": "Human intervention is needed in exceptional cases.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "ethical implications",
+"translation": "этические последствия",
+"example": "The ethical implications must be examined carefully.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "surveillance",
+"translation": "наблюдение; слежка",
+"example": "Mass surveillance raises serious civil-liberty concerns.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "data breach",
+"translation": "утечка данных",
+"example": "The company reported a data breach.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "digital divide",
+"translation": "цифровое неравенство",
+"example": "The digital divide limits access to online education.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "cybersecurity",
+"translation": "кибербезопасность",
+"example": "Cybersecurity is a growing priority for businesses.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "enhance efficiency",
+"translation": "повышать эффективность",
+"example": "Automation can enhance efficiency.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "pose a threat",
+"translation": "представлять угрозу",
+"example": "Unregulated systems may pose a threat to privacy.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "mitigate risks",
+"translation": "снижать риски",
+"example": "Testing helps mitigate risks before launch.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "far-reaching implications",
+"translation": "далеко идущие последствия",
+"example": "AI may have far-reaching implications for employment.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "rely heavily on",
+"translation": "сильно полагаться на",
+"example": "Students should not rely heavily on automated tools.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "critical thinking",
+"translation": "критическое мышление",
+"example": "Education should develop critical thinking.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "human-centred design",
+"translation": "дизайн, ориентированный на человека",
+"example": "Human-centred design considers users' needs.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "workload",
+"translation": "рабочая нагрузка",
+"example": "A heavy workload can affect performance.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "job satisfaction",
+"translation": "удовлетворённость работой",
+"example": "Flexible hours can improve job satisfaction.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "career progression",
+"translation": "карьерное продвижение",
+"example": "Training can support career progression.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "leadership style",
+"translation": "стиль руководства",
+"example": "A supportive leadership style can boost morale.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "employee engagement",
+"translation": "вовлечённость сотрудников",
+"example": "Employee engagement tends to improve when staff feel valued.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "turnover",
+"translation": "текучесть кадров; оборот",
+"example": "High staff turnover can be costly.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "outsource",
+"translation": "передавать работу внешнему исполнителю",
+"example": "Some firms outsource technical support.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "launch a product",
+"translation": "запустить продукт",
+"example": "The company plans to launch a product in June.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "market research",
+"translation": "исследование рынка",
+"example": "Market research helps identify customer needs.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "brand awareness",
+"translation": "узнаваемость бренда",
+"example": "Social media can increase brand awareness.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "consumer behaviour",
+"translation": "поведение потребителей",
+"example": "Advertising can influence consumer behaviour.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "long-term viability",
+"translation": "долгосрочная жизнеспособность",
+"example": "The proposal depends on long-term viability.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "profitability",
+"translation": "прибыльность",
+"example": "Profitability improved after costs were reduced.",
+"topic": "Business & entrepreneurship",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "brand reputation",
+"translation": "репутация бренда",
+"example": "A data scandal can harm brand reputation.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "commercial appeal",
+"translation": "коммерческая привлекательность",
+"example": "The design has strong commercial appeal.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "subtle message",
+"translation": "тонкий, ненавязчивый посыл",
+"example": "The advert communicates a subtle message about family.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "visual impact",
+"translation": "визуальное воздействие",
+"example": "Simple images can have a strong visual impact.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "raise awareness",
+"translation": "повышать осведомлённость",
+"example": "The campaign aims to raise awareness of road safety.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "ethical marketing",
+"translation": "этичный маркетинг",
+"example": "Ethical marketing avoids exploiting vulnerable groups.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "impulse buying",
+"translation": "импульсивные покупки",
+"example": "Limited-time offers can encourage impulse buying.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "consumerism",
+"translation": "общество потребления; потребительство",
+"example": "Some critics argue that advertising encourages consumerism.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "public perception",
+"translation": "общественное восприятие",
+"example": "The campaign changed public perception of the issue.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "digital marketing",
+"translation": "цифровой маркетинг",
+"example": "Digital marketing allows precise audience targeting.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 6
+},
+{
+"term": "ad-free",
+"translation": "без рекламы",
+"example": "Some users pay for an ad-free service.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "click-through rate",
+"translation": "коэффициент кликабельности",
+"example": "The team tracked the click-through rate.",
+"topic": "Advertisements & media",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "marine life",
+"translation": "морская жизнь",
+"example": "Plastic waste threatens marine life.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "ecological balance",
+"translation": "экологическое равновесие",
+"example": "Predators help maintain ecological balance.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "overfishing",
+"translation": "чрезмерный вылов рыбы",
+"example": "Overfishing can deplete fish populations.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "conservation effort",
+"translation": "природоохранная деятельность",
+"example": "Conservation efforts have helped some species recover.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "animal behaviour",
+"translation": "поведение животных",
+"example": "Researchers studied animal behaviour in the wild.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "business ethics",
+"translation": "деловая этика",
+"example": "Business ethics should guide decision-making.",
+"topic": "General",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "conversion rate",
+"translation": "коэффициент конверсии",
+"example": "The new landing page improved the conversion rate.",
+"topic": "General",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "resolve a conflict",
+"translation": "разрешить конфликт",
+"example": "Open communication can help resolve a conflict.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "clarify expectations",
+"translation": "прояснить ожидания",
+"example": "Managers should clarify expectations from the start.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "set realistic goals",
+"translation": "ставить реалистичные цели",
+"example": "It is easier to progress when you set realistic goals.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "prioritise tasks",
+"translation": "расставлять приоритеты задач",
+"example": "I prioritise tasks according to their urgency.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "consider the consequences",
+"translation": "учитывать последствия",
+"example": "Before acting, consider the consequences.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "make an assumption",
+"translation": "делать предположение",
+"example": "It is risky to make an assumption without evidence.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "reliable source",
+"translation": "надёжный источник",
+"example": "Always check whether the advice comes from a reliable source.",
+"topic": "Advice & decision-making",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "reading comprehension",
+"translation": "понимание прочитанного",
+"example": "Reading comprehension improves with practice.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "reading for pleasure",
+"translation": "чтение для удовольствия",
+"example": "Reading for pleasure can reduce stress.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "adaptation",
+"translation": "экранизация; адаптация",
+"example": "The film adaptation differs from the novel.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "symbolism",
+"translation": "символизм",
+"example": "The author uses symbolism throughout the story.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "underlying theme",
+"translation": "скрытая основная тема",
+"example": "The underlying theme is the search for identity.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "critical review",
+"translation": "критическая рецензия",
+"example": "The novel received a positive critical review.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "cultural significance",
+"translation": "культурное значение",
+"example": "The work has considerable cultural significance.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "creative process",
+"translation": "творческий процесс",
+"example": "The artist described the creative process.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "draw inspiration from",
+"translation": "черпать вдохновение из",
+"example": "The painter draws inspiration from nature.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "a work of art",
+"translation": "произведение искусства",
+"example": "The sculpture is a remarkable work of art.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "leave a lasting impression",
+"translation": "оставить неизгладимое впечатление",
+"example": "The exhibition left a lasting impression on me.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "a matter of taste",
+"translation": "дело вкуса",
+"example": "Whether a painting is beautiful is often a matter of taste.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "bring a story to life",
+"translation": "оживить историю",
+"example": "The narrator brings the story to life.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "set aside time",
+"translation": "выделить время",
+"example": "Set aside time for vocabulary revision.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "lose track of time",
+"translation": "потерять счёт времени",
+"example": "I lost track of time while studying.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "be pressed for time",
+"translation": "испытывать нехватку времени",
+"example": "I am pressed for time this week.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "time flies",
+"translation": "время летит",
+"example": "Time flies when you are enjoying yourself.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "a change of pace",
+"translation": "смена темпа",
+"example": "A walk outside gives me a change of pace.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "take on too much",
+"translation": "взять на себя слишком много",
+"example": "I took on too much and struggled to finish everything.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "run out of time",
+"translation": "не успеть; исчерпать время",
+"example": "I ran out of time in the writing test.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "work efficiently",
+"translation": "работать эффективно",
+"example": "Planning helps me work efficiently.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "maintain concentration",
+"translation": "сохранять концентрацию",
+"example": "Short breaks help maintain concentration.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "daily commitment",
+"translation": "ежедневное обязательство",
+"example": "Language learning requires daily commitment.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "long-term habit",
+"translation": "долгосрочная привычка",
+"example": "Reading daily can become a long-term habit.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "a last-minute rush",
+"translation": "спешка в последний момент",
+"example": "A last-minute rush often leads to mistakes.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "be tied up",
+"translation": "быть занятым",
+"example": "I'm tied up until the afternoon.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "aesthetic value",
+"translation": "эстетическая ценность",
+"example": "The building has both historical and aesthetic value.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "weather-resistant",
+"translation": "устойчивый к погодным условиям",
+"example": "The exterior uses weather-resistant materials.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "insulation",
+"translation": "изоляция",
+"example": "Good insulation reduces energy use.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "ventilation",
+"translation": "вентиляция",
+"example": "Proper ventilation improves indoor air quality.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "urban regeneration",
+"translation": "городское возрождение",
+"example": "Urban regeneration brought new businesses to the district.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "building permit",
+"translation": "разрешение на строительство",
+"example": "The owner applied for a building permit.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "blueprint",
+"translation": "чертёж; план",
+"example": "The engineer checked the blueprint.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "residential property",
+"translation": "жилая недвижимость",
+"example": "Residential property prices have increased.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "commercial property",
+"translation": "коммерческая недвижимость",
+"example": "The firm invests in commercial property.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "housing development",
+"translation": "жилищный проект",
+"example": "A new housing development is planned nearby.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "architectural innovation",
+"translation": "архитектурная инновация",
+"example": "Architectural innovation can improve energy performance.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "space-efficient",
+"translation": "эффективно использующий пространство",
+"example": "The studio has a space-efficient design.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "restore to its former glory",
+"translation": "вернуть прежнее великолепие",
+"example": "The project aims to restore the theatre to its former glory.",
+"topic": "Buildings & architecture",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "responsible deployment",
+"translation": "ответственное внедрение",
+"example": "Responsible deployment requires testing and monitoring.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "technological dependency",
+"translation": "технологическая зависимость",
+"example": "Technological dependency can reduce resilience.",
+"topic": "AI & technology",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "call it a day",
+"translation": "закончить работу на сегодня",
+"example": "I've finished my revision, so I'll call it a day.",
+"topic": "General",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "blend in with",
+"translation": "гармонично вписываться в",
+"example": "The new building blends in with its surroundings.",
+"topic": "General",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "human-wildlife conflict",
+"translation": "конфликт между людьми и дикой природой",
+"example": "Habitat loss can increase human-wildlife conflict.",
+"topic": "Animals & environment",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "a vivid description",
+"translation": "яркое описание",
+"example": "The author gives a vivid description of the city.",
+"topic": "Art & books",
+"source": "Supplemental",
+"day": 7
+},
+{
+"term": "burn the midnight oil",
+"translation": "засиживаться допоздна за работой",
+"example": "I had to burn the midnight oil to finish the essay.",
+"topic": "Being busy & time",
+"source": "Supplemental",
+"day": 7
+}
+]
