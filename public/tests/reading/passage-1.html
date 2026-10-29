@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/lexis-shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – Dolls through the ages</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; font-family:Arial,sans-serif; font-size:14px; color:#222; background:#fff; overflow:hidden; }
+body { display:flex; flex-direction:column; }
+
+#idScreen { position:fixed; inset:0; background:#f0f0ec; display:flex; align-items:center; justify-content:center; z-index:9000; }
+.id-card { background:#fff; border-radius:6px; padding:40px 44px; box-shadow:0 8px 40px rgba(0,0,0,.18); width:380px; text-align:center; }
+.id-card .logo-big { background:#c8102e; color:#fff; font-weight:900; font-size:28px; padding:6px 14px; letter-spacing:3px; display:inline-block; margin-bottom:22px; }
+.id-card h2 { font-size:17px; font-weight:700; margin-bottom:6px; }
+.id-card p  { font-size:13px; color:#666; margin-bottom:22px; }
+.id-card input { width:100%; border:1.5px solid #ccc; border-radius:3px; padding:10px 14px; font-size:15px; outline:none; margin-bottom:6px; font-family:Arial,sans-serif; text-align:center; letter-spacing:1px; }
+.id-card input:focus { border-color:#c8102e; }
+.id-err { color:#c8102e; font-size:12px; min-height:16px; margin-bottom:10px; }
+.id-card button { width:100%; background:#c8102e; color:#fff; border:none; padding:12px; font-size:15px; font-weight:700; cursor:pointer; border-radius:3px; }
+.id-card button:hover { background:#a80e26; }
+
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:0 18px; height:50px; border-bottom:2px solid #ddd; background:#fff; flex-shrink:0; }
+.topbar-logo { background:#c8102e; color:#fff; font-weight:900; font-size:19px; padding:4px 9px; letter-spacing:2px; }
+.tid  { font-size:13px; color:#444; margin-left:12px; font-weight:600; }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.timer { display:flex; align-items:center; gap:7px; border:1px solid #ccc; border-radius:3px; padding:5px 14px; font-size:15px; font-weight:700; color:#222; background:#f7f7f7; }
+.timer svg { width:17px; height:17px; }
+.timer.warn { color:#c8102e; border-color:#c8102e; background:#fff4f4; animation:pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.5} }
+.tg-btn { display:flex; align-items:center; gap:7px; background:#229ED9; color:#fff; border:none; padding:7px 14px; border-radius:3px; font-size:12px; font-weight:700; cursor:pointer; text-decoration:none; white-space:nowrap; }
+.tg-btn:hover { background:#1a8ec2; }
+.tg-btn svg { width:18px; height:18px; flex-shrink:0; }
+.submit-btn { background:#c8102e; color:#fff; border:none; padding:8px 20px; font-size:13px; font-weight:700; cursor:pointer; border-radius:2px; }
+.submit-btn:hover { background:#a80e26; }
+
+.part-hdr { background:#f5f5f5; padding:10px 18px; border-bottom:1px solid #ccc; flex-shrink:0; }
+.part-hdr strong { display:block; font-size:14px; }
+.part-hdr span { font-size:13px; color:#555; }
+
+.split { display:flex; flex:1; overflow:hidden; }
+
+.left { width:52%; min-width:280px; overflow-y:auto; padding:26px 32px; line-height:1.78; font-size:14px; flex-shrink:0; }
+.left h2 { font-size:16px; font-weight:700; margin-bottom:4px; line-height:1.4; display:flex; align-items:center; gap:12px; }
+.left h2 img { height:38px; object-fit:contain; flex-shrink:0; }
+.left p  { margin-bottom:12px; text-align:justify; }
+
+.hl-yellow { background:#fff176; border-radius:2px; }
+.hl-note   { background:#b3e5fc; border-radius:2px; position:relative; }
+.hl-note::after { content:attr(data-note); display:none; position:absolute; bottom:calc(100% + 8px); left:0; background:#333; color:#fff; font-size:12px; line-height:1.45; padding:6px 10px; border-radius:4px; white-space:pre-wrap; max-width:240px; z-index:600; pointer-events:none; box-shadow:0 3px 10px rgba(0,0,0,.3); }
+.hl-note:hover::after { display:block; }
+
+.handle { width:9px; flex-shrink:0; background:#e0e0e0; border-left:1px solid #ccc; border-right:1px solid #ccc; cursor:col-resize; display:flex; align-items:center; justify-content:center; }
+.handle::after { content:'⋮'; font-size:18px; color:#bbb; pointer-events:none; }
+.handle:hover, .handle.active { background:#c8102e; }
+.handle:hover::after, .handle.active::after { color:#fff; }
+
+.right { flex:1; min-width:300px; overflow-y:auto; padding:22px 26px; }
+.right h3 { font-size:15px; font-weight:700; margin-bottom:10px; }
+.instr { font-size:13px; color:#333; line-height:1.55; margin-bottom:18px; padding:10px 14px; background:#fafaf8; border-left:3px solid #c8102e; }
+
+.qblock { margin-bottom:18px; scroll-margin-top:20px; }
+.qrow   { display:flex; gap:9px; align-items:flex-start; margin-bottom:8px; }
+.qnum   { min-width:28px; height:28px; border:1.5px solid #888; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; }
+.qtext  { font-size:14px; line-height:1.55; padding-top:3px; }
+.opts   { display:flex; flex-direction:column; gap:5px; padding-left:4px; }
+.opt    { display:flex; align-items:flex-start; gap:10px; font-size:14px; padding:5px 8px; border-radius:3px; cursor:pointer; transition:background .15s; user-select:none; }
+.opt:hover { background:#f0f0f0; }
+.opt input { accent-color:#c8102e; width:15px; height:15px; cursor:pointer; flex-shrink:0; margin-top:2px; }
+.opt.sel { background:#e8f0fe; }
+
+.q-select { font-size:14px; border:1.5px solid #ccc; border-radius:3px; padding:4px 8px; outline:none; cursor:pointer; background:#fff; flex-shrink:0; }
+.q-select:focus { border-color:#c8102e; }
+
+.q-input { font-size:14px; border:none; border-bottom:1.5px solid #888; outline:none; width:160px; text-align:center; font-weight:600; padding:2px 4px; background:transparent; font-family:Arial,sans-serif; }
+.q-input:focus { border-bottom-color:#c8102e; }
+
+.bot { display:flex; align-items:center; justify-content:space-between; padding:8px 18px; border-top:1px solid #ccc; background:#fff; flex-shrink:0; }
+.bot-left { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.plabel { font-size:13px; font-weight:700; color:#333; margin-right:6px; }
+.dot { width:28px; height:28px; border:1.5px solid #aaa; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600; cursor:pointer; border-radius:2px; color:#555; background:#fff; transition:all .15s; }
+.dot:hover { background:#f0f0f0; border-color:#888; }
+.dot.ans  { background:#555; color:#fff; border-color:#555; }
+.dot.cur  { border:2.5px solid #c8102e !important; color:#c8102e !important; background:#fff !important; }
+.navbtns  { display:flex; gap:8px; }
+.nav { width:44px; height:38px; background:#555; color:#fff; border:none; font-size:20px; cursor:pointer; border-radius:2px; display:flex; align-items:center; justify-content:center; }
+.nav:hover { background:#333; }
+.nav:disabled { background:#ccc; cursor:not-allowed; }
+
+.ctx-menu { position:fixed; background:#fff; border:1px solid #ccc; border-radius:4px; box-shadow:0 4px 18px rgba(0,0,0,.18); z-index:8999; min-width:140px; overflow:hidden; display:none; }
+.ctx-menu.show { display:block; }
+.ctx-item { padding:10px 16px; font-size:13px; cursor:pointer; display:flex; align-items:center; gap:9px; user-select:none; transition:background .12s; }
+.ctx-item:hover { background:#f5f5f5; }
+.ctx-sep { height:1px; background:#eee; }
+
+.note-dialog { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:9500; display:none; align-items:center; justify-content:center; }
+.note-dialog.show { display:flex; }
+.note-box { background:#fff; border-radius:4px; padding:22px 24px; width:340px; box-shadow:0 8px 32px rgba(0,0,0,.22); }
+.note-box h4 { font-size:14px; font-weight:700; margin-bottom:10px; }
+.note-box textarea { width:100%; height:90px; border:1px solid #ccc; border-radius:3px; padding:8px; font-size:13px; font-family:Arial,sans-serif; resize:none; outline:none; }
+.note-box textarea:focus { border-color:#c8102e; }
+.note-btns { display:flex; gap:8px; margin-top:12px; justify-content:flex-end; }
+.note-btns button { padding:7px 18px; border:none; border-radius:2px; font-size:13px; cursor:pointer; font-weight:600; }
+.note-save { background:#c8102e; color:#fff; } .note-save:hover { background:#a80e26; }
+.note-cancel { background:#eee; color:#333; } .note-cancel:hover { background:#ddd; }
+
+.overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:7000; align-items:center; justify-content:center; }
+.overlay.on { display:flex; }
+.revbox { background:#fff; border-radius:4px; padding:28px 32px; max-width:680px; width:93%; max-height:86vh; overflow-y:auto; }
+.revbox h2 { font-size:18px; font-weight:700; color:#c8102e; margin-bottom:18px; }
+.scorecard { background:#f9f9f6; border:1px solid #ccc; padding:16px 20px; border-radius:3px; margin-bottom:20px; }
+.band { font-size:44px; font-weight:900; color:#c8102e; }
+.ritem { margin-bottom:12px; padding:10px 14px; border:1px solid #e0e0e0; border-radius:3px; font-size:13px; }
+.ritem .rlabel { font-size:11px; font-weight:700; text-transform:uppercase; color:#999; margin-bottom:4px; }
+.ok-lbl  { color:#28a745; font-weight:700; }
+.bad-lbl { color:#c8102e; font-weight:700; }
+.close-btn { background:#c8102e; color:#fff; border:none; padding:10px 28px; font-size:14px; cursor:pointer; border-radius:2px; margin-top:16px; font-weight:700; }
+.close-btn:hover { background:#a80e26; }
+</style>
+</head>
+<body>
+
+<!-- ID SCREEN -->
+<div id="idScreen">
+  <div class="id-card">
+    <div class="logo-big">IELTS</div>
+    <h2>Enter Your Test Taker ID</h2>
+    <p>Please type your ID to begin the test</p>
+    <input type="text" id="idInput" value="STUDENT" maxlength="30" onkeydown="if(event.key==='Enter') startTest()">
+    <div class="id-err" id="idErr"></div>
+    <button onclick="startTest()">Start Test &rarr;</button>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div style="display:flex;align-items:center;">
+    <div class="topbar-logo">IELTS</div>
+    <span class="tid" id="tidDisplay">Test taker ID: —</span>
+  </div>
+  <div class="topbar-right">
+    <div class="timer" id="timerBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span id="timerTxt">20:00</span>
+    </div>
+    <a class="tg-btn" href="https://t.me/jasurbekisaev" target="_blank">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.46.7-.93.43l-2.56-1.88-1.23 1.19c-.14.13-.25.24-.51.24l.18-2.57 4.65-4.2c.2-.18-.04-.28-.31-.1L7.9 14.6 5.37 13.8c-.55-.17-.56-.55.12-.82l8.92-3.44c.46-.16.86.11.23.26z"/></svg>
+     Jasurbek's blog| READING 9.0
+    </a>
+    <button class="submit-btn" onclick="openReview()">Submit Test</button>
+  </div>
+</div>
+
+<div class="part-hdr">
+  <strong>Reading Passage 1</strong>
+  <span>You should spend about 20 minutes on Questions 1–13, which are based on the Reading Passage below.</span>
+</div>
+
+<div class="split" id="splitWrap">
+
+  <!-- PASSAGE -->
+  <div class="left" id="passagePane">
+    <h2>Dolls through the ages</h2>
+    <p style="font-style:italic;margin-bottom:18px;">What is today a simple children’s toy has a surprisingly rich history</p>
+
+    <p>Dolls have been a part of humankind for thousands of years. Often depicting religious figures, or used as playthings, early dolls were probably made from primitive materials such as clay, fur, or wood.</p>
+
+    <p>Dolls constructed of flat pieces of wood, painted with various designs, and with 'hair' made of clay, have often been found in Egyptian graves dating back to 2000 BC. Egyptian tombs of wealthy families have included pottery dolls. Dolls being placed in these graves leads some to believe that they were cherished possessions.</p>
+
+    <p>Girls from ancient Greece and Rome offered their wooden dolls to goddesses after they were too 'grown-up' to play with dolls. Most ancient dolls that were found in tombs were very simple creations, often made from such materials as clay, rags, wood, or bone. Some of the more unique dolls were made with ivory or wax. The main goal was to make the doll as 'lifelike' as possible. That ideal led to the creation of dolls with movable limbs and removable garments, dating back to 600 BC.</p>
+
+    <p>Following the era of the ancient dolls, Europe became a major hub for doll production. These dolls were primarily made of wood. Fewer than 30 examples of primitive wooden stump dolls from England survive today. The Grodnertal area of Germany produced many peg wooden dolls, a type of doll that has very simple peg joints and resembles a clothespin (a device for hanging washing on a clothesline). An alternative to wood was developed in the 1800s.</p>
+
+    <p>'Composition' is a collective term for mixtures of pulped wood or paper that were used to make doll heads and bodies. These mixtures were moulded under pressure, creating a durable doll that could be mass produced. Manufacturers closely guarded the recipes for their mixtures, sometimes using strange ingredients like ash or eggshells. Papier-mâché, a type of composition, was one of the most popular mixtures.</p>
+
+    <p>In addition to wooden dolls, wax dolls grew in popularity in the 17th and 18th centuries. Munich in Germany was a major manufacturing centre for wax dolls. Wax modellers would model a doll's head in wax or clay, and then cover it with plaster to create a mould. Then they would pour melted wax into the cast. The wax for the head would be very thin, no more than 3 mm. Some of the most distinctive wax dolls were created in England between 1850 and 1930. One of the first dolls that portrayed a baby was made in England from wax at the beginning of the 19th century.</p>
+
+    <p>Around the same time porcelain became popular. It is made by firing special clays in a kiln at more than 2372 degrees Fahrenheit (1300°C), and only a few clays can withstand firing at such high temperatures. Porcelain is used generically to refer to both china and bisque dolls; china is glazed, whereas bisque is unglazed. Germany, France, and Denmark started creating china heads for dolls in the 1840s. These china heads were replaced in the 1860s by ones made of bisque. Bisque, which is porcelain fired twice with colour added to it after the first firing, looked more like skin than china did.</p>
+
+    <p>In France, the bébé was popular in the 1880s, and it has become a highly sought after doll today. The bébé, first made in the 1850s, was different from its predecessors because it depicted a younger girl. Until then, most French dolls were representations of adults. Although the French dolls were unrivalled in their artistry, German bisque dolls became quite popular because they were not as expensive. Kammer & Reinhardt introduced a bisque character doll in the 1900s, starting a trend of creating realistic dolls.</p>
+
+    <p>For many centuries, rag dolls were made by mothers for their children. The term 'rag doll' refers generically to dolls made of any fabric. 'Cloth doll' refers to a subset of rag dolls made of linen or cotton. Commercially produced rag dolls were first introduced in the 1850s by English and American manufacturers. Although not as sophisticated as dolls made from other materials, rag dolls were well loved, often as a child's first toy.</p>
+
+    <p>Dollmaking did not become an industry in the United States until after the Civil War in the 1860s. Doll production was concentrated in the New England region of the United States, with dolls made from a variety of materials such as leather, rubber, papier-mâché, and cloth. Celluloid was developed in the state of New Jersey in the late 1860s and was used to manufacture dolls until the mid-1950s. German, French, American, and Japanese factories churned out cheaply produced celluloid dolls in mass quantities. However, celluloid fell out of favour because of its extreme flammability and propensity to fade in bright light.</p>
+
+    <p>After World War I, doll makers experimented with plastics. Hard plastic dolls were manufactured in the 1940s. They resembled composition dolls, but they were much more durable. Other materials used in doll manufacturing included rubber, foam rubber, and vinyl in the 1950s and 1960s. Vinyl changed doll making, allowing doll makers to root hair into the head, rather than using wigs or painting the hair. Although most dolls are now mass manufactured using these modern materials, many modern doll makers are still using the traditional materials of the past to make collectible dolls.</p>
+  </div>
+
+  <div class="handle" id="dragHandle"></div>
+
+  <!-- QUESTIONS -->
+  <div class="right" id="qPane">
+
+    <!-- Q1-6: Notes Completion -->
+    <h3>Questions 1–6</h3>
+    <p class="instr">Complete the notes below.<br>
+    Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+
+    <div style="background:#fafafa;padding:14px;border:1px solid #ddd;border-radius:3px;margin-bottom:16px;font-size:13px;line-height:1.8;">
+      <div style="font-weight:700; margin-bottom:8px; font-size:14px;">Dolls</div>
+      
+      <div style="font-weight:600; margin-top:10px;">Earliest known dolls</div>
+      <div>• represented religious figures</div>
+      <div>• used as toys</div>
+
+      <div style="font-weight:600; margin-top:10px;">Egypt 2000 BC</div>
+      <div>• bodies were made of wood</div>
+      <div>• <input type="text" class="q-input" style="width:120px;display:inline-block;margin:0 4px;" oninput="pickText('q1',this.value)"/> was used for the hair</div>
+
+      <div style="font-weight:600; margin-top:10px;">Ancient Greece and Rome</div>
+      <div>• dolls were given to <input type="text" class="q-input" style="width:120px;display:inline-block;margin:0 4px;" oninput="pickText('q2',this.value)"/> by older girls</div>
+
+      <div style="font-weight:600; margin-top:10px;">600 BC</div>
+      <div>• realistic dolls had separate clothes and <input type="text" class="q-input" style="width:120px;display:inline-block;margin:0 4px;" oninput="pickText('q3',this.value)"/> that could be put in different positions</div>
+
+      <div style="font-weight:600; margin-top:10px;">17th and 18th centuries</div>
+      <div>• dolls made of <input type="text" class="q-input" style="width:120px;display:inline-block;margin:0 4px;" oninput="pickText('q4',this.value)"/> became more common</div>
+      <div>• moulds made of <input type="text" class="q-input" style="width:120px;display:inline-block;margin:0 4px;" oninput="pickText('q5',this.value)"/></div>
+
+      <div style="font-weight:600; margin-top:10px;">1800s</div>
+      <div>• new manufacturing process developed</div>
+      <div>• new group of mixtures known as <input type="text" class="q-input" style="width:140px;display:inline-block;margin:0 4px;" oninput="pickText('q6',this.value)"/></div>
+      <div>• recipes for these mixtures kept secret</div>
+    </div>
+
+    <!-- Q7-13: True/False/Not Given -->
+    <h3>Questions 7–13</h3>
+    <p class="instr">Do the following statements agree with the information given in Reading Passage 1?<br>
+    In boxes 7–13 on your answer sheet, write<br>
+    <b>TRUE</b> if the statement agrees with the information<br>
+    <b>FALSE</b> if the statement contradicts the information<br>
+    <b>NOT GIVEN</b> if there is no information on this</p>
+
+    <div class="qblock" id="qb-7">
+      <div class="qrow">
+        <span class="qnum">7</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q7',this.value)">
+          <option value="">—</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">Bisque dolls appear less realistic than dolls made of China.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-8">
+      <div class="qrow">
+        <span class="qnum">8</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q8',this.value)">
+          <option value="">—</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">French dolls tended to cost more than German bisque dolls.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-9">
+      <div class="qrow">
+        <span class="qnum">9</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q9',this.value)">
+          <option value="">—</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">The first rag dolls were made in the 1850s.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-10">
+      <div class="qrow">
+        <span class="qnum">10</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q10',this.value)">
+          <option value="">—</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">Only dolls made of cotton or linen are classified as cloth dolls.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-11">
+      <div class="qrow">
+        <span class="qnum">11</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q11',this.value)">
+          <option value="">—</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">Dolls made of celluloid tended to lose their colour.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-12">
+      <div class="qrow">
+        <span class="qnum">12</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q12',this.value)">
+          <option value="">—</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">Composition dolls lasted longer than the plastic dolls that were made in the 1940s.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-13">
+      <div class="qrow">
+        <span class="qnum">13</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q13',this.value)">
+          <option value="">—</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">Doll collectors prefer a doll to be dressed in its original clothing.</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bot">
+  <div class="bot-left" id="dotsBar"></div>
+  <div class="navbtns">
+    <button class="nav" id="btnPrev" onclick="navQ(-1)">&#8592;</button>
+    <button class="nav" id="btnNext" onclick="navQ(1)">&#8594;</button>
+  </div>
+</div>
+
+<!-- CONTEXT MENU -->
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-item" id="ctxHL"    onclick="doHighlight()">🖊&nbsp; Highlight</div>
+  <div class="ctx-sep"  id="ctxSep1"></div>
+  <div class="ctx-item" id="ctxNote"  onclick="openNoteDialog()">📝&nbsp; Note</div>
+  <div class="ctx-sep"  id="ctxSep2" style="display:none"></div>
+  <div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑&nbsp; Clear</div>
+</div>
+
+<div class="note-dialog" id="noteDialog">
+  <div class="note-box">
+    <h4>📝 Add Note</h4>
+    <textarea id="noteText" placeholder="Type your note here…"></textarea>
+    <div class="note-btns">
+      <button class="note-cancel" onclick="closeNote()">Cancel</button>
+      <button class="note-save"   onclick="saveNote()">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="revbox">
+    <h2>📋 Test Results &amp; Review</h2>
+    <div class="scorecard" id="scoreCard"></div>
+    <div id="revItems"></div>
+    <button class="close-btn" onclick="closeReview()">✕ Close</button>
+  </div>
+</div>
+
+<script>
+const CORRECT = {
+  q1:'clay', q2:'goddesses', q3:'limbs', q4:'wax', q5:'plaster', q6:'composition',
+  q7:'FALSE', q8:'TRUE', q9:'FALSE', q10:'TRUE', q11:'TRUE', q12:'FALSE', q13:'NOT GIVEN'
+};
+const Q_IDS    = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13'];
+const Q_LABELS = ['1','2','3','4','5','6','7','8','9','10','11','12','13'];
+const answers  = {};
+let currentQ   = 0;
+
+function renderDots(){
+  let d='<span class="plabel">Passage</span>';
+  Q_IDS.forEach((id,i)=>{
+    const filled=answers[id]&&(
+      (Array.isArray(answers[id])&&answers[id].length>0)||(typeof answers[id]==='string'&&answers[id].trim()!==''));
+    const cur=i===currentQ?'cur':'';
+    d+=`<div class="dot ${filled?'ans':''} ${cur}" onclick="jumpToQ(${i})">${Q_LABELS[i]}</div>`;
+  });
+  document.getElementById('dotsBar').innerHTML=d;
+  document.getElementById('btnPrev').disabled=currentQ===0;
+  document.getElementById('btnNext').disabled=currentQ===Q_IDS.length-1;
+}
+function jumpToQ(i){
+  currentQ=i;
+  const el=document.getElementById('qb-'+Q_LABELS[i]);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+  renderDots();
+}
+function navQ(dir){currentQ=Math.max(0,Math.min(Q_IDS.length-1,currentQ+dir));jumpToQ(currentQ);}
+function pickSelect(id,val){
+  answers[id]=val;
+  const i=Q_IDS.indexOf(id);if(i<Q_IDS.length-1)currentQ=i+1;
+  renderDots();
+}
+function pickText(id,val){
+  answers[id]=val.trim();
+  const i=Q_IDS.indexOf(id);if(val.trim()&&i<Q_IDS.length-1)currentQ=i+1;
+  renderDots();
+}
+renderDots();
+
+/* DRAG */
+(function(){
+  const handle=document.getElementById('dragHandle');
+  let dragging=false,startX=0,startW=0;
+  handle.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startW=document.getElementById('passagePane').offsetWidth;handle.classList.add('active');document.body.style.cursor='col-resize';document.body.style.userSelect='none';e.preventDefault();});
+  document.addEventListener('mousemove',e=>{if(!dragging)return;const total=document.getElementById('splitWrap').offsetWidth-handle.offsetWidth;let w=Math.max(240,Math.min(total-280,startW+(e.clientX-startX)));const p=document.getElementById('passagePane');p.style.width=w+'px';p.style.minWidth=w+'px';});
+  document.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;handle.classList.remove('active');document.body.style.cursor='';document.body.style.userSelect='';});
+})();
+
+/* CONTEXT MENU */
+const ctxMenu=document.getElementById('ctxMenu');
+let savedRange=null,clickedHL=null;
+function onMU(e){
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+  const sel=window.getSelection(),txt=sel?sel.toString().trim():'',hlT=e.target.closest('.hl-yellow,.hl-note');
+  if(txt.length>0){savedRange=sel.getRangeAt(0).cloneRange();clickedHL=null;S('ctxHL','');S('ctxSep1','');S('ctxNote','');H('ctxSep2');H('ctxClear');showMenu(e);e.stopPropagation();}
+  else if(hlT){clickedHL=hlT;savedRange=null;H('ctxHL');H('ctxSep1');H('ctxNote');S('ctxSep2','');S('ctxClear','');showMenu(e);e.stopPropagation();}
+}
+document.getElementById('passagePane').addEventListener('mouseup',onMU);
+document.getElementById('qPane').addEventListener('mouseup',onMU);
+document.addEventListener('mousedown',e=>{if(!ctxMenu.contains(e.target))ctxMenu.classList.remove('show');});
+function S(id,d=''){document.getElementById(id).style.display=d;}
+function H(id){document.getElementById(id).style.display='none';}
+function showMenu(e){ctxMenu.style.left=e.pageX+'px';ctxMenu.style.top=e.pageY+'px';ctxMenu.classList.add('show');}
+function wrapRange(cls,note){
+  if(!savedRange)return;
+  try{const sp=document.createElement('span');sp.className=cls;if(note)sp.setAttribute('data-note',note);savedRange.surroundContents(sp);}
+  catch(err){const f=savedRange.extractContents();const sp=document.createElement('span');sp.className=cls;if(note)sp.setAttribute('data-note',note);sp.appendChild(f);savedRange.insertNode(sp);}
+  window.getSelection().removeAllRanges();savedRange=null;
+}
+function doHighlight(){ctxMenu.classList.remove('show');wrapRange('hl-yellow',null);}
+function openNoteDialog(){ctxMenu.classList.remove('show');document.getElementById('noteText').value='';document.getElementById('noteDialog').classList.add('show');}
+function closeNote(){document.getElementById('noteDialog').classList.remove('show');savedRange=null;}
+function saveNote(){const v=document.getElementById('noteText').value.trim();if(!v||!savedRange){closeNote();return;}wrapRange('hl-note',v);closeNote();}
+function doClear(){ctxMenu.classList.remove('show');if(!clickedHL)return;const p=clickedHL.parentNode;while(clickedHL.firstChild)p.insertBefore(clickedHL.firstChild,clickedHL);p.removeChild(clickedHL);clickedHL=null;}
+
+/* ID + TIMER */
+function startTest(){
+  const val=document.getElementById('idInput').value.trim();
+  if(!val){document.getElementById('idErr').textContent='Please enter your ID';return;}
+  document.getElementById('idErr').textContent='';
+  document.getElementById('tidDisplay').textContent='Test taker ID: '+val;
+  document.getElementById('idScreen').style.display='none';
+  startTimer();
+}
+let secs=20*60,timerStarted=false;
+function startTimer(){
+  if(timerStarted)return;timerStarted=true;
+  const tTxt=document.getElementById('timerTxt'),tBox=document.getElementById('timerBox');
+  setInterval(()=>{
+    if(--secs<=0){tTxt.textContent='00:00';tBox.classList.add('warn');openReview();return;}
+    tTxt.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
+    if(secs<=180)tBox.classList.add('warn');
+  },1000);
+}
+
+/* REVIEW */
+const QLABELS_MAP={
+  q1:'Egypt 2000 BC: ... was used for the hair',
+  q2:'Ancient Greece and Rome: dolls were given to ... by older girls',
+  q3:'600 BC: realistic dolls had separate clothes and ... that could be put in different positions',
+  q4:'17th and 18th centuries: dolls made of ... became more common',
+  q5:'17th and 18th centuries: moulds made of ...',
+  q6:'1800s: new group of mixtures known as ...',
+  q7:'Bisque dolls appear less realistic than dolls made of China.',
+  q8:'French dolls tended to cost more than German bisque dolls.',
+  q9:'The first rag dolls were made in the 1850s.',
+  q10:'Only dolls made of cotton or linen are classified as cloth dolls.',
+  q11:'Dolls made of celluloid tended to lose their colour.',
+  q12:'Composition dolls lasted longer than the plastic dolls that were made in the 1940s.',
+  q13:'Doll collectors prefer a doll to be dressed in its original clothing.'
+};
+function openReview(){
+  let correct=0,html='';
+  Q_IDS.forEach((id,i)=>{
+    const user=answers[id];
+    const corr=CORRECT[id];
+    let ok=false;
+    const userStr=(user||'').trim();
+    ok=userStr.toLowerCase()===corr.toLowerCase();
+    if(ok)correct++;
+    html+=`<div class="ritem"><div class="rlabel">Q${Q_LABELS[i]}</div>
+      <div style="font-size:13px;margin-bottom:5px;">${QLABELS_MAP[id]}</div>
+      <div>Your answer: <b>${userStr||'—'}</b> &nbsp;
+      ${ok?'<span class="ok-lbl">✓ Correct</span>':'<span class="bad-lbl">✗ Incorrect</span> &nbsp; Correct: <b>'+corr+'</b>'}
+      </div></div>`;
+  });
+  const pct=correct/Q_IDS.length;
+  const band=pct>=.90?8.5:pct>=.77?7.5:pct>=.62?6.5:pct>=.46?5.5:pct>=.31?4.5:3.5;
+  document.getElementById('scoreCard').innerHTML=
+    '<div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#888;margin-bottom:6px;">READING BAND SCORE (estimated)</div>'+
+    '<div class="band">'+band+' <span style="font-size:16px;font-weight:400;color:#999;">/ 9.0</span></div>'+
+    '<div style="font-size:13px;margin-top:7px;color:#555;">'+correct+' correct out of '+Q_IDS.length+'</div>';
+  document.getElementById('revItems').innerHTML=html;
+  document.getElementById('overlay').classList.add('on');
+}
+function closeReview(){document.getElementById('overlay').classList.remove('on');}
+</script>
+<script src="/lexis-reporter.js"></script></body>
+</html>

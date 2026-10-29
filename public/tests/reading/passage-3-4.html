@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/lexis-shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – Passage 3</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; font-family:Arial,sans-serif; font-size:14px; color:#222; background:#fff; overflow:hidden; }
+body { display:flex; flex-direction:column; }
+
+#idScreen { position:fixed; inset:0; background:#f0f0ec; display:flex; align-items:center; justify-content:center; z-index:9000; }
+.id-card { background:#fff; border-radius:6px; padding:40px 44px; box-shadow:0 8px 40px rgba(0,0,0,.18); width:380px; text-align:center; }
+.id-card .logo-big { background:#c8102e; color:#fff; font-weight:900; font-size:28px; padding:6px 14px; letter-spacing:3px; display:inline-block; margin-bottom:22px; }
+.id-card h2 { font-size:17px; font-weight:700; margin-bottom:6px; }
+.id-card p  { font-size:13px; color:#666; margin-bottom:22px; }
+.id-card input { width:100%; border:1.5px solid #ccc; border-radius:3px; padding:10px 14px; font-size:15px; outline:none; margin-bottom:6px; font-family:Arial,sans-serif; text-align:center; letter-spacing:1px; }
+.id-card input:focus { border-color:#c8102e; }
+.id-err { color:#c8102e; font-size:12px; min-height:16px; margin-bottom:10px; }
+.id-card button { width:100%; background:#c8102e; color:#fff; border:none; padding:12px; font-size:15px; font-weight:700; cursor:pointer; border-radius:3px; }
+.id-card button:hover { background:#a80e26; }
+
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:0 18px; height:50px; border-bottom:2px solid #ddd; background:#fff; flex-shrink:0; }
+.logo { background:#c8102e; color:#fff; font-weight:900; font-size:19px; padding:4px 9px; letter-spacing:2px; }
+.tid  { font-size:13px; color:#444; margin-left:12px; font-weight:600; }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.timer { display:flex; align-items:center; gap:7px; border:1px solid #ccc; border-radius:3px; padding:5px 14px; font-size:15px; font-weight:700; color:#222; background:#f7f7f7; }
+.timer svg { width:17px; height:17px; }
+.timer.warn { color:#c8102e; border-color:#c8102e; background:#fff4f4; animation:pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.5} }
+.tg-btn { display:flex; align-items:center; gap:7px; background:#229ED9; color:#fff; border:none; padding:7px 14px; border-radius:3px; font-size:12px; font-weight:700; cursor:pointer; text-decoration:none; white-space:nowrap; }
+.tg-btn:hover { background:#1a8ec2; }
+.tg-btn svg { width:18px; height:18px; flex-shrink:0; }
+.submit-btn { background:#c8102e; color:#fff; border:none; padding:8px 20px; font-size:13px; font-weight:700; cursor:pointer; border-radius:2px; }
+.submit-btn:hover { background:#a80e26; }
+
+.part-hdr { background:#f5f5f5; padding:10px 18px; border-bottom:1px solid #ccc; flex-shrink:0; }
+.part-hdr strong { display:block; font-size:14px; }
+.part-hdr span { font-size:13px; color:#555; }
+
+.split { display:flex; flex:1; overflow:hidden; }
+
+.left { width:52%; min-width:280px; overflow-y:auto; padding:26px 32px; line-height:1.78; font-size:14px; flex-shrink:0; }
+.left h2 { font-size:16px; font-weight:700; margin-bottom:4px; line-height:1.4; }
+.left p  { margin-bottom:12px; text-align:justify; }
+
+.hl-yellow { background:#fff176; border-radius:2px; }
+.hl-note   { background:#b3e5fc; border-radius:2px; position:relative; }
+.hl-note::after { content:attr(data-note); display:none; position:absolute; bottom:calc(100% + 8px); left:0; background:#333; color:#fff; font-size:12px; line-height:1.45; padding:6px 10px; border-radius:4px; white-space:pre-wrap; max-width:240px; z-index:600; pointer-events:none; box-shadow:0 3px 10px rgba(0,0,0,.3); }
+.hl-note:hover::after { display:block; }
+
+.handle { width:9px; flex-shrink:0; background:#e0e0e0; border-left:1px solid #ccc; border-right:1px solid #ccc; cursor:col-resize; display:flex; align-items:center; justify-content:center; }
+.handle::after { content:'⋮'; font-size:18px; color:#bbb; pointer-events:none; }
+.handle:hover, .handle.active { background:#c8102e; }
+.handle:hover::after, .handle.active::after { color:#fff; }
+
+.right { flex:1; min-width:300px; overflow-y:auto; padding:22px 26px; }
+.right h3 { font-size:15px; font-weight:700; margin-bottom:10px; }
+.instr { font-size:13px; color:#333; line-height:1.55; margin-bottom:18px; padding:10px 14px; background:#fafaf8; border-left:3px solid #c8102e; }
+
+.qblock { margin-bottom:18px; scroll-margin-top:20px; }
+.qrow   { display:flex; gap:9px; align-items:flex-start; margin-bottom:8px; }
+.qnum   { min-width:28px; height:28px; border:1.5px solid #888; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; }
+.qtext  { font-size:14px; line-height:1.55; padding-top:3px; }
+.opts   { display:flex; flex-direction:column; gap:5px; padding-left:4px; }
+.opt    { display:flex; align-items:flex-start; gap:10px; font-size:14px; padding:5px 8px; border-radius:3px; cursor:pointer; transition:background .15s; user-select:none; }
+.opt:hover { background:#f0f0f0; }
+.opt input { accent-color:#c8102e; width:15px; height:15px; cursor:pointer; flex-shrink:0; margin-top:2px; }
+.opt.sel { background:#e8f0fe; }
+
+.q-select { font-size:14px; border:1.5px solid #ccc; border-radius:3px; padding:4px 8px; outline:none; cursor:pointer; background:#fff; flex-shrink:0; }
+.q-select:focus { border-color:#c8102e; }
+
+.q-input { font-size:14px; border:none; border-bottom:1.5px solid #888; outline:none; width:140px; text-align:center; font-weight:600; padding:2px 4px; background:transparent; font-family:Arial,sans-serif; }
+.q-input:focus { border-bottom-color:#c8102e; }
+
+.bot { display:flex; align-items:center; justify-content:space-between; padding:8px 18px; border-top:1px solid #ccc; background:#fff; flex-shrink:0; }
+.bot-left { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.plabel { font-size:13px; font-weight:700; color:#333; margin-right:6px; }
+.dot { width:28px; height:28px; border:1.5px solid #aaa; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600; cursor:pointer; border-radius:2px; color:#555; background:#fff; transition:all .15s; }
+.dot:hover { background:#f0f0f0; border-color:#888; }
+.dot.ans  { background:#555; color:#fff; border-color:#555; }
+.dot.cur  { border:2.5px solid #c8102e !important; color:#c8102e !important; background:#fff !important; }
+.navbtns  { display:flex; gap:8px; }
+.nav { width:44px; height:38px; background:#555; color:#fff; border:none; font-size:20px; cursor:pointer; border-radius:2px; display:flex; align-items:center; justify-content:center; }
+.nav:hover { background:#333; }
+.nav:disabled { background:#ccc; cursor:not-allowed; }
+
+.ctx-menu { position:fixed; background:#fff; border:1px solid #ccc; border-radius:4px; box-shadow:0 4px 18px rgba(0,0,0,.18); z-index:8999; min-width:140px; overflow:hidden; display:none; }
+.ctx-menu.show { display:block; }
+.ctx-item { padding:10px 16px; font-size:13px; cursor:pointer; display:flex; align-items:center; gap:9px; user-select:none; transition:background .12s; }
+.ctx-item:hover { background:#f5f5f5; }
+.ctx-sep { height:1px; background:#eee; }
+
+.note-dialog { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:9500; display:none; align-items:center; justify-content:center; }
+.note-dialog.show { display:flex; }
+.note-box { background:#fff; border-radius:4px; padding:22px 24px; width:340px; box-shadow:0 8px 32px rgba(0,0,0,.22); }
+.note-box h4 { font-size:14px; font-weight:700; margin-bottom:10px; }
+.note-box textarea { width:100%; height:90px; border:1px solid #ccc; border-radius:3px; padding:8px; font-size:13px; font-family:Arial,sans-serif; resize:none; outline:none; }
+.note-box textarea:focus { border-color:#c8102e; }
+.note-btns { display:flex; gap:8px; margin-top:12px; justify-content:flex-end; }
+.note-btns button { padding:7px 18px; border:none; border-radius:2px; font-size:13px; cursor:pointer; font-weight:600; }
+.note-save { background:#c8102e; color:#fff; } .note-save:hover { background:#a80e26; }
+.note-cancel { background:#eee; color:#333; } .note-cancel:hover { background:#ddd; }
+
+.overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:7000; align-items:center; justify-content:center; }
+.overlay.on { display:flex; }
+.revbox { background:#fff; border-radius:4px; padding:28px 32px; max-width:680px; width:93%; max-height:86vh; overflow-y:auto; }
+.revbox h2 { font-size:18px; font-weight:700; color:#c8102e; margin-bottom:18px; }
+.scorecard { background:#f9f9f6; border:1px solid #ccc; padding:16px 20px; border-radius:3px; margin-bottom:20px; }
+.band { font-size:44px; font-weight:900; color:#c8102e; }
+.ritem { margin-bottom:12px; padding:10px 14px; border:1px solid #e0e0e0; border-radius:3px; font-size:13px; }
+.ritem .rlabel { font-size:11px; font-weight:700; text-transform:uppercase; color:#999; margin-bottom:4px; }
+.ok-lbl  { color:#28a745; font-weight:700; }
+.bad-lbl { color:#c8102e; font-weight:700; }
+.close-btn { background:#c8102e; color:#fff; border:none; padding:10px 28px; font-size:14px; cursor:pointer; border-radius:2px; margin-top:16px; font-weight:700; }
+.close-btn:hover { background:#a80e26; }
+</style>
+</head>
+<body>
+
+<!-- ID SCREEN -->
+<div id="idScreen">
+  <div class="id-card">
+    <div class="logo-big">IELTS</div>
+    <h2>Enter Your Test Taker ID</h2>
+    <p>Please type your ID to begin the test</p>
+    <input type="text" id="idInput" value="STUDENT" maxlength="30" onkeydown="if(event.key==='Enter') startTest()">
+    <div class="id-err" id="idErr"></div>
+    <button onclick="startTest()">Start Test &rarr;</button>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div style="display:flex;align-items:center;">
+    <div class="logo">IELTS</div>
+    <span class="tid" id="tidDisplay">Test taker ID: —</span>
+  </div>
+  <div class="topbar-right">
+    <div class="timer" id="timerBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span id="timerTxt">20:00</span>
+    </div>
+    <a class="tg-btn" href="https://t.me/jasurbekisaev" target="_blank">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.46.7-.93.43l-2.56-1.88-1.23 1.19c-.14.13-.25.24-.51.24l.18-2.57 4.65-4.2c.2-.18-.04-.28-.31-.1L7.9 14.6 5.37 13.8c-.55-.17-.56-.55.12-.82l8.92-3.44c.46-.16.86.11.23.26z"/></svg>
+     Jasurbek’s blog| READING 9.0
+    </a>
+    <button class="submit-btn" onclick="openReview()">Submit Test</button>
+  </div>
+</div>
+
+<div class="part-hdr">
+  <strong>Reading Passage 3</strong>
+  <span>You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.</span>
+</div>
+
+<div class="split" id="splitWrap">
+
+  <!-- PASSAGE -->
+  <div class="left" id="passagePane">
+    <h2>When people are ‘deaf’ to music</h2>
+
+    <p>Music has long been considered a uniquely human concept. In fact, most psychologists agree that music is a universal human instinct. Like any ability, however, there is great variation in people’s musical competence. For every brilliant pianist in the world, there are several people we refer to as ‘tone deaf’. It is not simply that people with tone deafness (or ’amusia’) are unable to sing in tune, they are also unable to discriminate between tones or recognize familiar melodies. Such a ‘disorder’ can occur after some sort of brain damage, but recently research has been undertaken in an attempt to discover the cause of congenital amusia (when people are born with the condition), which is not associated with any brain damage, hearing problems, or lack of exposure to music.</p>
+
+    <p>According to the research of Dr. Isabelle Peretz of the University of Montreal, amusia is more complicated than the inability to distinguish pitches. An amusic (a person who has the condition of amusia) can distinguish between two pitches that are far apart, but cannot tell the difference between intervals smaller than a half step on the Western diatonic scale, while most people can easily distinguish differences smaller than that. When listening to melodies which have had a single note altered so that it is out of key with the rest of the melody, amusics do not notice a problem. As would be expected, amusics perform significantly worse at singing and tapping a rhythm along with a melody than do non-amusics.</p>
+
+    <p>The most fascinating aspect of amusia is how specific to music it is. Because of music’s close ties to language, it might be expected that a musical impairment may be caused by a language impairment. Studies suggest, however, that language and music ability are independent of one another. People with brain damage in areas critical to language are often still able to sing, despite being unable to communicate through speech. Moreover, while amusics show deficiencies in their recognition of pitch differences in melodies, they show no such deficiencies in tonal languages, such as Chinese; they do not report having any difficulty discriminating between words that differ only in their intonation. The linguistic cues inherent in speech make discrimination of meaning much easier for amusics. Amusics are also successful most of the time at detecting the mood of a melody, can identify a speaker based on his or her voice and can discriminate and identify environmental sounds.</p>
+
+    <p>Recent work has been focused on locating the part of the brain that is responsible for amusia. The temporal lobes of the brain, the location of the primary auditory cortex, have been considered. It has long been believed that the temporal lobes, especially the right temporal lobe, are most active when processing music, so any musical disability should logically stem from here as well. Because it has been shown that there is no hearing deficit in amusia, researchers moved on to the temporal neocortex, which is where more sophisticated processing of musical cues was thought to take place. New studies, however, have suggested that the deficits in amusics are located outside the auditory cortex. Brain scans of amusics do not show any reaction at all to differences smaller than a half step. When changes in tones are large, their brains overreact, showing twice as much activity on the right side of the brain as a normal brain hearing the same thing. These differences do not occur in the auditory cortex, indicating again that the deficits of amusia lie not in hearing impairment, but in higher processing of melodies.</p>
+
+    <p>So what does this all mean? Looking only at the research of Peretz in the field of neuropsychology of music, it would appear that amusia is some sort of disorder. As a student of neurobiology, however, I am skeptical. Certainly the studies by Peretz that have found significant differences between the brains of so-called amusics and normal brains are legitimate. The more important question now becomes one of normality. Every trait from skin color to intelligence to mood exists on a continuum—there is a great deal of variation from one extreme to the other. Just because we recognize that basic musical ability is something that the vast majority of people have, this doesn’t mean that the lack of it is abnormal.</p>
+
+    <p>What makes an amusic worse off than a musical prodigy? Musical ability is culturally valued, and may have been a factor in survival at one point in human history, but it does not seem likely that it is being selected for on an evolutionary scale any longer. Darwin believed that music was adaptive as a way of finding a mate, but who needs to be able to sing to find a partner in an age when it is possible to express your emotions through a song on your iPod? While the idea of amusia is interesting, it seems to be just one end of the continuum of innate musical ability. Comparing this ‘disorder’ to learning disorders like a specific language impairment seems to be going too far. Before amusia can be declared a disability, further research must be done to determine whether lack of musical ability is actually detrimental in any way. If no disadvantages can be found of having amusia, then it is no more a disability than having poor fashion sense or bad handwriting.</p>
+  </div>
+
+  <div class="handle" id="dragHandle"></div>
+
+  <!-- QUESTIONS -->
+  <div class="right" id="qPane">
+
+    <!-- Q27-31: Multiple Choice -->
+    <h3>Questions 27–31</h3>
+    <p class="instr">Choose the correct letter, <b>A, B, C</b> or <b>D</b>.<br>
+    Write the correct letter in boxes 27–31 on your answer sheet.</p>
+
+    <div class="qblock" id="qb-27">
+      <div class="qtext" style="margin-bottom:8px; font-weight:600;">27. What does the writer tell us about people with tone deafness (amusia) in the first paragraph?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q27" value="A" onchange="pickRadio('q27','A',this.parentElement)"> <b>A</b>&nbsp; They usually have hearing problems</label>
+        <label class="opt"><input type="radio" name="q27" value="B" onchange="pickRadio('q27','B',this.parentElement)"> <b>B</b>&nbsp; Some can play a musical instrument very well</label>
+        <label class="opt"><input type="radio" name="q27" value="C" onchange="pickRadio('q27','C',this.parentElement)"> <b>C</b>&nbsp; Some may be able to sing well-known melodies</label>
+        <label class="opt"><input type="radio" name="q27" value="D" onchange="pickRadio('q27','D',this.parentElement)"> <b>D</b>&nbsp; They have several inabilities in regard to music</label>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-28">
+      <div class="qtext" style="margin-bottom:8px; font-weight:600;">28. What is the writer doing in the second paragraph?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q28" value="A" onchange="pickRadio('q28','A',this.parentElement)"> <b>A</b>&nbsp; outlining some of factors that cause amusia</label>
+        <label class="opt"><input type="radio" name="q28" value="B" onchange="pickRadio('q28','B',this.parentElement)"> <b>B</b>&nbsp; summarising some findings about people with amusia</label>
+        <label class="opt"><input type="radio" name="q28" value="C" onchange="pickRadio('q28','C',this.parentElement)"> <b>C</b>&nbsp; suggesting that people with amusia are disadvantaged</label>
+        <label class="opt"><input type="radio" name="q28" value="D" onchange="pickRadio('q28','D',this.parentElement)"> <b>D</b>&nbsp; comparing the singing ability of amusics with their sense of rhythm</label>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-29">
+      <div class="qtext" style="margin-bottom:8px; font-weight:600;">29. What does the writer say about the relationship between language ability and musical ability?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q29" value="A" onchange="pickRadio('q29','A',this.parentElement)"> <b>A</b>&nbsp; People who are unable to speak can sometimes sing</label>
+        <label class="opt"><input type="radio" name="q29" value="B" onchange="pickRadio('q29','B',this.parentElement)"> <b>B</b>&nbsp; People with amusia usually have language problems too</label>
+        <label class="opt"><input type="radio" name="q29" value="C" onchange="pickRadio('q29','C',this.parentElement)"> <b>C</b>&nbsp; Speakers of tonal languages like Chinese rarely have amusia</label>
+        <label class="opt"><input type="radio" name="q29" value="D" onchange="pickRadio('q29','D',this.parentElement)"> <b>D</b>&nbsp; People with amusia have difficulty recognizing people by their voices</label>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-30">
+      <div class="qtext" style="margin-bottom:8px; font-weight:600;">30. In the third paragraph, the writer notes that most amusics are able to</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q30" value="A" onchange="pickRadio('q30','A',this.parentElement)"> <b>A</b>&nbsp; learn how to sing in tune</label>
+        <label class="opt"><input type="radio" name="q30" value="B" onchange="pickRadio('q30','B',this.parentElement)"> <b>B</b>&nbsp; identify a song by its tune</label>
+        <label class="opt"><input type="radio" name="q30" value="C" onchange="pickRadio('q30','C',this.parentElement)"> <b>C</b>&nbsp; distinguish a sad tone from a happy tune</label>
+        <label class="opt"><input type="radio" name="q30" value="D" onchange="pickRadio('q30','D',this.parentElement)"> <b>D</b>&nbsp; recognise when a singer is not singing in tune</label>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-31">
+      <div class="qtext" style="margin-bottom:8px; font-weight:600;">31. What is the writer doing in the fourth paragraph?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="q31" value="A" onchange="pickRadio('q31','A',this.parentElement)"> <b>A</b>&nbsp; claiming that amusics have problems in the auditory cortex</label>
+        <label class="opt"><input type="radio" name="q31" value="B" onchange="pickRadio('q31','B',this.parentElement)"> <b>B</b>&nbsp; outlining progress in understanding the brains of amusics</label>
+        <label class="opt"><input type="radio" name="q31" value="C" onchange="pickRadio('q31','C',this.parentElement)"> <b>C</b>&nbsp; proving that amusia is located in the temporal lobes</label>
+        <label class="opt"><input type="radio" name="q31" value="D" onchange="pickRadio('q31','D',this.parentElement)"> <b>D</b>&nbsp; explaining why studies of hearing are difficult</label>
+      </div>
+    </div>
+
+    <!-- Q32-35: Yes/No/Not Given -->
+    <h3 style="margin-top:8px;">Questions 32–35</h3>
+    <p class="instr">Do the following statements agree with the views of the writer in Reading Passage 3?<br>
+    In boxes 32–35 on your answer sheet, write<br>
+    <b>YES</b> if the statement agrees with the claims of the writer<br>
+    <b>NO</b> if the statement contradicts the claims of the writer<br>
+    <b>NOT GIVEN</b> if it is impossible to say what the writer thinks about this</p>
+
+    <div class="qblock" id="qb-32">
+      <div class="qrow">
+        <span class="qnum">32</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q32',this.value)">
+          <option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">Peretz’s research suggesting that amusia is a disorder is convincing.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-33">
+      <div class="qrow">
+        <span class="qnum">33</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q33',this.value)">
+          <option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">People with musical ability are happier than those without this ability.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-34">
+      <div class="qrow">
+        <span class="qnum">34</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q34',this.value)">
+          <option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">It is inappropriate to consider amusia as a real disorder.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-35">
+      <div class="qrow">
+        <span class="qnum">35</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q35',this.value)">
+          <option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">People with amusia often have bad handwriting.</span>
+      </div>
+    </div>
+
+    <!-- Q36-40: Matching Sentence Endings -->
+    <h3 style="margin-top:8px;">Questions 36–40</h3>
+    <p class="instr">Complete each sentence with the correct ending, <b>A–H</b>, below.<br>
+    Write the correct letter, <b>A–H</b>, in boxes 36–40 on your answer sheet.</p>
+    
+    <div style="font-size:13px; line-height:1.6; margin-bottom:18px; padding:10px 14px; background:#f9f9f9; border:1px solid #e0e0e0; border-radius:3px;">
+      <b>List of Endings</b><br>
+      <b>A</b> an inability to hear when spoken language rises and falls<br>
+      <b>B</b> considered to be desirable<br>
+      <b>C</b> an inability to follow the beat of music<br>
+      <b>D</b> not a problem<br>
+      <b>E</b> not yet well understood<br>
+      <b>F</b> a result of injury to the mother<br>
+      <b>G</b> more marked than with other people<br>
+      <b>H</b> associated with intelligence
+    </div>
+
+    <div class="qblock" id="qb-36">
+      <div class="qrow">
+        <span class="qnum">36</span>
+        <span class="qtext">The reason why some people are born with amusia is 
+        <select class="q-select" style="width:60px; margin-left:6px; flex-shrink:0;" onchange="pickSelect('q36',this.value)">
+          <option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+        </select></span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-37">
+      <div class="qrow">
+        <span class="qnum">37</span>
+        <span class="qtext">One of the difficulties amusics experience is 
+        <select class="q-select" style="width:60px; margin-left:6px; flex-shrink:0;" onchange="pickSelect('q37',this.value)">
+          <option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+        </select></span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-38">
+      <div class="qrow">
+        <span class="qnum">38</span>
+        <span class="qtext">For amusics, discrimination of meaning in speech is 
+        <select class="q-select" style="width:60px; margin-left:6px; flex-shrink:0;" onchange="pickSelect('q38',this.value)">
+          <option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+        </select></span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-39">
+      <div class="qrow">
+        <span class="qnum">39</span>
+        <span class="qtext">Certain reactions in the brain of an amusic are 
+        <select class="q-select" style="width:60px; margin-left:6px; flex-shrink:0;" onchange="pickSelect('q39',this.value)">
+          <option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+        </select></span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-40">
+      <div class="qrow">
+        <span class="qnum">40</span>
+        <span class="qtext">In most cultures, musical ability is 
+        <select class="q-select" style="width:60px; margin-left:6px; flex-shrink:0;" onchange="pickSelect('q40',this.value)">
+          <option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option>
+        </select></span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bot">
+  <div class="bot-left" id="dotsBar"></div>
+  <div class="navbtns">
+    <button class="nav" id="btnPrev" onclick="navQ(-1)">&#8592;</button>
+    <button class="nav" id="btnNext" onclick="navQ(1)">&#8594;</button>
+  </div>
+</div>
+
+<!-- CONTEXT MENU -->
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-item" id="ctxHL"    onclick="doHighlight()">🖊&nbsp; Highlight</div>
+  <div class="ctx-sep"  id="ctxSep1"></div>
+  <div class="ctx-item" id="ctxNote"  onclick="openNoteDialog()">📝&nbsp; Note</div>
+  <div class="ctx-sep"  id="ctxSep2" style="display:none"></div>
+  <div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑&nbsp; Clear</div>
+</div>
+
+<div class="note-dialog" id="noteDialog">
+  <div class="note-box">
+    <h4>📝 Add Note</h4>
+    <textarea id="noteText" placeholder="Type your note here…"></textarea>
+    <div class="note-btns">
+      <button class="note-cancel" onclick="closeNote()">Cancel</button>
+      <button class="note-save"   onclick="saveNote()">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="revbox">
+    <h2>📋 Test Results &amp; Review</h2>
+    <div class="scorecard" id="scoreCard"></div>
+    <div id="revItems"></div>
+    <button class="close-btn" onclick="closeReview()">✕ Close</button>
+  </div>
+</div>
+
+<script>
+const CORRECT = {
+  q27:'D', q28:'B', q29:'A', q30:'C', q31:'B',
+  q32:'NO', q33:'NOT GIVEN', q34:'YES', q35:'NOT GIVEN',
+  q36:'E', q37:'C', q38:'D', q39:'G', q40:'B'
+};
+const Q_IDS    = ['q27','q28','q29','q30','q31','q32','q33','q34','q35','q36','q37','q38','q39','q40'];
+const Q_LABELS = ['27','28','29','30','31','32','33','34','35','36','37','38','39','40'];
+const answers  = {};
+let currentQ   = 0;
+
+function renderDots(){
+  let d='<span class="plabel">Passage 3</span>';
+  Q_IDS.forEach((id,i)=>{
+    const filled=answers[id]&&(
+      (Array.isArray(answers[id])&&answers[id].length>0)||(typeof answers[id]==='string'&&answers[id].trim()!==''));
+    const cur=i===currentQ?'cur':'';
+    d+=`<div class="dot ${filled?'ans':''} ${cur}" onclick="jumpToQ(${i})">${Q_LABELS[i]}</div>`;
+  });
+  document.getElementById('dotsBar').innerHTML=d;
+  document.getElementById('btnPrev').disabled=currentQ===0;
+  document.getElementById('btnNext').disabled=currentQ===Q_IDS.length-1;
+}
+function jumpToQ(i){
+  currentQ=i;
+  const el=document.getElementById('qb-'+Q_LABELS[i]);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+  renderDots();
+}
+function navQ(dir){currentQ=Math.max(0,Math.min(Q_IDS.length-1,currentQ+dir));jumpToQ(currentQ);}
+function pickSelect(id,val){
+  answers[id]=val;
+  const i=Q_IDS.indexOf(id);if(i<Q_IDS.length-1)currentQ=i+1;
+  renderDots();
+}
+function pickRadio(id, val, label){
+  answers[id]=val;
+  const i=Q_IDS.indexOf(id);if(i<Q_IDS.length-1)currentQ=i+1;
+  const parent = label.closest('.opts');
+  parent.querySelectorAll('.opt').forEach(o => o.classList.remove('sel'));
+  label.classList.add('sel');
+  renderDots();
+}
+function pickText(id,val){
+  answers[id]=val.trim();
+  const i=Q_IDS.indexOf(id);if(val.trim()&&i<Q_IDS.length-1)currentQ=i+1;
+  renderDots();
+}
+renderDots();
+
+/* DRAG */
+(function(){
+  const handle=document.getElementById('dragHandle');
+  let dragging=false,startX=0,startW=0;
+  handle.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startW=document.getElementById('passagePane').offsetWidth;handle.classList.add('active');document.body.style.cursor='col-resize';document.body.style.userSelect='none';e.preventDefault();});
+  document.addEventListener('mousemove',e=>{if(!dragging)return;const total=document.getElementById('splitWrap').offsetWidth-handle.offsetWidth;let w=Math.max(240,Math.min(total-280,startW+(e.clientX-startX)));const p=document.getElementById('passagePane');p.style.width=w+'px';p.style.minWidth=w+'px';});
+  document.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;handle.classList.remove('active');document.body.style.cursor='';document.body.style.userSelect='';});
+})();
+
+/* CONTEXT MENU */
+const ctxMenu=document.getElementById('ctxMenu');
+let savedRange=null,clickedHL=null;
+function onMU(e){
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+  const sel=window.getSelection(),txt=sel?sel.toString().trim():'',hlT=e.target.closest('.hl-yellow,.hl-note');
+  if(txt.length>0){savedRange=sel.getRangeAt(0).cloneRange();clickedHL=null;S('ctxHL','');S('ctxSep1','');S('ctxNote','');H('ctxSep2');H('ctxClear');showMenu(e);e.stopPropagation();}
+  else if(hlT){clickedHL=hlT;savedRange=null;H('ctxHL');H('ctxSep1');H('ctxNote');S('ctxSep2','');S('ctxClear','');showMenu(e);e.stopPropagation();}
+}
+document.getElementById('passagePane').addEventListener('mouseup',onMU);
+document.getElementById('qPane').addEventListener('mouseup',onMU);
+document.addEventListener('mousedown',e=>{if(!ctxMenu.contains(e.target))ctxMenu.classList.remove('show');});
+function S(id,d=''){document.getElementById(id).style.display=d;}
+function H(id){document.getElementById(id).style.display='none';}
+function showMenu(e){ctxMenu.style.left=e.pageX+'px';ctxMenu.style.top=e.pageY+'px';ctxMenu.classList.add('show');}
+function wrapRange(cls,note){
+  if(!savedRange)return;
+  try{const sp=document.createElement('span');sp.className=cls;if(note)sp.setAttribute('data-note',note);savedRange.surroundContents(sp);}
+  catch(err){const f=savedRange.extractContents();const sp=document.createElement('span');sp.className=cls;if(note)sp.setAttribute('data-note',note);sp.appendChild(f);savedRange.insertNode(sp);}
+  window.getSelection().removeAllRanges();savedRange=null;
+}
+function doHighlight(){ctxMenu.classList.remove('show');wrapRange('hl-yellow',null);}
+function openNoteDialog(){ctxMenu.classList.remove('show');document.getElementById('noteText').value='';document.getElementById('noteDialog').classList.add('show');}
+function closeNote(){document.getElementById('noteDialog').classList.remove('show');savedRange=null;}
+function saveNote(){const v=document.getElementById('noteText').value.trim();if(!v||!savedRange){closeNote();return;}wrapRange('hl-note',v);closeNote();}
+function doClear(){ctxMenu.classList.remove('show');if(!clickedHL)return;const p=clickedHL.parentNode;while(clickedHL.firstChild)p.insertBefore(clickedHL.firstChild,clickedHL);p.removeChild(clickedHL);clickedHL=null;}
+
+/* ID + TIMER */
+function startTest(){
+  const val=document.getElementById('idInput').value.trim();
+  if(!val){document.getElementById('idErr').textContent='Please enter your ID';return;}
+  document.getElementById('idErr').textContent='';
+  document.getElementById('tidDisplay').textContent='Test taker ID: '+val;
+  document.getElementById('idScreen').style.display='none';
+  startTimer();
+}
+let secs=20*60,timerStarted=false;
+function startTimer(){
+  if(timerStarted)return;timerStarted=true;
+  const tTxt=document.getElementById('timerTxt'),tBox=document.getElementById('timerBox');
+  setInterval(()=>{
+    if(--secs<=0){tTxt.textContent='00:00';tBox.classList.add('warn');openReview();return;}
+    tTxt.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
+    if(secs<=180)tBox.classList.add('warn');
+  },1000);
+}
+
+/* REVIEW */
+const QLABELS_MAP={
+  q27:'What does the writer tell us about people with tone deafness (amusia) in the first paragraph?',
+  q28:'What is the writer doing in the second paragraph?',
+  q29:'What does the writer say about the relationship between language ability and musical ability?',
+  q30:'In the third paragraph, the writer notes that most amusics are able to...',
+  q31:'What is the writer doing in the fourth paragraph?',
+  q32:"Peretz’s research suggesting that amusia is a disorder is convincing.",
+  q33:'People with musical ability are happier than those without this ability.',
+  q34:'It is inappropriate to consider amusia as a real disorder.',
+  q35:'People with amusia often have bad handwriting.',
+  q36:'The reason why some people are born with amusia is...',
+  q37:'One of the difficulties amusics experience is...',
+  q38:'For amusics, discrimination of meaning in speech is...',
+  q39:'Certain reactions in the brain of an amusic are...',
+  q40:'In most cultures, musical ability is...'
+};
+function openReview(){
+  let correct=0,html='';
+  Q_IDS.forEach((id,i)=>{
+    const user=answers[id];
+    const corr=CORRECT[id];
+    let ok=false;
+    if(Array.isArray(corr)){
+      ok=Array.isArray(user)&&corr.length===user.filter(u=>corr.includes(u)).length;
+      const userStr=user?user.sort().join(', '):'—';
+      const corrStr=corr.sort().join(', ');
+      if(ok)correct++;
+      html+=`<div class="ritem"><div class="rlabel">Q${Q_LABELS[i]}</div>
+        <div style="font-size:13px;margin-bottom:5px;">${QLABELS_MAP[id]}</div>
+        <div>Your answer: <b>${userStr}</b> &nbsp;
+        ${ok?'<span class="ok-lbl">✓ Correct</span>':'<span class="bad-lbl">✗ Incorrect</span> &nbsp; Correct: <b>'+corrStr+'</b>'}
+        </div></div>`;
+    } else {
+      const userStr=(user||'').trim();
+      ok=userStr.toLowerCase()===corr.toLowerCase();
+      if(ok)correct++;
+      html+=`<div class="ritem"><div class="rlabel">Q${Q_LABELS[i]}</div>
+        <div style="font-size:13px;margin-bottom:5px;">${QLABELS_MAP[id]}</div>
+        <div>Your answer: <b>${userStr||'—'}</b> &nbsp;
+        ${ok?'<span class="ok-lbl">✓ Correct</span>':'<span class="bad-lbl">✗ Incorrect</span> &nbsp; Correct: <b>'+corr+'</b>'}
+        </div></div>`;
+    }
+  });
+  const pct=correct/Q_IDS.length;
+  const band=pct>=.90?8.5:pct>=.77?7.5:pct>=.62?6.5:pct>=.46?5.5:pct>=.31?4.5:3.5;
+  document.getElementById('scoreCard').innerHTML=
+    '<div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#888;margin-bottom:6px;">READING BAND SCORE (estimated)</div>'+
+    '<div class="band">'+band+' <span style="font-size:16px;font-weight:400;color:#999;">/ 9.0</span></div>'+
+    '<div style="font-size:13px;margin-top:7px;color:#555;">'+correct+' correct out of '+Q_IDS.length+'</div>';
+  document.getElementById('revItems').innerHTML=html;
+  document.getElementById('overlay').classList.add('on');
+}
+function closeReview(){document.getElementById('overlay').classList.remove('on');}
+</script>
+<script src="/lexis-reporter.js"></script></body>
+</html>

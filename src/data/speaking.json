@@ -1,0 +1,1485 @@
+{
+ "part1": [
+  {
+   "id": "p1-work-or-studies",
+   "topic": "Work or studies",
+   "questions": [
+    "Where do you study?",
+    "Are you working or are you a student?",
+    "What do you dislike about your major?",
+    "Do you think AI is helpful for learning?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-hometown",
+   "topic": "Hometown",
+   "questions": [
+    "Where is your hometown?",
+    "What kind of place is it?",
+    "How long have you lived there?",
+    "Do you know many people who live nearby?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-website",
+   "topic": "Website",
+   "questions": [
+    "What kinds of website do you usually visit?",
+    "What are the most popular websites in your country?",
+    "Did the website you visited change since you last went on?",
+    "Do you prefer getting information from websites or books?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-places-near-your-area",
+   "topic": "Places near your area",
+   "questions": [
+    "Are there any places near your home where you like to go?",
+    "What do you usually do there?",
+    "Have the places near your home changed in recent years?",
+    "Would you like to have more cafés or parks near your home?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-clothes",
+   "topic": "Clothes",
+   "questions": [
+    "Do you wear different clothes on weekdays and weekends?",
+    "What kind of clothes do you like to wear?",
+    "Do you prefer comfortable clothes or smart clothes?",
+    "Will your style of clothes change in the future?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-shopping-online-or-in-physical-stores",
+   "topic": "Shopping online or in physical stores",
+   "questions": [
+    "Do you prefer shopping online or in physical stores?",
+    "What do you usually buy online?",
+    "What are the advantages of shopping in physical stores?",
+    "Do you think online shopping will replace physical stores in the future?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-saying-thank-you",
+   "topic": "Saying thank you",
+   "questions": [
+    "Do you often say thank you?",
+    "In what situations do you say thank you?",
+    "Do people in your country usually say thank you?",
+    "Have you ever sent a thank-you card or message?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-social-media",
+   "topic": "Social media",
+   "questions": [
+    "Which social media platforms do you use?",
+    "How much time do you spend on social media every day?",
+    "What do you usually post on social media?",
+    "Do you think social media has more advantages or disadvantages?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-study",
+   "topic": "Study",
+   "questions": [
+    "What subject are you studying?",
+    "Where do you usually study?",
+    "Do you prefer studying alone or with others?",
+    "Would you like to study abroad in the future?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-headphones",
+   "topic": "Headphones",
+   "questions": [
+    "Do you use headphones?",
+    "When would you use headphones?",
+    "What type of headphones do you use?",
+    "In what conditions would you not use headphones?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-reading-books",
+   "topic": "Reading books",
+   "questions": [
+    "Do you like reading books?",
+    "What kinds of books do you like to read?",
+    "Do you prefer to read on paper or on a screen?",
+    "Did you read a lot when you were a child?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-old-buildings",
+   "topic": "Old buildings",
+   "questions": [
+    "Are there many old buildings in your city?",
+    "Do you often visit historic buildings?",
+    "Do you think old buildings should be protected?",
+    "Do you prefer old buildings or modern buildings?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-place-where-people-like-to-meet-others",
+   "topic": "Place where people like to meet others",
+   "questions": [
+    "Where do you usually meet your friends?",
+    "Are there any popular places where people meet in your city?",
+    "Do you prefer meeting people at home or outside?",
+    "Why do young people like meeting in cafés?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-the-area-you-live-in",
+   "topic": "The Area You Live In",
+   "questions": [
+    "Do you live in a noisy or a quiet area?",
+    "Do you know any famous people in your area?",
+    "Is the area where you live crowded?",
+    "Where do you like to go in that area?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-space",
+   "topic": "Space",
+   "questions": [
+    "Do you want to know more about outer space?",
+    "Have you ever learnt about outer space and stars?",
+    "Do you like science fiction movies?",
+    "Do you want to go into outer space in the future?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-shopping",
+   "topic": "Shopping",
+   "questions": [
+    "How often do you go shopping?",
+    "Do you like shopping?",
+    "What are the advantages of online shopping?",
+    "What are the disadvantages of online shopping?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-singing",
+   "topic": "Singing",
+   "questions": [
+    "Do you often sing now?",
+    "Do you like listening to other people sing?",
+    "Is singing popular among people around you?",
+    "Did you like singing when you were a child?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-teachers",
+   "topic": "Teachers",
+   "questions": [
+    "Is it easy to remember your teachers in elementary school?",
+    "Do you think teachers are different now than when your parents were students?",
+    "Who was your favourite teacher?",
+    "Which do you prefer, primary school teachers or high school teachers?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-travelling",
+   "topic": "Travelling",
+   "questions": [
+    "Do you like travelling?",
+    "Where did you travel to last time?",
+    "Do you prefer travelling alone or with others?",
+    "Where would you like to travel in the future?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": "/speaking-guides/part-1-travelling-sep-april-2026.pdf"
+  },
+  {
+   "id": "p1-street-markets",
+   "topic": "Street markets",
+   "questions": [
+    "What do street markets sell?",
+    "What do people usually buy at street markets?",
+    "Are there many street markets in your country?",
+    "What is the difference between street markets and supermarkets?",
+    "Do you prefer shopping in a shopping mall or at a street market?",
+    "Do many people go to street markets in your country?",
+    "Do you like going to street markets?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": "/speaking-guides/part-1-street-markets-sep-april-2026.pdf"
+  },
+  {
+   "id": "p1-collecting-things",
+   "topic": "Collecting things",
+   "questions": [
+    "Do you collect things?",
+    "What items are considered collectibles in your country?",
+    "Is collecting a popular pastime in your country?",
+    "Do a lot of people in your country collect things?",
+    "Why do people like collecting?",
+    "What are the benefits of collecting?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": "/speaking-guides/part-1-collecting-things-sep-april-2026.pdf"
+  },
+  {
+   "id": "p1-computers-and-tablets",
+   "topic": "Computers and tablets",
+   "questions": [
+    "Is it difficult for you to use a computer?",
+    "Who taught you how to use a computer?",
+    "When was the first time you used a computer?",
+    "How often do you use a computer?",
+    "What do you usually use your computer for?",
+    "What kinds of computers are popular in your country?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": "/speaking-guides/part-1-computers-and-tablets-sep-april-2026.pdf"
+  },
+  {
+   "id": "p1-shoes",
+   "topic": "Shoes",
+   "questions": [
+    "How often do you buy shoes?",
+    "How much money do you usually spend on shoes?",
+    "Have you ever bought shoes online?",
+    "Do you like to wear shoes that are comfortable or good-looking?",
+    "Do people like to wear shoes that are comfortable or good-looking?",
+    "What is your favourite type of shoes?",
+    "Why do some people have too many shoes?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": "/speaking-guides/part-1-shoes-sep-april-2026.pdf"
+  },
+  {
+   "id": "p1-recycling-and-rubbish",
+   "topic": "Recycling and rubbish",
+   "questions": [
+    "Can you name products or materials that are commonly recycled?",
+    "Do you always try to recycle things like paper and plastic?",
+    "How do you feel when you see rubbish in the streets?",
+    "Why have people's attitudes towards recycling changed over the last several years?",
+    "Do you think recycling is important?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": "/speaking-guides/part-1-recycling-and-rubbish-sep-april-2026.pdf"
+  },
+  {
+   "id": "p1-politeness",
+   "topic": "Politeness",
+   "questions": [
+    "Who taught you to be polite?",
+    "How do people in your country show politeness?",
+    "What rules of politeness have changed in your country since 10 or 20 years ago?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": "/speaking-guides/part-1-politeness-sep-april-2026-27.pdf"
+  },
+  {
+   "id": "p1-names",
+   "topic": "Names",
+   "questions": [
+    "Is it difficult for you to remember people's names?",
+    "How do you remember people's names?",
+    "How do you feel when people can't remember your name?",
+    "Do you often forget people's names?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": "/speaking-guides/part-1-names-sep-april-2026-27.pdf"
+  },
+  {
+   "id": "p1-being-bored",
+   "topic": "Being bored",
+   "questions": [
+    "Do you ever (often) get bored?",
+    "When would you feel bored?",
+    "Do you think school is boring?",
+    "What things are boring to you?",
+    "What do you do when you feel bored?",
+    "Do you feel more bored than when you were young?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": "/speaking-guides/part-1-being-bored-sep-april-2026-27.pdf"
+  },
+  {
+   "id": "p1-dreams-and-ambitions",
+   "topic": "Dreams and ambitions",
+   "questions": [
+    "What was your dream when you were a child?",
+    "Are you the kind of person who sticks to dreams?",
+    "Do you think you are an ambitious person?",
+    "Are you an ambitious person?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-mirrors",
+   "topic": "Mirrors",
+   "questions": [
+    "Would you use mirrors to decorate your room?",
+    "Do you usually take a mirror with you?",
+    "How often do you use a mirror?",
+    "Do you like looking at yourself in a mirror?",
+    "Have you ever bought a mirror?",
+    "Do you use a mirror before buying clothing?",
+    "What functions does a mirror have?",
+    "Do you think a mirror is a good decoration?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-music",
+   "topic": "Music",
+   "questions": [
+    "Do you prefer sad or happy music?",
+    "Does happy music make you feel more excited?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-tidiness",
+   "topic": "Tidiness",
+   "questions": [
+    "Would you say you are a tidy person?",
+    "Do you like to keep things tidy?",
+    "How do you keep things tidy?",
+    "Do you think it is possible for people to be tidy all the time?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-websites",
+   "topic": "Websites",
+   "questions": [
+    "What kinds of websites do you often visit?",
+    "What kinds of websites are popular in your country?",
+    "What is your favourite website?",
+    "Are there any changes to the websites you often visit?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-watches",
+   "topic": "Watches",
+   "questions": [
+    "Do you like to wear watches?",
+    "Do you think a watch is important for you?",
+    "Have you ever received a watch as a gift?",
+    "Why do people like expensive watches?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-cars",
+   "topic": "Cars",
+   "questions": [
+    "What type of car do you like?",
+    "What colour car would you choose to buy?",
+    "Do you think car colours are important?",
+    "What do you usually do when there's a traffic jam?",
+    "Do you prefer to be a driver or a passenger?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-parks",
+   "topic": "Parks",
+   "questions": [
+    "Do you like to go to parks?",
+    "When was the last time you went to the park?",
+    "Do people in your country often go to parks?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-science",
+   "topic": "Science",
+   "questions": [
+    "Do you like science?",
+    "Did you like science classes when you were young?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-outer-space-and-stars",
+   "topic": "Outer space and stars",
+   "questions": [
+    "Do you want to travel in the outer space?",
+    "What would you do if you had an opportunity?",
+    "Do you think it's necessary to see other planets?",
+    "Are you interested in films about outer space and stars?",
+    "Do you like science fiction movies?",
+    "Have you ever taken a course about stars?",
+    "Is it important to study stars?",
+    "Do you want to know more about outer space?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-art",
+   "topic": "Art",
+   "questions": [
+    "Do you like modern art or traditional art?",
+    "Do you like art?",
+    "Have you ever visited an art gallery?",
+    "Do you think it would be interesting for you to be an artist?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-jokes",
+   "topic": "Jokes",
+   "questions": [
+    "Are you good at telling jokes?",
+    "Do your friends like to tell jokes?",
+    "Do you like to watch comedies?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-morning-routines",
+   "topic": "Morning routines",
+   "questions": [
+    "What is your morning routine?",
+    "Do you spend your mornings doing the same things on both weekends and weekdays?",
+    "Is breakfast important?",
+    "Do you like to get up early?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-evening-time",
+   "topic": "Evening time",
+   "questions": [
+    "Do you like the morning or the evening?",
+    "What do you usually do in the evening?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-history",
+   "topic": "History",
+   "questions": [
+    "Do you think history is important?",
+    "Do you like to learn about history?",
+    "Do you think the internet is a good place to learn about history?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-films",
+   "topic": "Films",
+   "questions": [
+    "What kinds of movies do you like best?",
+    "How often do you go to a cinema to watch a movie?",
+    "Did you usually go to the cinema when you were a kid?",
+    "What was the first film that you watched?",
+    "Do you like to watch movies alone or with your friends?",
+    "Do you like to go to the cinema with your friends?",
+    "Do you prefer foreign films or films made in your country?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p1-sports-programs",
+   "topic": "Sports programs",
+   "questions": [
+    "Do you like watching sports programs on TV?",
+    "Who do you like to watch live sports games with?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  }
+ ],
+ "part2": [
+  {
+   "id": "p2-describe-a-person-you-know-who-likes-to-talk-a-l",
+   "title": "Describe a person you know who likes to talk a lot",
+   "points": [
+    "Who this person is",
+    "How well you know this person",
+    "What he/she usually talks about",
+    "And explain how you feel about this person talking so much"
+   ],
+   "part3": [
+    "What jobs require people to talk a lot?",
+    "Do you think talkative people are more likely to be successful?",
+    "How can someone become a better listener in conversations?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-time-when-you-received-bad-service-in",
+   "title": "Describe a time when you received bad service in a restaurant or shop",
+   "points": [
+    "When and where it happened",
+    "What service you requested",
+    "Why the service was bad",
+    "And explain how you reacted or felt after the experience"
+   ],
+   "part3": [
+    "What should companies do when customers complain about poor service?",
+    "Why do some people hesitate to complain in public places?",
+    "How has customer service changed with the rise of online shopping?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-place-in-your-city-you-would-like-to-",
+   "title": "Describe a place in your city you would like to visit in the future",
+   "points": [
+    "Where this place is located",
+    "How you learned about this place",
+    "What you can do or see there",
+    "And explain why you would like to visit it"
+   ],
+   "part3": [
+    "How can city planning affect the quality of life for residents?",
+    "Why are historical sites in cities worth preserving?",
+    "What amenities make a neighborhood attractive to young people?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-traditional-event-or-festival-in-your",
+   "title": "Describe a traditional event or festival in your country",
+   "points": [
+    "What the festival/event is",
+    "When and where it takes place",
+    "What people usually do during this time",
+    "And explain why this tradition is important to your country"
+   ],
+   "part3": [
+    "Why is it important to maintain traditional festivals in modern society?",
+    "How do commercial activities impact traditional celebrations?",
+    "Do young people today value cultural traditions as much as older generations?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-an-advertisement-you-saw-or-heard-recen",
+   "title": "Describe an advertisement you saw or heard recently that you remembered",
+   "points": [
+    "Where and when you saw/heard it",
+    "What product or service was being advertised",
+    "What happened in the advertisement",
+    "And explain why you remembered it so well"
+   ],
+   "part3": [
+    "What elements make an advertisement memorable to consumers?",
+    "Should advertisements targeted at children be strictly regulated?",
+    "How has social media changed the way companies advertise products?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-an-activity-you-enjoy-doing-in-your-fre",
+   "title": "Describe an activity you enjoy doing in your free time with older people",
+   "points": [
+    "What the activity is",
+    "Who you do it with",
+    "How often you do this activity",
+    "And explain why you enjoy doing it with older people"
+   ],
+   "part3": [
+    "What can young people learn from spending time with elderly individuals?",
+    "How can society support retired people to stay active and engaged?",
+    "Why do communication gaps sometimes exist between different generations?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-piece-of-technology-you-find-difficul",
+   "title": "Describe a piece of technology you find difficult to use",
+   "points": [
+    "What piece of technology it is",
+    "When you first used it",
+    "Why you find it difficult to use",
+    "And explain how you feel when using it"
+   ],
+   "part3": [
+    "Why do elderly people often struggle with modern technology?",
+    "Do you think technology makes our lives simpler or more complicated?",
+    "How can tech manufacturers make their products more user-friendly?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-time-when-you-helped-someone-you-didn",
+   "title": "Describe a time when you helped someone you didn't know",
+   "points": [
+    "When and where it happened",
+    "Who you helped",
+    "How you helped this person",
+    "And explain how you felt after helping them"
+   ],
+   "part3": [
+    "Why do some people prefer to help strangers rather than people they know?",
+    "How can schools encourage children to develop empathy and helpfulness?",
+    "What are the benefits of volunteering for local communities?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-rule-at-your-school-or-work-that-you-",
+   "title": "Describe a rule at your school or work that you agree or disagree with",
+   "points": [
+    "What the rule is",
+    "Why this rule was established",
+    "Whether you agree or disagree with it",
+    "And explain why you feel this way about the rule"
+   ],
+   "part3": [
+    "Why are strict rules necessary in workplaces or educational institutions?",
+    "What happens when a society has too many rules and regulations?",
+    "How should leaders handle rules that are no longer effective?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-famous-person-you-would-like-to-meet",
+   "title": "Describe a famous person you would like to meet",
+   "points": [
+    "Who this person is",
+    "How you came to know about him/her",
+    "What this person is famous for",
+    "And explain why you would like to meet him/her"
+   ],
+   "part3": [
+    "What are the disadvantages of being a public celebrity?",
+    "Do celebrities have a responsibility to act as positive role models?",
+    "Why are young people often influenced by celebrity culture?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-useful-piece-of-advice-you-received-f",
+   "title": "Describe a useful piece of advice you received from a friend or family member",
+   "points": [
+    "Who gave you the advice",
+    "What the advice was about",
+    "When you received it",
+    "And explain why you found this advice helpful"
+   ],
+   "part3": [
+    "Why do people sometimes reject advice given by their parents?",
+    "Is it better to seek advice from friends or professional experts?",
+    "How can offering advice affect personal relationships?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-natural-landscape-you-enjoyed-visitin",
+   "title": "Describe a natural landscape you enjoyed visiting",
+   "points": [
+    "Where this place is",
+    "When you visited it",
+    "Who you went there with",
+    "And explain why you enjoyed visiting this natural landscape"
+   ],
+   "part3": [
+    "Why is exposure to nature important for mental health?",
+    "How can eco-tourism help protect natural environments?",
+    "What measures should governments take to combat deforestation?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-skill-that-took-you-a-long-time-to-le",
+   "title": "Describe a skill that took you a long time to learn",
+   "points": [
+    "What the skill is",
+    "Why you decided to learn it",
+    "How long it took you to learn",
+    "And explain how you felt when you finally mastered it"
+   ],
+   "part3": [
+    "What practical skills should all young adults learn before working?",
+    "Is age a major factor in how quickly someone can acquire new skills?",
+    "How has self-directed online learning changed traditional education?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-song-or-piece-of-music-that-inspires-",
+   "title": "Describe a song or piece of music that inspires you",
+   "points": [
+    "What song/music it is",
+    "When you first heard it",
+    "What the lyrics or melody are about",
+    "And explain why this music inspires you"
+   ],
+   "part3": [
+    "How does music influence people's emotions and mindsets?",
+    "Why do different cultures have unique styles of traditional music?",
+    "Should music education remain a compulsory subject in primary schools?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-an-occasion-when-you-lost-something-imp",
+   "title": "Describe an occasion when you lost something important",
+   "points": [
+    "What you lost",
+    "When and where you lost it",
+    "How you tried to find it",
+    "And explain how you felt about losing it"
+   ],
+   "part3": [
+    "Why do people attach emotional value to personal items?",
+    "How can people organize their daily routines to avoid misplacing things?",
+    "What should someone do if they find lost property in a public area?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": "/speaking-guides/part-2-losing-something-important-sep-2026-april-2027.pdf"
+  },
+  {
+   "id": "p2-describe-a-gift-you-gave-to-someone-that-took-a-",
+   "title": "Describe a gift you gave to someone that took a lot of time to choose",
+   "points": [
+    "Who you gave it to",
+    "What the gift was",
+    "Why it took so much time to choose",
+    "And explain how the receiver felt about the gift"
+   ],
+   "part3": [
+    "Why is gift-giving an important aspect of social relationships?",
+    "Do expensive gifts always carry more value than handmade ones?",
+    "How do cultural norms influence gift choices across different countries?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-subject-you-enjoyed-studying-in-secon",
+   "title": "Describe a subject you enjoyed studying in secondary school",
+   "points": [
+    "What the subject was",
+    "Who taught you this subject",
+    "How it was taught",
+    "And explain why you enjoyed studying it"
+   ],
+   "part3": [
+    "What qualities make a teacher truly effective and memorable?",
+    "Should schools focus more on practical skills than academic theory?",
+    "How can teachers keep students engaged in challenging academic subjects?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-book-you-read-recently-that-you-found",
+   "title": "Describe a book you read recently that you found interesting",
+   "points": [
+    "What book it is",
+    "Who wrote it",
+    "What the story or main topic is",
+    "And explain why you found it interesting"
+   ],
+   "part3": [
+    "Do e-books pose a threat to traditional printed books?",
+    "Why is reading habit declining among modern youth?",
+    "What benefits do reading fiction offer compared to non-fiction books?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-sports-match-or-competition-you-watch",
+   "title": "Describe a sports match or competition you watched live or on TV",
+   "points": [
+    "What event it was",
+    "Where and when you watched it",
+    "Who was playing",
+    "And explain why you found this match or competition exciting"
+   ],
+   "part3": [
+    "Why are international sporting events like the Olympics so popular?",
+    "How do professional sports teams affect local community identity?",
+    "Should professional athletes receive exceptionally high salaries?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-an-environmental-problem-in-your-local-",
+   "title": "Describe an environmental problem in your local area",
+   "points": [
+    "What the problem is",
+    "What causes this problem",
+    "How it affects people in your area",
+    "And explain what can be done to solve it"
+   ],
+   "part3": [
+    "Who holds greater responsibility for environmental protection: individuals or governments?",
+    "How can recycling programs be made more effective in urban areas?",
+    "What role does public awareness play in tackling global climate issues?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-long-journey-you-made-by-public-trans",
+   "title": "Describe a long journey you made by public transportation",
+   "points": [
+    "Where you went",
+    "What transport you used",
+    "Who traveled with you",
+    "And explain how you felt about the journey"
+   ],
+   "part3": [
+    "Why should governments invest heavily in public transportation systems?",
+    "What are the pros and cons of traveling by train versus airplane?",
+    "How will autonomous technology transform future public transit?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-movie-or-film-that-made-a-strong-impr",
+   "title": "Describe a movie or film that made a strong impression on you",
+   "points": [
+    "What movie it was",
+    "What it was about",
+    "When and where you watched it",
+    "And explain why it left a strong impression on you"
+   ],
+   "part3": [
+    "How do movies influence popular culture and societal attitudes?",
+    "Why are film adaptations of famous novels often criticized?",
+    "Will streaming platforms eventually replace traditional movie theaters?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-job-you-think-would-be-interesting-to",
+   "title": "Describe a job you think would be interesting to do in the future",
+   "points": [
+    "What the job is",
+    "What qualifications or skills are needed",
+    "Where you learned about this job",
+    "And explain why you think it would be interesting"
+   ],
+   "part3": [
+    "How is artificial intelligence reshaping future job markets?",
+    "Is job satisfaction more important than earning a high salary?",
+    "Why are many young professionals switching careers earlier in life?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-time-when-you-had-to-make-a-quick-dec",
+   "title": "Describe a time when you had to make a quick decision",
+   "points": [
+    "What decision you had to make",
+    "When and why you had to make it quickly",
+    "What options you had",
+    "And explain whether it turned out to be a good decision"
+   ],
+   "part3": [
+    "What factors prevent people from making sound decisions under pressure?",
+    "How do workplace managers train themselves to make fast decisions?",
+    "Should major life decisions be based on logic or intuition?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-an-outdoor-activity-you-tried-for-the-f",
+   "title": "Describe an outdoor activity you tried for the first time",
+   "points": [
+    "What the activity was",
+    "Where and when you tried it",
+    "Who you were with",
+    "And explain how you felt about this experience"
+   ],
+   "part3": [
+    "Why is outdoor recreation beneficial for city dwellers?",
+    "How can urban planners design cities to encourage outdoor activities?",
+    "Why do extreme sports appeal so strongly to young adults?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-historical-building-or-site-you-visit",
+   "title": "Describe a historical building or site you visited",
+   "points": [
+    "Where it is located",
+    "When you visited it",
+    "What it looks like",
+    "And explain why this building or site is historically significant"
+   ],
+   "part3": [
+    "Why is it essential to protect historical monuments from modern development?",
+    "How can tourism impact the preservation of historical locations?",
+    "Should admission to public historical sites be free for students?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-daily-routine-that-you-enjoy",
+   "title": "Describe a daily routine that you enjoy",
+   "points": [
+    "What the routine is",
+    "When you do it",
+    "How long you have had this routine",
+    "And explain why you enjoy doing it"
+   ],
+   "part3": [
+    "How do daily routines contribute to personal productivity and well-being?",
+    "Why do some people find strict schedules stressful while others thrive on them?",
+    "How can individuals maintain healthy habits despite busy work hours?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-piece-of-news-you-heard-recently-that",
+   "title": "Describe a piece of news you heard recently that made you feel happy",
+   "points": [
+    "What the news was",
+    "Where or how you heard it",
+    "Who it was about",
+    "And explain why this news made you feel happy"
+   ],
+   "part3": [
+    "Why does news media tend to focus more on negative stories than positive ones?",
+    "How does constant exposure to news affect people's mental stress levels?",
+    "How has the way people consume daily news evolved over the past decade?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-photo-of-yourself-that-you-like-very-",
+   "title": "Describe a photo of yourself that you like very much",
+   "points": [
+    "When and where the photo was taken",
+    "Who took the photo",
+    "What you were doing in the photo",
+    "And explain why you like this photo so much"
+   ],
+   "part3": [
+    "Why do people take so many photographs during special events or travels?",
+    "How has digital photography altered the way we preserve memories?",
+    "Do social media photos accurately reflect people's real lives?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-healthy-habit-you-have-recently-adopt",
+   "title": "Describe a healthy habit you have recently adopted",
+   "points": [
+    "What habit it is",
+    "When you started it",
+    "How easy or difficult it was to adopt",
+    "And explain how this habit has benefited your life"
+   ],
+   "part3": [
+    "What role do schools play in promoting healthy lifestyles among children?",
+    "Why is it challenging for many people to stick to healthy eating habits?",
+    "How can governments motivate citizens to exercise regularly?"
+   ],
+   "source": "CD IELTS weekly",
+   "guide": null
+  },
+  {
+   "id": "p2-describe-a-course-that-impressed-you",
+   "title": "Describe a course that impressed you.",
+   "points": [
+    "what the course was about",
+    "where you took the course",
+    "what you did during the course",
+    "and explain why it impressed you"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-course-that-impressed-you-sep-2026-april-2027.pdf"
+  },
+  {
+   "id": "p2-describe-a-city-you-ve-been-to-and-want-to-visit",
+   "title": "Describe a city you've been to and want to visit again.",
+   "points": [
+    " when you went there",
+    " what you did there",
+    " why you liked it",
+    ""
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-a-city-you-ve-been-to-sep-2026-april-2027.pdf"
+  },
+  {
+   "id": "p2-describe-an-enjoyable-evening-you-had-with-your-",
+   "title": "Describe an enjoyable evening you had with your friends.",
+   "points": [
+    "Who organised this dinner and where you had it",
+    "What you talked about during the meal",
+    "What you ate and drank",
+    "Why you had this meal with your friends"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-enjoyable-evening-with-friends.pdf"
+  },
+  {
+   "id": "p2-describe-a-gift-you-d-like-to-buy-for-your-frien",
+   "title": "Describe a gift you'd like to buy for your friend.",
+   "points": [
+    " who you'd like to give it to",
+    " why you'd like to buy this gift",
+    " why you've chosen that gift",
+    ""
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-gift-you-want-to-buy-sep-2026-april-2027.pdf"
+  },
+  {
+   "id": "p2-describe-an-occasion-when-you-received-good-serv",
+   "title": "Describe an occasion when you received good service from a company or shop.",
+   "points": [
+    "What company or business it was and what this company does",
+    "What the service was and who helped you",
+    "Where you received this good service",
+    "Why you think it was good service"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-good-service-sep-2026-april-2027.pdf"
+  },
+  {
+   "id": "p2-describe-a-time-you-went-to-a-crowded-place",
+   "title": "Describe a time you went to a crowded place.",
+   "points": [
+    "what place it was",
+    "when you went there",
+    "who you went with",
+    "what people do there",
+    "and explain why you liked or disliked it"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-noisy-place-sep-2026-april-2027.pdf"
+  },
+  {
+   "id": "p2-describe-an-older-person-you-admire",
+   "title": "Describe an older person you admire.",
+   "points": [
+    "Who this person is",
+    "How you know this person",
+    "What you like to do together",
+    "How you feel about this person"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-old-person-you-admire.pdf"
+  },
+  {
+   "id": "p2-describe-a-person-famous-in-your-local-area",
+   "title": "Describe a person famous in your local area.",
+   "points": [
+    "Who this person is",
+    "What this person does",
+    "Why this person is popular",
+    "How you feel about this person"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-person-famous-in-your-local-area.pdf"
+  },
+  {
+   "id": "p2-describe-a-person-who-is-good-at-making-things-b",
+   "title": "Describe a person who is good at making things by hand.",
+   "points": [
+    "Who this person is",
+    "How you know this person",
+    "What talent this person possesses",
+    "Why you admire this person"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-person-who-is-good-at-making-things-by-hand.pdf"
+  },
+  {
+   "id": "p2-describe-a-person-who-taught-you-a-skill",
+   "title": "Describe a person who taught you a skill.",
+   "points": [
+    "who this person is",
+    "what this person taught you",
+    "how they taught you",
+    "and explain why you think it was important"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-person-who-taught-you-a-skill.pdf"
+  },
+  {
+   "id": "p2-describe-a-person-you-met-only-once-and-you-want",
+   "title": "Describe a person you met only once and you want to know more about.",
+   "points": [
+    " how you met this person",
+    " when you met this person",
+    " why you want to know more about this person",
+    ""
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-person-you-met-once-sep-2026-april-2027.pdf"
+  },
+  {
+   "id": "p2-describe-a-person-who-taught-you-a-skill-when-yo",
+   "title": "Describe a person who taught you a skill when you were a child.",
+   "points": [
+    "Who the person was",
+    "What skill they taught you",
+    "How they taught you",
+    "Why you think it is important"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-skill-you-learned-in-childhood.pdf"
+  },
+  {
+   "id": "p2-describe-something-you-do-that-helps-you-save-yo",
+   "title": "Describe something you do that helps you save your time.",
+   "points": [
+    "What it is",
+    "When you do it",
+    "How you feel when you do this",
+    "How it helps you"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-something-you-do-that-saves-your-time.pdf"
+  },
+  {
+   "id": "p2-describe-something-that-you-saved-money-to-buy",
+   "title": "Describe something that you saved money to buy.",
+   "points": [
+    "what it was",
+    "how long it took you to save enough money to buy it",
+    "why you wanted to buy this thing",
+    "and explain how you felt when you bought it"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-something-you-saved-for-sep-2026-april-2027.pdf"
+  },
+  {
+   "id": "p2-describe-a-sports-person-you-admire",
+   "title": "Describe a sports person you admire.",
+   "points": [
+    "Who this person is",
+    "What this person has achieved",
+    "How you know about this person",
+    "Explain why you like this person"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-sports-person-you-admire-sep-2026-april-2027.pdf"
+  },
+  {
+   "id": "p2-describe-a-short-journey-that-you-often-take-but",
+   "title": "Describe a short journey that you often take but dislike.",
+   "points": [
+    "Where you go",
+    "How often you do this",
+    "When you do this",
+    "Why you dislike it"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-trip-you-often-take-sep-2026-april-2027.pdf"
+  },
+  {
+   "id": "p2-describe-an-activity-you-usually-do-that-wastes-",
+   "title": "Describe an activity you usually do that wastes your time.",
+   "points": [
+    "What it is",
+    "When you do it",
+    "Why you do it",
+    "Why you think it wastes your time"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-waste-of-time-sep-2026-2027.pdf"
+  },
+  {
+   "id": "p2-describe-your-least-favourite-movie",
+   "title": "Describe your least favourite movie.",
+   "points": [
+    "What it was",
+    "Why you decided to watch it",
+    "Why it made you disappointed"
+   ],
+   "part3": [],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-2-your-least-favourite-movie-sep-2026-april-2027.pdf"
+  }
+ ],
+ "part3": [
+  {
+   "id": "p3-rules-and-laws",
+   "topic": "Rules and laws",
+   "questions": [
+    "Do people in your country usually obey the law?",
+    "What are some rules that exist in schools or workplaces in your country?",
+    "What kind of behaviour is considered good behaviour?",
+    "How can parents teach children to obey rules?",
+    "What are the benefits of obeying rules?",
+    "Do you think children can learn about the law outside of school?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-rules-and-laws-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-food",
+   "topic": "Food",
+   "questions": [
+    "What food do you eat on special occasions?",
+    "Is food now better than in the past?",
+    "Are there any differences between the food people eat today and the food they ate in the past?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-food-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-food-and-cooking",
+   "topic": "Food and cooking",
+   "questions": [
+    "What food do people in your country eat on special occasions?",
+    "What is the difference between special food in your country and other countries?",
+    "Why do many people like to spend a lot of money on food on special days?",
+    "What do you think of people using their mobile phones during a meal?",
+    "Do you think it’s good to communicate when eating with your family?",
+    "More and more people are unwilling to cook. Why is this happening?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-food-and-cooking-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-friendship-social-media",
+   "topic": "Friendship, social media",
+   "questions": [
+    "Do you still keep in touch with your friends from childhood?",
+    "What’s the difference between having younger friends and older friends?",
+    "Has technology changed people’s friendships? How?",
+    "What do you think of communicating via social media?",
+    "Will online social media replace face-to-face communication?",
+    "Is it necessary for kids to have some close friends?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-friendship-social-media-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-getting-up-early",
+   "topic": "Getting up early",
+   "questions": [
+    "Why do people get up early?",
+    "Are there any situations when it's not good to arrive early?",
+    "Is it good to arrive early in any situation?",
+    "Why do some people stay up late at night?",
+    "Is it easy to get up early?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-getting-up-early-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-growing-plants",
+   "topic": "Growing plants",
+   "questions": [
+    "Do people in your country like to grow plants?",
+    "What are the advantages of growing plants at home?",
+    "Do people like to grow vegetables in your country?",
+    "What are the advantages of growing vegetables at home?",
+    "How do people feel when they eat vegetables that they grew on their own?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-growing-plants-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-holidays",
+   "topic": "Holidays",
+   "questions": [
+    "What do you need to do before you travel?",
+    "What preparations should people make before going on holiday?",
+    "Where do people usually travel on holidays?",
+    "Do you think it's important to do some preparation before you travel to new places?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-holidays-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-making-decisions",
+   "topic": "Making decisions",
+   "questions": [
+    "Do you think children sometimes have to make important decisions?",
+    "What important decisions do young people need to make after the completion of high school?",
+    "Who can children turn to for help when making a decision?",
+    "How do people make important decisions?",
+    "What are the advantages of advertising?",
+    "Do you think the influence of advertising is good?",
+    "Do you think advertisements can influence our decisions?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-making-decisions-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-planning",
+   "topic": "Planning",
+   "questions": [
+    "Do old people often change plans?",
+    "Do young people like to change plans?",
+    "What are the common reasons when people need to change plans?",
+    "How would you tell your friends if you had to change your plans?",
+    "How does technology help people make plans?",
+    "Why do parents still make plans for their children nowadays?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-planning-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-sports-events-competition",
+   "topic": "Sports events, competition",
+   "questions": [
+    "What is the difference between watching sports events at home and at the stadium?",
+    "What are the advantages of watching sports events online?",
+    "Why does somebody dislike to watch the Olympic Games?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-sports-events-competition-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-success-in-business",
+   "topic": "Success in Business",
+   "questions": [
+    "Why do some people open their own business?",
+    "Is it better to have your own business than work for a boss?",
+    "What do you need to start a business?",
+    "Do you agree that nowadays it is easier to set up a business than in the past?",
+    "Do people in your country like to work in big companies or small companies?",
+    "What challenges and difficulties do people face when they try to have a successful small business?",
+    "What makes some companies more successful than others?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-success-in-business-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-tall-buildings",
+   "topic": "Tall buildings",
+   "questions": [
+    "What do you think buildings will be like in the future?",
+    "Which do most people prefer, living in a bungalow or in a tall building?",
+    "Why are taller and taller buildings being constructed nowadays?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-tall-buildings-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-teamwork",
+   "topic": "Teamwork",
+   "questions": [
+    "Do you prefer to work in a team or on your own?",
+    "Why do some people prefer to work on their own?",
+    "What kinds of jobs require people to work in a team?",
+    "What qualities do you think a good team member should have?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-teamwork-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-travelling-rest",
+   "topic": "Travelling, rest",
+   "questions": [
+    "Why do some people prefer to travel in their own country rather than going abroad?",
+    "Some people don't like to travel abroad. Why?",
+    "Why do people choose to travel or live abroad?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-travelling-rest-may-december-2026.pdf"
+  },
+  {
+   "id": "p3-visiting-others-accommodation",
+   "topic": "Visiting Others, Accommodation",
+   "questions": [
+    "In your country, when people visit other people in their homes, do they usually bring a gift?",
+    "What kind of houses or apartments do people prefer to buy?",
+    "What is the difference between living in the countryside and the city?",
+    "Do you prefer to live in the city or in the countryside?"
+   ],
+   "source": "Og'abek Bekmurodov guide",
+   "guide": "/speaking-guides/part-3-visiting-others-may-december-2026.pdf"
+  }
+ ]
+}

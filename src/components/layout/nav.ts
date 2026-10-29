@@ -1,5 +1,5 @@
 import {
-  BookOpen, BookOpenCheck, BookText, Headphones, Mic, SquarePen, ChartNoAxesColumn, Layers, LayoutDashboard, NotebookPen, PenLine, RotateCcw, Settings,
+  BookOpen, BookOpenCheck, BookText, ClipboardCheck, Headphones, Mic, SquarePen, ChartNoAxesColumn, Layers, LayoutDashboard, NotebookPen, PenLine, RotateCcw, Settings,
   type LucideIcon,
 } from "lucide-react";
 
@@ -23,6 +23,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/reading", label: "Reading", icon: BookOpen },
       { href: "/writing", label: "Writing", icon: SquarePen },
       { href: "/speaking", label: "Speaking", icon: Mic },
+      { href: "/mock", label: "Full Mock Test", icon: ClipboardCheck },
     ],
   },
   {

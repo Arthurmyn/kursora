@@ -1,0 +1,123 @@
+[
+ {
+  "id": "writing-mock-333",
+  "title": "Writing Mock 333",
+  "source": "Writing Mock 333.pdf",
+  "task1": {
+   "prompt": [
+    "The table compares the number of students choosing five different subjects in 2005, 2010, and 2015, and also shows the percentage change over the ten-year period."
+   ],
+   "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "image": "/writing/mock-333-task1.png",
+   "minWords": 150,
+   "minutes": 20
+  },
+  "task2": {
+   "prompt": [
+    "Write about the following topic:",
+    "People often rely on their cars for daily, work-related, and personal travel.",
+    "However, the increasing number of private cars has led to several problems.",
+    "What are these problems, and what measures can be taken to discourage people from using their cars?",
+    "Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+   ],
+   "minWords": 250,
+   "minutes": 40
+  }
+ },
+ {
+  "id": "writing-mock-334",
+  "title": "Writing Mock 334",
+  "source": "Writing Mock 334.pdf",
+  "task1": {
+   "prompt": [
+    "The table presents data on marriage trends and the ages at which people got married in Australia between 1960 and 2000."
+   ],
+   "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "image": "/writing/mock-334-task1.png",
+   "minWords": 150,
+   "minutes": 20
+  },
+  "task2": {
+   "prompt": [
+    "Write about the following topic:",
+    "While university students in some countries are responsible for covering their own tuition fees, governments in other nations provide financial support for these costs.",
+    "Do the benefits of this approach outweigh its potential drawbacks?",
+    "Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+   ],
+   "minWords": 250,
+   "minutes": 40
+  }
+ },
+ {
+  "id": "writing-mock-335",
+  "title": "Writing Mock 335",
+  "source": "Writing Mock 335.pdf",
+  "task1": {
+   "prompt": [
+    "The chart compares the average cost per kilogram of clothing imported by the European Union from six major source countries in 1997 and 2003."
+   ],
+   "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "image": "/writing/mock-335-task1.png",
+   "minWords": 150,
+   "minutes": 20
+  },
+  "task2": {
+   "prompt": [
+    "Write about the following topic:",
+    "Factors outside the family are becoming more influential in children’s development than their home environment.",
+    "Do you agree or disagree with this belief? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+   ],
+   "minWords": 250,
+   "minutes": 40
+  }
+ },
+ {
+  "id": "writing-mock-336",
+  "title": "Writing Mock 336",
+  "source": "Writing Mock 336.pdf",
+  "task1": {
+   "prompt": [
+    "The maps compare the layout of a town in the Atlantic Ocean before and after a volcanic eruption in 1706."
+   ],
+   "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "image": "/writing/mock-336-task1.png",
+   "minWords": 150,
+   "minutes": 20
+  },
+  "task2": {
+   "prompt": [
+    "Write about the following topic:",
+    "People often rely on their cars for daily, work-related, and personal travel.",
+    "However, the increasing number of private cars has led to several problems.",
+    "What are these problems, and what measures can be taken to discourage people from using their cars?",
+    "Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+   ],
+   "minWords": 250,
+   "minutes": 40
+  }
+ },
+ {
+  "id": "writing-mock-337",
+  "title": "Writing Mock 337",
+  "source": "Writing Mock 337.pdf",
+  "task1": {
+   "prompt": [
+    "The diagram below shows how wool is processed for personal or industrial use."
+   ],
+   "instruction": "Summarize the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "image": "/writing/mock-337-task1.png",
+   "minWords": 150,
+   "minutes": 20
+  },
+  "task2": {
+   "prompt": [
+    "Write about the following topic:",
+    "Many students find it difficult to concentrate or pay attention at school.",
+    "What are the reasons? What could be done to solve this problem?",
+    "Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+   ],
+   "minWords": 250,
+   "minutes": 40
+  }
+ }
+]

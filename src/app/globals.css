@@ -168,3 +168,11 @@ dialog.sheet.wide { width: min(760px, calc(100vw - 32px)); }
   .rise, .skeleton { animation: none; }
   dialog.sheet, dialog.sheet::backdrop { transition: none; }
 }
+
+/* Voice recorder */
+@keyframes rec-ring {
+  0% { box-shadow: 0 0 0 0 rgb(220 38 38 / 0.45); }
+  100% { box-shadow: 0 0 0 20px rgb(220 38 38 / 0); }
+}
+.rec-live { animation: rec-ring 1.4s var(--ease-out-expo) infinite; }
+@media (prefers-reduced-motion: reduce) { .rec-live { animation: none; } }

@@ -1,19 +1,31 @@
 "use client";
 
-import { useState } from "react";
-import { Clock, FileText, Play, RotateCcw, Trash2 } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Clock, FileText, KeyRound, Play, RotateCcw, Search, Trash2 } from "lucide-react";
 import { formatBand, formatDuration } from "@/lib/tests/scoring";
 import { readDraft } from "@/lib/tests/draft";
 import { SECTION_INFO, TESTS } from "@/lib/tests/registry";
-import type { Section, TestAttempt } from "@/lib/tests/types";
+import { isEmbedded, isReading, isWriting, type Section, type TestAttempt, type TestDef } from "@/lib/tests/types";
 import { actions, useApp } from "@/hooks/use-app";
 import { Badge } from "@/components/ui/badge";
 import { Button, LinkButton } from "@/components/ui/button";
 import { ConfirmDialog, Dialog } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/fields";
 import { Card, EmptyState, PageHeader } from "@/components/ui/misc";
 import { toast } from "@/components/ui/toast";
 
 const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+const hrefFor = (t: TestDef) => (isEmbedded(t) ? `/exam/embed?test=${encodeURIComponent(t.id)}` : `/exam/${t.section}?test=${encodeURIComponent(t.id)}`);
+const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+
+function scoreLabel(a: TestAttempt) {
+  if (a.mock) {
+    const p = [a.mock.listening && `L ${a.mock.listening.correct}`, a.mock.reading && `R ${a.mock.reading.correct}`, a.mock.writingBand !== null && `W ${a.mock.writingBand.toFixed(1)}`].filter(Boolean);
+    return p.join(" · ");
+  }
+  if (a.essays) return a.essays.map((e) => `T${e.task} ${e.words}w`).join(" · ");
+  return `${a.correct}/${a.total}`;
+}
 
 export function SectionPage({ section }: { section: Section }) {
   const app = useApp();
@@ -23,47 +35,80 @@ export function SectionPage({ section }: { section: Section }) {
   const [open, setOpen] = useState<TestAttempt | null>(null);
   const [del, setDel] = useState<TestAttempt | null>(null);
   const [wrongOnly, setWrongOnly] = useState(false);
+  const [q, setQ] = useState("");
+  const [essay, setEssay] = useState<TestAttempt | null>(null);
 
   const bands = attempts.map((a) => a.band).filter((b): b is number => b !== null);
   const best = bands.length ? Math.max(...bands) : null;
   const avg = bands.length ? bands.reduce((a, b) => a + b, 0) / bands.length : null;
+
+  const groups = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    const list = tests.filter((t) => !needle || `${t.title} ${"subtitle" in t ? t.subtitle : ""}`.toLowerCase().includes(needle));
+    const full = list.filter((t) => !isEmbedded(t) || t.group === "full");
+    const passages = list.filter((t) => isEmbedded(t) && t.group === "passage");
+    return [["Full tests", full], ["Single passages", passages]] as [string, TestDef[]][];
+  }, [tests, q]);
+
+  const row = (t: TestDef) => {
+    const mine = attempts.filter((a) => a.testId === t.id);
+    const top = mine.map((a) => a.band).filter((b): b is number => b !== null);
+    const draft = isReading(t) ? readDraft(t.id) : null;
+    const minutes = isWriting(t) ? t.task1.minutes + t.task2.minutes : t.minutes;
+    return (
+      <li key={t.id}>
+        <Card className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+          <div className="min-w-0">
+            <h3 className="text-base font-semibold tracking-[-0.02em]">{t.title}</h3>
+            {"subtitle" in t && t.subtitle && <p className="mt-0.5 max-w-[64ch] truncate text-[13px] text-muted">{t.subtitle}</p>}
+            {isWriting(t) && <p className="mt-0.5 max-w-[64ch] truncate text-[13px] text-muted">{t.task2.prompt.slice(1, 2).join(" ")}</p>}
+            <p className="num mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-subtle">
+              {minutes ? <span className="inline-flex items-center gap-1"><Clock className="size-3" />{minutes} min</span> : null}
+              {isReading(t) && <span>{t.total} questions</span>}
+              {isWriting(t) && <span>Task 1 + Task 2</span>}
+              {mine.length > 0 && <span>{mine.length} {mine.length === 1 ? "attempt" : "attempts"}</span>}
+              {top.length > 0 && <span>Best band {formatBand(Math.max(...top))}</span>}
+              {draft && <Badge tone="warn">Unfinished</Badge>}
+              {isEmbedded(t) && t.gated && <span className="inline-flex items-center gap-1" title="The author's own password screen appears first"><KeyRound className="size-3" />Author password</span>}
+              {isEmbedded(t) && t.localOnly && <Badge tone="warn">Local only · {t.sizeMB} MB</Badge>}
+            </p>
+          </div>
+          <LinkButton href={hrefFor(t)} variant="primary">
+            {draft ? <RotateCcw className="size-4" /> : <Play className="size-4" />}{draft ? "Resume" : mine.length ? "Again" : "Start"}
+          </LinkButton>
+        </Card>
+      </li>
+    );
+  };
 
   return (
     <>
       <PageHeader title={info.label} description={info.blurb} />
 
       <section aria-labelledby="pick-h" className="mb-10">
-        <h2 id="pick-h" className="mb-4 text-xl font-semibold">Choose a test</h2>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 id="pick-h" className="text-xl font-semibold">Choose a test</h2>
+          {tests.length > 8 && (
+            <div className="relative w-full sm:w-64">
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-subtle" />
+              <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Search ${tests.length} tests…`} className="h-9 pl-9" aria-label="Search tests" />
+            </div>
+          )}
+        </div>
         {tests.length === 0 ? (
           <EmptyState icon={<FileText />} title={`No ${info.label.toLowerCase()} tests yet`} description={info.empty} />
         ) : (
-          <ul className="space-y-3">
-            {tests.map((t) => {
-              const mine = attempts.filter((a) => a.testId === t.id);
-              const top = mine.map((a) => a.band).filter((b): b is number => b !== null);
-              const draft = readDraft(t.id);
-              return (
-                <li key={t.id}>
-                  <Card className="flex flex-wrap items-center justify-between gap-4 p-5">
-                    <div className="min-w-0">
-                      <h3 className="text-lg font-semibold tracking-[-0.02em]">{t.title}</h3>
-                      <p className="mt-0.5 max-w-[60ch] text-sm text-muted">{t.subtitle}</p>
-                      <p className="num mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-subtle">
-                        <span className="inline-flex items-center gap-1.5"><Clock className="size-3.5" />{t.minutes} min</span>
-                        <span>{t.total} questions</span>
-                        <span>{mine.length} {mine.length === 1 ? "attempt" : "attempts"}</span>
-                        {top.length > 0 && <span>Best band {formatBand(Math.max(...top))}</span>}
-                        {draft && <Badge tone="warn">Unfinished attempt</Badge>}
-                      </p>
-                    </div>
-                    <LinkButton href={`/exam/${section}?test=${encodeURIComponent(t.id)}`} variant="primary" size="lg">
-                      {draft ? <RotateCcw className="size-4" /> : <Play className="size-4" />}{draft ? "Resume" : mine.length ? "Take again" : "Start test"}
-                    </LinkButton>
-                  </Card>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="space-y-8">
+            {groups.map(([label, list]) =>
+              list.length ? (
+                <div key={label}>
+                  {groups.filter(([, l]) => l.length).length > 1 && <h3 className="mb-3 text-sm font-medium text-muted">{label} <span className="num text-subtle">({list.length})</span></h3>}
+                  <ul className="space-y-2.5">{list.map(row)}</ul>
+                </div>
+              ) : null,
+            )}
+            {groups.every(([, l]) => l.length === 0) && <p className="text-sm text-muted">No tests match “{q}”.</p>}
+          </div>
         )}
       </section>
 
@@ -78,7 +123,7 @@ export function SectionPage({ section }: { section: Section }) {
         </div>
         {attempts.length === 0 ? (
           <p className="rounded-[20px] border border-dashed border-line-strong px-6 py-10 text-center text-sm text-muted">
-            Nothing here yet. After you submit a test, its score, band and the time you took are saved with the date.
+            Nothing here yet. After you finish a test and save the result, its score, band and the time you took are kept with the date.
           </p>
         ) : (
           <div className="overflow-x-auto rounded-[20px] border border-line bg-surface">
@@ -97,12 +142,17 @@ export function SectionPage({ section }: { section: Section }) {
                 {attempts.map((a) => (
                   <tr key={a.id} className="border-b border-line last:border-b-0">
                     <td className="num whitespace-nowrap px-4 py-3">{when(a.startedAt)}</td>
-                    <td className="px-4 py-3">{a.testTitle}{a.status === "timed-out" && <Badge tone="warn" className="ml-2">Time ran out</Badge>}</td>
+                    <td className="px-4 py-3">
+                      {a.testTitle}
+                      {a.status === "timed-out" && <Badge tone="warn" className="ml-2">Time ran out</Badge>}
+                      {a.note && <p className="mt-0.5 max-w-[34ch] truncate text-xs text-subtle" title={a.note}>{a.note}</p>}
+                    </td>
                     <td className="num whitespace-nowrap px-4 py-3">{formatDuration(a.durationSec)}</td>
-                    <td className="num px-4 py-3 font-medium">{a.correct}/{a.total}</td>
+                    <td className="num px-4 py-3 font-medium">{scoreLabel(a)}</td>
                     <td className="num px-4 py-3 font-semibold text-accent-ink">{formatBand(a.band)}</td>
                     <td className="whitespace-nowrap px-4 py-3 text-right">
-                      <Button size="sm" onClick={() => { setWrongOnly(false); setOpen(a); }}>Review</Button>
+                      {a.review.length > 0 && <Button size="sm" onClick={() => { setWrongOnly(false); setOpen(a); }}>Review</Button>}
+                      {a.essays && a.essays.length > 0 && <Button size="sm" onClick={() => setEssay(a)}>Read</Button>}
                       <Button size="icon" variant="ghost" className="ml-1" onClick={() => setDel(a)} aria-label="Delete result"><Trash2 className="size-4" /></Button>
                     </td>
                   </tr>
@@ -111,7 +161,7 @@ export function SectionPage({ section }: { section: Section }) {
             </table>
           </div>
         )}
-        <p className="mt-3 text-xs text-subtle">Band is an estimate from the standard Academic Reading conversion; real tests vary slightly.</p>
+        <p className="mt-3 text-xs text-subtle">Band is an estimate from the standard conversion tables; real tests vary slightly.</p>
       </section>
 
       <Dialog open={!!open} onClose={() => setOpen(null)} title={open?.testTitle ?? ""} description={open ? `${when(open.startedAt)} · ${formatDuration(open.durationSec)} · ${open.correct}/${open.total} · band ${formatBand(open.band)}` : ""} wide>
@@ -132,6 +182,19 @@ export function SectionPage({ section }: { section: Section }) {
               </tbody>
             </table>
           </>
+        )}
+      </Dialog>
+      <Dialog open={!!essay} onClose={() => setEssay(null)} title={essay?.testTitle ?? ""} description={essay ? `${when(essay.startedAt)} · ${formatDuration(essay.durationSec)}${essay.band !== null ? ` · self-assessed band ${formatBand(essay.band)}` : ""}` : ""} wide>
+        {essay && (
+          <div className="space-y-6">
+            {essay.essays?.map((e) => (
+              <section key={e.task}>
+                <h3 className="mb-2 text-sm font-semibold">Task {e.task} <span className="num font-normal text-muted">· {e.words} words ({words(e.text)} counted)</span></h3>
+                <p className="whitespace-pre-wrap rounded-xl bg-surface-2 p-4 text-[15px] leading-relaxed">{e.text || <span className="text-subtle">(empty)</span>}</p>
+              </section>
+            ))}
+            {essay.note && <p className="text-sm text-muted">Note: {essay.note}</p>}
+          </div>
         )}
       </Dialog>
       <ConfirmDialog open={!!del} onClose={() => setDel(null)} danger confirmLabel="Delete" title="Delete this result?" description="The score and answers for this attempt will be removed from your history." onConfirm={() => { if (del) { actions.deleteAttempt(del.id); toast("Result deleted"); } }} />

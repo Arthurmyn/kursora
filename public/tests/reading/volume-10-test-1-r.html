@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/lexis-shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Full Reading Test – Reading Full 119</title>
+<style>
+:root{--ielts-red:#d2122e;--border:#c9c9c9;--text:#1a1a1a;--muted:#666;--panel:#f1f1f1;--focus:#2b6fd6;--highlight:#ffe066}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff}
+button,input,select{font:inherit}
+#app{height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.hidden{display:none!important}
+.auth-banner{height:64px;flex:0 0 64px;background:#172f4d;color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 18px;border-bottom:1px solid rgba(255,255,255,.18)}
+.auth-banner-text{font-family:Georgia,"Times New Roman",serif;font-size:26px;font-weight:800;white-space:nowrap}
+.auth-banner-link{display:inline-flex;align-items:center;gap:10px;padding:8px 21px;border:2px solid #d9f3ff;border-radius:28px;background:#45afe0;color:#fff;text-decoration:none;font-size:20px;font-weight:800;white-space:nowrap}
+.auth-banner-play{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#45afe0;font-size:16px}
+.gate-screen{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#f5f5f5;padding:20px}
+.gate-card{width:min(390px,100%);background:#fff;border:1px solid var(--border);border-radius:6px;padding:36px 40px;box-shadow:0 3px 16px rgba(0,0,0,.09)}
+.gate-brand-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px}
+.gate-logo{font-size:28px;font-weight:800;color:var(--ielts-red);letter-spacing:1px}
+.gate-sub{text-align:center;font-size:13px;color:var(--muted);margin-bottom:25px}
+.gate-card label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+.gate-card input{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:4px;margin-bottom:16px}
+.gate-card input:focus{outline:2px solid var(--focus);border-color:var(--focus)}
+.gate-btn{width:100%;padding:11px;border:0;border-radius:4px;background:#111;color:#fff;cursor:pointer}
+.gate-btn:hover{background:#000}
+.gate-error{min-height:18px;color:var(--ielts-red);font-size:13px;margin-top:-8px;margin-bottom:8px}
+.gate-footer{text-align:center;margin-top:17px;font-size:11px;color:#999}
+.gate-footer a{color:var(--focus);text-decoration:none}
+#screen-test,#screen-final,#screen-results{flex:1;min-height:0}
+.topbar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 20px;border-bottom:1px solid var(--border);background:#fff;flex-shrink:0}
+.topbar-left{display:flex;align-items:center;gap:13px;min-width:0}
+.ielts-logo{font-size:20px;font-weight:800;color:var(--ielts-red)}
+.brand-name{font-size:11px;color:#555;white-space:nowrap}
+.taker-id-block{font-size:12px;line-height:1.35}
+.taker-id-block .label{font-weight:700}
+.timer-status{font-size:13px;font-weight:700;color:#222}
+.timer-status.low{color:var(--ielts-red)}
+.topbar-right{display:flex;align-items:center;gap:13px}
+.icon-btn{border:0;background:none;cursor:pointer;font-size:19px;padding:5px}
+.main-wrap{position:relative;flex:1;display:flex;overflow:hidden}
+.content-wrap{flex:1;display:flex;overflow:hidden}
+.passage-pane,.questions-pane{flex:1 1 50%;overflow-y:auto;padding:22px 26px;font-size:14px;line-height:1.7}
+.passage-pane{border-right:1px solid var(--border)}
+.passage-title{font-size:17px;font-weight:800;margin-bottom:4px}
+.passage-sub{font-size:16px;font-weight:800;text-align:center;margin:8px 0 12px}
+.passage-time{font-size:12px;color:#777;margin-bottom:18px;font-style:italic}
+.passage-heading{font-size:15px;font-weight:800;text-align:center;margin:18px 0 10px}
+.passage-para{display:flex;gap:10px;margin-bottom:15px}
+.para-letter{width:24px;flex-shrink:0;font-weight:800;color:var(--ielts-red)}
+.para-text{flex:1}
+.part-banner{background:var(--panel);border:1px solid #ddd;padding:12px 15px;margin-bottom:18px;border-radius:3px}
+.part-banner b{font-size:14px}
+.part-banner .instr{font-size:13px;margin-top:2px}
+.q-instructions{font-size:13px;margin:0 0 12px}
+.q-title{font-weight:800}
+.question-row{display:flex;align-items:center;gap:11px;margin-bottom:13px;font-size:13px}
+.question-row .qtext{flex:1}
+.qnum{display:inline-flex;align-items:center;justify-content:center;min-width:31px;height:24px;border:1px solid #333;padding:1px 7px;font-size:12px;font-weight:800;flex-shrink:0}
+select.answer-select,input.answer-input{border:1px solid var(--focus);border-radius:3px;background:#fafcff;padding:6px 8px;font-size:13px}
+select.answer-select{width:170px}
+input.answer-input{width:185px;text-align:center}
+.summary-box{border:1px solid #ddd;background:#fafafa;padding:15px 17px;margin:10px 0 18px;font-size:14px;line-height:2.25}
+.summary-box input{vertical-align:middle;margin:0 4px}
+.list-box{background:var(--panel);border:1px solid #ddd;padding:12px 15px;margin:10px 0 16px;font-size:12px;line-height:1.75}
+.list-box b{font-size:13px}
+.mc-question{margin-bottom:18px;font-size:13px}
+.mc-question-title{display:flex;gap:9px;align-items:flex-start;margin-bottom:7px}
+.mc-options label{display:block;margin:7px 0 0 40px;cursor:pointer;line-height:1.45}
+.mc-options input{margin-right:8px}
+.flow-line{margin:8px 0}
+.flow-center{text-align:center;font-weight:700;margin:12px 0}
+.notes-panel{width:270px;border-left:1px solid var(--border);background:#f1f1f1;padding:15px;display:none;overflow-y:auto;flex-shrink:0}
+.notes-panel.open{display:block}
+.notes-title{font-size:13px;font-weight:800;color:var(--ielts-red);margin-bottom:13px}
+.notes-empty{font-size:13px;color:#666;text-align:center;margin-top:35px;line-height:1.6}
+.note-entry{background:#fff;border:1px solid #ccc;border-radius:3px;padding:8px 10px;margin-bottom:9px;font-size:12px;font-style:italic}
+.selection-menu{position:absolute;z-index:100;background:#fff;border:1px solid #999;box-shadow:0 2px 8px rgba(0,0,0,.2);display:flex;border-radius:3px}
+.selection-menu button{border:0;background:none;padding:8px 11px;font-size:11px;cursor:pointer}
+.selection-menu button+button{border-left:1px solid #ddd}
+mark.hl{background:var(--highlight)}
+.bottombar{height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border-top:1px solid var(--border);background:#fff;overflow-x:auto;flex-shrink:0}
+.part-nav-group{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.part-label{font-size:13px;font-weight:700;cursor:pointer}
+.part-label.active{color:var(--ielts-red)}
+.part-count{font-size:12px;color:#888}
+.qnum-btn{width:23px;height:23px;border:1px solid transparent;border-radius:2px;background:none;font-size:12px;cursor:pointer;padding:0}
+.qnum-btn.answered{font-weight:800;color:var(--focus)}
+.submit-check{width:36px;height:36px;border:0;background:#efefef;cursor:pointer;font-size:16px;flex-shrink:0}
+.menu-overlay{position:absolute;inset:0;z-index:60;background:#fff;display:none;flex-direction:column}
+.menu-overlay.open{display:flex}
+.menu-header{display:grid;grid-template-columns:95px 1fr 40px;align-items:center;padding:14px 16px;border-bottom:1px solid #eee}
+.menu-header button{border:0;background:none;cursor:pointer}
+.menu-back{display:none;justify-self:start}
+.menu-back.show{display:block}
+.menu-title{text-align:center;font-weight:700;font-size:15px}
+.menu-close{justify-self:end;font-size:18px}
+.menu-body{width:min(440px,100%);margin:0 auto;padding:20px}
+.menu-item,.option-row{display:flex;align-items:center;justify-content:space-between;border:1px solid #ddd;padding:14px 16px;font-size:14px;cursor:pointer}
+.menu-item+.menu-item,.option-row+.option-row{border-top:0}
+.menu-item.danger{background:var(--ielts-red);border-color:var(--ielts-red);color:#fff;font-weight:700;margin-bottom:15px}
+.final-action-btn{background:#fff;color:#111;border:1px solid #111;padding:8px 15px;border-radius:3px;font-size:12px;cursor:pointer}
+.final-action-btn.primary{background:#111;color:#fff}
+.transition-body{flex:1;display:flex;align-items:flex-start;justify-content:center;padding-top:16px;font-size:13px;color:#444}
+.results-wrap{height:100%;overflow-y:auto;padding:30px 40px}
+.results-wrap h1{color:var(--ielts-red);font-size:25px;margin:0 0 4px}
+.score-summary{display:flex;gap:18px;flex-wrap:wrap;margin:20px 0 27px}
+.score-box{min-width:130px;text-align:center;border:1px solid #ddd;border-radius:5px;padding:16px 22px}
+.score-box .num{font-size:30px;font-weight:800;color:var(--ielts-red)}
+.score-box .lbl{font-size:12px;color:#666;margin-top:4px}
+.review-table{width:100%;border-collapse:collapse;font-size:13px}
+.review-table th,.review-table td{border:1px solid #ddd;padding:8px 10px;text-align:left}
+.review-table th{background:var(--panel)}
+.ok{color:#148a3b;font-weight:800} .no{color:var(--ielts-red);font-weight:800}
+.restart-btn{margin-top:22px;padding:10px 21px;border:0;border-radius:3px;background:#111;color:#fff;cursor:pointer}
+body.contrast-wb .topbar,body.contrast-wb .bottombar,body.contrast-wb .content-wrap,body.contrast-wb .passage-pane,body.contrast-wb .questions-pane{background:#000!important;color:#fff!important}
+body.contrast-wb .part-banner,body.contrast-wb .list-box,body.contrast-wb .summary-box{background:#171717;border-color:#444}
+body.contrast-wb input,body.contrast-wb select{background:#111;color:#fff;border-color:#777}
+body.contrast-yb .topbar,body.contrast-yb .bottombar,body.contrast-yb .content-wrap,body.contrast-yb .passage-pane,body.contrast-yb .questions-pane{background:#000!important;color:#f1d70a!important}
+body.contrast-yb .part-banner,body.contrast-yb .list-box,body.contrast-yb .summary-box{background:#171717;border-color:#555}
+body.contrast-yb input,body.contrast-yb select{background:#111;color:#f1d70a;border-color:#f1d70a}
+#app.textsize-large .passage-pane,#app.textsize-large .questions-pane{font-size:16px}
+#app.textsize-extralarge .passage-pane,#app.textsize-extralarge .questions-pane{font-size:19px}
+@media(max-width:900px){.main-wrap,.content-wrap{flex-direction:column}.passage-pane{border-right:0;border-bottom:1px solid var(--border);max-height:42vh}.notes-panel{position:absolute;right:0;top:0;bottom:0;z-index:55}.brand-name{display:none}.topbar{padding:8px 10px}.passage-pane,.questions-pane{padding:18px}.results-wrap{padding:22px 16px}}
+@media(max-width:700px){.auth-banner{height:52px;flex-basis:52px;gap:8px;padding:6px 8px}.auth-banner-text{font-size:16px}.auth-banner-link{font-size:14px;padding:6px 11px}.auth-banner-play{width:24px;height:24px;font-size:12px}}
+.passage-intro{font-style:italic;margin:0 0 17px;padding:10px 12px;background:#fafafa;border-left:3px solid var(--ielts-red);line-height:1.55}
+.diagram-box{border:1px solid #ddd;background:#fff;padding:10px;margin:10px 0 16px;border-radius:3px;text-align:center}
+.diagram-box img{display:block;max-width:100%;height:auto;margin:0 auto}
+.diagram-answer-grid{margin-top:10px}
+.multi-note{font-size:12px;color:#666;margin:-4px 0 12px}
+body.contrast-wb .passage-intro,body.contrast-wb .diagram-box{background:#111;color:#fff;border-color:#555}
+body.contrast-yb .passage-intro,body.contrast-yb .diagram-box{background:#111;color:#f1d70a;border-color:#555}
+.fill-sentence-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;font-size:13px;line-height:2}
+.fill-sentence-row .fill-sentence{flex:1}
+input.inline-answer-input{display:inline-block;width:150px;min-width:110px;border:0!important;border-bottom:2px solid #333!important;border-radius:0!important;background:transparent!important;padding:1px 5px 2px!important;margin:0 5px!important;text-align:center!important;outline:none;color:inherit}
+input.inline-answer-input:focus{border-bottom-color:var(--focus)!important;box-shadow:0 2px 0 rgba(43,111,214,.15)}
+input.inline-answer-input::placeholder{color:#777;letter-spacing:1px}
+.heading-bank{background:var(--panel);border:1px solid #ddd;padding:12px 14px;margin:10px 0 16px;border-radius:3px}
+.heading-bank-title{font-size:13px;font-weight:800;margin-bottom:8px}
+.heading-drag-item{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid #bbb;border-radius:4px;padding:8px 10px;margin:7px 0;cursor:grab;font-size:12px;line-height:1.45;user-select:none}
+.heading-drag-item:active{cursor:grabbing}
+.heading-drag-item.used{opacity:.58}
+.heading-drag-item.selected{outline:2px solid var(--focus);outline-offset:1px}
+.heading-roman{min-width:31px;font-weight:800;color:var(--ielts-red)}
+.heading-help{font-size:11px;color:#666;margin:6px 0 2px}
+.para-content{flex:1;min-width:0}
+.heading-drop-slot{display:flex;align-items:center;gap:8px;min-height:40px;border:2px dashed #9ca3af;border-radius:5px;background:#fafafa;padding:6px 8px;margin:0 0 9px;transition:.15s ease}
+.heading-drop-slot.drag-over{border-color:var(--focus);background:#eef5ff}
+.heading-drop-slot.filled{border-style:solid;border-color:#5c7fb6;background:#f5f8ff}
+.drop-qnum{display:inline-flex;align-items:center;justify-content:center;min-width:35px;height:25px;border:1px solid #333;background:#fff;font-size:12px;font-weight:800;flex-shrink:0}
+.drop-prompt{font-size:12px;color:#6b7280;flex:1}
+.drop-answer{font-size:12px;line-height:1.35;flex:1;font-weight:700}
+.drop-clear{border:0;background:transparent;color:#777;font-size:17px;line-height:1;cursor:pointer;padding:2px 5px;display:none}
+.heading-drop-slot.filled .drop-clear{display:block}
+.heading-assignments{border:1px solid #ddd;border-radius:3px;margin:12px 0 18px;overflow:hidden}
+.heading-assignment-row{display:flex;align-items:center;gap:8px;padding:7px 9px;font-size:12px;border-top:1px solid #e4e4e4}
+.heading-assignment-row:first-child{border-top:0}
+.heading-assignment-q{font-weight:800;min-width:35px}
+.heading-assignment-value{color:#555;flex:1}
+body.contrast-wb .heading-bank,body.contrast-wb .heading-drop-slot,body.contrast-wb .heading-drag-item{background:#171717;color:#fff;border-color:#666}
+body.contrast-yb .heading-bank,body.contrast-yb .heading-drop-slot,body.contrast-yb .heading-drag-item{background:#171717;color:#f1d70a;border-color:#777}
+body.contrast-wb .drop-qnum,body.contrast-yb .drop-qnum{background:#111;color:inherit;border-color:#888}
+@media(max-width:900px){.heading-drag-item{cursor:pointer}.heading-drop-slot{min-height:44px}}
+.category-box{background:var(--panel);border:1px solid #ddd;padding:12px 15px;margin:10px 0 16px;font-size:12px;line-height:1.8}
+.category-grid{display:grid;grid-template-columns:38px 1fr;gap:4px 10px}
+.two-choice-box{border:1px solid #ddd;background:#fafafa;padding:12px 15px;margin:10px 0 16px}
+.two-choice-box label{display:block;margin:8px 0;cursor:pointer;font-size:13px;line-height:1.45}
+.two-choice-box input{margin-right:8px}
+.example-row{font-size:13px;margin:9px 0 14px;padding:8px 10px;background:#fafafa;border-left:3px solid #aaa}
+.p3-key-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:2.2;margin:8px 0}
+.p3-key-line .answer-input{width:165px}
+.flow-chart-box{background:#fafafa;border:1px solid #ddd;padding:18px 20px;margin:12px 0 16px;border-radius:4px;text-align:center}
+.flow-step{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0}
+.flow-arrow{font-size:20px;color:#666}
+.flow-label{font-weight:700;font-size:13px}
+.flow-input{margin:0 6px}
+.flow-input .answer-input{width:120px}
+.flow-chart-box .answer-input{width:135px}
+@media(max-width:700px){.flow-step{flex-wrap:wrap}.flow-chart-box .answer-input{width:120px}}
+.match-bank{background:var(--panel);border:1px solid #ddd;padding:13px 15px;margin:10px 0 18px;border-radius:3px;font-size:12px;line-height:1.55}
+.match-bank-row{display:grid;grid-template-columns:26px 1fr;gap:8px;margin:5px 0}.match-bank-letter{font-weight:800;color:var(--ielts-red)}
+.diagram-rebuild{border:1px solid #ccc;background:#fafafa;border-radius:5px;padding:14px 16px;margin:12px 0 18px}.diagram-title{font-weight:800;font-size:13px;text-align:center;margin-bottom:8px}.eye-svg{display:block;width:min(100%,520px);height:auto;margin:0 auto 8px}.diagram-fields{display:grid;gap:9px;max-width:520px;margin:0 auto}.diagram-field{display:flex;align-items:center;gap:10px}.diagram-field .answer-input{flex:1;width:auto}.diagram-note{font-size:11px;color:#777;text-align:center;margin-top:8px}
+body.contrast-wb .match-bank,body.contrast-wb .diagram-rebuild{background:#171717;color:#fff;border-color:#555}body.contrast-yb .match-bank,body.contrast-yb .diagram-rebuild{background:#171717;color:#f1d70a;border-color:#555}
+@media(max-width:650px){.diagram-field{align-items:flex-start}.diagram-field .answer-input{min-width:0}}
+
+/* === Imported Reading Full 119 content, restyled to the user's IELTS template === */
+#passage-pane .passage-content{font-size:14px;line-height:1.72}
+#passage-pane .passage-content>p{margin:0 0 15px}
+#passage-pane .passage-content>p:first-child{margin-bottom:3px;font-size:17px;font-weight:800;color:var(--ielts-red)}
+#passage-pane .passage-content>p:nth-child(2){margin-bottom:10px;font-size:12px;color:#777;font-style:italic}
+#passage-pane .passage-content h3{font-size:17px;line-height:1.35;text-align:center;margin:8px 0 18px;font-weight:800}
+#passage-pane .passage-content p strong:first-child{font-weight:800}
+#questions-pane .section-title{font-size:17px;font-weight:800;margin:0 0 18px;padding:12px 15px;background:var(--panel);border:1px solid #ddd;border-radius:3px}
+#questions-pane .question-group{margin:0 0 28px;overflow-x:auto}
+#questions-pane .question-group-title{font-size:14px;font-weight:800;margin:0 0 8px}
+#questions-pane .question-group>p{font-size:13px;line-height:1.6;margin:7px 0 12px}
+#questions-pane table{width:100%;min-width:520px;border-collapse:collapse;margin:10px 0 16px;font-size:12px;background:#fff}
+#questions-pane th,#questions-pane td{border:1px solid #cfcfcf;padding:7px 7px;vertical-align:top}
+#questions-pane th{background:#f3f3f3;font-weight:800;text-align:center}
+#questions-pane th:first-child,#questions-pane td:first-child{text-align:left}
+#questions-pane td:not(:first-child){text-align:center;vertical-align:middle}
+#questions-pane input[type="radio"]{width:15px;height:15px;accent-color:var(--focus);cursor:pointer}
+#questions-pane .input-field,#questions-pane input[type="text"]{border:1px solid var(--focus);border-radius:3px;background:#fafcff;padding:6px 8px;font-size:13px;min-width:125px;max-width:190px}
+#questions-pane .inline-input{display:inline-block;margin:2px 5px;vertical-align:middle}
+#questions-pane .question{margin:18px 0 24px;font-size:13px}
+#questions-pane .question-text{font-weight:700;line-height:1.5;margin-bottom:9px}
+#questions-pane .options,#questions-pane .tf-options,#questions-pane .reason-options{display:flex;flex-direction:column;gap:8px;padding-left:8px}
+#questions-pane .options label,#questions-pane .tf-options label,#questions-pane .reason-options label{display:flex;align-items:flex-start;gap:8px;line-height:1.45;cursor:pointer}
+#questions-pane .options label input,#questions-pane .tf-options label input,#questions-pane .reason-options label input{margin-top:3px;flex:0 0 auto}
+#questions-pane .question-anchor{scroll-margin-top:18px}
+#questions-pane [id^="q"]{scroll-margin-top:18px}
+body.contrast-wb #questions-pane .section-title,body.contrast-wb #questions-pane th{background:#171717;color:#fff;border-color:#555}
+body.contrast-wb #questions-pane table,body.contrast-wb #questions-pane td{background:#000;color:#fff;border-color:#555}
+body.contrast-yb #questions-pane .section-title,body.contrast-yb #questions-pane th{background:#171717;color:#f1d70a;border-color:#555}
+body.contrast-yb #questions-pane table,body.contrast-yb #questions-pane td{background:#000;color:#f1d70a;border-color:#555}
+body.contrast-wb #passage-pane .passage-content>p:nth-child(2),body.contrast-yb #passage-pane .passage-content>p:nth-child(2){color:inherit}
+#app.textsize-large #passage-pane .passage-content,#app.textsize-large #questions-pane .question-group>p,#app.textsize-large #questions-pane .question{font-size:16px}
+#app.textsize-extralarge #passage-pane .passage-content,#app.textsize-extralarge #questions-pane .question-group>p,#app.textsize-extralarge #questions-pane .question{font-size:18px}
+@media(max-width:800px){
+  .content-wrap{flex-direction:column;overflow-y:auto}
+  .passage-pane,.questions-pane{flex:0 0 auto;min-height:46vh;overflow-y:auto;padding:16px 18px}
+  .passage-pane{border-right:0;border-bottom:1px solid var(--border)}
+  #questions-pane table{min-width:500px}
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+<div class="auth-banner">
+<span class="auth-banner-text">For the authentic tests, join</span>
+<a class="auth-banner-link" href="https://t.me/jasurbekisaev" target="_blank" rel="noopener"><span class="auth-banner-play">▶</span>@jasurbekisaev</a>
+</div>
+<section class="gate-screen" id="screen-password">
+<div class="gate-card">
+<div class="gate-brand-row"><div class="gate-logo">IELTS</div></div>
+<div class="gate-sub">Full Reading Test Access</div>
+<label for="pwd-input">Enter Password</label>
+<input type="password" id="pwd-input" placeholder="Password" autocomplete="off">
+<div class="gate-error" id="pwd-error"></div>
+<button class="gate-btn" id="pwd-submit">Continue</button>
+<div class="gate-footer">Full Reading Test — <a href="https://t.me/jasurbekisaev" target="_blank" rel="noopener">@jasurbekisaev</a></div>
+</div>
+</section>
+<section class="gate-screen hidden" id="screen-id">
+<div class="gate-card">
+<div class="gate-brand-row"><div class="gate-logo">IELTS</div></div>
+<div class="gate-sub">Enter your Test Taker ID</div>
+<label for="id-input">Test Taker ID</label>
+<input type="text" id="id-input" placeholder="e.g. 123456789" autocomplete="off">
+<div class="gate-error" id="id-error"></div>
+<button class="gate-btn" id="id-submit">Start Test</button>
+<div class="gate-footer">Full Reading Test — <a href="https://t.me/jasurbekisaev" target="_blank" rel="noopener">@jasurbekisaev</a></div>
+</div>
+</section>
+<section class="hidden" id="screen-test" style="height:100%;display:flex;flex-direction:column">
+<header class="topbar">
+<div class="topbar-left">
+<div><div class="ielts-logo">IELTS</div><div class="brand-name">Reading Full 119</div></div>
+<div class="taker-id-block"><div class="label">Test taker ID</div><div id="taker-id-display"></div><div class="timer-status" id="timer-display">60:00</div></div>
+</div>
+<div class="topbar-right"><span title="Connection">📶</span><span title="Notifications">🔔</span><button class="icon-btn" id="hamburger-btn" title="Menu">☰</button><button class="icon-btn" id="notes-toggle-btn" title="Notes">✏️</button></div>
+</header>
+<div class="main-wrap">
+<div class="content-wrap"><main class="passage-pane" id="passage-pane"></main><aside class="questions-pane" id="questions-pane"></aside></div>
+<aside class="notes-panel" id="notes-panel"><div class="notes-title">Notes</div><div id="notes-list"></div></aside>
+<div class="menu-overlay" id="menu-overlay">
+<div class="menu-header"><button class="menu-back" id="menu-back-btn">‹ Options</button><div class="menu-title" id="menu-title">Options</div><button class="menu-close" id="menu-close-btn">✕</button></div>
+<div class="menu-body">
+<div id="menu-root"><div class="menu-item danger" id="menu-submit-btn"><span>🚀 Go to submission page</span><span>›</span></div><div class="menu-item" id="menu-contrast-btn"><span>◐ Contrast</span><span>›</span></div><div class="menu-item" id="menu-textsize-btn"><span>🔍 Text size</span><span>›</span></div></div>
+<div class="hidden" id="menu-contrast"><div class="option-row" data-contrast="bw"><span><span class="check">✔</span> Black on white</span></div><div class="option-row" data-contrast="wb"><span><span class="check"></span> White on black</span></div><div class="option-row" data-contrast="yb"><span><span class="check"></span> Yellow on black</span></div></div>
+<div class="hidden" id="menu-textsize"><div class="option-row" data-textsize="regular"><span><span class="check">✔</span> Regular</span></div><div class="option-row" data-textsize="large"><span><span class="check"></span> Large</span></div><div class="option-row" data-textsize="extralarge"><span><span class="check"></span> Extra large</span></div></div>
+</div>
+</div>
+</div>
+<footer class="bottombar" id="bottombar"></footer>
+</section>
+<section class="hidden" id="screen-final" style="height:100%;display:flex;flex-direction:column">
+<header class="topbar"><div class="topbar-left"><div class="ielts-logo">IELTS</div><div class="taker-id-block"><div class="label">Test taker ID</div><div id="taker-id-display-final"></div></div></div><div class="topbar-right"><button class="final-action-btn" id="back-to-test-btn">← Back to test</button><button class="final-action-btn primary" id="final-next-btn">Next ✈</button></div></header>
+<div class="transition-body">Click next to submit and view your result.</div>
+<footer class="bottombar"><div class="part-nav-group"><span class="part-label">Passage 1</span><span class="part-count">Questions 1–13</span></div><div class="part-nav-group"><span class="part-label">Passage 2</span><span class="part-count">Questions 14–26</span></div><div class="part-nav-group"><span class="part-label">Passage 3</span><span class="part-count">Questions 27–40</span></div><button class="submit-check" style="background:#111;color:#fff">✔</button></footer>
+</section>
+<section class="hidden results-wrap" id="screen-results">
+<h1>Test Results</h1>
+<p style="font-size:13px;color:#555">Test taker ID: <span id="results-taker-id"></span></p>
+<div class="score-summary"><div class="score-box"><div class="num" id="score-correct">0</div><div class="lbl">Correct</div></div><div class="score-box"><div class="num">40</div><div class="lbl">Total Questions</div></div><div class="score-box"><div class="num" id="score-band">0.0</div><div class="lbl">Estimated Band</div></div></div>
+<table class="review-table"><thead><tr><th style="width:60px">Q#</th><th>Your Answer</th><th>Correct Answer</th><th style="width:90px">Result</th></tr></thead><tbody id="review-body"></tbody></table>
+<button class="restart-btn" id="restart-btn">Restart Test</button>
+</section>
+</div>
+<script>
+(() => {
+"use strict";
+const REQUIRED_PASSWORD="jasurbekisaev";
+const passageHtml={"1":"\n<p><strong>PASSAGE 1<\/strong><\/p>\n<p><strong>Read the text and answer questions 1-13<\/strong><\/p>\n<h3>The Formation of Continents and the Evolution of Species<\/h3>\n<p><strong>A<\/strong> The fact that there was once a Pangean supercontinent, a Panthalassa Ocean, and a Tethys Ocean, has profound implications for the evolution of multicellular life on Earth These considerations were unknown to the scientists of the 19th century — making their scientific deductions even more remarkable. Quite independently of each other, Charles Darwin and his young contemporary Alfred Russel Wallace reached the conclusion that life had evolved by natural selection. Wallace later wrote in My Life of his own inspiration.<\/p>\n<p><strong>B<\/strong> Why do some species die and some live? The answer was clearly that on the whole the best fit lived. From the effects of disease, the most-healthy escaped; from enemies the strongest, the swiftest or the most cunning; from famine the best hunters. Then, it suddenly flashed on me that this self-acting process would improve the race, because in every generation the inferior would inevitably be killed off and the superior would remain, that is, the fittest would survive.<\/p>\n<p><strong>C<\/strong> Both Darwin's and Wallace's ideas about natural selection had been influenced by the essays of Thomas Malthus in his Principles of Population. Their conclusions, however, had been the direct result of their personal observation of animals and plants in widely separated geographic locations: Darwin from his experiences during the voyage of the Beagle, and particularly during the ship's visit to the Galapagos Islands in the East Pacific in 1835; Wallace during his years of travel in the Amazon Basin and in the Indonesia-Australian Archipelago in the 1850s.<\/p>\n<p><strong>D<\/strong> Darwin had been documenting his ideas on natural selection for many years when he received a paper on this same subject from Wallace, who asked for Darwin's opinion and help in getting it published. In July 1858, Charles Lyell and J. D Hooker, close friends of Darwin, pressed Darwin to present his conclusions so that he would not lose priority to an unknown naturalist. Presiding over the hastily called but now historic meeting of the Linnean Society in London, Lyell and Hooker explained to the distinguished members how \"these two gentlemen\" (who were absent: Wallace was abroad, and Darwin chose not to attend), had \"independently and unknown to one another, conceived the same very ingenious theory\"<\/p>\n<p><strong>E<\/strong> Both Darwin and Wallace had realized that the anomalous distribution of species in particular regions had profound evolutionary significance. Subsequently, Darwin spent the rest of his days in almost total seclusion thinking and writing mainly about the origin of species. In contrast, Wallace applied himself to the science of biogeography, the study of the pattern and distribution of species, and its significance, resulting in the publication of a massive two volume work the Geographical Distribution of Animals in 1876.<\/p>\n<p><strong>F<\/strong> Wallace was a gentle and modest man, but also persistent and quietly courageous. He spent years working in the most arduous possible climates and terrains, particularly in the Malay Archipelago, he made patient and detailed zoological observations and collected huge numbers of specimens for museums and collectors - which is how he made a living. One result of his work was the conclusion that there is a distinct faunal boundary, called \"Wallace's line, \" between an Asian realm of animals in Java, Borneo and the Philippines and an Australian realm in New Guinea and Australia. In essence this boundary posed a difficult question: How on Earth did plants and animals with a clear affinity to the Northern Hemisphere meet with their Southern Hemispheric counterparts along such a distinct Malaysian demarcation zone? Wallace was uncertain about demarcation on one particular island - Celebes, a curiously shaped place that is midway between the two groups. Initially he assigned its flora-fauna to the Australian side of the line, but later he transferred it to the Asian side. Today we know the reason for his dilemma. 200 MYA East and West Celebes were islands with their own natural history lying on opposite sides of the Tethys Ocean. They did not collide until about 15 MYA. The answer to the main question is that Wallace's Line categorizes Laurasia-derived flora-fauna (the Asian) and Gondwana-derived flora-fauna (the Australian), fauna that had evolved on opposing shares of the Tethys. The closure of the Tethys Ocean today is manifested by the ongoing collision of Australia/New Guinea with Indochina/Indonesia and the continuing closure of the Mediterranean Sea—a remnant of the Western Tethys Ocean.<\/p>\n<p><strong>G<\/strong> In his ORIGIN OF CONTINENTS AND OCEANS, Wegener quoted at length from Wallace's Geographical Distribution of Animals. According to Wegener's reading, Wallace had identified three clear divisions of Australian animals, which supported his own theory of continental displacement. Wallace had shown that animals long established in southwestern Australia had an affinity with animals in South Africa, Madagascar, India, and Ceylon, but did not have an affinity with those in Asia. Wallace also showed that Australian marsupials and monotremes are clearly related to those In South America, the Moluccas, and various Pacific islands, and that none are found in neighboring Indonesia. From this and related data, Wegener concluded that the then broadly accepted \"landbridge\" theory could not account for this distribution of animals and that only his theory of continental drift could explain it.<\/p>\n<p><strong>H<\/strong> The theory that Wegener dismissed in preference to his own proposed that plants and animals had once migrated across now-submerged intercontinental landbridges. In 1885, one of Europe's leading geologists, Eduard Suess, theorized that as the rigid Earth cools, its upper crust shrinks and wrinkles like the withering skin of an aging apple. He suggested that the planet's seas and oceans now fill the wrinkles between once-contiguous plateaus.<\/p>\n<p><strong>I<\/strong> Today, we know that we live on a dynamic Earth with shifting, colliding and separating tectonic plates, not a \"withering skin\", and the main debate in the field of biogeography has shifted. The discussion now concerns \"dispersalism\" versus \"vicarianism\" unrestricted radiation of species on the one hand and the development of barriers to migration on the other. Dispersion is a short-term phenomenon—the daily or seasonal migration of species and their radiation to the limits of their natural environment on an extensive and continuous landmass. Vicarian evolution, however, depends upon the separation and isolation of a variety of species within the confines of natural barriers in the form of islands, lakes, or shallow seas—topographical features that take a long time to develop.<\/p>\n","2":"\n<p><strong>PASSAGE 2<\/strong><\/p>\n<p><strong>Read the text and answer questions 14-26<\/strong><\/p>\n<h3>Demystifying Yawn<\/h3>\n<p><strong>A<\/strong> When a scientist began to study yawning in the 1980s, it was difficult to convince some of his research students of the merits of \"yawning science.\" Although it may appear quirky, his decision to study yawning was a logical extension to human beings of his research in developmental neuroscience, reported in such papers as \"Wing-flapping during Development and Evolution.\" As a neurobehavioral problem, there is not much difference between the wing-flapping of birds and the face and body flapping of human yawners.<\/p>\n<p><strong>B<\/strong> Yawning is an ancient, primitive act. Humans do it even before they are born, opening wide in the womb. Some snakes unhinge their jaws to do it. One species of penguins yawns as part of mating. Only now are researchers beginning to understand why we yawn, when we yawn and why we yawn back. A professor of cognitive neuroscience at Drexel University in Philadelphia, Steven Platek, studies the act of contagious yawning, something done only by people and other primates.<\/p>\n<p><strong>C<\/strong> In his first experiment, he used a psychological test to rank people on their empathic feelings. He found that participants who did not score high on compassion did not yawn back. \"We literally had people saying, 'Why am I looking at people yawning?— Professor Platek said. \"It just had no effect.\"<\/p>\n<p><strong>D<\/strong> For his second experiment, he put 10 students in a magnetic resonance imaging machine as they watched video tapes of people yawning. When the students watched the videos, the part of the brain which reacted was the part scientists believe controls empathy — the posterior cingulate, in the brain's middle rear.\" I don't know if it's necessarily that nice people yawn more, but I think it's a good indicator of a state of mind,\" said Professor Platek. \"It's also a good indicator if you're empathizing with me and paying attention.\"<\/p>\n<p><strong>E<\/strong> His third experiment is studying yawning in those with brain disorders, such as autism and schizophrenia, in which victims have difficulty connecting emotionally with others. A psychology professor at the University of Maryland, Robert Provine, is one of the few other researchers into yawning. He found the basic yawn lasts about six seconds and they come in bouts with an interval of about 68 seconds. Men and women yawn or half-yawn equally often, but men are significantly less likely to cover their mouths which may indicate complex distinction in genders.\" A watched yawner never yawns,\" Professor Provine said. However, the physical root of yawning remains a mystery. Some researchers say it's coordinated within the hypothalamus of the brain, the area that also controls breathing.<\/p>\n<p><strong>F<\/strong> Yawning and stretching also share properties and may be performed together as parts of a global motor complex. But they do not always co-occur, people usually yawn when we stretch, but we don't always stretch when we yawn, especially before bedtime. Studies by G.H.A. Visser and H.F. Prechtl in the early 1980s, charting movement In the developing fetus using ultrasound, observed not just yawning but a link between yawning and stretching as early as the end of the first prenatal trimester.<\/p>\n<p><strong>G<\/strong> The most extraordinary demonstration of the yawn-stretch linkage occurs in many people paralyzed on one side of their body because of brain damage caused by a stroke. The prominent British neurologist Sir Francis Walshe noted in 1923 that when these hemiplegics yawn, they are startled and mystified to observe that their otherwise paralyzed arm rises and flexes automatically in what neurologists term an \"associated response.\" Yawning apparently activates undamaged, unconsciously controlled connections between the brain and the cord motor system innervating the paralyzed limb. It is not known whether the associated response is a positive prognosis for recovery, nor whether yawning is therapeutic for reinnervation or prevention of muscular atrophy.<\/p>\n<p><strong>H<\/strong> Clinical neurology offers other surprises. Some patients with \"locked-in\" syndrome, who are almost totally deprived of the ability to move voluntarily, can yawn normally. The neural circuits for spontaneous yawning must exist in the brain stem near other respiratory and vasomotor centers, because yawning is performed by anencephalic individuals who possess only the medulla oblongata. The multiplicity of stimuli of contagious yawning, by contrast, implicates many higher brain regions.<\/p>\n","3":"\n<p><strong>PASSAGE 3<\/strong><\/p>\n<p><strong>Read the text and answer questions 27-40<\/strong><\/p>\n<h3>Incorrect Terminology in Science<\/h3>\n<p><strong>A<\/strong> Science plays an increasingly significant role in people's lives, making the faithful communication of scientific developments more important than ever. Yet such communication is fraught with challenges that can easily distort discussions, leading to unnecessary confusion and misunderstandings.<\/p>\n<p><strong>B<\/strong> Some problems stem from the esoteric nature of current research and the associated difficulty of finding sufficiently faithful terminology. Abstraction and complexity are not signs that a given scientific direction is wrong, as some commentators have suggested, but are instead a tribute to the success of human ingenuity in meeting the increasingly complex challenges that nature presents. They can, however, make communication more difficult. But many of the biggest challenges for science reporting arise because in areas of evolving research, scientists themselves often only partly understand the full implications of any particular advance or development. Since that dynamic applies to most of the scientific developments that directly affect people's lives: global warming, cancer research, diet studies — learning how to overcome it is critical to spurring a more informed scientific debate among the broader public.<\/p>\n<p><strong>C<\/strong> Ambiguous word choices are the source of some misunderstandings. Scientists often employ colloquial terminology, which they then assign a specific meaning that is impossible to fathom without proper training. The term \"relativity,\" for example, is intrinsically misleading. Many interpret the theory to mean that everything is relative and there are no absolutes. Yet although the measurements any observer makes depend on his coordinates and reference frame, the physical phenomena he measures have an invariant description that transcends that observer's particular coordinates. Einstein's theory of relativity is really about finding an Invariant description of physical phenomena. True, Einstein agreed with the idea that his theory would have been better named \"Invarianten theory.\" But the term - \"relativity\" was already entrenched at the time for him to change.<\/p>\n<p><strong>D<\/strong> \"The uncertainty principle\" is another frequently abused term. It is sometimes interpreted as a limitation on observers and their ability to make measurements. But it is not about intrinsic limitations on any one particular measurement; it is about the inability to precisely measure particular pairs of quantities simultaneously. The first Interpretation is perhaps more engaging from a philosophical or political perspective. It's just not what science is about.<\/p>\n<p><strong>E<\/strong> Even the word \"theory\" can be a problem. Unlike most people, who use the word to describe a passing conjecture that they often regard as suspect, physicists have very specific ideas in mind when they talk about theories. For physicists, theories entail a definite physical framework embodied in a set of fundamental assumptions about the world that lead to a specific set of equations and predictions — ones that are borne out by successful predictions. Theories aren't necessarily shown to be correct or complete immediately. Even Einstein took the better part of a decade to develop the correct version of his theory of general relativity. But eventually both the ideas and the measurements settle down and theories are either proven correct, abandoned or absorbed into other, more encompassing theories.<\/p>\n<p><strong>F<\/strong> \"Global warming\" is another example of problematic terminology. Climatologists predict more drastic fluctuations in temperature and rainfall — not necessarily that every place will be warmer. The name sometimes subverts the debate, since it lets people argue that their winter was worse, so how could there be global warming? Clearly \"global climate change\" would have been a better name. But not all problems stem solely from poor word choices. Some stem from the intrinsically complex nature of much of modern science. Science sometimes transcends this limitation: remarkably, chemists were able to detail the precise chemical processes involved in the destruction of the ozone layer, making the evidence that chlorofluorocarbon gases (Freon, for example) were destroying the ozone layer indisputably.<\/p>\n<p><strong>G<\/strong> A better understanding of the mathematical significance of results and less insistence on a simple story would help to clarify many scientific discussions. For several months, Harvard was tortured by empty debates over the relative intrinsic scientific abilities of men and women. One of the more amusing aspects of the discussion was that those who believed in the differences and those who didn't used the same evidence about gender-specific special ability. How could that be? The answer is that the data shows no substantial effects. Social factors might account for these tiny differences, which in any case have an unclear connection to scientific ability. Not much of a headline when phrased that way, is it? Each type of science has its own source of complexity and potential for miscommunication. Yet there are steps we can take to improve public understanding in all cases. The first would be to inculcate greater understanding and acceptance of indirect scientific evidence. The information from an unmanned space mission is no less legitimate than the information from one In which people are on board.<\/p>\n<p><strong>H<\/strong> This doesn't mean never questioning an Interpretation, but it also doesn't mean equating indirect evidence with blind belief, as people sometimes suggest. Second, we might need different standards for evaluating science with urgent policy implications than research with purely theoretical value. When scientists say they are not certain about their predictions, it doesn't necessarily mean they've found nothing substantial. It would be better if scientists were more open about the mathematical significance of their results and if the public didn't treat math as quite so scary. Statistics and errors, which tell us the uncertainty in a measurement, give us the tools to evaluate new developments fairly.<\/p>\n<p><strong>I<\/strong> But most importantly, people have to recognize that science can be complex. If we accept only simple stories, the description will necessarily be distorted. When advances are subtle or complicated, scientists should be willing to go the extra distance to give proper explanations and be patient about the truth. Even so, some difficulties are unavoidable. Most developments reflect work in progress, so the story is complex because no one yet knows the big picture.<\/p>\n"};
+const questionHtml={"1":"\n<h2 class=\"section-title\">Questions 1-13<\/h2>\n<div class=\"question-group\">\n<div class=\"question-group-title\">Questions 1-5<\/div>\n<p>Use the information in the passage to match the people (listed A-E) with opinions or deeds below. Choose the appropriate letters A-E, in boxes 1-5.<\/p>\n<p><strong>List of People<\/strong><br/>A Suess<br/>B Wallace<br/>C Darwin and Wallace<br/>D Wegener<br/>E Lyell and Hooker<\/p>\n<table>\n<tr><th style=\"width:60%;\">Question<\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><th>E<\/th><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"1\"><\/span>1 Urged Darwin to publish his scientific findings<\/td><td><input name=\"q1\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q1\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q1\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q1\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q1\" type=\"radio\" value=\"E\"/><\/td><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"2\"><\/span>2 Depicted physical features of earth's crust<\/td><td><input name=\"q2\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q2\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q2\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q2\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q2\" type=\"radio\" value=\"E\"/><\/td><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"3\"><\/span>3 Believed in continental drift theory while rejecting another one<\/td><td><input name=\"q3\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q3\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q3\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q3\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q3\" type=\"radio\" value=\"E\"/><\/td><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"4\"><\/span>4 Published works about wildlife distribution in different regions<\/td><td><input name=\"q4\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q4\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q4\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q4\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q4\" type=\"radio\" value=\"E\"/><\/td><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"5\"><\/span>5 Evolution of species is based on selection by nature<\/td><td><input name=\"q5\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q5\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q5\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q5\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q5\" type=\"radio\" value=\"E\"/><\/td><\/tr>\n<\/table>\n<\/div>\n<div class=\"question-group\">\n<div class=\"question-group-title\">Questions 6-8<\/div>\n<p>Reading Passage 1 has nine paragraphs, A - I. Which paragraph contains the following information?<\/p>\n<table>\n<tr><th style=\"width:40%;\">Question<\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><th>E<\/th><th>F<\/th><th>G<\/th><th>H<\/th><th>I<\/th><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"6\"><\/span>6 The most adaptable would survive<\/td><td><input name=\"q6\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q6\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q6\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q6\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q6\" type=\"radio\" value=\"E\"/><\/td><td><input name=\"q6\" type=\"radio\" value=\"F\"/><\/td><td><input name=\"q6\" type=\"radio\" value=\"G\"/><\/td><td><input name=\"q6\" type=\"radio\" value=\"H\"/><\/td><td><input name=\"q6\" type=\"radio\" value=\"I\"/><\/td><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"7\"><\/span>7 The boundary called Wallace's line is found between Asia and Australia<\/td><td><input name=\"q7\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q7\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q7\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q7\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q7\" type=\"radio\" value=\"E\"/><\/td><td><input name=\"q7\" type=\"radio\" value=\"F\"/><\/td><td><input name=\"q7\" type=\"radio\" value=\"G\"/><\/td><td><input name=\"q7\" type=\"radio\" value=\"H\"/><\/td><td><input name=\"q7\" type=\"radio\" value=\"I\"/><\/td><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"8\"><\/span>8 Animal affinity exists between Australia and Africa<\/td><td><input name=\"q8\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q8\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q8\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q8\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q8\" type=\"radio\" value=\"E\"/><\/td><td><input name=\"q8\" type=\"radio\" value=\"F\"/><\/td><td><input name=\"q8\" type=\"radio\" value=\"G\"/><\/td><td><input name=\"q8\" type=\"radio\" value=\"H\"/><\/td><td><input name=\"q8\" type=\"radio\" value=\"I\"/><\/td><\/tr>\n<\/table>\n<\/div>\n<div class=\"question-group\">\n<div class=\"question-group-title\">Questions 9-13<\/div>\n<p>Complete the following summary of the paragraphs of Reading Passage. Write <strong>NO MORE THAN TWO WORDS<\/strong> from the Reading Passage for each answer.<\/p>\n<p>Wegener found that continental drift instead of \"land bridge\" theory in which vegetation and wildlife <span class=\"question-anchor\" data-question-anchor=\"9\"><\/span><input class=\"input-field inline-input\" name=\"q9\" placeholder=\"9\" type=\"text\"/> intercontinentally. could explain strange species' distribution phenomenon. However, Eduard Suess compared the wrinkle of the crust to the <span class=\"question-anchor\" data-question-anchor=\"10\"><\/span><input class=\"input-field inline-input\" name=\"q10\" placeholder=\"10\" type=\"text\"/> of an old apple. Now it is well known that we are living on the planet where there are <span class=\"question-anchor\" data-question-anchor=\"11\"><\/span><input class=\"input-field inline-input\" name=\"q11\" placeholder=\"11\" type=\"text\"/> in constant mobile states instead of what Suess described. The debate in biogeography has switched to concerns between two terms: \"<span class=\"question-anchor\" data-question-anchor=\"12\"><\/span><input class=\"input-field inline-input\" name=\"q12\" placeholder=\"12\" type=\"text\"/>\" and \"<span class=\"question-anchor\" data-question-anchor=\"13\"><\/span><input class=\"input-field inline-input\" name=\"q13\" placeholder=\"13\" type=\"text\"/>\".<\/p>\n<\/div>\n","2":"\n<h2 class=\"section-title\">Questions 14-26<\/h2>\n<div class=\"question-group\">\n<div class=\"question-group-title\">Questions 14-18<\/div>\n<p>Complete the Summary paragraph described below. Write <strong>NO MORE THAN THREE WORDS<\/strong> from the Reading Passage for each answer.<\/p>\n<p>A psychology professor drew a conclusion that an average yawn lasts about 6 seconds followed by an <span class=\"question-anchor\" data-question-anchor=\"14\"><\/span><input class=\"input-field inline-input\" name=\"q14\" placeholder=\"14\" type=\"text\"/> before another yawn. It is almost at the same frequency that males and females yawn or half yawn, but behavior accompanied with yawning shows a <span class=\"question-anchor\" data-question-anchor=\"15\"><\/span><input class=\"input-field inline-input\" name=\"q15\" placeholder=\"15\" type=\"text\"/> in genders. Besides, a part of the brain involved in yawning may also be responsible for <span class=\"question-anchor\" data-question-anchor=\"16\"><\/span><input class=\"input-field inline-input\" name=\"q16\" placeholder=\"16\" type=\"text\"/>. Another study found that there is a link between a yawn and <span class=\"question-anchor\" data-question-anchor=\"17\"><\/span><input class=\"input-field inline-input\" name=\"q17\" placeholder=\"17\" type=\"text\"/> during the first three months of pregnancy, and yawning was also shown to set off an involuntary movement in people with <span class=\"question-anchor\" data-question-anchor=\"18\"><\/span><input class=\"input-field inline-input\" name=\"q18\" placeholder=\"18\" type=\"text\"/>.<\/p>\n<\/div>\n<div class=\"question-group\">\n<div class=\"question-group-title\">Questions 19-23<\/div>\n<p>Reading Passage 2 has eight paragraphs, A-H. Which paragraph contains the following information?<\/p>\n<p><strong>NB<\/strong> You may use any letter more than once.<\/p>\n<table>\n<tr><th style=\"width:40%;\">Question<\/th><th>A<\/th><th>B<\/th><th>C<\/th><th>D<\/th><th>E<\/th><th>F<\/th><th>G<\/th><th>H<\/th><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"19\"><\/span>19 The rate for yawning shows some regular pattern.<\/td><td><input name=\"q19\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q19\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q19\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q19\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q19\" type=\"radio\" value=\"E\"/><\/td><td><input name=\"q19\" type=\"radio\" value=\"F\"/><\/td><td><input name=\"q19\" type=\"radio\" value=\"G\"/><\/td><td><input name=\"q19\" type=\"radio\" value=\"H\"/><\/td><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"20\"><\/span>20 Yawning is an inherent ability that appears in both animals and humans.<\/td><td><input name=\"q20\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q20\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q20\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q20\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q20\" type=\"radio\" value=\"E\"/><\/td><td><input name=\"q20\" type=\"radio\" value=\"F\"/><\/td><td><input name=\"q20\" type=\"radio\" value=\"G\"/><\/td><td><input name=\"q20\" type=\"radio\" value=\"H\"/><\/td><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"21\"><\/span>21 Stretching and yawning doesn't always occur together.<\/td><td><input name=\"q21\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q21\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q21\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q21\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q21\" type=\"radio\" value=\"E\"/><\/td><td><input name=\"q21\" type=\"radio\" value=\"F\"/><\/td><td><input name=\"q21\" type=\"radio\" value=\"G\"/><\/td><td><input name=\"q21\" type=\"radio\" value=\"H\"/><\/td><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"22\"><\/span>22 Yawning may suggest people are empathetic and attentive.<\/td><td><input name=\"q22\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q22\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q22\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q22\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q22\" type=\"radio\" value=\"E\"/><\/td><td><input name=\"q22\" type=\"radio\" value=\"F\"/><\/td><td><input name=\"q22\" type=\"radio\" value=\"G\"/><\/td><td><input name=\"q22\" type=\"radio\" value=\"H\"/><\/td><\/tr>\n<tr><td><span class=\"question-anchor\" data-question-anchor=\"23\"><\/span>23 Some superior areas in the brain may underline the infectious feature of yawning.<\/td><td><input name=\"q23\" type=\"radio\" value=\"A\"/><\/td><td><input name=\"q23\" type=\"radio\" value=\"B\"/><\/td><td><input name=\"q23\" type=\"radio\" value=\"C\"/><\/td><td><input name=\"q23\" type=\"radio\" value=\"D\"/><\/td><td><input name=\"q23\" type=\"radio\" value=\"E\"/><\/td><td><input name=\"q23\" type=\"radio\" value=\"F\"/><\/td><td><input name=\"q23\" type=\"radio\" value=\"G\"/><\/td><td><input name=\"q23\" type=\"radio\" value=\"H\"/><\/td><\/tr>\n<\/table>\n<\/div>\n<div class=\"question-group\">\n<div class=\"question-group-title\">Questions 24-26<\/div>\n<p>Choose <strong>TRUE<\/strong> if the statement agrees with the information given in the text, choose <strong>FALSE<\/strong> if the statement contradicts the information, or choose <strong>NOT GIVEN<\/strong> if there is no information on this.<\/p>\n<div class=\"question\" data-question=\"24\"><div class=\"question-text\"><span class=\"question-anchor\" data-question-anchor=\"24\"><\/span>24 Some participants in Platek's first experiment did not understand why they were asked to look at people yawning.<\/div><div class=\"options\"><label><input name=\"q24\" type=\"radio\" value=\"TRUE\"/> TRUE<\/label><label><input name=\"q24\" type=\"radio\" value=\"FALSE\"/> FALSE<\/label><label><input name=\"q24\" type=\"radio\" value=\"NOT GIVEN\"/> NOT GIVEN<\/label><\/div><\/div>\n<div class=\"question\" data-question=\"25\"><div class=\"question-text\"><span class=\"question-anchor\" data-question-anchor=\"25\"><\/span>25 The results from the second experiment indicate the link between yawning and empathy.<\/div><div class=\"options\"><label><input name=\"q25\" type=\"radio\" value=\"TRUE\"/> TRUE<\/label><label><input name=\"q25\" type=\"radio\" value=\"FALSE\"/> FALSE<\/label><label><input name=\"q25\" type=\"radio\" value=\"NOT GIVEN\"/> NOT GIVEN<\/label><\/div><\/div>\n<div class=\"question\" data-question=\"26\"><div class=\"question-text\"><span class=\"question-anchor\" data-question-anchor=\"26\"><\/span>26 Yawning shows a positive impact on the recovery from brain damage brought by a stroke.<\/div><div class=\"options\"><label><input name=\"q26\" type=\"radio\" value=\"TRUE\"/> TRUE<\/label><label><input name=\"q26\" type=\"radio\" value=\"FALSE\"/> FALSE<\/label><label><input name=\"q26\" type=\"radio\" value=\"NOT GIVEN\"/> NOT GIVEN<\/label><\/div><\/div>\n<\/div>\n","3":"\n<h2 class=\"section-title\">Questions 27-40<\/h2>\n<div class=\"question-group\">\n<div class=\"question-group-title\">Questions 27-31<\/div>\n<p>Choose the correct answer.<\/p>\n<div class=\"question\" data-question=\"27\"><div class=\"question-text\"><span class=\"question-anchor\" data-question-anchor=\"27\"><\/span>27 Why is the faithful communication of science important?<\/div><div class=\"options\"><label><input name=\"q27\" type=\"radio\" value=\"A\"/> A Science plays an increasingly significant role in people's lives.<\/label><label><input name=\"q27\" type=\"radio\" value=\"B\"/> B Science is fraught with challenges the public are interested in.<\/label><label><input name=\"q27\" type=\"radio\" value=\"C\"/> C The nature of complexity in science communication leads to confusion.<\/label><label><input name=\"q27\" type=\"radio\" value=\"D\"/> D Scientific inventions are more important than ever before.<\/label><\/div><\/div>\n<div class=\"question\" data-question=\"28\"><div class=\"question-text\"><span class=\"question-anchor\" data-question-anchor=\"28\"><\/span>28 What is the reason for many of the biggest challenges in science reporting?<\/div><div class=\"options\"><label><input name=\"q28\" type=\"radio\" value=\"A\"/> A Phenomenon such as global warming, cancer research, diet studies are too complex<\/label><label><input name=\"q28\" type=\"radio\" value=\"B\"/> B Scientists themselves often only partly understand the Theory of Evolution<\/label><label><input name=\"q28\" type=\"radio\" value=\"C\"/> C Scientists do not totally comprehend the impact of certain scientific advancements<\/label><label><input name=\"q28\" type=\"radio\" value=\"D\"/> D Scientists themselves often partly understand the esoteric communication nature<\/label><\/div><\/div>\n<div class=\"question\" data-question=\"29\"><div class=\"question-text\"><span class=\"question-anchor\" data-question-anchor=\"29\"><\/span>29 According to the 3rd paragraph, the reference to the term and example of \"theory of relativity\" is to demonstrate<\/div><div class=\"options\"><label><input name=\"q29\" type=\"radio\" value=\"A\"/> A Theory of relativity is about an invariant physical phenomenon<\/label><label><input name=\"q29\" type=\"radio\" value=\"B\"/> B Scientific terms can sometimes cause misunderstandings<\/label><label><input name=\"q29\" type=\"radio\" value=\"C\"/> C The term \"relativity,\" is designed to be misleading public<\/label><label><input name=\"q29\" type=\"radio\" value=\"D\"/> D Everything is relative and there is no absolute existence<\/label><\/div><\/div>\n<div class=\"question\" data-question=\"30\"><div class=\"question-text\"><span class=\"question-anchor\" data-question-anchor=\"30\"><\/span>30 Which one is a good example of an area where scientists used appropriate terminology<\/div><div class=\"options\"><label><input name=\"q30\" type=\"radio\" value=\"A\"/> A The uncertainty principle<\/label><label><input name=\"q30\" type=\"radio\" value=\"B\"/> B Global warming<\/label><label><input name=\"q30\" type=\"radio\" value=\"C\"/> C The theory of relativity<\/label><label><input name=\"q30\" type=\"radio\" value=\"D\"/> D Freon's destructive process on Ozone<\/label><\/div><\/div>\n<div class=\"question\" data-question=\"31\"><div class=\"question-text\"><span class=\"question-anchor\" data-question-anchor=\"31\"><\/span>31 What is a surprising finding of the Harvard debates in the passage?<\/div><div class=\"options\"><label><input name=\"q31\" type=\"radio\" value=\"A\"/> A There are equal intrinsic scientific abilities of men and women.<\/label><label><input name=\"q31\" type=\"radio\" value=\"B\"/> B Both sides used the same data in support of their argument.<\/label><label><input name=\"q31\" type=\"radio\" value=\"C\"/> C The scientific data usually shows no substantial figures to support a debated idea.<\/label><label><input name=\"q31\" type=\"radio\" value=\"D\"/> D Social factors might have a clear connection to scientific ability.<\/label><\/div><\/div>\n<\/div>\n<div class=\"question-group\">\n<div class=\"question-group-title\">Questions 32-35<\/div>\n<p>Choose <strong>YES<\/strong> if the statement agrees with the claims of the writer, choose <strong>NO<\/strong> if the statement contradicts the claims of the writer, or <strong>NOT GIVEN<\/strong> if it is impossible to say what the writer thinks about this.<\/p>\n<div class=\"question\" data-question=\"32\"><div class=\"question-text\"><span class=\"question-anchor\" data-question-anchor=\"32\"><\/span>32 \"Global warming\" scientifically refers to greater fluctuations in temperature and rainfall rather than a universal temperature rise.<\/div><div class=\"options\"><label><input name=\"q32\" type=\"radio\" value=\"YES\"/> YES<\/label><label><input name=\"q32\" type=\"radio\" value=\"NO\"/> NO<\/label><label><input name=\"q32\" type=\"radio\" value=\"NOT GIVEN\"/> NOT GIVEN<\/label><\/div><\/div>\n<div class=\"question\" data-question=\"33\"><div class=\"question-text\"><span class=\"question-anchor\" data-question-anchor=\"33\"><\/span>33 More media coverage of \"global warming\" would help the public to recognize the phenomenon.<\/div><div class=\"options\"><label><input name=\"q33\" type=\"radio\" value=\"YES\"/> YES<\/label><label><input name=\"q33\" type=\"radio\" value=\"NO\"/> NO<\/label><label><input name=\"q33\" type=\"radio\" value=\"NOT GIVEN\"/> NOT GIVEN<\/label><\/div><\/div>\n<div class=\"question\" data-question=\"34\"><div class=\"question-text\"><span class=\"question-anchor\" data-question-anchor=\"34\"><\/span>34 Harvard debates should focus more on female scientists than male scientists.<\/div><div class=\"options\"><label><input name=\"q34\" type=\"radio\" value=\"YES\"/> YES<\/label><label><input name=\"q34\" type=\"radio\" value=\"NO\"/> NO<\/label><label><input name=\"q34\" type=\"radio\" value=\"NOT GIVEN\"/> NOT GIVEN<\/label><\/div><\/div>\n<div class=\"question\" data-question=\"35\"><div class=\"question-text\"><span class=\"question-anchor\" data-question-anchor=\"35\"><\/span>35 Indirect scientific evidence is always less reliable than direct scientific evidence.<\/div><div class=\"options\"><label><input name=\"q35\" type=\"radio\" value=\"YES\"/> YES<\/label><label><input name=\"q35\" type=\"radio\" value=\"NO\"/> NO<\/label><label><input name=\"q35\" type=\"radio\" value=\"NOT GIVEN\"/> NOT GIVEN<\/label><\/div><\/div>\n<\/div>\n<div class=\"question-group\">\n<div class=\"question-group-title\">Questions 36-40<\/div>\n<p>Complete the following summary of the paragraphs of Reading Passage. Write <strong>NO MORE THAN TWO WORDS<\/strong> from the Reading Passage for each answer.<\/p>\n<p>Science Communication is fraught with challenges that can easily distort discussions, leading to unnecessary confusion and misunderstandings. Firstly, ambiguous <span class=\"question-anchor\" data-question-anchor=\"36\"><\/span><input class=\"input-field inline-input\" name=\"q36\" placeholder=\"36\" type=\"text\"/> are the source of some misunderstandings. Common people without proper training do not understand clearly or deeply a specific scientific meaning via the <span class=\"question-anchor\" data-question-anchor=\"37\"><\/span><input class=\"input-field inline-input\" name=\"q37\" placeholder=\"37\" type=\"text\"/> that scientists often employ. For example, uncertainty is not about <span class=\"question-anchor\" data-question-anchor=\"38\"><\/span><input class=\"input-field inline-input\" name=\"q38\" placeholder=\"38\" type=\"text\"/> limitations on any particular <span class=\"question-anchor\" data-question-anchor=\"39\"><\/span><input class=\"input-field inline-input\" name=\"q39\" placeholder=\"39\" type=\"text\"/>. What's more, even the word \"theory\" can be a problem. Theories aren't necessarily shown to be correct or complete immediately since scientists often evolved better versions of specific theories, a good example can be the theory of <span class=\"question-anchor\" data-question-anchor=\"40\"><\/span><input class=\"input-field inline-input\" name=\"q40\" placeholder=\"40\" type=\"text\"/>. Thus, most importantly people have to recognize that science can be complex. PASSAGE 1<\/p>\n<\/div>\n"};
+const answerAliases={"1":["E"],"2":["A"],"3":["D"],"4":["B"],"5":["C"],"6":["B"],"7":["F"],"8":["G"],"9":["MIGRATED"],"10":["WITHERING SKIN"],"11":["TECTONIC PLATES"],"12":["DISPERSALISM"],"13":["VICARIANISM"],"14":["INTERVAL"],"15":["COMPLEX DISTINCTION"],"16":["BREATHING"],"17":["STRETCHING"],"18":["BRAIN DAMAGE"],"19":["E"],"20":["B"],"21":["F"],"22":["D"],"23":["H"],"24":["TRUE"],"25":["TRUE"],"26":["NOT GIVEN"],"27":["A"],"28":["C"],"29":["B"],"30":["D"],"31":["B"],"32":["YES"],"33":["NOT GIVEN"],"34":["NOT GIVEN"],"35":["NO"],"36":["WORD CHOICES"],"37":["COLLOQUIAL TERMINOLOGY"],"38":["INTRINSIC"],"39":["MEASUREMENT"],"40":["GENERAL RELATIVITY","RELATIVITY"]};
+const canonicalAnswers={"1":"E","2":"A","3":"D","4":"B","5":"C","6":"B","7":"F","8":"G","9":"MIGRATED","10":"WITHERING SKIN","11":"TECTONIC PLATES","12":"DISPERSALISM","13":"VICARIANISM","14":"INTERVAL","15":"COMPLEX DISTINCTION","16":"BREATHING","17":"STRETCHING","18":"BRAIN DAMAGE","19":"E","20":"B","21":"F","22":"D","23":"H","24":"TRUE","25":"TRUE","26":"NOT GIVEN","27":"A","28":"C","29":"B","30":"D","31":"B","32":"YES","33":"NOT GIVEN","34":"NOT GIVEN","35":"NO","36":"WORD CHOICES","37":"COLLOQUIAL TERMINOLOGY","38":"INTRINSIC","39":"MEASUREMENT","40":"GENERAL RELATIVITY"};
+const partData={1:{range:[1,13]},2:{range:[14,26]},3:{range:[27,40]}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const state={currentPart:1,answers:{},notes:[],timeLeft:3600,timer:null,takerId:"",contrast:"bw",textsize:"regular"};
+function hide(el){el.classList.add("hidden")}
+function show(el){el.classList.remove("hidden")}
+function qNumberFromName(name){const m=String(name||"").match(/^q(\d+)$/i);return m?Number(m[1]):0}
+function restoreAnswers(){
+  document.querySelectorAll('#questions-pane input[name^="q"],#questions-pane select[name^="q"],#questions-pane textarea[name^="q"]').forEach(el=>{
+    const n=qNumberFromName(el.name);if(!n)return;
+    const saved=state.answers[n];
+    if(el.type==="radio"||el.type==="checkbox") el.checked=String(saved??"")===String(el.value);
+    else el.value=saved??"";
+  });
+}
+function markQuestionAnchors(){
+  document.querySelectorAll('#questions-pane [data-question-anchor]').forEach(a=>{
+    const n=Number(a.dataset.questionAnchor);if(!n)return;
+    const target=a.closest('tr,.question,.tf-question,.mcq-question')||a;
+    if(!$('q'+n)) target.id='q'+n;
+  });
+}
+function renderPart(part){
+  state.currentPart=part;
+  $('passage-pane').innerHTML='<div class="passage-content">'+(passageHtml[String(part)]||'')+'</div>';
+  $('questions-pane').innerHTML=questionHtml[String(part)]||'';
+  markQuestionAnchors();restoreAnswers();attachQuestionListeners();renderBottomBar();
+  $('passage-pane').scrollTop=0;$('questions-pane').scrollTop=0;
+}
+function attachQuestionListeners(){
+  document.querySelectorAll('#questions-pane input[name^="q"],#questions-pane select[name^="q"],#questions-pane textarea[name^="q"]').forEach(el=>{
+    const eventName=(el.tagName==='INPUT'&&(el.type==='text'||el.type==='search'))||el.tagName==='TEXTAREA'?'input':'change';
+    el.addEventListener(eventName,e=>{
+      const n=qNumberFromName(e.target.name);if(!n)return;
+      if(e.target.type==='checkbox'){
+        const values=[...document.querySelectorAll('#questions-pane input[name="q'+n+'"]:checked')].map(x=>x.value);
+        state.answers[n]=values.join(',');
+      }else state.answers[n]=e.target.value;
+      renderBottomBar();
+    });
+  });
+  $('passage-pane').onmouseup=handleTextSelection;
+  $('questions-pane').onmouseup=handleTextSelection;
+}
+function countAnswered(part){const [s,e]=partData[part].range;let c=0;for(let n=s;n<=e;n++)if(String(state.answers[n]||'').trim())c++;return c}
+function renderBottomBar(){
+  let html='';
+  for(let part=1;part<=3;part++){
+    const [start,end]=partData[part].range;
+    if(part===state.currentPart){
+      html+=`<div class="part-nav-group"><span class="part-label active">Passage ${part}</span>`;
+      for(let n=start;n<=end;n++)html+=`<button class="qnum-btn ${state.answers[n]?'answered':''}" data-jump="${n}">${n}</button>`;
+      html+='</div>';
+    }else html+=`<div class="part-nav-group"><span class="part-label" data-part="${part}">Passage ${part}</span><span class="part-count">${countAnswered(part)} of ${end-start+1}</span></div>`;
+  }
+  html+='<button class="submit-check" id="submit-check-btn" title="Complete test">✔</button>';
+  $('bottombar').innerHTML=html;
+  document.querySelectorAll('[data-part]').forEach(el=>el.addEventListener('click',()=>renderPart(Number(el.dataset.part))));
+  document.querySelectorAll('[data-jump]').forEach(el=>el.addEventListener('click',()=>{const target=$('q'+el.dataset.jump);if(target)target.scrollIntoView({behavior:'smooth',block:'center'})}));
+  $('submit-check-btn').addEventListener('click',goToFinal);
+}
+let selectionMenu=null;
+function clearSelectionMenu(){if(selectionMenu){selectionMenu.remove();selectionMenu=null}}
+function clearHighlightsInRange(range){document.querySelectorAll('mark.hl').forEach(mark=>{let hit=false;try{hit=range.intersectsNode(mark)}catch(_e){}if(hit){const parent=mark.parentNode;while(mark.firstChild)parent.insertBefore(mark.firstChild,mark);parent.removeChild(mark);parent.normalize()}})}
+function handleTextSelection(){
+  clearSelectionMenu();const sel=window.getSelection(),text=sel?sel.toString().trim():'';if(!text||text.length>500)return;
+  const range=sel.getRangeAt(0),rect=range.getBoundingClientRect();selectionMenu=document.createElement('div');selectionMenu.className='selection-menu';
+  selectionMenu.innerHTML='<button data-act="highlight">Highlight</button><button data-act="note">Note</button><button data-act="clear">Clear</button>';
+  selectionMenu.style.left=Math.max(8,Math.min(window.innerWidth-220,rect.left))+'px';selectionMenu.style.top=Math.max(74,rect.bottom+6)+'px';document.body.appendChild(selectionMenu);
+  selectionMenu.addEventListener('mousedown',ev=>ev.preventDefault());
+  selectionMenu.querySelector('[data-act="highlight"]').onclick=()=>{try{const r=sel.getRangeAt(0),mark=document.createElement('mark');mark.className='hl';r.surroundContents(mark)}catch(_e){}sel.removeAllRanges();clearSelectionMenu()};
+  selectionMenu.querySelector('[data-act="note"]').onclick=()=>{state.notes.push(text);renderNotes();sel.removeAllRanges();clearSelectionMenu()};
+  selectionMenu.querySelector('[data-act="clear"]').onclick=()=>{try{clearHighlightsInRange(sel.getRangeAt(0))}catch(_e){}sel.removeAllRanges();clearSelectionMenu()};
+}
+document.addEventListener('mousedown',e=>{if(selectionMenu&&!selectionMenu.contains(e.target))clearSelectionMenu()});
+function renderNotes(){const list=$('notes-list');if(!list)return;list.innerHTML=state.notes.length?state.notes.map((n,i)=>`<div class="note-entry">${esc(n)} <button data-del-note="${i}" style="float:right;border:0;background:none;cursor:pointer">×</button></div>`).join(''):'<div class="notes-empty">Highlight text and choose <b>Note</b> to save it here.</div>';list.querySelectorAll('[data-del-note]').forEach(btn=>btn.onclick=()=>{state.notes.splice(Number(btn.dataset.delNote),1);renderNotes()})}
+function startTimer(){clearInterval(state.timer);state.timer=setInterval(()=>{state.timeLeft=Math.max(0,state.timeLeft-1);updateTimer();if(state.timeLeft===0){clearInterval(state.timer);goToFinal()}},1000);updateTimer()}
+function updateTimer(){const m=String(Math.floor(state.timeLeft/60)).padStart(2,'0'),s=String(state.timeLeft%60).padStart(2,'0');$('timer-display').textContent=`${m}:${s}`;$('timer-display').classList.toggle('low',state.timeLeft<=300)}
+function requestFullscreen(){const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})}
+function goToFinal(){clearSelectionMenu();$('menu-overlay').classList.remove('open');hide($('screen-test'));show($('screen-final'));$('taker-id-display-final').textContent=state.takerId}
+function normalize(value){return String(value||'').trim().toLowerCase().replace(/[’']/g,'').replace(/[‐‑–—-]+/g,' ').replace(/[.,;:!?()]/g,'').replace(/\s+/g,' ')}
+function isRegularCorrect(n,user){const list=answerAliases[String(n)]||[];const u=normalize(user);return list.some(a=>normalize(a)===u)}
+function evaluateAnswers(){const result={};for(let n=1;n<=40;n++)result[n]=isRegularCorrect(n,state.answers[n]||'');return result}
+function estimateBand(correct){const table=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3]];for(const [min,band] of table)if(correct>=min)return band.toFixed(1);return '2.5'}
+function showResults(){
+  clearInterval(state.timer);hide($('screen-final'));show($('screen-results'));$('results-taker-id').textContent=state.takerId;
+  const evalMap=evaluateAnswers();let correct=0,rows='';
+  for(let n=1;n<=40;n++){const user=state.answers[n]||'',ok=!!evalMap[n];if(ok)correct++;rows+=`<tr><td>${n}</td><td>${esc(user||'—')}</td><td>${esc(canonicalAnswers[String(n)]||'')}</td><td class="${ok?'ok':'no'}">${ok?'✓ Correct':'✗ Wrong'}</td></tr>`}
+  $('score-correct').textContent=correct;$('score-band').textContent=estimateBand(correct);$('review-body').innerHTML=rows;
+}
+function openMenuRoot(){$('menu-root').classList.remove('hidden');$('menu-contrast').classList.add('hidden');$('menu-textsize').classList.add('hidden');$('menu-back-btn').classList.remove('show');$('menu-title').textContent='Options'}
+function openSubmenu(which){$('menu-root').classList.add('hidden');$('menu-'+which).classList.remove('hidden');$('menu-back-btn').classList.add('show');$('menu-title').textContent=which==='contrast'?'Contrast':'Text size'}
+function setContrast(mode){document.body.classList.remove('contrast-wb','contrast-yb');if(mode==='wb')document.body.classList.add('contrast-wb');if(mode==='yb')document.body.classList.add('contrast-yb');state.contrast=mode;document.querySelectorAll('[data-contrast] .check').forEach(x=>x.textContent='');const c=document.querySelector(`[data-contrast="${mode}"] .check`);if(c)c.textContent='✔'}
+function setTextSize(size){$('app').classList.remove('textsize-large','textsize-extralarge');if(size==='large')$('app').classList.add('textsize-large');if(size==='extralarge')$('app').classList.add('textsize-extralarge');state.textsize=size;document.querySelectorAll('[data-textsize] .check').forEach(x=>x.textContent='');const c=document.querySelector(`[data-textsize="${size}"] .check`);if(c)c.textContent='✔'}
+$('pwd-submit').onclick=()=>{if($('pwd-input').value===REQUIRED_PASSWORD){$('pwd-error').textContent='';hide($('screen-password'));show($('screen-id'));$('id-input').focus()}else $('pwd-error').textContent='Incorrect password.'};
+$('pwd-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('pwd-submit').click()});
+$('id-submit').onclick=()=>{const id=$('id-input').value.trim();if(!id){$('id-error').textContent='Please enter your Test Taker ID.';return}state.takerId=id;$('id-error').textContent='';$('taker-id-display').textContent=id;hide($('screen-id'));show($('screen-test'));renderNotes();renderPart(1);startTimer();requestFullscreen()};
+$('id-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('id-submit').click()});
+$('notes-toggle-btn').onclick=()=>{$('notes-panel').classList.toggle('open');renderNotes()};
+$('hamburger-btn').onclick=()=>{openMenuRoot();$('menu-overlay').classList.add('open')};
+$('menu-close-btn').onclick=()=>$('menu-overlay').classList.remove('open');
+$('menu-back-btn').onclick=openMenuRoot;$('menu-submit-btn').onclick=goToFinal;$('menu-contrast-btn').onclick=()=>openSubmenu('contrast');$('menu-textsize-btn').onclick=()=>openSubmenu('textsize');
+document.querySelectorAll('[data-contrast]').forEach(el=>el.onclick=()=>setContrast(el.dataset.contrast));document.querySelectorAll('[data-textsize]').forEach(el=>el.onclick=()=>setTextSize(el.dataset.textsize));
+$('back-to-test-btn').onclick=()=>{hide($('screen-final'));show($('screen-test'));renderPart(state.currentPart)};$('final-next-btn').onclick=showResults;
+$('restart-btn').onclick=()=>{clearInterval(state.timer);state.answers={};state.notes=[];state.currentPart=1;state.timeLeft=3600;state.takerId='';$('pwd-input').value='';$('id-input').value='';hide($('screen-results'));show($('screen-password'))};
+renderNotes();
+})();
+</script>
+<script src="/lexis-reporter.js"></script></body>
+</html>

@@ -22,16 +22,24 @@ and clearing site data erases it. Use **Settings → Export JSON backup** regula
 - Sample vocabulary (x
 - JSON export/import, CSV export of the vocabulary, and a confirmed full reset are in Settings.
 
-## Practice tests (Listening / Reading / Writing / Speaking)
+## Practice tests
 
-Each section page lists its tests, lets you pick one, and keeps a history of results with the date, time used, score and band.
-Only **Reading** has a test so far (`src/data/tests/reading-full-1.json`). It opens in a full-screen, IELTS computer-delivered layout:
-60-minute countdown, passage and questions side by side, highlight and notes, contrast and text-size options, a submission page and a review table.
+Sidebar → **Tests**: Listening, Reading, Writing, Speaking and Full Mock Test. Each page has a test picker and a history with date, time used, score and band.
 
-- Answers are saved as a draft while you work. After a reload you can resume, and the clock has kept running.
-- Results are stored in `localStorage` (`lexis:attempts`) and included in JSON export/import.
-- Add another reading test from an HTML file: `python3 scripts/build-reading-test.py "reading/FILE.html" <id> "<title>"`, then register it in `src/lib/tests/registry.ts`.
-- The band is an estimate from the standard Academic Reading conversion table.
+- **Reading** has one test scored by Lexis (`src/data/tests/reading-full-1.json`: highlight, notes, contrast, timer, answer review, resumable draft) plus the imported tests below.
+- **Listening / Reading / Full Mock**: ~90 third-party HTML tests are run **unchanged** in a sandboxed frame (`/exam/embed`). The frame cannot touch Lexis data. A small injected script reads the score the test shows (`public/lexis-reporter.js`); you confirm it, or type it in, and Lexis saves it with the date and time spent. Each test keeps its author's own password screen.
+- **Writing**: five mocks with Task 1 charts and Task 2 prompts, a 60-minute (or per-task) timer, live word count, resumable draft and saved essays. Lexis does not grade writing; you can add your own band estimate. Task 1 handbooks are under Study materials.
+- **Speaking**: Part 1 topics, Part 2 cue cards (1 min preparation, up to 2 min recorded) and Part 3 questions, with a voice recorder, level meter and playback. Recordings are stored in IndexedDB (this browser only, not part of the JSON backup). Original guide PDFs open from each topic.
+
+Importing material from `Full-files.zip` (kept out of git):
+
+```bash
+python3 scripts/import-full-files.py Full-files.zip   # tests -> public/tests, catalogue -> src/data/tests/embedded.json
+python3 scripts/build-speaking.py Full-files.zip      # questions -> src/data/speaking.json, guides -> public/speaking-guides
+python3 scripts/build-writing.py Full-files.zip       # tasks -> src/data/writing.json, materials -> public/materials
+```
+
+Test files over 4 MB embed their audio. They are copied to `public/tests-local/` (gitignored), so they open with `npm run dev` on your computer but are not part of the online deploy.
 
 ## Structure
 

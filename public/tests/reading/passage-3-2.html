@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/lexis-shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – The significant role of mother tongue language in education</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; font-family:Arial,sans-serif; font-size:14px; color:#222; background:#fff; overflow:hidden; }
+body { display:flex; flex-direction:column; }
+
+#idScreen { position:fixed; inset:0; background:#f0f0ec; display:flex; align-items:center; justify-content:center; z-index:9000; }
+.id-card { background:#fff; border-radius:6px; padding:40px 44px; box-shadow:0 8px 40px rgba(0,0,0,.18); width:380px; text-align:center; }
+.id-card .logo-big { background:#c8102e; color:#fff; font-weight:900; font-size:28px; padding:6px 14px; letter-spacing:3px; display:inline-block; margin-bottom:22px; }
+.id-card h2 { font-size:17px; font-weight:700; margin-bottom:6px; }
+.id-card p  { font-size:13px; color:#666; margin-bottom:22px; }
+.id-card input { width:100%; border:1.5px solid #ccc; border-radius:3px; padding:10px 14px; font-size:15px; outline:none; margin-bottom:6px; font-family:Arial,sans-serif; text-align:center; letter-spacing:1px; }
+.id-card input:focus { border-color:#c8102e; }
+.id-err { color:#c8102e; font-size:12px; min-height:16px; margin-bottom:10px; }
+.id-card button { width:100%; background:#c8102e; color:#fff; border:none; padding:12px; font-size:15px; font-weight:700; cursor:pointer; border-radius:3px; }
+.id-card button:hover { background:#a80e26; }
+
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:0 18px; height:50px; border-bottom:2px solid #ddd; background:#fff; flex-shrink:0; }
+.topbar-logo { background:#c8102e; color:#fff; font-weight:900; font-size:19px; padding:4px 9px; letter-spacing:2px; }
+.tid  { font-size:13px; color:#444; margin-left:12px; font-weight:600; }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.timer { display:flex; align-items:center; gap:7px; border:1px solid #ccc; border-radius:3px; padding:5px 14px; font-size:15px; font-weight:700; color:#222; background:#f7f7f7; }
+.timer svg { width:17px; height:17px; }
+.timer.warn { color:#c8102e; border-color:#c8102e; background:#fff4f4; animation:pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.5} }
+.tg-btn { display:flex; align-items:center; gap:7px; background:#229ED9; color:#fff; border:none; padding:7px 14px; border-radius:3px; font-size:12px; font-weight:700; cursor:pointer; text-decoration:none; white-space:nowrap; }
+.tg-btn:hover { background:#1a8ec2; }
+.tg-btn svg { width:18px; height:18px; flex-shrink:0; }
+.submit-btn { background:#c8102e; color:#fff; border:none; padding:8px 20px; font-size:13px; font-weight:700; cursor:pointer; border-radius:2px; }
+.submit-btn:hover { background:#a80e26; }
+
+.part-hdr { background:#f5f5f5; padding:10px 18px; border-bottom:1px solid #ccc; flex-shrink:0; }
+.part-hdr strong { display:block; font-size:14px; }
+.part-hdr span { font-size:13px; color:#555; }
+
+.split { display:flex; flex:1; overflow:hidden; }
+.left { width:52%; min-width:280px; overflow-y:auto; padding:26px 32px; line-height:1.78; font-size:14px; flex-shrink:0; }
+.left h2 { font-size:18px; font-weight:700; margin-bottom:14px; line-height:1.4; text-align:center; }
+.left p  { margin-bottom:12px; text-align:justify; }
+
+.hl-yellow { background:#fff176; border-radius:2px; }
+.hl-note   { background:#b3e5fc; border-radius:2px; position:relative; }
+.hl-note::after { content:attr(data-note); display:none; position:absolute; bottom:calc(100% + 8px); left:0; background:#333; color:#fff; font-size:12px; line-height:1.45; padding:6px 10px; border-radius:4px; white-space:pre-wrap; max-width:240px; z-index:600; pointer-events:none; box-shadow:0 3px 10px rgba(0,0,0,.3); }
+.hl-note:hover::after { display:block; }
+
+.handle { width:9px; flex-shrink:0; background:#e0e0e0; border-left:1px solid #ccc; border-right:1px solid #ccc; cursor:col-resize; display:flex; align-items:center; justify-content:center; }
+.handle::after { content:'⋮'; font-size:18px; color:#bbb; pointer-events:none; }
+.handle:hover, .handle.active { background:#c8102e; }
+.handle:hover::after, .handle.active::after { color:#fff; }
+
+.right { flex:1; min-width:300px; overflow-y:auto; padding:22px 26px; }
+.right h3 { font-size:15px; font-weight:700; margin-bottom:10px; }
+.instr { font-size:13px; color:#333; line-height:1.55; margin-bottom:18px; padding:10px 14px; background:#fafaf8; border-left:3px solid #c8102e; }
+
+.qblock { margin-bottom:14px; scroll-margin-top:20px; }
+.qrow   { display:flex; gap:9px; align-items:flex-start; margin-bottom:8px; }
+.qnum   { min-width:28px; height:28px; border:1.5px solid #888; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; }
+.qtext  { font-size:14px; line-height:1.55; padding-top:3px; }
+.q-select { font-size:14px; border:1.5px solid #ccc; border-radius:3px; padding:4px 8px; outline:none; cursor:pointer; background:#fff; flex-shrink:0; margin-top:2px; }
+.q-select:focus { border-color:#c8102e; }
+.option-list { margin-top:8px; margin-left:92px; line-height:1.7; font-size:14px; }
+.word-box { margin:14px 0 24px 37px; padding:10px 14px; border:1px solid #ddd; background:#fafafa; }
+.word-grid { display:grid; grid-template-columns:repeat(2,minmax(110px,1fr)); gap:4px 14px; line-height:1.6; }
+.blankline { display:inline-block; width:8px; }
+
+.bot { display:flex; align-items:center; justify-content:space-between; padding:8px 18px; border-top:1px solid #ccc; background:#fff; flex-shrink:0; }
+.bot-left { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.plabel { font-size:13px; font-weight:700; color:#333; margin-right:6px; }
+.dot { width:28px; height:28px; border:1.5px solid #aaa; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600; cursor:pointer; border-radius:2px; color:#555; background:#fff; transition:all .15s; }
+.dot:hover { background:#f0f0f0; border-color:#888; }
+.dot.ans  { background:#555; color:#fff; border-color:#555; }
+.dot.cur  { border:2.5px solid #c8102e !important; color:#c8102e !important; background:#fff !important; }
+.navbtns  { display:flex; gap:8px; }
+.nav { width:44px; height:38px; background:#555; color:#fff; border:none; font-size:20px; cursor:pointer; border-radius:2px; display:flex; align-items:center; justify-content:center; }
+.nav:hover { background:#333; }
+.nav:disabled { background:#ccc; cursor:not-allowed; }
+
+.ctx-menu { position:fixed; background:#fff; border:1px solid #ccc; border-radius:4px; box-shadow:0 4px 18px rgba(0,0,0,.18); z-index:8999; min-width:140px; overflow:hidden; display:none; }
+.ctx-menu.show { display:block; }
+.ctx-item { padding:10px 16px; font-size:13px; cursor:pointer; display:flex; align-items:center; gap:9px; user-select:none; transition:background .12s; }
+.ctx-item:hover { background:#f5f5f5; }
+.ctx-sep { height:1px; background:#eee; }
+
+.note-dialog { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:9500; display:none; align-items:center; justify-content:center; }
+.note-dialog.show { display:flex; }
+.note-box { background:#fff; border-radius:4px; padding:22px 24px; width:340px; box-shadow:0 8px 32px rgba(0,0,0,.22); }
+.note-box h4 { font-size:14px; font-weight:700; margin-bottom:10px; }
+.note-box textarea { width:100%; height:90px; border:1px solid #ccc; border-radius:3px; padding:8px; font-size:13px; font-family:Arial,sans-serif; resize:none; outline:none; }
+.note-box textarea:focus { border-color:#c8102e; }
+.note-btns { display:flex; gap:8px; margin-top:12px; justify-content:flex-end; }
+.note-btns button { padding:7px 18px; border:none; border-radius:2px; font-size:13px; cursor:pointer; font-weight:600; }
+.note-save { background:#c8102e; color:#fff; } .note-save:hover { background:#a80e26; }
+.note-cancel { background:#eee; color:#333; } .note-cancel:hover { background:#ddd; }
+
+.overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:7000; align-items:center; justify-content:center; }
+.overlay.on { display:flex; }
+.revbox { background:#fff; border-radius:4px; padding:28px 32px; max-width:760px; width:93%; max-height:86vh; overflow-y:auto; }
+.revbox h2 { font-size:18px; font-weight:700; color:#c8102e; margin-bottom:18px; }
+.scorecard { background:#f9f9f6; border:1px solid #ccc; padding:16px 20px; border-radius:3px; margin-bottom:20px; }
+.band { font-size:44px; font-weight:900; color:#c8102e; }
+.ritem { margin-bottom:12px; padding:10px 14px; border:1px solid #e0e0e0; border-radius:3px; font-size:13px; }
+.ritem .rlabel { font-size:11px; font-weight:700; text-transform:uppercase; color:#999; margin-bottom:4px; }
+.ok-lbl  { color:#28a745; font-weight:700; }
+.bad-lbl { color:#c8102e; font-weight:700; }
+.close-btn { background:#c8102e; color:#fff; border:none; padding:10px 28px; font-size:14px; cursor:pointer; border-radius:2px; margin-top:16px; font-weight:700; }
+.close-btn:hover { background:#a80e26; }
+.lock-note { color:#666; font-size:12px; margin-top:8px; }
+
+@media (max-width:850px){
+  .topbar { height:auto; padding:8px 12px; flex-wrap:wrap; gap:8px; }
+  .topbar-right { gap:8px; flex-wrap:wrap; }
+  .split { flex-direction:column; }
+  .left, .right { width:100% !important; min-width:0; height:50%; }
+  .handle { width:100%; height:8px; cursor:row-resize; }
+  .option-list { margin-left:37px; }
+}
+</style>
+</head>
+<body>
+
+<div id="idScreen">
+  <div class="id-card">
+    <div class="logo-big">IELTS</div>
+    <h2>Enter Your Test Taker ID</h2>
+    <p>Please type your ID to begin the test</p>
+    <input type="text" id="idInput" value="STUDENT" maxlength="30" onkeydown="if(event.key==='Enter') startTest()">
+    <div class="id-err" id="idErr"></div>
+    <button onclick="startTest()">Start Test &rarr;</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <div style="display:flex;align-items:center;">
+    <div class="topbar-logo">IELTS</div>
+    <span class="tid" id="tidDisplay">Test taker ID: —</span>
+  </div>
+  <div class="topbar-right">
+    <div class="timer" id="timerBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span id="timerTxt">20:00</span>
+    </div>
+    <a class="tg-btn" href="https://t.me/jasurbekisaev" target="_blank">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.46.7-.93.43l-2.56-1.88-1.23 1.19c-.14.13-.25.24-.51.24l.18-2.57 4.65-4.2c.2-.18-.04-.28-.31-.1L7.9 14.6 5.37 13.8c-.55-.17-.56-.55.12-.82l8.92-3.44c.46-.16.86.11.23.26z"/></svg>
+      @Jasurbek’s blog | READING 9.0
+    </a>
+    <button class="submit-btn" onclick="openReview()">Submit Test</button>
+  </div>
+</div>
+
+<div class="part-hdr">
+  <strong>Reading Passage 3</strong>
+  <span>You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.</span>
+</div>
+
+<div class="split" id="splitWrap">
+  <div class="left" id="passagePane">
+    <h2>The significant role of mother tongue language in education</h2>
+<p>One consequence of population mobility is an increasing diversity within schools. To illustrate, in the city of Toronto in Canada, 58% of kindergarten pupils come from homes where English is not the language of communication. Schools in Europe and North America have experienced this diversity for years, but educational policies and practices vary widely between countries and even within countries. Some political parties and groups search for ways to “solve the problem of diverse communities and their integration in schools and society.” They see few positive consequences for the host society and worry that diversity threatens the identity of the host society. Consequently, they promote unfortunate educational policies that will make the “problem” disappear. If students retain their culture and language, they are viewed as less capable of identifying with the mainstream culture and learning the mainstream language of the society.</p>
+<p>The challenge for educators and policymakers is to shape the evolution of national identity in such a way that the rights of all citizens, including school children, are respected, and the cultural, linguistic and economic resources of the nation are maximized. To waste the resources of the nation by discouraging children from developing their mother tongues is quite simply unintelligent from the point of view of national self-interest. A first step in providing an appropriate education for culturally and linguistically diverse children is to examine what the existing research says about the role of children’s mother tongues in their educational development.</p>
+<p>In fact, the research is very clear. When children continue to develop their abilities in two or more languages throughout primary school, they gain a deeper understanding of language and how to use it effectively. They have more practice in processing language, especially when they develop literacy in both. More than 150 research studies conducted during the past 35 years strongly support what Goethe, the famous eighteenth-century German philosopher, once said: that the person who knows only one language does not truly know that language. Research suggests that bilingual children may also develop more flexibility in their thinking as a result of processing information through two different languages.</p>
+<p>Children who come to school with a solid foundation in their mother tongue develop stronger literacy abilities in the school language. When parents and other caregivers, such as grandparents, are able to spend time with their children and tell stories or discuss issues with them in a way that develops their mother tongue, children come to school well-prepared to learn the school language and succeed educationally. Children’s knowledge and skills transfer across languages from the mother tongue to the school language. Transfer across languages can be two-way — both languages nurture each other when the educational environment permits children access to both languages.</p>
+<p>Some educators and parents are suspicious of mother tongue-based teaching programmes because they worry that they take time away from the majority language. For example, in a bilingual programme where 50% of the time is spent teaching through children’s home language and 50% through the majority language, surely children won’t progress as far in the latter? One of the most strongly established findings of educational research, however, is that well-implemented bilingual programmes can promote literacy and subject matter knowledge in a minority language without any negative effects on children’s development in the majority language. Within Europe, the Foyer programme in Belgium, which develops children’s speaking and literacy abilities in three languages, their mother tongue, Dutch and French, most clearly illustrates the benefits of bilingual and trilingual education.</p>
+<p>It is easy to understand how this happens. When children are learning through a minority language, they are learning concepts and intellectual skills too. Pupils who know how to tell the time in their mother tongue understand the concept of telling time. In order to tell time in the majority language they do not need to re-learn the concept. Similarly, at more advanced stages, there is transfer across languages in other skills, such as knowing how to distinguish the main idea from the supporting details of a written passage or story, and distinguishing fact from opinion. Studies of secondary school pupils are providing interesting findings in this area, and it would be worth extending this research.</p>
+<p>Many people marvel at how quickly bilingual children seem to pick up conversational skills in the majority language at school, although it takes much longer for them to catch up with native speakers in academic language skills. However, educators are often much less aware of how quickly children can lose their ability to use their mother tongue, even in the home context. The extent and rapidity of language loss will vary according to the concentration of families from a particular linguistic group in the neighbourhood. Where the mother tongue is used extensively in the community, then language loss among young children will be less. However, where language communities are not concentrated in particular neighbourhoods, children can lose their ability to communicate in their mother tongue within two to three years of starting school. They may retain receptive skills in the language but they will use the majority language in speaking with their peers and siblings and in responding to their parents. By the time children become adolescents, the linguistic division between parents and children has become an emotional chasm. Pupils frequently become alienated from the cultures of both home and school, with predictable results.</p>
+  </div>
+
+  <div class="handle" id="dragHandle"></div>
+
+  <div class="right" id="qPane">
+    
+<h3>Questions 27–30</h3>
+<p class="instr">Choose the correct letter, <b>A, B, C or D</b>.<br>
+Write the correct letter in boxes <b>27–30</b> on your answer sheet.</p>
+
+<div class="qblock" id="qb-27">
+  <div class="qrow">
+    <span class="qnum">27</span>
+    <select class="q-select" onchange="pickSelect('q27',this.value)"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+    <span class="qtext">What point is the writer making in the second paragraph?</span>
+  </div>
+  <div class="option-list"><div><b>A</b> Some present studies on children’s mother tongues are misleading.</div>
+<div><b>B</b> A culturally rich education programme benefits some children more.</div>
+<div><b>C</b> Bilingual children can make a valuable contribution to the wealth of a country.</div>
+<div><b>D</b> The law on mother tongue use at school should be strengthened.</div></div>
+</div>
+
+<div class="qblock" id="qb-28">
+  <div class="qrow">
+    <span class="qnum">28</span>
+    <select class="q-select" onchange="pickSelect('q28',this.value)"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+    <span class="qtext">Why does the writer refer to something that Goethe said?</span>
+  </div>
+  <div class="option-list"><div><b>A</b> to lend weight to his argument</div>
+<div><b>B</b> to contradict some research</div>
+<div><b>C</b> to introduce a new concept</div>
+<div><b>D</b> to update current thinking</div></div>
+</div>
+
+<div class="qblock" id="qb-29">
+  <div class="qrow">
+    <span class="qnum">29</span>
+    <select class="q-select" onchange="pickSelect('q29',this.value)"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+    <span class="qtext">The writer believes that when young children have a firm grasp of their mother tongue</span>
+  </div>
+  <div class="option-list"><div><b>A</b> they can teach older family members what they learn at school.</div>
+<div><b>B</b> they go on to do much better throughout their time at school.</div>
+<div><b>C</b> they can read stories about their cultural background.</div>
+<div><b>D</b> they develop stronger relationships with their family than with their peers.</div></div>
+</div>
+
+<div class="qblock" id="qb-30">
+  <div class="qrow">
+    <span class="qnum">30</span>
+    <select class="q-select" onchange="pickSelect('q30',this.value)"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+    <span class="qtext">Why are some people suspicious about mother tongue-based teaching programmes?</span>
+  </div>
+  <div class="option-list"><div><b>A</b> They worry that children will be slow to learn to read in either language.</div>
+<div><b>B</b> They think that children will confuse words in the two languages.</div>
+<div><b>C</b> They believe that the programmes will make children less interested in their lessons.</div>
+<div><b>D</b> They fear that the programmes will use up valuable time in the school.</div></div>
+</div>
+
+<h3 style="margin-top:8px;">Questions 31–35</h3>
+<p class="instr">Complete the summary using the list of words, <b>A–J</b>, below.<br>
+Write the correct letter, <b>A–J</b>, in boxes <b>31–35</b> on your answer sheet.</p>
+<p style="font-weight:700;margin-bottom:8px;">Bilingual children</p>
+
+<div class="qblock" id="qb-31">
+  <div class="qrow">
+    <span class="qnum">31</span>
+    <span class="qtext">It has often been noted that bilingual children acquire the <select class="q-select" onchange="pickSelect('q31',this.value)"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option></select> to converse in the majority language remarkably quickly.</span>
+  </div>
+</div>
+
+<div class="qblock" id="qb-32">
+  <div class="qrow">
+    <span class="qnum">32</span>
+    <span class="qtext">The fact that the mother tongue can disappear at a similar <select class="q-select" onchange="pickSelect('q32',this.value)"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option></select> is less well understood.</span>
+  </div>
+</div>
+
+<div class="qblock" id="qb-33">
+  <div class="qrow">
+    <span class="qnum">33</span>
+    <span class="qtext">This phenomenon depends to a certain extent on the proportion of people with the same linguistic background that have settled in a particular <select class="q-select" onchange="pickSelect('q33',this.value)"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option></select>.</span>
+  </div>
+</div>
+
+<div class="qblock" id="qb-34">
+  <div class="qrow">
+    <span class="qnum">34</span>
+    <span class="qtext">If this is limited, children are likely to lose the active use of their mother tongue, and thus no longer employ it even with <select class="q-select" onchange="pickSelect('q34',this.value)"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option></select>, although they may still understand it.</span>
+  </div>
+</div>
+
+<div class="qblock" id="qb-35">
+  <div class="qrow">
+    <span class="qnum">35</span>
+    <span class="qtext">It follows that teenage children in these circumstances experience a sense of <select class="q-select" onchange="pickSelect('q35',this.value)"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option></select> in relation to all aspects of their lives.</span>
+  </div>
+</div>
+
+<div class="word-box">
+  <p style="font-weight:700;margin-bottom:6px;">Word Bank</p>
+  <div class="word-grid"><div><b>A</b> teachers</div>
+<div><b>B</b> school</div>
+<div><b>C</b> dislocation</div>
+<div><b>D</b> rate</div>
+<div><b>E</b> time</div>
+<div><b>F</b> family</div>
+<div><b>G</b> communication</div>
+<div><b>H</b> type</div>
+<div><b>I</b> ability</div>
+<div><b>J</b> area</div></div>
+</div>
+
+<h3 style="margin-top:8px;">Questions 36–40</h3>
+<p class="instr">Do the following statements agree with the views of the writer in Reading Passage 3?<br>
+Write <b>YES</b> if the statement agrees with the views of the writer.<br>
+Write <b>NO</b> if the statement contradicts the views of the writer.<br>
+Write <b>NOT GIVEN</b> if it is impossible to say what the writer thinks about this.</p>
+
+<div class="qblock" id="qb-36">
+  <div class="qrow">
+    <span class="qnum">36</span>
+    <select class="q-select" onchange="pickSelect('q36',this.value)"><option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option></select>
+    <span class="qtext">Less than half the children who attend kindergarten in Toronto have English as their mother tongue.</span>
+  </div>
+</div>
+
+<div class="qblock" id="qb-37">
+  <div class="qrow">
+    <span class="qnum">37</span>
+    <select class="q-select" onchange="pickSelect('q37',this.value)"><option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option></select>
+    <span class="qtext">Research proves that learning the host country language at school can have an adverse effect on a child’s mother tongue.</span>
+  </div>
+</div>
+
+<div class="qblock" id="qb-38">
+  <div class="qrow">
+    <span class="qnum">38</span>
+    <select class="q-select" onchange="pickSelect('q38',this.value)"><option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option></select>
+    <span class="qtext">The Foyer programme is to be adopted by the French education system.</span>
+  </div>
+</div>
+
+<div class="qblock" id="qb-39">
+  <div class="qrow">
+    <span class="qnum">39</span>
+    <select class="q-select" onchange="pickSelect('q39',this.value)"><option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option></select>
+    <span class="qtext">Bilingual children are taught to tell the time earlier than monolingual children.</span>
+  </div>
+</div>
+
+<div class="qblock" id="qb-40">
+  <div class="qrow">
+    <span class="qnum">40</span>
+    <select class="q-select" onchange="pickSelect('q40',this.value)"><option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option></select>
+    <span class="qtext">Bilingual children can eventually apply reading comprehension strategies acquired in one language when reading in the other.</span>
+  </div>
+</div>
+
+  </div>
+</div>
+
+<div class="bot">
+  <div class="bot-left" id="dotsBar"></div>
+  <div class="navbtns">
+    <button class="nav" id="btnPrev" onclick="navQ(-1)">&#8592;</button>
+    <button class="nav" id="btnNext" onclick="navQ(1)">&#8594;</button>
+  </div>
+</div>
+
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-item" id="ctxHL"    onclick="doHighlight()">🖊&nbsp; Highlight</div>
+  <div class="ctx-sep"  id="ctxSep1"></div>
+  <div class="ctx-item" id="ctxNote"  onclick="openNoteDialog()">📝&nbsp; Note</div>
+  <div class="ctx-sep"  id="ctxSep2" style="display:none"></div>
+  <div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑&nbsp; Clear</div>
+</div>
+
+<div class="note-dialog" id="noteDialog">
+  <div class="note-box">
+    <h4>📝 Add Note</h4>
+    <textarea id="noteText" placeholder="Type your note here…"></textarea>
+    <div class="note-btns">
+      <button class="note-cancel" onclick="closeNote()">Cancel</button>
+      <button class="note-save"   onclick="saveNote()">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="revbox">
+    <h2>📋 Test Results &amp; Review</h2>
+    <div class="scorecard" id="scoreCard"></div>
+    <div id="revItems"></div>
+    <button class="close-btn" onclick="closeReview()">✕ Close</button>
+  </div>
+</div>
+
+<script>
+const CORRECT = {
+  "q27": "C",
+  "q28": "A",
+  "q29": "B",
+  "q30": "D",
+  "q31": "I",
+  "q32": "D",
+  "q33": "J",
+  "q34": "F",
+  "q35": "C",
+  "q36": "YES",
+  "q37": "NOT GIVEN",
+  "q38": "NOT GIVEN",
+  "q39": "NOT GIVEN",
+  "q40": "YES"
+};
+const ACCEPTED = {};
+const Q_IDS    = ["q27", "q28", "q29", "q30", "q31", "q32", "q33", "q34", "q35", "q36", "q37", "q38", "q39", "q40"];
+const Q_LABELS = ["27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40"];
+const QLABELS_MAP = {
+  "q27": "What point is the writer making in the second paragraph?",
+  "q28": "Why does the writer refer to something that Goethe said?",
+  "q29": "The writer believes that when young children have a firm grasp of their mother tongue",
+  "q30": "Why are some people suspicious about mother tongue-based teaching programmes?",
+  "q31": "It has often been noted that bilingual children acquire the _____ to converse in the majority language remarkably quickly.",
+  "q32": "The fact that the mother tongue can disappear at a similar _____ is less well understood.",
+  "q33": "This phenomenon depends to a certain extent on the proportion of people with the same linguistic background that have settled in a particular _____.",
+  "q34": "If this is limited, children are likely to lose the active use of their mother tongue, and thus no longer employ it even with _____, although they may still understand it.",
+  "q35": "It follows that teenage children in these circumstances experience a sense of _____ in relation to all aspects of their lives.",
+  "q36": "Less than half the children who attend kindergarten in Toronto have English as their mother tongue.",
+  "q37": "Research proves that learning the host country language at school can have an adverse effect on a child’s mother tongue.",
+  "q38": "The Foyer programme is to be adopted by the French education system.",
+  "q39": "Bilingual children are taught to tell the time earlier than monolingual children.",
+  "q40": "Bilingual children can eventually apply reading comprehension strategies acquired in one language when reading in the other."
+};
+const answers  = {};
+let currentQ   = 0;
+let submitted  = false;
+
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function renderDots(){
+  let d='<span class="plabel">Part 3</span>';
+  Q_IDS.forEach((id,i)=>{
+    const filled=answers[id]&&String(answers[id]).trim()!=='';
+    const cur=i===currentQ?'cur':'';
+    d+=`<div class="dot ${filled?'ans':''} ${cur}" onclick="jumpToQ(${i})">${Q_LABELS[i]}</div>`;
+  });
+  document.getElementById('dotsBar').innerHTML=d;
+  document.getElementById('btnPrev').disabled=currentQ===0;
+  document.getElementById('btnNext').disabled=currentQ===Q_IDS.length-1;
+}
+function jumpToQ(i){
+  currentQ=i;
+  const el=document.getElementById('qb-'+Q_LABELS[i]);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+  renderDots();
+}
+function navQ(dir){currentQ=Math.max(0,Math.min(Q_IDS.length-1,currentQ+dir));jumpToQ(currentQ);}
+function pickSelect(id,val){
+  if(submitted) return;
+  answers[id]=val;
+  const i=Q_IDS.indexOf(id); if(i<Q_IDS.length-1) currentQ=i+1;
+  renderDots();
+}
+renderDots();
+
+/* DRAG */
+(function(){
+  const handle=document.getElementById('dragHandle');
+  let dragging=false,startX=0,startW=0;
+  handle.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startW=document.getElementById('passagePane').offsetWidth;handle.classList.add('active');document.body.style.cursor='col-resize';document.body.style.userSelect='none';e.preventDefault();});
+  document.addEventListener('mousemove',e=>{if(!dragging)return;const total=document.getElementById('splitWrap').offsetWidth-handle.offsetWidth;let w=Math.max(240,Math.min(total-280,startW+(e.clientX-startX)));const p=document.getElementById('passagePane');p.style.width=w+'px';p.style.minWidth=w+'px';});
+  document.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;handle.classList.remove('active');document.body.style.cursor='';document.body.style.userSelect='';});
+})();
+
+/* CONTEXT MENU */
+const ctxMenu=document.getElementById('ctxMenu');
+let savedRange=null,clickedHL=null;
+function onMU(e){
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+  const sel=window.getSelection(),txt=sel?sel.toString().trim():'',hlT=e.target.closest('.hl-yellow,.hl-note');
+  if(txt.length>0){savedRange=sel.getRangeAt(0).cloneRange();clickedHL=null;S('ctxHL','');S('ctxSep1','');S('ctxNote','');H('ctxSep2');H('ctxClear');showMenu(e);e.stopPropagation();}
+  else if(hlT){clickedHL=hlT;savedRange=null;H('ctxHL');H('ctxSep1');H('ctxNote');S('ctxSep2','');S('ctxClear','');showMenu(e);e.stopPropagation();}
+}
+document.getElementById('passagePane').addEventListener('mouseup',onMU);
+document.getElementById('qPane').addEventListener('mouseup',onMU);
+document.addEventListener('mousedown',e=>{if(!ctxMenu.contains(e.target))ctxMenu.classList.remove('show');});
+function S(id,d=''){document.getElementById(id).style.display=d;}
+function H(id){document.getElementById(id).style.display='none';}
+function showMenu(e){ctxMenu.style.left=e.pageX+'px';ctxMenu.style.top=e.pageY+'px';ctxMenu.classList.add('show');}
+function wrapRange(cls,note){
+  if(!savedRange)return;
+  try{const sp=document.createElement('span');sp.className=cls;if(note)sp.setAttribute('data-note',note);savedRange.surroundContents(sp);}
+  catch(err){const f=savedRange.extractContents();const sp=document.createElement('span');sp.className=cls;if(note)sp.setAttribute('data-note',note);sp.appendChild(f);savedRange.insertNode(sp);}
+  window.getSelection().removeAllRanges();savedRange=null;
+}
+function doHighlight(){ctxMenu.classList.remove('show');wrapRange('hl-yellow',null);}
+function openNoteDialog(){ctxMenu.classList.remove('show');document.getElementById('noteText').value='';document.getElementById('noteDialog').classList.add('show');}
+function closeNote(){document.getElementById('noteDialog').classList.remove('show');savedRange=null;}
+function saveNote(){const v=document.getElementById('noteText').value.trim();if(!v||!savedRange){closeNote();return;}wrapRange('hl-note',v);closeNote();}
+function doClear(){ctxMenu.classList.remove('show');if(!clickedHL)return;const p=clickedHL.parentNode;while(clickedHL.firstChild)p.insertBefore(clickedHL.firstChild,clickedHL);p.removeChild(clickedHL);clickedHL=null;}
+
+/* ID + TIMER */
+function startTest(){
+  const val=document.getElementById('idInput').value.trim();
+  if(!val){document.getElementById('idErr').textContent='Please enter your ID';return;}
+  document.getElementById('idErr').textContent='';
+  document.getElementById('tidDisplay').textContent='Test taker ID: '+val;
+  document.getElementById('idScreen').style.display='none';
+  startTimer();
+}
+let secs=20*60,timerStarted=false,timerHandle=null;
+function startTimer(){
+  if(timerStarted)return; timerStarted=true;
+  const tTxt=document.getElementById('timerTxt'), tBox=document.getElementById('timerBox');
+  timerHandle=setInterval(()=>{
+    if(submitted){clearInterval(timerHandle); return;}
+    secs--;
+    if(secs<=0){
+      secs=0; tTxt.textContent='00:00'; tBox.classList.add('warn'); clearInterval(timerHandle); openReview(true); return;
+    }
+    tTxt.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
+    if(secs<=180)tBox.classList.add('warn');
+  },1000);
+}
+
+/* REVIEW */
+function norm(v){
+  return String(v||'')
+    .toLowerCase()
+    .replace(/[’‘]/g,"'")
+    .replace(/[–—]/g,'-')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function isCorrect(id,userStr){
+  const possible=[CORRECT[id]].concat(ACCEPTED[id]||[]).map(norm);
+  return possible.includes(norm(userStr));
+}
+function estimatedBand(score){
+  if(score>=13) return 9.0;
+  if(score>=12) return 8.5;
+  if(score>=11) return 8.0;
+  if(score>=10) return 7.5;
+  if(score>=9) return 7.0;
+  if(score>=8) return 6.5;
+  if(score>=7) return 6.0;
+  if(score>=6) return 5.5;
+  if(score>=5) return 5.0;
+  return 0.0;
+}
+function openReview(auto=false){
+  if(!submitted && !auto){
+    const ok = confirm('Are you sure you want to submit your test? You will not be able to change answers after submission.');
+    if(!ok) return;
+  }
+  submitted=true;
+  if(timerHandle) clearInterval(timerHandle);
+  document.querySelectorAll('select,input[type="text"]').forEach(el=>el.disabled=true);
+  let correctCount=0,html='';
+  Q_IDS.forEach((id,i)=>{
+    const userStr=String(answers[id]||'').trim();
+    const corr=CORRECT[id];
+    const ok=isCorrect(id,userStr);
+    if(ok)correctCount++;
+    html+=`<div class="ritem"><div class="rlabel">Q${Q_LABELS[i]}</div>
+      <div style="font-size:13px;margin-bottom:5px;">${esc(QLABELS_MAP[id])}</div>
+      <div>Your answer: <b>${esc(userStr||'—')}</b> &nbsp;
+      ${ok?'<span class="ok-lbl">✓ Correct</span>':'<span class="bad-lbl">✗ Incorrect</span> &nbsp; Correct: <b>'+esc(corr)+'</b>'}
+      </div></div>`;
+  });
+  const band=estimatedBand(correctCount).toFixed(1);
+  document.getElementById('scoreCard').innerHTML=
+    '<div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#888;margin-bottom:6px;">READING BAND SCORE (estimated)</div>'+ 
+    '<div class="band">'+band+' <span style="font-size:16px;font-weight:400;color:#999;">/ 9.0</span></div>'+ 
+    '<div style="font-size:13px;margin-top:7px;color:#555;">'+correctCount+' correct out of '+Q_IDS.length+'</div>'+ 
+    '<div class="lock-note">Your answers are now locked. Use Close to return to the review screen.</div>';
+  document.getElementById('revItems').innerHTML=html;
+  document.getElementById('overlay').classList.add('on');
+  renderDots();
+}
+function closeReview(){document.getElementById('overlay').classList.remove('on');}
+</script>
+<script src="/lexis-reporter.js"></script></body>
+</html>

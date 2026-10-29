@@ -28,6 +28,26 @@ export function estimateBand(correct: number): number | null {
   return correct >= 1 ? 2 : 0;
 }
 
+const LISTENING_BANDS: [number, number][] = [
+  [39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5],
+];
+
+/** Raw score out of 40 to a band. Returns null when the test is not a 40-question paper. */
+export function bandFor(section: "reading" | "listening", correct: number, total: number): number | null {
+  if (total !== 40) return null;
+  if (section === "reading") return estimateBand(correct);
+  for (const [min, band] of LISTENING_BANDS) if (correct >= min) return band;
+  return correct >= 1 ? 2 : 0;
+}
+
+/** Mean of the bands given, rounded to the nearest half band (IELTS rounding: .25 up to .5, .75 up to 1). */
+export function overallBand(bands: (number | null)[]): number | null {
+  const b = bands.filter((x): x is number => x !== null);
+  if (!b.length) return null;
+  const mean = b.reduce((a, c) => a + c, 0) / b.length;
+  return Math.round(mean * 2 + 1e-9) / 2;
+}
+
 export function scoreReading(test: ReadingTest, answers: Record<number, string>) {
   const review: TestAttempt["review"] = [];
   let correct = 0;

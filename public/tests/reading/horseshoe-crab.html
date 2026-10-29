@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/lexis-shim.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Reading - The horseshoe crab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+    
+    body {
+      margin: 0; padding: 0; font-family: 'Inter', sans-serif;
+      background: #f8fafc; overflow: hidden; color: #1e293b;
+      transition: background 0.3s, color 0.3s;
+    }
+    
+    .test-wrapper { display: flex; flex-direction: column; height: 100vh; }
+    .test-container { display: flex; flex: 1; overflow: hidden; position: relative; }
+    
+    /* Header Styles */
+    .header {
+      background: #ffffff; border-bottom: 2px solid #e2e8f0;
+      padding: 0.75rem 2.5rem; display: flex; justify-content: space-between;
+      align-items: center; z-index: 50; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .header__timer {
+      font-size: 1.4rem; font-weight: 800; color: #2563eb;
+      background: #eff6ff; padding: 0.5rem 1.8rem; border-radius: 9999px;
+      border: 2px solid #bfdbfe; font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Split Layout */
+    .passage-container {
+      width: 45%; height: 100%; overflow-y: auto; padding: 3rem;
+      background: #ffffff; border-right: 1px solid #e2e8f0;
+    }
+    .questions-container {
+      flex: 1; height: 100%; overflow-y: auto; padding: 3rem;
+      background: #f8fafc;
+    }
+    
+    /* Resizer */
+    .divider {
+      width: 10px; background: #e2e8f0; cursor: col-resize;
+      transition: background 0.2s; position: relative; z-index: 40;
+    }
+    .divider:hover { background: #3b82f6; }
+    .divider::after {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); width: 2px; height: 50px;
+      background: #94a3b8; border-radius: 2px;
+    }
+
+    /* Content Styles */
+    .passage-content p { margin-bottom: 1.5rem; line-height: 1.8; text-align: justify; font-size: 1.1rem; }
+    .question-card {
+      background: #ffffff; padding: 2.5rem; border-radius: 1.25rem;
+      border: 1px solid #e2e8f0; margin-bottom: 2.5rem; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.05);
+    }
+
+    /* Highlighter Colors */
+    .highlight-yellow { background: #fef3c7; border-radius: 3px; }
+    .highlight-green { background: #dcfce7; border-radius: 3px; }
+    .highlight-pink { background: #fce7f3; border-radius: 3px; }
+    .highlight-blue { background: #dbeafe; border-radius: 3px; }
+    
+    .toolbar {
+      position: fixed; display: none; background: white; border: 1px solid #ddd;
+      padding: 8px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 1000; gap: 10px; align-items: center;
+    }
+
+    /* Footer */
+    .footer {
+      background: #ffffff; border-top: 2px solid #e2e8f0;
+      padding: 1.25rem 2.5rem; display: flex; justify-content: space-between; align-items: center;
+    }
+    .dot {
+      width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 2px solid #e2e8f0;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-right: 0.6rem; font-weight: 700; cursor: pointer; background: #f8fafc;
+      transition: all 0.2s;
+    }
+    .dot.active { background: #2563eb; color: white; border-color: #2563eb; transform: scale(1.1); }
+
+    /* Dark Mode */
+    body.dark { background: #0f172a; color: #f1f5f9; }
+    body.dark .header, body.dark .footer, body.dark .passage-container { background: #1e293b; border-color: #334155; }
+    body.dark .questions-container { background: #0f172a; }
+    body.dark .question-card { background: #1e293b; border-color: #334155; }
+    body.dark .header__timer { background: #1e3a8a; color: #60a5fa; border-color: #1e40af; }
+    body.dark .dot { background: #334155; border-color: #475569; color: #cbd5e1; }
+
+    /* Inputs */
+    input[type="text"] {
+      border-bottom: 3px solid #3b82f6; background: transparent;
+      outline: none; padding: 0 6px; font-weight: 800; width: 180px; text-align: center;
+      color: #2563eb;
+    }
+    body.dark input[type="text"] { color: #60a5fa; }
+    select {
+      border: 2px solid #cbd5e1; border-radius: 8px; padding: 6px 16px;
+      font-weight: 800; background: transparent; cursor: pointer;
+    }
+
+    /* Modal */
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px); z-index: 2000; align-items: center; justify-content: center;
+    }
+    .modal-content {
+      background: white; width: 95%; max-width: 800px; border-radius: 2rem;
+      padding: 3rem; max-height: 90vh; overflow-y: auto;
+    }
+    body.dark .modal-content { background: #1e293b; color: white; }
+  </style>
+</head>
+<body>
+
+<div class="test-wrapper">
+  <!-- Header -->
+  <header class="header">
+    <div class="flex items-center gap-6">
+      <img src="https://d2snzxottmona5.cloudfront.net/releases/3.46.0/images/logo/ielts.svg" alt="IELTS" class="h-10">
+      
+      <!-- Jasurbek's Blog Link -->
+      <a href="https://t.me/jasurbekisaev" target="_blank" class="flex items-center gap-2 text-blue-700 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-300 font-medium text-xl transition-all hover:scale-105 active:scale-95">
+        <i class="fab fa-telegram text-2xl"></i>
+        Jasurbek’s blog
+      </a>
+    </div>
+    
+    <div class="header__timer" id="timer">20:00</div>
+    
+    <div class="flex gap-6 items-center">
+      <button onclick="toggleDarkMode()" class="text-2xl p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"><i class="fas fa-moon"></i></button>
+      <button onclick="changeFontSize()" class="text-2xl p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"><i class="fas fa-font"></i></button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="test-container">
+    <!-- Highlighter Toolbar -->
+    <div id="toolbar" class="toolbar">
+      <button onclick="highlight('yellow')" class="w-8 h-8 rounded-full bg-yellow-200 border-2 border-yellow-300 hover:scale-125 transition-transform"></button>
+      <button onclick="highlight('green')" class="w-8 h-8 rounded-full bg-green-200 border-2 border-green-300 hover:scale-125 transition-transform"></button>
+      <button onclick="highlight('pink')" class="w-8 h-8 rounded-full bg-pink-200 border-2 border-pink-300 hover:scale-125 transition-transform"></button>
+      <button onclick="highlight('blue')" class="w-8 h-8 rounded-full bg-blue-200 border-2 border-blue-300 hover:scale-125 transition-transform"></button>
+      <div class="w-px h-8 bg-gray-300 mx-1"></div>
+      <button onclick="clearHighlight()" class="text-red-500 text-xl hover:scale-125 transition-transform"><i class="fas fa-trash-alt"></i></button>
+    </div>
+
+    <!-- Passage -->
+    <div class="passage-container" id="passage">
+      <div class="mb-8 p-6 bg-blue-50 dark:bg-blue-900/20 border-l-8 border-blue-600 rounded-r-xl">
+        <h2 class="text-blue-700 dark:text-blue-400 font-black uppercase text-lg tracking-widest">Reading Passage 2</h2>
+        <p class="text-sm font-medium opacity-80 mt-1">Spend about 20 minutes on Questions 14-26.</p>
+      </div>
+      
+      <h1 class="text-5xl font-black mb-12 text-center leading-tight">The horseshoe crab</h1>
+      
+      <div class="passage-content" id="passage-text">
+        <p><strong>A</strong><br>One of the world's oldest animal species, the horseshoe crab, is found along the east coast of the United States and Mexico. Fossil records indicate this creature dates back 450 million years, and it has changed very little over time. This is because its anatomy has been so successful. In fact, the horseshoe crab is more closely related to spiders, scorpions and ticks than it is to true crabs and other crustaceans.</p>
+        
+        <p><strong>B</strong><br>The soft body of the horseshoe crab is protected by a large oval shell with jagged, point spines. The two-part body consists of a head and an abdominal region. The head region contains a brain, heart, mouth, four eyes and six pairs of legs. What is significant is that horseshoe crabs possess the rare ability to regrow lost limbs. They also use crawling as their primary means of movement, and commonly bury themselves under the surface of the sand. However, in the water, they will occasionally turn onto their backs and swim upside-down. The mouth of the horseshoe crab is located between the twelve legs. They can only eat when crawling, as the motion allows them to open and close their mouths. Their diet consists mainly of worms and clams.</p>
+        
+        <p>The abdominal region contains muscles for movement and gills for breathing. A long spine forming a tail, called a telson, is located behind the abdominal region. Although this part of the body looks intimidating, it is not dangerous, poisonous or used to sting. Horseshoe crabs use it to flip over if they happen to be pushed on their backs, but this is only possible under the sea. Every year, about 10 percent of the horseshoe crab breeding population dies while on the beach, when rough surf flips the creatures onto their backs, a position from which they often cannot right themselves.</p>
+        
+        <p><strong>C</strong><br>Another distinctive feature of horseshoe crabs is that they do not have hemoglobin (a protein that contains the mineral iron), which gives blood its red color. Hemoglobin is the basis of oxygen transport in the blood of mammals, reptiles and birds. Rather, the blood of horseshoe crabs has a copper-containing protein called hemocyanin. Hemocyanin is dark blue when it is transporting oxygen and colorless when it is not. The oxygen is also transported in a fluid on the exterior of the cell, in contrast to most animals, where oxygen molecules are transported inside red blood cells. When horseshoe crab blood is exposed to even the smallest amount of bacteria, it immediately forms a gel-like substance. This unique reaction makes the blood extremely valuable in medical science, as it is used to ensure that medical equipment and vaccines are free from bacteria and fungi. In fact, these enzymes are used by astronauts in the International Space Station to test surfaces for unwanted bacteria and fungi. Another application is a protein from horseshoe crab blood that is under investigation as an antibiotic.</p>
+        
+        <p><strong>D</strong><br>The horseshoe crab faces the greatest dangers in early life. Between April and June, adult horseshoe crabs travel from deep ocean waters to converge on beaches. Crawling out of the sea and onto the beach is especially common at high tides during full and new moons. The males arrive first and await the females for breeding. Female horseshoe crabs communicate by releasing a scent to signal to the males. Then female horseshoe crabs create nests by digging holes in the sand and laying between 60,000 and 120,000 eggs at a time before covering them with sand for protection. Most eggs do not survive the hatching period before being eaten, as the eggs are a food source for numerous birds, reptiles and fish.</p>
+        
+        <p><strong>E</strong><br>If the egg does survive, the young horseshoe crab will hatch after five weeks. Referred to as larvae, they look like miniature versions of adult horseshoe crabs. When first entering the sea, they exhibit a 'swimming frenzy' similar to that of newborn sea turtles, swimming vigorously and continuously for hours. During the larval stage, which can last a year or more, newly hatched horseshoe crabs travel into the ocean water and settle on the sandy bottom in shallow waters. As they develop, they move into deeper waters. After the larval stage, horseshoe crabs move into the juvenile period. The juvenile horseshoe crabs will slowly grow over a period of about ten years. The growing process requires shedding small exterior shells, known as exoskeletons, in exchange for larger shells. Horseshoe crabs can shed up to 17 exoskeletons during development and their entire life span can be over twenty years. Mature females can reach 45-50 centimeters from head to tail, while the males grow to approximately 35-40 centimeters.</p>
+        
+        <p><strong>F</strong><br>Despite their long history, horseshoe crabs face increased threats in modern times. For this reason, scientists have been studying the populations of horseshoe crabs, but more investigation is needed, particularly on the coast of Florida. A widespread decline in their abundance in the last 20 years may be especially severe in the Indian River Lagoon system in Florida. While the horseshoe crab is not currently listed as threatened, there is rising concern about the fact that it is increasingly absent from the Indian River Lagoon system, where it has historically been common. Loss of the horseshoe crab would negatively impact species that feed on the animal and its eggs and would decrease the biodiversity of the lagoon. Moreover, this development might indicate serious ecological disturbance in the region. In the northeast, the use of horseshoe crabs as bait to catch fish over the past ten years is, in part, responsible for a rapidly declining population of this unique species, and it is suspected that this is also a problem in Florida. However, the extent of this has not been well documented.</p>
+      </div>
+    </div>
+
+    <!-- Resizer -->
+    <div class="divider" id="resizer"></div>
+
+    <!-- Questions -->
+    <div class="questions-container" id="questions">
+      <!-- Questions 14-18 -->
+      <div class="question-card">
+        <h3 class="text-blue-600 dark:text-blue-400 text-xl font-black mb-6">Questions 14 – 18</h3>
+        <p class="mb-8 text-base font-bold">Which section contains the following information? Write the correct letter, <span class="font-black">A-F</span>.</p>
+        
+        <div class="space-y-6">
+          <div class="flex justify-between items-center gap-6 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl transition-colors">
+            <p class="text-lg"><b>14</b> a mention of the horseshoe crab's potential value in medical science</p>
+            <select id="q14"><option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select>
+          </div>
+          <div class="flex justify-between items-center gap-6 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl transition-colors">
+            <p class="text-lg"><b>15</b> an explanation of the function of the horseshoe crab's tail</p>
+            <select id="q15"><option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select>
+          </div>
+          <div class="flex justify-between items-center gap-6 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl transition-colors">
+            <p class="text-lg"><b>16</b> a reference to the horseshoe crab's feeding habits</p>
+            <select id="q16"><option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select>
+          </div>
+          <div class="flex justify-between items-center gap-6 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl transition-colors">
+            <p class="text-lg"><b>17</b> a description of horseshoe crab reproduction</p>
+            <select id="q17"><option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select>
+          </div>
+          <div class="flex justify-between items-center gap-6 p-4 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl transition-colors">
+            <p class="text-lg"><b>18</b> an account of the horseshoe crab's development to adulthood</p>
+            <select id="q18"><option value="">-</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions 19-20 -->
+      <div class="question-card">
+        <h3 class="text-blue-600 dark:text-blue-400 text-xl font-black mb-6">Questions 19 and 20</h3>
+        <p class="mb-8 text-base font-bold">Choose <span class="font-black text-red-500">TWO</span> letters, A-E. Which TWO of the following are true about the characteristics of horseshoe crabs?</p>
+        
+        <div class="space-y-4 text-lg">
+          <label class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl cursor-pointer">
+            <input type="checkbox" name="q19-20" value="A" class="w-6 h-6"> A. They bury themselves upside down.
+          </label>
+          <label class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl cursor-pointer">
+            <input type="checkbox" name="q19-20" value="B" class="w-6 h-6"> B. They must continue moving while eating.
+          </label>
+          <label class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl cursor-pointer">
+            <input type="checkbox" name="q19-20" value="C" class="w-6 h-6"> C. They most commonly move by swimming.
+          </label>
+          <label class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl cursor-pointer">
+            <input type="checkbox" name="q19-20" value="D" class="w-6 h-6"> D. They are able to replace their missing legs.
+          </label>
+          <label class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl cursor-pointer">
+            <input type="checkbox" name="q19-20" value="E" class="w-6 h-6"> E. They breathe through their mouth while on land.
+          </label>
+        </div>
+      </div>
+
+      <!-- Questions 21-22 -->
+      <div class="question-card">
+        <h3 class="text-blue-600 dark:text-blue-400 text-xl font-black mb-6">Questions 21 and 22</h3>
+        <p class="mb-8 text-base font-bold">Choose <span class="font-black text-red-500">TWO</span> letters, A-E. In which TWO ways is horseshoe crab blood different from that of most other animals?</p>
+        
+        <div class="space-y-4 text-lg">
+          <label class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl cursor-pointer">
+            <input type="checkbox" name="q21-22" value="A" class="w-6 h-6"> A. It has a different mineral composition.
+          </label>
+          <label class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl cursor-pointer">
+            <input type="checkbox" name="q21-22" value="B" class="w-6 h-6"> B. It lacks a bacteria-fighting protein.
+          </label>
+          <label class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl cursor-pointer">
+            <input type="checkbox" name="q21-22" value="C" class="w-6 h-6"> C. Harmless fungi regularly grow in the blood.
+          </label>
+          <label class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl cursor-pointer">
+            <input type="checkbox" name="q21-22" value="D" class="w-6 h-6"> D. Its colour changes from blue to red as it circulates.
+          </label>
+          <label class="flex items-center gap-4 p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl cursor-pointer">
+            <input type="checkbox" name="q21-22" value="E" class="w-6 h-6"> E. The blood cell carries oxygen on its surface.
+          </label>
+        </div>
+      </div>
+
+      <!-- Questions 23-26 -->
+      <div class="question-card">
+        <h3 class="text-blue-600 dark:text-blue-400 text-xl font-black mb-6">Questions 23 – 26</h3>
+        <p class="mb-8 text-base font-bold">Complete the summary below. Choose <span class="text-red-500">ONE WORD ONLY</span> from the passage for each answer.</p>
+        
+        <div class="space-y-8 text-lg leading-loose">
+          <div class="p-6 bg-slate-50 dark:bg-slate-800 rounded-2xl border">
+            <p class="font-bold mb-4">The horseshoe crab in Florida</p>
+            A study of the Indian River Lagoon system in Florida has shown a <b>23</b> <input type="text" id="q23" placeholder="Answer..."> in the horseshoe crab's population. This means that animals that eat both horseshoe crabs and their <b>24</b> <input type="text" id="q24" placeholder="Answer..."> could also be impacted. The result would affect the Indian River Lagoon system's <b>25</b> <input type="text" id="q25" placeholder="Answer...">. Local fishermen taking horseshoe crabs for <b>26</b> <input type="text" id="q26" placeholder="Answer..."> could be one cause of the reduction in numbers.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div id="dots-container" class="flex items-center">
+      <!-- Dots injected by JS -->
+    </div>
+    <button onclick="submitTest()" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-2xl font-black text-lg transition-all shadow-xl hover:-translate-y-1 active:translate-y-0">Submit Test</button>
+  </footer>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="flex justify-between items-center mb-10">
+      <h2 class="text-4xl font-black text-blue-600">Test Results</h2>
+      <button onclick="closeModal()" class="text-4xl font-black hover:text-red-500 transition-colors">&times;</button>
+    </div>
+    <div class="bg-blue-50 dark:bg-slate-900 p-10 rounded-3xl text-center mb-10 border-2 border-blue-100 dark:border-blue-800">
+      <p id="score-display" class="text-8xl font-black text-blue-600">0/13</p>
+    </div>
+    <div id="review-container" class="space-y-6"></div>
+    <button onclick="closeModal()" class="w-full mt-10 bg-blue-600 text-white py-4 rounded-2xl font-black text-xl">Close Review</button>
+  </div>
+</div>
+
+<script>
+  // --- Data ---
+  const answers = {
+    14: "C", 15: "B", 16: "B", 17: "D", 18: "E",
+    19: ["B", "D"], 20: ["B", "D"],
+    21: ["A", "E"], 22: ["A", "E"],
+    23: "DECLINE", 24: "EGGS", 25: "BIODIVERSITY", 26: "BAIT"
+  };
+
+  // --- Resizer ---
+  const resizer = document.getElementById('resizer');
+  const passage = document.getElementById('passage');
+  let isResizing = false;
+
+  resizer.addEventListener('mousedown', () => isResizing = true);
+  document.addEventListener('mousemove', (e) => {
+    if (!isResizing) return;
+    let width = (e.clientX / window.innerWidth) * 100;
+    if (width > 20 && width < 80) passage.style.width = width + '%';
+  });
+  document.addEventListener('mouseup', () => isResizing = false);
+
+  // --- Timer ---
+  let timeLeft = 1200;
+  const timerEl = document.getElementById('timer');
+  const timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      submitTest();
+      return;
+    }
+    timeLeft--;
+    let m = Math.floor(timeLeft / 60);
+    let s = timeLeft % 60;
+    timerEl.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  }, 1000);
+
+  // --- Dots ---
+  const dotsContainer = document.getElementById('dots-container');
+  const questionIds = [14, 15, 16, 17, 18, 19, 21, 23, 24, 25, 26];
+  questionIds.forEach(i => {
+    const dot = document.createElement('div');
+    dot.className = 'dot';
+    dot.id = 'dot-' + i;
+    dot.innerText = i === 19 ? "19-20" : i === 21 ? "21-22" : i;
+    dotsContainer.appendChild(dot);
+  });
+
+  // --- Dark Mode & Font ---
+  function toggleDarkMode() { 
+    document.body.classList.toggle('dark'); 
+    const icon = document.querySelector('.fa-moon, .fa-sun');
+    if(document.body.classList.contains('dark')) icon.className = 'fas fa-sun';
+    else icon.className = 'fas fa-moon';
+  }
+  
+  let fSize = 18;
+  function changeFontSize() {
+    fSize = fSize >= 24 ? 16 : fSize + 2;
+    document.getElementById('passage-text').style.fontSize = fSize + 'px';
+    document.querySelectorAll('.question-card div').forEach(el => el.style.fontSize = fSize + 'px');
+  }
+
+  // --- Highlighter ---
+  const toolbar = document.getElementById('toolbar');
+  document.addEventListener('mouseup', (e) => {
+    const selection = window.getSelection();
+    if (selection.toString().trim()) {
+      toolbar.style.display = 'flex';
+      toolbar.style.top = (e.pageY - 60) + 'px';
+      toolbar.style.left = e.pageX + 'px';
+    } else {
+      toolbar.style.display = 'none';
+    }
+  });
+
+  function highlight(color) {
+    const selection = window.getSelection();
+    if (!selection.rangeCount) return;
+    const range = selection.getRangeAt(0);
+    const span = document.createElement('span');
+    span.className = 'highlight-' + color;
+    range.surroundContents(span);
+    selection.removeAllRanges();
+  }
+
+  function clearHighlight() {
+    const selection = window.getSelection();
+    if (!selection.anchorNode) return;
+    const parent = selection.anchorNode.parentElement;
+    if (parent.className.startsWith('highlight-')) {
+      parent.replaceWith(document.createTextNode(parent.innerText));
+    }
+  }
+
+  // --- Submit ---
+  function submitTest() {
+    clearInterval(timerInterval);
+    let score = 0;
+    let reviewHtml = '';
+
+    // 14-18
+    [14, 15, 16, 17, 18].forEach(i => {
+      const val = document.getElementById('q' + i).value;
+      const correct = answers[i];
+      if (val === correct) score++;
+      reviewHtml += createReviewItem(i, val, correct);
+    });
+
+    // 19-20 (Choose TWO)
+    const q19_20_checked = Array.from(document.querySelectorAll('input[name="q19-20"]:checked')).map(el => el.value);
+    const q19_20_correct = answers[19];
+    let q19_20_score = q19_20_checked.filter(v => q19_20_correct.includes(v)).length;
+    score += q19_20_score;
+    reviewHtml += createReviewItem("19-20", q19_20_checked.join(", "), q19_20_correct.join(", "));
+
+    // 21-22 (Choose TWO)
+    const q21_22_checked = Array.from(document.querySelectorAll('input[name="q21-22"]:checked')).map(el => el.value);
+    const q21_22_correct = answers[21];
+    let q21_22_score = q21_22_checked.filter(v => q21_22_correct.includes(v)).length;
+    score += q21_22_score;
+    reviewHtml += createReviewItem("21-22", q21_22_checked.join(", "), q21_22_correct.join(", "));
+
+    // 23-26
+    [23, 24, 25, 26].forEach(i => {
+      const val = document.getElementById('q' + i).value.trim().toUpperCase();
+      const correct = answers[i];
+      if (val === correct) score++;
+      reviewHtml += createReviewItem(i, val, correct);
+    });
+
+    document.getElementById('score-display').innerText = `${score}/13`;
+    document.getElementById('review-container').innerHTML = reviewHtml;
+    document.getElementById('modal').style.display = 'flex';
+  }
+
+  function createReviewItem(num, user, correct) {
+    const isCorrect = user.toUpperCase() === correct.toUpperCase() || (Array.isArray(correct) && correct.includes(user));
+    return `
+      <div class="p-6 rounded-2xl border-2 ${isCorrect ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800'}">
+        <p class="font-black">Question ${num}: ${isCorrect ? '✓' : '✗'}</p>
+        <p>Your Answer: ${user || '(Empty)'}</p>
+        <p>Correct Answer: ${correct}</p>
+      </div>
+    `;
+  }
+  
+  function closeModal() { document.getElementById('modal').style.display = 'none'; }
+</script>
+
+<script src="/lexis-reporter.js"></script></body>
+</html>

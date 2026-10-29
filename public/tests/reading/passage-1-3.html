@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/lexis-shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – Deserts and Desert Life</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; font-family:Arial,sans-serif; font-size:14px; color:#222; background:#fff; overflow:hidden; }
+body { display:flex; flex-direction:column; }
+
+#idScreen { position:fixed; inset:0; background:#f0f0ec; display:flex; align-items:center; justify-content:center; z-index:9000; }
+.id-card { background:#fff; border-radius:6px; padding:40px 44px; box-shadow:0 8px 40px rgba(0,0,0,.18); width:380px; text-align:center; }
+.id-card .logo-big { background:#c8102e; color:#fff; font-weight:900; font-size:28px; padding:6px 14px; letter-spacing:3px; display:inline-block; margin-bottom:22px; }
+.id-card h2 { font-size:17px; font-weight:700; margin-bottom:6px; }
+.id-card p  { font-size:13px; color:#666; margin-bottom:22px; }
+.id-card input { width:100%; border:1.5px solid #ccc; border-radius:3px; padding:10px 14px; font-size:15px; outline:none; margin-bottom:6px; font-family:Arial,sans-serif; text-align:center; letter-spacing:1px; }
+.id-card input:focus { border-color:#c8102e; }
+.id-err { color:#c8102e; font-size:12px; min-height:16px; margin-bottom:10px; }
+.id-card button { width:100%; background:#c8102e; color:#fff; border:none; padding:12px; font-size:15px; font-weight:700; cursor:pointer; border-radius:3px; }
+.id-card button:hover { background:#a80e26; }
+
+.topbar { display:flex; align-items:center; justify-content:space-between; padding:0 18px; height:50px; border-bottom:2px solid #ddd; background:#fff; flex-shrink:0; }
+.topbar-logo { background:#c8102e; color:#fff; font-weight:900; font-size:19px; padding:4px 9px; letter-spacing:2px; }
+.tid  { font-size:13px; color:#444; margin-left:12px; font-weight:600; }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.timer { display:flex; align-items:center; gap:7px; border:1px solid #ccc; border-radius:3px; padding:5px 14px; font-size:15px; font-weight:700; color:#222; background:#f7f7f7; }
+.timer svg { width:17px; height:17px; }
+.timer.warn { color:#c8102e; border-color:#c8102e; background:#fff4f4; animation:pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.5} }
+.tg-btn { display:flex; align-items:center; gap:7px; background:#229ED9; color:#fff; border:none; padding:7px 14px; border-radius:3px; font-size:12px; font-weight:700; cursor:pointer; text-decoration:none; white-space:nowrap; }
+.tg-btn:hover { background:#1a8ec2; }
+.tg-btn svg { width:18px; height:18px; flex-shrink:0; }
+.submit-btn { background:#c8102e; color:#fff; border:none; padding:8px 20px; font-size:13px; font-weight:700; cursor:pointer; border-radius:2px; }
+.submit-btn:hover { background:#a80e26; }
+
+.part-hdr { background:#f5f5f5; padding:10px 18px; border-bottom:1px solid #ccc; flex-shrink:0; }
+.part-hdr strong { display:block; font-size:14px; }
+.part-hdr span { font-size:13px; color:#555; }
+
+.split { display:flex; flex:1; overflow:hidden; }
+.left { width:52%; min-width:280px; overflow-y:auto; padding:26px 32px; line-height:1.78; font-size:14px; flex-shrink:0; }
+.left h2 { font-size:18px; font-weight:700; margin-bottom:14px; line-height:1.4; }
+.left p  { margin-bottom:12px; text-align:justify; }
+
+.hl-yellow { background:#fff176; border-radius:2px; }
+.hl-note   { background:#b3e5fc; border-radius:2px; position:relative; }
+.hl-note::after { content:attr(data-note); display:none; position:absolute; bottom:calc(100% + 8px); left:0; background:#333; color:#fff; font-size:12px; line-height:1.45; padding:6px 10px; border-radius:4px; white-space:pre-wrap; max-width:240px; z-index:600; pointer-events:none; box-shadow:0 3px 10px rgba(0,0,0,.3); }
+.hl-note:hover::after { display:block; }
+
+.handle { width:9px; flex-shrink:0; background:#e0e0e0; border-left:1px solid #ccc; border-right:1px solid #ccc; cursor:col-resize; display:flex; align-items:center; justify-content:center; }
+.handle::after { content:'⋮'; font-size:18px; color:#bbb; pointer-events:none; }
+.handle:hover, .handle.active { background:#c8102e; }
+.handle:hover::after, .handle.active::after { color:#fff; }
+
+.right { flex:1; min-width:300px; overflow-y:auto; padding:22px 26px; }
+.right h3 { font-size:15px; font-weight:700; margin-bottom:10px; }
+.instr { font-size:13px; color:#333; line-height:1.55; margin-bottom:18px; padding:10px 14px; background:#fafaf8; border-left:3px solid #c8102e; }
+
+.qblock { margin-bottom:18px; scroll-margin-top:20px; }
+.qrow   { display:flex; gap:9px; align-items:flex-start; margin-bottom:8px; }
+.qnum   { min-width:28px; height:28px; border:1.5px solid #888; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; }
+.qtext  { font-size:14px; line-height:1.55; padding-top:3px; }
+.q-select { font-size:14px; border:1.5px solid #ccc; border-radius:3px; padding:4px 8px; outline:none; cursor:pointer; background:#fff; flex-shrink:0; }
+.q-select:focus { border-color:#c8102e; }
+.q-input { font-size:14px; border:none; border-bottom:1.5px solid #888; outline:none; width:160px; text-align:center; font-weight:600; padding:2px 4px; background:transparent; font-family:Arial,sans-serif; }
+.q-input:focus { border-bottom-color:#c8102e; }
+
+.bot { display:flex; align-items:center; justify-content:space-between; padding:8px 18px; border-top:1px solid #ccc; background:#fff; flex-shrink:0; }
+.bot-left { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+.plabel { font-size:13px; font-weight:700; color:#333; margin-right:6px; }
+.dot { width:28px; height:28px; border:1.5px solid #aaa; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:600; cursor:pointer; border-radius:2px; color:#555; background:#fff; transition:all .15s; }
+.dot:hover { background:#f0f0f0; border-color:#888; }
+.dot.ans  { background:#555; color:#fff; border-color:#555; }
+.dot.cur  { border:2.5px solid #c8102e !important; color:#c8102e !important; background:#fff !important; }
+.navbtns  { display:flex; gap:8px; }
+.nav { width:44px; height:38px; background:#555; color:#fff; border:none; font-size:20px; cursor:pointer; border-radius:2px; display:flex; align-items:center; justify-content:center; }
+.nav:hover { background:#333; }
+.nav:disabled { background:#ccc; cursor:not-allowed; }
+
+.ctx-menu { position:fixed; background:#fff; border:1px solid #ccc; border-radius:4px; box-shadow:0 4px 18px rgba(0,0,0,.18); z-index:8999; min-width:140px; overflow:hidden; display:none; }
+.ctx-menu.show { display:block; }
+.ctx-item { padding:10px 16px; font-size:13px; cursor:pointer; display:flex; align-items:center; gap:9px; user-select:none; transition:background .12s; }
+.ctx-item:hover { background:#f5f5f5; }
+.ctx-sep { height:1px; background:#eee; }
+
+.note-dialog { position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:9500; display:none; align-items:center; justify-content:center; }
+.note-dialog.show { display:flex; }
+.note-box { background:#fff; border-radius:4px; padding:22px 24px; width:340px; box-shadow:0 8px 32px rgba(0,0,0,.22); }
+.note-box h4 { font-size:14px; font-weight:700; margin-bottom:10px; }
+.note-box textarea { width:100%; height:90px; border:1px solid #ccc; border-radius:3px; padding:8px; font-size:13px; font-family:Arial,sans-serif; resize:none; outline:none; }
+.note-box textarea:focus { border-color:#c8102e; }
+.note-btns { display:flex; gap:8px; margin-top:12px; justify-content:flex-end; }
+.note-btns button { padding:7px 18px; border:none; border-radius:2px; font-size:13px; cursor:pointer; font-weight:600; }
+.note-save { background:#c8102e; color:#fff; } .note-save:hover { background:#a80e26; }
+.note-cancel { background:#eee; color:#333; } .note-cancel:hover { background:#ddd; }
+
+.overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:7000; align-items:center; justify-content:center; }
+.overlay.on { display:flex; }
+.revbox { background:#fff; border-radius:4px; padding:28px 32px; max-width:680px; width:93%; max-height:86vh; overflow-y:auto; }
+.revbox h2 { font-size:18px; font-weight:700; color:#c8102e; margin-bottom:18px; }
+.scorecard { background:#f9f9f6; border:1px solid #ccc; padding:16px 20px; border-radius:3px; margin-bottom:20px; }
+.band { font-size:44px; font-weight:900; color:#c8102e; }
+.ritem { margin-bottom:12px; padding:10px 14px; border:1px solid #e0e0e0; border-radius:3px; font-size:13px; }
+.ritem .rlabel { font-size:11px; font-weight:700; text-transform:uppercase; color:#999; margin-bottom:4px; }
+.ok-lbl  { color:#28a745; font-weight:700; }
+.bad-lbl { color:#c8102e; font-weight:700; }
+.close-btn { background:#c8102e; color:#fff; border:none; padding:10px 28px; font-size:14px; cursor:pointer; border-radius:2px; margin-top:16px; font-weight:700; }
+.close-btn:hover { background:#a80e26; }
+</style>
+</head>
+<body>
+
+<!-- ID SCREEN -->
+<div id="idScreen">
+  <div class="id-card">
+    <div class="logo-big">IELTS</div>
+    <h2>Enter Your Test Taker ID</h2>
+    <p>Please type your ID to begin the test</p>
+    <input type="text" id="idInput" value="STUDENT" maxlength="30" onkeydown="if(event.key==='Enter') startTest()">
+    <div class="id-err" id="idErr"></div>
+    <button onclick="startTest()">Start Test &rarr;</button>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div style="display:flex;align-items:center;">
+    <div class="topbar-logo">IELTS</div>
+    <span class="tid" id="tidDisplay">Test taker ID: —</span>
+  </div>
+  <div class="topbar-right">
+    <div class="timer" id="timerBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span id="timerTxt">20:00</span>
+    </div>
+    <a class="tg-btn" href="https://t.me/jasurbekisaev" target="_blank">
+      <svg viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.46.7-.93.43l-2.56-1.88-1.23 1.19c-.14.13-.25.24-.51.24l.18-2.57 4.65-4.2c.2-.18-.04-.28-.31-.1L7.9 14.6 5.37 13.8c-.55-.17-.56-.55.12-.82l8.92-3.44c.46-.16.86.11.23.26z"/></svg>
+      Jasurbek’s blog | READING 9.0
+    </a>
+    <button class="submit-btn" onclick="openReview()">Submit Test</button>
+  </div>
+</div>
+
+<div class="part-hdr">
+  <strong>Reading Passage 1</strong>
+  <span>You should spend about 20 minutes on Questions 1–13, which are based on the Reading Passage below.</span>
+</div>
+
+<div class="split" id="splitWrap">
+
+  <!-- PASSAGE -->
+  <div class="left" id="passagePane">
+    <h2>Deserts and Desert Life</h2>
+
+    <p>Among the desert's most famous survivors are camels, sometimes called the "ships of the desert." They possess a unique set of anatomical features that make them perfectly suited to sand and drought. Their broad feet are equipped with thick pads of skin stretched between the toes, which keep them from sinking into loose dunes. Their nostrils are designed to close almost completely, shielding their lungs from swirling storms of dust and sand. On their backs rise distinctive humps, storing fat that can later be metabolised into water and energy. Unlike human beings, camels rarely perspire, an absence of sweat helping conserve precious body fluid.</p>
+
+    <p>Another master of desert adaptation is the fennec fox, whose oversized ears not only provide acute hearing but also dissipate heat. Many desert plants, like cacti, have evolved to store water in thick stems and reduce leaf surface area to minimize evaporation. Some species, such as the creosote bush, secrete chemicals into the soil to inhibit the growth of competing plants nearby—a phenomenon known as allelopathy.</p>
+
+    <p>Human cultures have also adapted ingeniously to arid environments. Nomadic groups like the Bedouins have historically moved with seasonal water and grazing sources, using camels for transport, milk, and wool. Traditional architecture in desert regions often features thick mud-brick walls that insulate against extreme temperatures, and wind towers that capture and funnel cool breezes into living spaces. In modern times, technology has enabled large-scale settlement and agriculture in deserts through irrigation, desalination, and solar energy harnessing, though such projects raise questions about long-term sustainability.</p>
+
+    <p>Despite their harsh conditions, deserts are ecologically rich and sensitive. They host specially adapted flora and fauna, many of which are endangered by climate change, overgrazing, and urban expansion. Conservation efforts now focus on protecting desert biodiversity while supporting the livelihoods of indigenous peoples. As climate patterns shift, understanding desert ecosystems and the survival strategies of their inhabitants becomes ever more critical for our planet's future.</p>
+  </div>
+
+  <div class="handle" id="dragHandle"></div>
+
+  <!-- QUESTIONS -->
+  <div class="right" id="qPane">
+
+    <!-- Q1-5: True/False/Not Given -->
+    <h3>Questions 1–5</h3>
+    <p class="instr">Do the following statements agree with the information given in Reading Passage?<br>
+    In boxes 1–5 on your answer sheet, write<br>
+    <b>TRUE</b> if the statement agrees with the information<br>
+    <b>FALSE</b> if the statement contradicts the information<br>
+    <b>NOT GIVEN</b> if there is no information on this</p>
+
+    <div class="qblock" id="qb-1">
+      <div class="qrow">
+        <span class="qnum">1</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q1',this.value)">
+          <option value="">—</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">Camels are sometimes referred to as the ships of the desert.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-2">
+      <div class="qrow">
+        <span class="qnum">2</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q2',this.value)">
+          <option value="">—</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">Camels sink easily into loose dunes because their feet are narrow.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-3">
+      <div class="qrow">
+        <span class="qnum">3</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q3',this.value)">
+          <option value="">—</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">Fennec foxes use their large ears to help release heat.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-4">
+      <div class="qrow">
+        <span class="qnum">4</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q4',this.value)">
+          <option value="">—</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">Desalination is cheaper than irrigation in most desert regions.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-5">
+      <div class="qrow">
+        <span class="qnum">5</span>
+        <select class="q-select" style="width:120px; margin-right:8px; flex-shrink:0; margin-top:2px;" onchange="pickSelect('q5',this.value)">
+          <option value="">—</option><option value="TRUE">TRUE</option><option value="FALSE">FALSE</option><option value="NOT GIVEN">NOT GIVEN</option>
+        </select>
+        <span class="qtext">Desert biodiversity is threatened by climate change, overgrazing and urban expansion.</span>
+      </div>
+    </div>
+
+    <!-- Q6-9: Notes Completion -->
+    <h3 style="margin-top:8px;">Questions 6–9</h3>
+    <p class="instr">Complete the notes below.<br>
+    Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+
+    <div style="font-size:14px; font-weight:700; margin-bottom:12px;">Camel Adaptations and Human Uses</div>
+
+    <div class="qblock" id="qb-6">
+      <div class="qrow">
+        <span class="qnum">6</span>
+        <span class="qtext">Wide feet contain tough <input type="text" class="q-input" oninput="pickText('q6',this.value)"/> between the toes.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-7">
+      <div class="qrow">
+        <span class="qnum">7</span>
+        <span class="qtext">Specially adapted <input type="text" class="q-input" oninput="pickText('q7',this.value)"/> can be tightly closed against dust.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-8">
+      <div class="qrow">
+        <span class="qnum">8</span>
+        <span class="qtext"><input type="text" class="q-input" oninput="pickText('q8',this.value)"/> on their backs store food in the form of fat.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-9">
+      <div class="qrow">
+        <span class="qnum">9</span>
+        <span class="qtext">Survival is aided by the absence of <input type="text" class="q-input" oninput="pickText('q9',this.value)"/>.</span>
+      </div>
+    </div>
+
+    <!-- Q10-13: Summary Completion -->
+    <h3 style="margin-top:8px;">Questions 10–13</h3>
+    <p class="instr">Complete the summary below.<br>
+    Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.</p>
+
+    <div class="qblock" id="qb-10">
+      <div class="qrow">
+        <span class="qnum">10</span>
+        <span class="qtext">Besides camels, other desert species have evolved special traits. The <input type="text" class="q-input" oninput="pickText('q10',this.value)"/> fox uses its large ears for cooling.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-11">
+      <div class="qrow">
+        <span class="qnum">11</span>
+        <span class="qtext">Many plants store water in thick <input type="text" class="q-input" oninput="pickText('q11',this.value)"/>.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-12">
+      <div class="qrow">
+        <span class="qnum">12</span>
+        <span class="qtext">Some plants release chemicals to prevent competition, a process called <input type="text" class="q-input" oninput="pickText('q12',this.value)"/>.</span>
+      </div>
+    </div>
+
+    <div class="qblock" id="qb-13">
+      <div class="qrow">
+        <span class="qnum">13</span>
+        <span class="qtext">Human adaptations include nomadic lifestyles, traditional architecture with <input type="text" class="q-input" oninput="pickText('q13',this.value)"/> walls, and modern technologies like irrigation and solar energy.</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bot">
+  <div class="bot-left" id="dotsBar"></div>
+  <div class="navbtns">
+    <button class="nav" id="btnPrev" onclick="navQ(-1)">&#8592;</button>
+    <button class="nav" id="btnNext" onclick="navQ(1)">&#8594;</button>
+  </div>
+</div>
+
+<!-- CONTEXT MENU -->
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-item" id="ctxHL"    onclick="doHighlight()">🖊&nbsp; Highlight</div>
+  <div class="ctx-sep"  id="ctxSep1"></div>
+  <div class="ctx-item" id="ctxNote"  onclick="openNoteDialog()">📝&nbsp; Note</div>
+  <div class="ctx-sep"  id="ctxSep2" style="display:none"></div>
+  <div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑&nbsp; Clear</div>
+</div>
+
+<div class="note-dialog" id="noteDialog">
+  <div class="note-box">
+    <h4>📝 Add Note</h4>
+    <textarea id="noteText" placeholder="Type your note here…"></textarea>
+    <div class="note-btns">
+      <button class="note-cancel" onclick="closeNote()">Cancel</button>
+      <button class="note-save"   onclick="saveNote()">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="revbox">
+    <h2>📋 Test Results &amp; Review</h2>
+    <div class="scorecard" id="scoreCard"></div>
+    <div id="revItems"></div>
+    <button class="close-btn" onclick="closeReview()">✕ Close</button>
+  </div>
+</div>
+
+<script>
+const CORRECT = {
+  q1:'TRUE', q2:'FALSE', q3:'TRUE', q4:'NOT GIVEN', q5:'TRUE',
+  q6:'pads', q7:'nostrils', q8:'humps', q9:'sweat',
+  q10:'fennec', q11:'stems', q12:'allelopathy', q13:'mud-brick'
+};
+const ACCEPTED = {
+  q13:['mud-brick','mud brick']
+};
+const Q_IDS    = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13'];
+const Q_LABELS = ['1','2','3','4','5','6','7','8','9','10','11','12','13'];
+const answers  = {};
+let currentQ   = 0;
+
+function renderDots(){
+  let d='<span class="plabel">Passage</span>';
+  Q_IDS.forEach((id,i)=>{
+    const filled=answers[id]&&(
+      (Array.isArray(answers[id])&&answers[id].length>0)||(typeof answers[id]==='string'&&answers[id].trim()!==''));
+    const cur=i===currentQ?'cur':'';
+    d+=`<div class="dot ${filled?'ans':''} ${cur}" onclick="jumpToQ(${i})">${Q_LABELS[i]}</div>`;
+  });
+  document.getElementById('dotsBar').innerHTML=d;
+  document.getElementById('btnPrev').disabled=currentQ===0;
+  document.getElementById('btnNext').disabled=currentQ===Q_IDS.length-1;
+}
+function jumpToQ(i){
+  currentQ=i;
+  const el=document.getElementById('qb-'+Q_LABELS[i]);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+  renderDots();
+}
+function navQ(dir){currentQ=Math.max(0,Math.min(Q_IDS.length-1,currentQ+dir));jumpToQ(currentQ);}
+function pickSelect(id,val){
+  answers[id]=val;
+  const i=Q_IDS.indexOf(id);if(i<Q_IDS.length-1)currentQ=i+1;
+  renderDots();
+}
+function pickText(id,val){
+  answers[id]=val.trim();
+  const i=Q_IDS.indexOf(id);if(val.trim()&&i<Q_IDS.length-1)currentQ=i+1;
+  renderDots();
+}
+renderDots();
+
+/* DRAG */
+(function(){
+  const handle=document.getElementById('dragHandle');
+  let dragging=false,startX=0,startW=0;
+  handle.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startW=document.getElementById('passagePane').offsetWidth;handle.classList.add('active');document.body.style.cursor='col-resize';document.body.style.userSelect='none';e.preventDefault();});
+  document.addEventListener('mousemove',e=>{if(!dragging)return;const total=document.getElementById('splitWrap').offsetWidth-handle.offsetWidth;let w=Math.max(240,Math.min(total-280,startW+(e.clientX-startX)));const p=document.getElementById('passagePane');p.style.width=w+'px';p.style.minWidth=w+'px';});
+  document.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;handle.classList.remove('active');document.body.style.cursor='';document.body.style.userSelect='';});
+})();
+
+/* CONTEXT MENU */
+const ctxMenu=document.getElementById('ctxMenu');
+let savedRange=null,clickedHL=null;
+function onMU(e){
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+  const sel=window.getSelection(),txt=sel?sel.toString().trim():'',hlT=e.target.closest('.hl-yellow,.hl-note');
+  if(txt.length>0){savedRange=sel.getRangeAt(0).cloneRange();clickedHL=null;S('ctxHL','');S('ctxSep1','');S('ctxNote','');H('ctxSep2');H('ctxClear');showMenu(e);e.stopPropagation();}
+  else if(hlT){clickedHL=hlT;savedRange=null;H('ctxHL');H('ctxSep1');H('ctxNote');S('ctxSep2','');S('ctxClear','');showMenu(e);e.stopPropagation();}
+}
+document.getElementById('passagePane').addEventListener('mouseup',onMU);
+document.getElementById('qPane').addEventListener('mouseup',onMU);
+document.addEventListener('mousedown',e=>{if(!ctxMenu.contains(e.target))ctxMenu.classList.remove('show');});
+function S(id,d=''){document.getElementById(id).style.display=d;}
+function H(id){document.getElementById(id).style.display='none';}
+function showMenu(e){ctxMenu.style.left=e.pageX+'px';ctxMenu.style.top=e.pageY+'px';ctxMenu.classList.add('show');}
+function wrapRange(cls,note){
+  if(!savedRange)return;
+  try{const sp=document.createElement('span');sp.className=cls;if(note)sp.setAttribute('data-note',note);savedRange.surroundContents(sp);}
+  catch(err){const f=savedRange.extractContents();const sp=document.createElement('span');sp.className=cls;if(note)sp.setAttribute('data-note',note);sp.appendChild(f);savedRange.insertNode(sp);}
+  window.getSelection().removeAllRanges();savedRange=null;
+}
+function doHighlight(){ctxMenu.classList.remove('show');wrapRange('hl-yellow',null);}
+function openNoteDialog(){ctxMenu.classList.remove('show');document.getElementById('noteText').value='';document.getElementById('noteDialog').classList.add('show');}
+function closeNote(){document.getElementById('noteDialog').classList.remove('show');savedRange=null;}
+function saveNote(){const v=document.getElementById('noteText').value.trim();if(!v||!savedRange){closeNote();return;}wrapRange('hl-note',v);closeNote();}
+function doClear(){ctxMenu.classList.remove('show');if(!clickedHL)return;const p=clickedHL.parentNode;while(clickedHL.firstChild)p.insertBefore(clickedHL.firstChild,clickedHL);p.removeChild(clickedHL);clickedHL=null;}
+
+/* ID + TIMER */
+function startTest(){
+  const val=document.getElementById('idInput').value.trim();
+  if(!val){document.getElementById('idErr').textContent='Please enter your ID';return;}
+  document.getElementById('idErr').textContent='';
+  document.getElementById('tidDisplay').textContent='Test taker ID: '+val;
+  document.getElementById('idScreen').style.display='none';
+  startTimer();
+}
+let secs=20*60,timerStarted=false,timerHandle=null;
+function startTimer(){
+  if(timerStarted)return;timerStarted=true;
+  const tTxt=document.getElementById('timerTxt'),tBox=document.getElementById('timerBox');
+  timerHandle=setInterval(()=>{
+    secs--;
+    if(secs<=0){
+      secs=0;
+      tTxt.textContent='00:00';
+      tBox.classList.add('warn');
+      clearInterval(timerHandle);
+      openReview();
+      return;
+    }
+    tTxt.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
+    if(secs<=180)tBox.classList.add('warn');
+  },1000);
+}
+
+/* REVIEW */
+const QLABELS_MAP={
+  q1:'Camels are sometimes referred to as the ships of the desert.',
+  q2:'Camels sink easily into loose dunes because their feet are narrow.',
+  q3:'Fennec foxes use their large ears to help release heat.',
+  q4:'Desalination is cheaper than irrigation in most desert regions.',
+  q5:'Desert biodiversity is threatened by climate change, overgrazing and urban expansion.',
+  q6:'Wide feet contain tough ________ between the toes.',
+  q7:'Specially adapted ________ can be tightly closed against dust.',
+  q8:'________ on their backs store food in the form of fat.',
+  q9:'Survival is aided by the absence of ________.',
+  q10:'The ________ fox uses its large ears for cooling.',
+  q11:'Many plants store water in thick ________.',
+  q12:'Some plants release chemicals to prevent competition, a process called ________.',
+  q13:'Traditional architecture with ________ walls.'
+};
+function norm(v){
+  return String(v||'')
+    .toLowerCase()
+    .replace(/[’‘]/g,"'")
+    .replace(/[–—]/g,'-')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function isCorrect(id,userStr){
+  const possible=[CORRECT[id]].concat(ACCEPTED[id]||[]).map(norm);
+  return possible.includes(norm(userStr));
+}
+function openReview(){
+  let correct=0,html='';
+  Q_IDS.forEach((id,i)=>{
+    const user=answers[id];
+    const corr=CORRECT[id];
+    const userStr=(user||'').trim();
+    const ok=isCorrect(id,userStr);
+    if(ok)correct++;
+    html+=`<div class="ritem"><div class="rlabel">Q${Q_LABELS[i]}</div>
+      <div style="font-size:13px;margin-bottom:5px;">${QLABELS_MAP[id]}</div>
+      <div>Your answer: <b>${userStr||'—'}</b> &nbsp;
+      ${ok?'<span class="ok-lbl">✓ Correct</span>':'<span class="bad-lbl">✗ Incorrect</span> &nbsp; Correct: <b>'+corr+'</b>'}
+      </div></div>`;
+  });
+  const pct=correct/Q_IDS.length;
+  const band=pct>=.90?8.5:pct>=.77?7.5:pct>=.62?6.5:pct>=.46?5.5:pct>=.31?4.5:3.5;
+  document.getElementById('scoreCard').innerHTML=
+    '<div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#888;margin-bottom:6px;">READING BAND SCORE (estimated)</div>'+ 
+    '<div class="band">'+band+' <span style="font-size:16px;font-weight:400;color:#999;">/ 9.0</span></div>'+ 
+    '<div style="font-size:13px;margin-top:7px;color:#555;">'+correct+' correct out of '+Q_IDS.length+'</div>';
+  document.getElementById('revItems').innerHTML=html;
+  document.getElementById('overlay').classList.add('on');
+}
+function closeReview(){document.getElementById('overlay').classList.remove('on');}
+</script>
+<script src="/lexis-reporter.js"></script></body>
+</html>

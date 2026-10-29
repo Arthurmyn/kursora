@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# large third-party material: keep out of git and Vercel deploys
+/Full-files.zip
+/public/tests-local/

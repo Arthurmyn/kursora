@@ -147,7 +147,12 @@ export function sanitizeActivity(raw: unknown): Activity[] {
   return out;
 }
 
-const SECTIONS = ["listening", "reading", "writing", "speaking"];
+const SECTIONS = ["listening", "reading", "writing", "speaking", "mock"];
+
+function scorePart(raw: unknown) {
+  if (!isObj(raw)) return null;
+  return { correct: Math.max(0, Math.round(num(raw.correct))), total: Math.max(0, Math.round(num(raw.total))), band: typeof raw.band === "number" && Number.isFinite(raw.band) ? raw.band : null };
+}
 
 export function sanitizeAttempts(raw: unknown): TestAttempt[] {
   if (!Array.isArray(raw)) return [];
@@ -171,6 +176,14 @@ export function sanitizeAttempts(raw: unknown): TestAttempt[] {
       total: Math.max(0, Math.round(num(v.total))),
       band: typeof v.band === "number" && Number.isFinite(v.band) ? v.band : null,
       review,
+      kind: v.kind === "embedded" ? "embedded" : "native",
+      note: str(v.note) || undefined,
+      essays: Array.isArray(v.essays)
+        ? v.essays.filter(isObj).map((e) => ({ task: e.task === 2 ? (2 as const) : (1 as const), words: Math.max(0, Math.round(num(e.words))), text: str(e.text) }))
+        : undefined,
+      mock: isObj(v.mock)
+        ? { listening: scorePart(v.mock.listening), reading: scorePart(v.mock.reading), writingBand: typeof v.mock.writingBand === "number" ? v.mock.writingBand : null }
+        : undefined,
     });
   }
   return out;

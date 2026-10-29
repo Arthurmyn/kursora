@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/lexis-shim.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Reading Test - Bovids</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body {margin: 0;padding: 0;font-family: 'Inter', 'Segoe UI', Arial, sans-serif;background: radial-gradient(1200px 600px at 10% 0%, #e0f2fe, transparent),radial-gradient(1200px 600px at 90% 100%, #dbeafe, transparent),#f0f9ff;overflow: hidden;color: #1e293b;}
+    .test-wrapper {display: flex;flex-direction: column;height: 100vh;}
+    .test-container {display: flex;flex: 1;overflow: hidden;}
+    .header {background: #ffffff;border-bottom: 1px solid #d1d5db;padding: 1rem 2rem;display: flex;justify-content: space-between;align-items: center;box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);}
+    .header__logo img {height: 48px;transition: transform 0.3s ease;}
+    .header__logo img:hover {transform: scale(1.1);}
+    .header__timer {font-size: 1.25rem;font-weight: 600;color: #2563eb;background: #eff6ff;padding: 0.5rem 1.5rem;border-radius: 9999px;border: 1px solid #3b82f6;transition: all 0.3s ease;}
+    .header__icons {display: flex;gap: 1.5rem;}
+    .header__icon {font-size: 1.5rem;color: #4b5563;cursor: pointer;transition: all 0.3s ease;}
+    .header__icon:hover {color: #2563eb;transform: scale(1.15);}
+    .settings-modal {display: none;position: fixed;inset: 0;background: rgba(0, 0, 0, 0.75);z-index: 1000;justify-content: center;align-items: center;}
+    .settings-content {background: #ffffff;width: 90%;max-width: 32rem;border-radius: 1rem;box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);animation: slideIn 0.4s ease-out;}
+    @keyframes slideIn {from { transform: translateY(-3rem); opacity: 0; }to { transform: translateY(0); opacity: 1; }}
+    .settings-header {display: flex;justify-content: space-between;align-items: center;padding: 1rem 2rem;background: linear-gradient(90deg, #3b82f6, #1e40af);color: #ffffff;}
+    .settings-header h2 {margin: 0;font-size: 1.25rem;}
+    .settings-close {background: none;border: none;font-size: 1.75rem;cursor: pointer;color: #ffffff;transition: color 0.3s ease;}
+    .settings-close:hover {color: #fed7e2;}
+    .settings-body {padding: 1.5rem;background: #f9fafb;}
+    .settings-option {display: flex;align-items: center;padding: 1rem 0;border-bottom: 1px solid #e5e7eb;cursor: pointer;transition: background 0.2s ease;}
+    .settings-option:hover {background: #eff6ff;}
+    .settings-option:last-child {border-bottom: none;}
+    .settings-option i {margin-right: 0.75rem;width: 1.25rem;text-align: center;color: #2563eb;}
+    .settings-option span {font-size: 1.1rem;}
+    .sectionRubric {margin: 1.5rem;padding: 1.25rem;background: #ffffff;border: 1px solid #d1d5db;border-radius: 0.75rem;box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);}
+    .sectionRubric h2 {font-size: 1.25rem;color: #2563eb;margin-bottom: 0.5rem;}
+    .passage-container {width: 45%;height: 100%;overflow-y: auto;padding: 1.5rem;box-sizing: border-box;background: #f9fafb;border-right: 1px solid #d1d5db;position: relative;user-select: text;-webkit-user-select: text;}
+    .passage-container::-webkit-scrollbar {width: 8px;}
+    .passage-container::-webkit-scrollbar-track {background: #e5e7eb;}
+    .passage-container::-webkit-scrollbar-thumb {background: #6b7280;border-radius: 4px;}
+    .questions-container {flex: 1;height: 100%;overflow-y: auto;padding: 1.5rem;box-sizing: border-box;background: #f9fafb;user-select: text;-webkit-user-select: text;position: relative;}
+    .questions-container::-webkit-scrollbar {width: 8px;}
+    .questions-container::-webkit-scrollbar-track {background: #e5e7eb;}
+    .questions-container::-webkit-scrollbar-thumb {background: #6b7280;border-radius: 4px;}
+    .highlight {border-radius: 0.25rem;padding: 0 0.25rem;}
+    .highlight.yellow { background: rgba(254, 243, 199, 0.5); }
+    .highlight.green { background: rgba(187, 247, 208, 0.5); }
+    .highlight.pink { background: rgba(251, 207, 232, 0.5); }
+    .highlight.blue { background: rgba(191, 219, 254, 0.5); }
+    .highlight-toolbar {position: fixed;background: #ffffff;border: 1px solid #d1d5db;border-radius: 0.5rem;box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);display: none;z-index: 1000;padding: 0.5rem;transform: translate(-50%, -100%);margin-top: -0.5rem;}
+    .highlight-toolbar button {background: none;border: none;width: 2rem;height: 2rem;cursor: pointer;border-radius: 0.25rem;transition: all 0.2s ease;}
+    .highlight-toolbar button:hover {background: #eff6ff;transform: scale(1.1);}
+    .highlight-toolbar button.remove {color: #ef4444;}
+    .divider {width: 14px;background: #e5e7eb;cursor: col-resize;position: relative;}
+    .divider-handle {width: 6px;height: 60px;background: #6b7280;border-radius: 4px;position: absolute;top: 50%;left: 4px;transform: translateY(-50%);}
+    .question {margin-bottom: 2rem;background: #ffffff;padding: 1.5rem;border-radius: 0.75rem;box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);transition: transform 0.2s ease;}
+    .question:hover {transform: translateY(-2px);}
+    .question-rubric {margin-bottom: 1.5rem;font-weight: 600;color: #1f2937;}
+    .question-rubric h3 {margin: 0 0 0.5rem;color: #2563eb;}
+    .question-rubric p {margin: 0.25rem 0;color: #4b5563;}
+    .question-number {font-weight: 700;color: #2563eb;}
+    .footer {background: #ffffff;border-top: 1px solid #d1d5db;padding: 1.25rem;box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.05);}
+    .nav-row {display: flex;align-items: center;justify-content: space-between;}
+    .footer__questionWrapper {display: flex;align-items: center;}
+    .footer__subquestionWrapper {display: flex;flex-wrap: wrap;margin-left: 1.25rem;}
+    .subQuestion {width: 2.5rem;height: 2.5rem;border-radius: 50%;border: 1px solid #d1d5db;background: #f3f4f6;margin: 0.25rem;cursor: pointer;display: flex;align-items: center;justify-content: center;color: #4b5563;font-weight: 600;transition: all 0.3s ease;}
+    .subQuestion.active {background: #2563eb;color: #ffffff;border-color: #2563eb;}
+    .subQuestion.attempted {background: #60a5fa;color: #ffffff;}
+    .footer__deliverButton {background: #2563eb;color: #ffffff;border: none;padding: 0.75rem 1.5rem;border-radius: 0.5rem;cursor: pointer;font-weight: 600;transition: all 0.3s ease;}
+    .footer__deliverButton:hover {background: #1e40af;transform: translateY(-2px);}
+    .footer__deliverButton:disabled {background: #d1d5db;cursor: not-allowed;}
+    .submission-modal {display: none;position: fixed;inset: 0;background: rgba(0, 0, 0, 0.8);z-index: 2000;justify-content: center;align-items: center;}
+    .submission-content {background: #ffffff;width: 90%;max-width: 48rem;border-radius: 1rem;padding: 2rem;box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);max-height: 90vh;overflow-y: auto;}
+    .submission-content h2 {margin-top: 0;color: #2563eb;border-bottom: 2px solid #2563eb;padding-bottom: 0.75rem;font-size: 1.75rem;}
+    .submission-content p {margin-bottom: 1.5rem;color: #4b5563;font-size: 1.1rem;}
+    .answers-section {margin-top: 1.5rem;}
+    .answers-section h3 {color: #2563eb;margin-bottom: 1.25rem;font-size: 1.25rem;}
+    .answer-item {padding: 0.75rem;margin-bottom: 0.5rem;border-radius: 0.5rem;border-left: 6px solid #d1d5db;background: #f9fafb;}
+    .answer-item.correct {border-left-color: #10b981;background: #ecfdf5;}
+    .answer-item.incorrect {border-left-color: #ef4444;background: #fef2f2;}
+    .answer-text {font-weight: 600;}
+    .correct-answer {color: #10b981;margin-left: 0.75rem;}
+    .incorrect-answer {color: #ef4444;margin-left: 0.75rem;}
+    .answer-status {float: right;margin-left: 1rem;}
+    .correct-status {color: #10b981;}
+    .incorrect-status {color: #ef4444;}
+    .submission-buttons {margin-top: 1.5rem;text-align: right;}
+    .submission-buttons button {padding: 0.75rem 1.5rem;margin-left: 1rem;border-radius: 0.5rem;cursor: pointer;font-weight: 600;}
+    .submission-buttons .confirm {background: #2563eb;color: #ffffff;border: none;}
+    .submission-buttons .confirm:hover {background: #1e40af;transform: translateY(-2px);}
+    .score-display {text-align: center;margin-bottom: 1.5rem;padding: 1.5rem;background: #eff6ff;border-radius: 0.75rem;}
+    .score-number {font-size: 3rem;font-weight: bold;color: #2563eb;margin: 0.75rem 0;}
+    .score-total {font-size: 1.25rem;color: #4b5563;}
+    .performance-rating {font-size: 1.25rem;font-weight: bold;margin: 1.25rem 0;padding: 0.75rem;border-radius: 0.5rem;}
+    .excellent { color: #065f46; background: #ecfdf5; }
+    .very-good { color: #047857; background: #ecfdf5; }
+    .good { color: #34d399; background: #ecfdf5; }
+    .fair { color: #d97706; background: #fefce8; }
+    .poor { color: #dc2626; background: #fef2f2; }
+    .band-score {font-size: 2rem;font-weight: bold;color: #2563eb;margin: 0.75rem 0;}
+    .highlight-color {width: 1.75rem;height: 1.75rem;border-radius: 50%;border: 1px solid #d1d5db;cursor: pointer;transition: transform 0.2s ease;}
+    .highlight-color:hover {transform: scale(1.2);}
+    .highlight-color.yellow { background: #fef3c7; }
+    .highlight-color.green { background: #bbf7d0; }
+    .highlight-color.pink { background: #fbcfe8; }
+    .highlight-color.blue { background: #bfdbfe; }
+    #passageContent {line-height: 1.6;font-size: 1.05rem;}
+    #passageContent h2 {margin: 1.5rem 0 1rem 0;line-height: 1.4;}
+    #passageContent p {margin: 1.2rem 0;text-align: justify;line-height: 1.7;}
+    #passageContent p:first-of-type {margin-top: 1rem;}
+  </style>
+</head>
+<body>
+<div class="test-wrapper">
+  <header class="header">
+    <div class="flex items-center">
+      <img src="https://d2snzxottmona5.cloudfront.net/releases/3.46.0/images/logo/ielts.svg" alt="IELTS Logo" class="h-12 transition-transform hover:scale-110">
+    </div>
+    <div class="flex-1 flex justify-center">
+      <a href="https://t.me/jasurbekisaev" target="_blank" class="flex items-center gap-3 text-blue-700 hover:text-blue-900 font-semibold text-xl transition-all hover:scale-105">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-.38.24-1.07.7-.96.66-1.89 1.28-1.89 1.28s-.17.11-.49.03c-.32-.08-.72-.26-1.16-.47-.54-.26-1.17-.53-1.17-.53s-.87-.55.62-1.14c.32-.13 1.96-.84 2.99-1.2 1.05-.37 2.86-1.01 2.86-1.01s1.02-.4 1.02 0z"/>
+        </svg>
+        Jasurbek’s blog
+      </a>
+    </div>
+    <div class="header__timer" id="testTimer">00:00</div>
+    <div class="header__icons">
+      <i class="fas fa-adjust header__icon" id="contrastToggle" title="Dark mode"></i>
+      <i class="fas fa-text-height header__icon" id="textSizeToggle" title="Text size"></i>
+      <i class="fas fa-circle-question header__icon" title="Tips" onclick="alert('Complete Multiple Choice (1-3), Matching (4-8), Short Answer (9-13). Use highlighter by selecting text.')"></i>
+    </div>
+  </header>
+
+  <div class="settings-modal" id="settingsModal">
+    <div class="settings-content">
+      <div class="settings-header">
+        <h2>Options</h2>
+        <button class="settings-close" id="settingsClose">×</button>
+      </div>
+      <div class="settings-body">
+        <div class="settings-option" id="contrastOption"><i class="fas fa-adjust"></i><span>Dark mode</span></div>
+        <div class="settings-option" id="textSizeOption"><i class="fas fa-text-height"></i><span>Text size</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="test-container">
+    <div class="passage-container" id="passage-container">
+      <div class="sectionRubric">
+        <h2>Reading Passage 1</h2>
+        <p>You should spend about 20 minutes on Questions 1-13, which are based on Reading Passage 1 below.</p>
+      </div>
+      <div class="highlight-toolbar" id="highlightToolbar">
+        <button class="highlight-color yellow" data-color="yellow" title="Yellow highlight"></button>
+        <button class="highlight-color green" data-color="green" title="Green highlight"></button>
+        <button class="highlight-color pink" data-color="pink" title="Pink highlight"></button>
+        <button class="highlight-color blue" data-color="blue" title="Blue highlight"></button>
+        <button class="remove" title="Remove highlight"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="passageContent">
+        <h2 class="text-center text-xl font-bold text-gray-800">Bovids</h2>
+
+        <p>The family of mammals called bovids belongs to the Artiodactyl class, which also includes giraffes. Bovids are a highly diverse group consisting of 137 species, some of which are man’s most important domestic animals. Bovids are well represented in most parts of Eurasia and South-east Asian islands, but they are by far the most numerous and diverse in the latter. Some species of bovid are solitary, but others live in large groups with complex social structures. Although bovids have adapted to a wide range of habitats, from arctic tundra to deep tropical forest, the majority of species favour open grassland, scrub or desert. This diversity of habitat is also matched by great diversity in size and form: at one extreme is the royal antelope of West Africa, which stands a mere 25 cm at the shoulder; at the other, the massively built bisons of North America and Europe, growing to a shoulder height of 2.2 m. Despite differences in size and appearance, bovids are united by the possession of certain common features. All species are ruminants, which means that they retain undigested food in their stomachs, and regurgitate it as necessary. Bovids are almost exclusively herbivorous. Typically their teeth are highly modified for browsing and grazing: grass or foliage is cropped with the upper lip and lower incisors (the upper incisors are usually absent), and then ground down by the cheek teeth. As well as having cloven, or split, hooves, the males of all bovid species and the females of most carry horns. Bovid horns have bony cores covered in a sheath of horny material that is constantly renewed from within; they are unbranched and never shed. They vary in shape and size: the relatively simple horns of a large Indian buffalo may measure around 4 m from tip to tip along the outer curve, while the various gazelles have horns with a variety of elegant curves.</p>
+
+        <p>Five groups, or sub-families, may be distinguished: Bovinae, Antelope, Caprinae, Cephalophinae and Antilocapridae. The sub-family Bovinae comprises most of the larger bovids, including the African bongo, nilgai, eland, bison and cattle. Unlike most other bovids they are all non-territorial. The ancestors of the various species of domestic cattle – banteng, gaur, yak and water buffalo – are generally rare and endangered in the wild, while the auroch (the ancestor of the domestic cattle of Europe) is extinct.</p>
+
+        <p>The term ‘antelope’ is not a very precise zoological name – it is used to loosely describe a number of bovids that have followed different lines of development. Antelopes are typically long-legged, fast-running species, often with long horns that may be laid along the back when the animal is in full flight. There are two main sub-groups of antelope: Hippotraginae, which includes the oryx and the addax, and Antilopinae, which generally contains slighter and more graceful animals such as the gazelle and the springbok. Antelopes are mainly grassland species, but many have adapted to flooded grasslands: pukus, waterbucks and lechwes are all good at swimming, usually feeding in deep water, while the sitatunga has long, splayed hooves that enable it to walk freely on swampy ground.</p>
+
+        <p>The sub-family Caprinae includes the sheep and the goat, together with various relatives such as the goral and the tahr. Most are woolly or have long hair. Several species, such as wild goats, chamois and ibex, are agile cliff- and mountain-dwellers. Tolerance of extreme conditions is most marked in this group: barbary and bighorn sheep have adapted to arid deserts, while Rocky Mountain sheep survive high up in mountains and musk oxen in arctic tundra.</p>
+
+        <p>The duiker of Africa belongs to the Cephalophinae sub-family. It is generally small and solitary, often living in thick forest. Although mainly feeding on grass and leaves, some duikers – unlike most other bovids – are believed to eat insects and feed on dead animal carcasses, and even to kill small animals.</p>
+
+        <p>The pronghorn is the sole survivor of a New World sub-family of herbivorous ruminants, the Antilocapridae in North America. It is similar in appearance and habits to the Old World antelope. Although greatly reduced in numbers since the arrival of Europeans, and the subsequent enclosure of grasslands, the pronghorn is still found in considerable numbers throughout North America, from Washington State to Mexico. When alarmed by the approach of wolves or other predators, hairs on the pronghorn’s rump stand erect, so showing and emphasising the white patch there. At this signal, the whole herd gallops off at speeds of over 60 km per hour.</p>
+      </div>
+    </div>
+
+    <div class="divider" id="divider"><div class="divider-handle"></div></div>
+
+    <div class="questions-container" id="questions-container">
+      <div class="question">
+        <div class="question-rubric">
+          <h3>Questions 1–3</h3>
+          <p>Choose the correct letter, A, B, C or D.</p>
+        </div>
+        <div class="question-content">
+          <div class="yes-no-option"><p><span class="question-number">1</span> In which region is the biggest range of bovids to be found?</p>
+            <select name="q1"><option value="">--</option><option value="A">A Africa</option><option value="B">B Eurasia</option><option value="C">C North America</option><option value="D">D South-east Asia</option></select>
+          </div>
+          <div class="yes-no-option"><p><span class="question-number">2</span> Most bovids have a preference for living in</p>
+            <select name="q2"><option value="">--</option><option value="A">A isolation.</option><option value="B">B small groups.</option><option value="C">C tropical forest.</option><option value="D">D wide open spaces.</option></select>
+          </div>
+          <div class="yes-no-option"><p><span class="question-number">3</span> Which of the following features do all bovids have in common?</p>
+            <select name="q3"><option value="">--</option><option value="A">A Their horns are short.</option><option value="B">B They have upper incisors</option><option value="C">C They store food in the body</option><option value="D">D Their hooves are undivided</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-rubric">
+          <h3>Questions 4–8</h3>
+          <p>Look at the following characteristics (Questions 4-8) and the list of sub-families below.<br>Match each characteristic with the correct sub-family, A, B, C or D.<br>NB You may use any letter more than once.</p>
+        </div>
+        <div class="question-content">
+          <p><strong>List of sub-families</strong></p>
+          <ul class="list-disc pl-6">
+            <li>A Antelope</li>
+            <li>B Bovinae</li>
+            <li>C Caprinae</li>
+            <li>D Cephalophinae</li>
+          </ul>
+          <div class="yes-no-option"><p><span class="question-number">4</span> can endure very harsh environments</p>
+            <select name="q4"><option value="">--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+          </div>
+          <div class="yes-no-option"><p><span class="question-number">5</span> includes the ox and the cow</p>
+            <select name="q5"><option value="">--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+          </div>
+          <div class="yes-no-option"><p><span class="question-number">6</span> may supplement its diet with meat</p>
+            <select name="q6"><option value="">--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+          </div>
+          <div class="yes-no-option"><p><span class="question-number">7</span> can usually move at speed</p>
+            <select name="q7"><option value="">--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+          </div>
+          <div class="yes-no-option"><p><span class="question-number">8</span> does not defend a particular area of land</p>
+            <select name="q8"><option value="">--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="question-rubric">
+          <h3>Questions 9–13</h3>
+          <p>Answer the questions below.<br>Choose NO MORE THAN THREE WORDS from the passage for each answer.</p>
+        </div>
+        <div class="question-content">
+          <div class="yes-no-option"><p><span class="question-number">9</span> What is the smallest species of Bovid called?</p>
+            <input type="text" name="q9" placeholder="Your answer" class="border p-2 rounded w-full mt-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div class="yes-no-option"><p><span class="question-number">10</span> Which species of Bovinae has now died out?</p>
+            <input type="text" name="q10" placeholder="Your answer" class="border p-2 rounded w-full mt-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div class="yes-no-option"><p><span class="question-number">11</span> What facilitates the movement of the sitatunga over wetland?</p>
+            <input type="text" name="q11" placeholder="Your answer" class="border p-2 rounded w-full mt-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div class="yes-no-option"><p><span class="question-number">12</span> What sort of terrain do barbary sheep live in?</p>
+            <input type="text" name="q12" placeholder="Your answer" class="border p-2 rounded w-full mt-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div class="yes-no-option"><p><span class="question-number">13</span> What is the only living member of the Antilocapridae sub family?</p>
+            <input type="text" name="q13" placeholder="Your answer" class="border p-2 rounded w-full mt-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <nav class="nav-row">
+      <div class="footer__questionWrapper">
+        <div class="footer__subquestionWrapper">
+          <button class="subQuestion" data-ordernumber="1"><span>1</span></button>
+          <button class="subQuestion" data-ordernumber="2"><span>2</span></button>
+          <button class="subQuestion" data-ordernumber="3"><span>3</span></button>
+          <button class="subQuestion" data-ordernumber="4"><span>4</span></button>
+          <button class="subQuestion" data-ordernumber="5"><span>5</span></button>
+          <button class="subQuestion" data-ordernumber="6"><span>6</span></button>
+          <button class="subQuestion" data-ordernumber="7"><span>7</span></button>
+          <button class="subQuestion" data-ordernumber="8"><span>8</span></button>
+          <button class="subQuestion" data-ordernumber="9"><span>9</span></button>
+          <button class="subQuestion" data-ordernumber="10"><span>10</span></button>
+          <button class="subQuestion" data-ordernumber="11"><span>11</span></button>
+          <button class="subQuestion" data-ordernumber="12"><span>12</span></button>
+          <button class="subQuestion" data-ordernumber="13"><span>13</span></button>
+        </div>
+      </div>
+      <button id="deliver-button" class="footer__deliverButton"><i class="fas fa-check"></i> Submit</button>
+    </nav>
+  </footer>
+</div>
+
+<div class="submission-modal" id="submissionModal">
+  <div class="submission-content">
+    <h2 id="submissionTitle">Test Results</h2>
+    <div class="score-display">
+      <div>Your Score:</div>
+      <div class="score-number" id="userScore">0</div>
+      <div class="score-total">out of <span id="totalQuestions">13</span></div>
+      <div class="band-score" id="bandScore">Band: 0.0</div>
+      <div class="performance-rating" id="performanceRating">Poor - Needs Improvement</div>
+    </div>
+    <div class="time-spent" id="timeSpent"></div>
+    <p id="submissionMessage">Here are your answers with the correct solutions:</p>
+    <div class="answers-section">
+      <h3>Your Answers:</h3>
+      <div id="answersList"></div>
+    </div>
+    <div class="submission-buttons">
+      <button class="confirm" id="closeSubmission">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const correctAnswers = {
+  1: "D",
+  2: "D",
+  3: "C",
+  4: "C",
+  5: "B",
+  6: "D",
+  7: "A",
+  8: "B",
+  9: "royal antelope",
+  10: "auroch",
+  11: "long, splayed hooves",
+  12: "arid deserts",
+  13: "pronghorn"
+};
+
+const answerExplanations = {
+  1: "D South-east Asia – bovids are by far the most numerous and diverse in the South-east Asian islands.",
+  2: "D wide open spaces – majority favour open grassland, scrub or desert.",
+  3: "C They store food in the body – all are ruminants, retain undigested food in stomachs.",
+  4: "C Caprinae – tolerance of extreme conditions (barbary sheep in deserts, musk oxen in tundra).",
+  5: "B Bovinae – includes bison and cattle (ox and cow).",
+  6: "D Cephalophinae – some duikers eat insects, feed on carcasses, kill small animals.",
+  7: "A Antelope – long-legged, fast-running species.",
+  8: "B Bovinae – unlike most other bovids they are all non-territorial.",
+  9: "royal antelope – stands a mere 25 cm at the shoulder, royal antelope of West Africa.",
+  10: "auroch – extinct ancestor of domestic cattle of Europe.",
+  11: "long, splayed hooves – sitatunga has long, splayed hooves for swampy ground.",
+  12: "arid deserts – barbary and bighorn sheep adapted to arid deserts.",
+  13: "pronghorn – sole survivor of Antilocapridae sub-family."
+};
+
+let totalSeconds = 0;
+const timerElement = document.getElementById('testTimer');
+let testSubmitted = false;
+let userAnswers = {};
+let startTime = new Date();
+let resultsShown = false;
+
+function updateTimer() {
+  if (testSubmitted) return;
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  totalSeconds++;
+}
+const timerInterval = setInterval(updateTimer, 1000);
+
+function disableAllInputs() {
+  document.querySelectorAll('select, input[type="text"]').forEach(input => input.disabled = true);
+  document.getElementById('deliver-button').disabled = true;
+}
+
+function showSubmissionModal() {
+  const modal = document.getElementById('submissionModal');
+  const endTime = new Date();
+  const timeDiff = endTime - startTime;
+  const minutes = Math.floor(timeDiff / 60000);
+  const seconds = Math.floor((timeDiff % 60000) / 1000);
+  document.getElementById('timeSpent').textContent = `Time spent: ${minutes}m ${seconds}s`;
+
+  const answersList = document.getElementById('answersList');
+  answersList.innerHTML = '';
+  let score = 0;
+
+  for (let i = 1; i <= 13; i++) {
+    let user, correct = correctAnswers[i], isCorrect;
+    const elem = document.querySelector(`[name="q${i}"]`);
+    if (elem.tagName === 'SELECT') {
+      user = elem.value || 'Not answered';
+      isCorrect = user === correct;
+    } else {
+      user = elem ? elem.value.trim().toLowerCase() : 'Not answered';
+      isCorrect = user === correct.toLowerCase();
+    }
+    userAnswers[i] = user;
+    if (isCorrect) score++;
+
+    const item = document.createElement('div');
+    item.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+    item.innerHTML = `
+      <div class="answer-text">Question ${i}: ${user}</div>
+      <span class="${isCorrect ? 'correct-answer' : 'incorrect-answer'}">(Correct: ${correct})</span>
+      <span class="answer-status ${isCorrect ? 'correct-status' : 'incorrect-status'}">${isCorrect ? '✓' : '✗'}</span>
+      <div style="margin-top:0.5rem;font-size:0.9rem;color:#6b7280;font-style:italic;">${answerExplanations[i]}</div>
+    `;
+    answersList.appendChild(item);
+  }
+
+  document.getElementById('userScore').textContent = score;
+  document.getElementById('totalQuestions').textContent = "13";
+  const band = (score / 13 * 9).toFixed(1);
+  document.getElementById('bandScore').textContent = `Band: ${band}`;
+
+  let rating, ratingClass;
+  if (score >= 11) { rating = "Excellent!"; ratingClass = "excellent"; }
+  else if (score >= 9) { rating = "Very Good"; ratingClass = "very-good"; }
+  else if (score >= 7) { rating = "Good"; ratingClass = "good"; }
+  else if (score >= 5) { rating = "Fair"; ratingClass = "fair"; }
+  else { rating = "Poor - Needs Improvement"; ratingClass = "poor"; }
+  document.getElementById('performanceRating').textContent = rating;
+  document.getElementById('performanceRating').className = `performance-rating ${ratingClass}`;
+
+  modal.style.display = 'flex';
+  resultsShown = true;
+}
+
+document.getElementById('deliver-button').addEventListener('click', () => {
+  if (resultsShown) return document.getElementById('submissionModal').style.display = 'flex';
+  if (testSubmitted) return;
+  if (confirm('Are you sure you want to submit your test?')) {
+    clearInterval(timerInterval);
+    testSubmitted = true;
+    disableAllInputs();
+    showSubmissionModal();
+  }
+});
+
+document.getElementById('closeSubmission').addEventListener('click', () => {
+  document.getElementById('submissionModal').style.display = 'none';
+});
+
+// Divider drag functionality
+const divider = document.getElementById('divider');
+const passage = document.getElementById('passage-container');
+let isDragging = false;
+let startX, startWidth;
+divider.addEventListener('mousedown', e => {
+  isDragging = true;
+  startX = e.clientX;
+  startWidth = passage.offsetWidth;
+  document.body.style.cursor = 'col-resize';
+});
+document.addEventListener('mousemove', e => {
+  if (!isDragging) return;
+  const newWidth = startWidth + e.clientX - startX;
+  if (newWidth > 300 && newWidth < window.innerWidth * 0.7) {
+    passage.style.width = newWidth + 'px';
+  }
+});
+document.addEventListener('mouseup', () => { isDragging = false; document.body.style.cursor = ''; });
+
+// Highlight toolbar
+let selectedText = '', selectedRange = null;
+function handleSelection() {
+  const sel = window.getSelection();
+  selectedText = sel.toString().trim();
+  if (selectedText && sel.rangeCount) {
+    selectedRange = sel.getRangeAt(0);
+    const rect = selectedRange.getBoundingClientRect();
+    const toolbar = document.getElementById('highlightToolbar');
+    toolbar.style.display = 'flex';
+    toolbar.style.top = `${rect.top + window.scrollY - 45}px`;
+    toolbar.style.left = `${rect.left + window.scrollX + (rect.width / 2)}px`;
+  } else {
+    document.getElementById('highlightToolbar').style.display = 'none';
+  }
+}
+document.addEventListener('mouseup', handleSelection);
+
+document.querySelectorAll('.highlight-color').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const color = btn.dataset.color;
+    if (selectedRange) {
+      const span = document.createElement('span');
+      span.className = `highlight ${color}`;
+      selectedRange.surroundContents(span);
+      window.getSelection().removeAllRanges();
+      document.getElementById('highlightToolbar').style.display = 'none';
+    }
+  });
+});
+
+document.querySelector('.highlight-toolbar .remove').addEventListener('click', () => {
+  if (selectedRange) {
+    let span = selectedRange.commonAncestorContainer;
+    if (span.nodeType !== 1) span = span.parentNode;
+    if (span && span.classList.contains('highlight')) {
+      const text = document.createTextNode(span.textContent);
+      span.parentNode.replaceChild(text, span);
+    }
+    window.getSelection().removeAllRanges();
+    document.getElementById('highlightToolbar').style.display = 'none';
+  }
+});
+
+// Dark mode toggle
+let darkMode = false;
+document.getElementById('contrastToggle').addEventListener('click', () => {
+  darkMode = !darkMode;
+  if (darkMode) {
+    document.body.style.background = 'radial-gradient(1200px 600px at 10% 0%, #1e293b, transparent), radial-gradient(1200px 600px at 90% 100%, #0f172a, transparent), #111827';
+    document.body.style.color = '#f9fafb';
+    document.querySelector('.header').style.background = '#374151';
+    document.querySelector('.header').style.borderBottomColor = '#4b5563';
+    document.querySelectorAll('.passage-container, .questions-container').forEach(el => { el.style.background = '#1f2937'; el.style.color = '#f9fafb'; });
+    document.querySelectorAll('.question').forEach(el => { el.style.background = '#374151'; el.style.color = '#f9fafb'; el.style.borderColor = '#4b5563'; });
+    document.querySelector('.footer').style.background = '#374151';
+    document.querySelector('.footer').style.borderTopColor = '#4b5563';
+    document.querySelectorAll('select, input').forEach(el => { el.style.background = '#374151'; el.style.color = '#f9fafb'; el.style.borderColor = '#6b7280'; });
+  } else {
+    document.body.style.background = 'radial-gradient(1200px 600px at 10% 0%, #e0f2fe, transparent),radial-gradient(1200px 600px at 90% 100%, #dbeafe, transparent),#f0f9ff';
+    document.body.style.color = '#1e293b';
+    document.querySelector('.header').style.background = '#ffffff';
+    document.querySelector('.header').style.borderBottomColor = '#d1d5db';
+    document.querySelectorAll('.passage-container, .questions-container').forEach(el => { el.style.background = '#f9fafb'; el.style.color = '#1e293b'; });
+    document.querySelectorAll('.question').forEach(el => { el.style.background = '#ffffff'; el.style.color = '#1e293b'; el.style.borderColor = '#d1d5db'; });
+    document.querySelector('.footer').style.background = '#ffffff';
+    document.querySelector('.footer').style.borderTopColor = '#d1d5db';
+    document.querySelectorAll('select, input').forEach(el => { el.style.background = '#ffffff'; el.style.color = '#1e293b'; el.style.borderColor = '#d1d5db'; });
+  }
+});
+
+// Text size toggle
+let textSize = 'normal';
+const sizes = { small: '0.9rem', normal: '1.05rem', large: '1.2rem', xlarge: '1.35rem' };
+document.getElementById('textSizeToggle').addEventListener('click', () => {
+  const keys = Object.keys(sizes);
+  textSize = keys[(keys.indexOf(textSize) + 1) % keys.length];
+  const size = sizes[textSize];
+  document.getElementById('passageContent').style.fontSize = size;
+  document.querySelectorAll('.question-content, .question-rubric, input, select').forEach(el => el.style.fontSize = size);
+});
+
+// Settings modal
+document.getElementById('settingsClose').addEventListener('click', () => document.getElementById('settingsModal').style.display = 'none');
+window.addEventListener('click', e => {
+  if (e.target === document.getElementById('settingsModal')) document.getElementById('settingsModal').style.display = 'none';
+});
+
+// Mark attempted questions
+document.querySelectorAll('select, input[type="text"]').forEach(el => {
+  el.addEventListener('change', markAttempted);
+  el.addEventListener('input', markAttempted);
+});
+function markAttempted(e) {
+  const q = e.target.name.replace('q', '');
+  const btn = document.querySelector(`.subQuestion[data-ordernumber="${q}"]`);
+  if (btn && e.target.value.trim()) {
+    btn.classList.add('attempted');
+  } else if (btn) {
+    btn.classList.remove('attempted');
+  }
+}
+</script>
+<script src="/lexis-reporter.js"></script></body>
+</html>

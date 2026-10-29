@@ -338,7 +338,7 @@ export function ReadingExam({ test, onExit }: { test: ReadingTest; onExit: () =>
           <div className="card">
             <div className="ielts-logo">IELTS</div>
             <h1>{test.title}</h1>
-            <div className="sub">Reading · {test.subtitle}</div>
+            <div className="sub">Reading · {test.subtitle}<br />Source file: {test.source}</div>
             <ul>
               <li>{test.minutes} minutes, {test.total} questions, {test.parts.length} passages.</li>
               <li>Select text in a passage to highlight it or add a note.</li>

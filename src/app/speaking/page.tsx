@@ -1,7 +1,7 @@
 "use client";
 
-import { SectionPage } from "@/components/tests/section-page";
+import { SpeakingPage } from "@/components/speaking/speaking-page";
 
-export default function SpeakingPage() {
-  return <SectionPage section="speaking" />;
+export default function Speaking() {
+  return <SpeakingPage />;
 }

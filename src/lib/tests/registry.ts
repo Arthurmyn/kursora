@@ -1,37 +1,55 @@
 import reading1 from "@/data/tests/reading-full-1.json";
-import type { Section, TestDef } from "./types";
+import embedded from "@/data/tests/embedded.json";
+import writing from "@/data/writing.json";
+import type { EmbeddedTest, Section, TestDef, WritingTest } from "./types";
 
-/** Tests that ship with the app. Add a test by converting its HTML (scripts/build-reading-test.py). */
+const emb = (embedded as Omit<EmbeddedTest, "kind">[]).map((t) => ({ ...t, kind: "embed" as const })) as EmbeddedTest[];
+const by = (s: EmbeddedTest["section"]) => emb.filter((t) => t.section === s);
+
+/** Native tests are scored by Lexis; embedded ones run exactly as their authors made them. */
 export const TESTS: Record<Section, TestDef[]> = {
-  reading: [reading1 as unknown as TestDef],
-  listening: [],
-  writing: [],
+  reading: [reading1 as unknown as TestDef, ...by("reading")],
+  listening: by("listening"),
+  mock: by("mock"),
+  writing: (writing as Omit<WritingTest, "kind" | "section">[]).map((w) => ({ ...w, kind: "writing" as const, section: "writing" as const })),
   speaking: [],
 };
 
 export const SECTION_INFO: Record<Section, { label: string; blurb: string; empty: string }> = {
   reading: {
     label: "Reading",
-    blurb: "Computer-delivered layout: passage on the left, questions on the right, 60 minutes.",
+    blurb: "Full 60-minute tests and single passages, in the computer-delivered layout.",
     empty: "No reading tests yet.",
   },
   listening: {
     label: "Listening",
-    blurb: "Four recordings, 40 questions, about 30 minutes plus transfer time.",
-    empty: "No listening tests have been added yet. Listening tests also need their audio files.",
+    blurb: "Full listening tests with their audio. Use headphones and a quiet room.",
+    empty: "No listening tests have been added yet.",
+  },
+  mock: {
+    label: "Full Mock Test",
+    blurb: "Listening, Reading and Writing in one sitting, like exam day.",
+    empty: "No full mock tests have been added yet.",
   },
   writing: {
     label: "Writing",
     blurb: "Task 1 and Task 2 with a timer and a live word count.",
-    empty: "No writing tests have been added yet.",
+    empty: "No writing tasks have been added yet.",
   },
   speaking: {
     label: "Speaking",
-    blurb: "Speaking is an interview with an examiner, so there is no on-screen test to score.",
-    empty: "No speaking practice has been added yet.",
+    blurb: "Questions, a recorder and playback for Parts 1, 2 and 3.",
+    empty: "No speaking questions have been added yet.",
   },
 };
 
 export function findTest(section: Section, id: string | null): TestDef | undefined {
   return TESTS[section].find((t) => t.id === id);
+}
+
+export function findAnyTest(id: string | null): TestDef | undefined {
+  for (const list of Object.values(TESTS)) {
+    const t = list.find((x) => x.id === id);
+    if (t) return t;
+  }
 }

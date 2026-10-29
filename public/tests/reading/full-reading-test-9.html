@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/lexis-shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jasurbek’s blog| READING 9.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f3ec;--parchment:#efe9df;--ink:#1a1410;--ink-mid:#3d3228;--ink-light:#6b5c4e;--gold:#b8972a;--gold-light:#d4af37;--gold-pale:#f5edd8;--blue:#1e3a5f;--red:#8b1a1a;--green:#1a5c2e;--green-pale:#e8f5ec;--red-pale:#fdf0f0;--shadow:rgba(26,20,16,0.12);--shadow-deep:rgba(26,20,16,0.22);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Source Serif 4',Georgia,serif;background:var(--cream);color:var(--ink);min-height:100vh;line-height:1.7;overflow-x:hidden;}
+.site-header{position:sticky;top:0;z-index:200;background:var(--blue);border-bottom:3px solid var(--gold);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:60px;box-shadow:0 4px 20px var(--shadow-deep);}
+.header-brand{display:flex;align-items:center;gap:12px;}
+.brand-badge{background:var(--gold);color:var(--ink);font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:0.1em;padding:3px 9px;border-radius:3px;text-transform:uppercase;}
+.brand-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:#fff;}
+.tg-link{display:flex;align-items:center;gap:7px;text-decoration:none;color:rgba(255,255,255,0.8);font-family:'DM Mono',monospace;font-size:12px;border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:5px 12px 5px 8px;transition:all 0.2s;white-space:nowrap;}
+.tg-link:hover{background:rgba(255,255,255,0.1);color:#fff;}
+.tg-icon{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#2aabee,#1e88d4);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tg-icon svg{width:13px;height:13px;fill:#fff;}
+.header-right{display:flex;align-items:center;gap:14px;}
+.timer-wrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:5px 12px;}
+#timer-display{font-family:'DM Mono',monospace;font-size:17px;font-weight:500;color:#fff;min-width:56px;letter-spacing:0.04em;}
+.timer-btn{background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.55);font-size:13px;padding:0 2px;}
+.progress-wrap{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:12px;font-family:'DM Mono',monospace;}
+#progress-bar-outer{width:100px;height:5px;background:rgba(255,255,255,0.15);border-radius:10px;overflow:hidden;}
+#progress-bar-inner{height:100%;background:var(--gold);border-radius:10px;transition:width 0.4s;width:0%;}
+.fullscreen-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:6px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,0.7);}
+.layout{display:grid;grid-template-columns:1fr 1px 1fr;min-height:calc(100vh - 60px - 88px);position:relative;z-index:1;}
+.divider-line{background:linear-gradient(to bottom,transparent,var(--gold) 10%,var(--gold) 90%,transparent);opacity:0.3;}
+.passage-panel,.questions-panel{overflow-y:auto;max-height:calc(100vh - 60px - 88px);position:sticky;top:60px;height:calc(100vh - 60px - 88px);}
+.passage-panel{padding:36px 36px 36px 40px;}.questions-panel{padding:36px 40px 36px 36px;}
+.passage-view{display:none;}.passage-view.active{display:block;}
+.passage-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.eyebrow-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:3px 9px;border-radius:2px;}
+.eyebrow-line{flex:1;height:1px;background:linear-gradient(to right,var(--gold),transparent);opacity:0.4;}
+.passage-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1.25;color:var(--ink);margin-bottom:5px;}
+.passage-subtitle{font-style:italic;font-size:13px;color:var(--ink-light);margin-bottom:22px;}
+.passage-divider{height:1px;background:linear-gradient(to right,var(--gold),transparent);margin-bottom:22px;opacity:0.4;}
+.passage-body p{font-size:15px;line-height:1.82;color:var(--ink-mid);margin-bottom:18px;border-radius:3px;cursor:pointer;transition:background 0.2s,padding-left 0.2s;}
+.passage-body p.hl-para{background:#fff8dc;box-shadow:2px 0 0 var(--gold) inset;padding-left:10px;}
+.para-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;display:inline-block;margin-right:6px;border:1px solid var(--gold);padding:1px 5px;border-radius:2px;vertical-align:middle;}
+.questions-view{display:none;}.questions-view.active{display:block;}
+.q-section-header{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+.q-section-badge{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:var(--blue);color:#fff;padding:4px 10px;border-radius:3px;white-space:nowrap;}
+.q-section-title{font-family:'Playfair Display',serif;font-size:13px;color:var(--ink-light);font-style:italic;}
+.q-section-gap{margin-top:32px;}
+.instruction-box{background:var(--gold-pale);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 6px 6px 0;margin-bottom:20px;font-size:13px;color:var(--ink-mid);}
+.instruction-box strong{color:var(--blue);}
+.instruction-box p{margin-bottom:5px;}.instruction-box p:last-child{margin-bottom:0;}
+.tf-legend{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:12.5px;}
+.legend-item{display:flex;gap:8px;}
+.legend-key{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--blue);min-width:72px;}
+/* TF */
+.tf-card{background:#fff;border:1px solid var(--parchment);border-radius:8px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);transition:border-color 0.3s;}
+.tf-card.is-correct{border-color:var(--green);}.tf-card.is-incorrect{border-color:var(--red);}
+.tf-card-head{display:flex;align-items:flex-start;gap:10px;padding:13px 16px 11px;border-bottom:1px solid var(--parchment);}
+.q-num-badge{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;background:var(--blue);color:#fff;padding:3px 8px;border-radius:4px;flex-shrink:0;margin-top:1px;}
+.q-text{font-size:14px;line-height:1.5;color:var(--ink);}
+.tf-options{display:flex;}
+.tf-opt-btn{flex:1;border:none;background:none;padding:10px 6px;font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:0.06em;cursor:pointer;color:var(--ink-light);border-top:1px solid var(--parchment);border-right:1px solid var(--parchment);transition:all 0.2s;}
+.tf-opt-btn:last-child{border-right:none;}
+.tf-opt-btn:hover:not([disabled]){background:var(--gold-pale);color:var(--blue);}
+.tf-opt-btn.selected{background:var(--blue);color:#fff;}
+.tf-opt-btn.correct-sel{background:var(--green)!important;color:#fff!important;}
+.tf-opt-btn.incorrect-sel{background:var(--red)!important;color:#fff!important;}
+.tf-opt-btn.show-correct{background:var(--green-pale)!important;color:var(--green)!important;}
+/* SUMMARY */
+.summary-block{background:#fff;border:1px solid var(--parchment);border-radius:8px;padding:18px 20px;box-shadow:0 2px 8px var(--shadow);font-size:14.5px;line-height:2.5;color:var(--ink-mid);margin-bottom:14px;}
+.inline-input{border:none;border-bottom:2px solid var(--gold);background:transparent;font-family:'Source Serif 4',serif;font-size:14px;color:var(--ink);padding:1px 6px;width:150px;outline:none;transition:border-color 0.2s;vertical-align:baseline;}
+.inline-input:focus{border-bottom-color:var(--blue);}
+.inline-input.correct{border-bottom-color:var(--green);color:var(--green);}
+.inline-input.incorrect{border-bottom-color:var(--red);}
+.inline-correct-reveal{font-family:'DM Mono',monospace;font-size:11px;color:var(--green);background:var(--green-pale);border:1px solid rgba(26,92,46,0.2);padding:1px 6px;border-radius:3px;margin-left:2px;}
+.q-num-inline{font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;background:var(--blue);color:#fff;padding:1px 6px;border-radius:3px;margin-right:4px;vertical-align:middle;}
+/* MATCHING */
+.matching-block{background:#fff;border:1px solid var(--parchment);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);margin-bottom:14px;}
+.matching-row{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--parchment);transition:background 0.15s;}
+.matching-row:last-child{border-bottom:none;}
+.matching-row.is-correct{background:var(--green-pale);}.matching-row.is-incorrect{background:var(--red-pale);}
+.match-label{font-size:13.5px;color:var(--ink-mid);flex:1;}
+.q-select{border:1.5px solid #d6cfc6;border-radius:5px;padding:5px 8px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ink);background:var(--cream);min-width:60px;outline:none;cursor:pointer;}
+.q-select.correct{border-color:var(--green);background:var(--green-pale);color:var(--green);}
+.q-select.incorrect{border-color:var(--red);background:var(--red-pale);}
+.match-result-icon{font-size:14px;min-width:20px;}
+/* MCQ */
+.mcq-card{background:#fff;border:1px solid var(--parchment);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);margin-bottom:14px;}
+.mcq-card.is-correct{border-color:var(--green);}.mcq-card.is-incorrect{border-color:var(--red);}
+.mcq-head{display:flex;align-items:flex-start;gap:10px;padding:13px 16px 11px;border-bottom:1px solid var(--parchment);}
+.mcq-option{display:flex;align-items:flex-start;gap:10px;padding:9px 16px;border-bottom:1px solid var(--parchment);cursor:pointer;transition:background 0.15s;}
+.mcq-option:last-child{border-bottom:none;}
+.mcq-option:hover:not(.locked){background:var(--gold-pale);}
+.mcq-option.selected{background:rgba(30,58,95,0.1);border-left:3px solid var(--blue);}
+.mcq-option.correct-opt{background:var(--green-pale);border-left:3px solid var(--green);}
+.mcq-option.incorrect-opt{background:var(--red-pale);border-left:3px solid var(--red);}
+.mcq-option.reveal-opt{background:var(--green-pale);border-left:3px solid var(--green);}
+.mcq-option.locked{cursor:default;}
+.opt-letter{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;background:var(--parchment);color:var(--ink-mid);padding:2px 7px;border-radius:3px;flex-shrink:0;margin-top:2px;}
+.mcq-option.selected .opt-letter{background:var(--blue);color:#fff;}
+.mcq-option.correct-opt .opt-letter,.mcq-option.reveal-opt .opt-letter{background:var(--green);color:#fff;}
+.mcq-option.incorrect-opt .opt-letter{background:var(--red);color:#fff;}
+.opt-text{font-size:13.5px;color:var(--ink-mid);line-height:1.5;}
+/* NOTE */
+.note-toggle-btn{position:fixed;right:20px;top:72px;z-index:300;background:var(--blue);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-family:'DM Mono',monospace;font-size:11px;cursor:pointer;box-shadow:0 3px 12px var(--shadow-deep);}
+.note-toggle-btn:hover{background:var(--gold);color:var(--ink);}
+.note-panel{background:rgba(255,255,255,0.97);border-left:3px solid var(--gold);position:absolute;right:0;top:0;width:260px;height:100%;z-index:50;box-shadow:-4px 0 20px var(--shadow);display:none;flex-direction:column;}
+.note-panel.open{display:flex;}
+.note-panel-head{background:var(--blue);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.note-panel-title{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;}
+.note-close-btn{background:rgba(255,255,255,0.1);border:none;color:#fff;cursor:pointer;border-radius:4px;padding:3px 8px;font-size:12px;}
+.note-list{flex:1;overflow-y:auto;padding:10px;}
+.note-item{background:var(--gold-pale);border-radius:6px;padding:8px 10px;margin-bottom:8px;font-size:12px;color:var(--ink-mid);position:relative;border-left:3px solid var(--gold);}
+.note-item-del{position:absolute;top:6px;right:6px;background:none;border:none;cursor:pointer;color:var(--ink-light);font-size:11px;}
+.note-item-del:hover{color:var(--red);}
+.note-input-area{padding:10px;border-top:1px solid var(--parchment);flex-shrink:0;}
+.note-textarea{width:100%;border:1.5px solid var(--parchment);border-radius:5px;padding:7px 9px;font-family:'Source Serif 4',serif;font-size:12px;color:var(--ink);background:var(--cream);resize:none;outline:none;height:70px;}
+.note-textarea:focus{border-color:var(--blue);}
+.note-add-btn{background:var(--blue);color:#fff;border:none;border-radius:4px;padding:5px 14px;font-family:'DM Mono',monospace;font-size:11px;cursor:pointer;margin-top:6px;width:100%;}
+.note-add-btn:hover{background:var(--gold);color:var(--ink);}
+/* FOOTER */
+.site-footer{position:sticky;bottom:0;z-index:200;background:var(--ink);border-top:2px solid var(--gold);height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;}
+.footer-left{display:flex;flex-direction:column;gap:6px;}
+.part-tabs{display:flex;gap:4px;}
+.part-tab{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.06em;padding:5px 14px;border-radius:4px;border:1px solid rgba(255,255,255,0.2);background:none;color:rgba(255,255,255,0.5);cursor:pointer;transition:all 0.2s;}
+.part-tab:hover{background:rgba(255,255,255,0.1);color:#fff;}
+.part-tab.active{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+.q-pills{display:flex;gap:4px;flex-wrap:wrap;}
+.q-pill{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;cursor:pointer;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.12);transition:all 0.2s;}
+.q-pill:hover{background:rgba(255,255,255,0.2);color:#fff;}
+.q-pill.answered{background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.3);}
+.q-pill.correct{background:var(--green);color:#fff;border-color:var(--green);}
+.q-pill.incorrect{background:var(--red);color:#fff;border-color:var(--red);}
+.submit-btn{background:var(--gold);color:var(--ink);border:none;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;padding:11px 28px;border-radius:5px;cursor:pointer;transition:all 0.25s;white-space:nowrap;}
+.submit-btn:hover{background:var(--gold-light);}
+.submit-btn.result-mode{background:var(--green);color:#fff;}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(26,20,16,0.6);backdrop-filter:blur(4px);z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:#fff;border-radius:12px;width:600px;max-width:92vw;max-height:82vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.4);transform:translateY(20px);transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+.modal-overlay.open .modal-box{transform:translateY(0);}
+.modal-header{background:var(--blue);padding:22px 26px;color:#fff;position:relative;}
+.modal-close{position:absolute;top:14px;right:18px;background:rgba(255,255,255,0.1);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;}
+.score-row{display:flex;align-items:flex-end;gap:6px;margin-top:6px;}
+.score-big{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;line-height:1;color:var(--gold-light);}
+.score-denom{font-family:'DM Mono',monospace;font-size:18px;color:rgba(255,255,255,0.45);margin-bottom:7px;}
+.band-badge{font-family:'DM Mono',monospace;font-size:12px;background:var(--gold);color:var(--ink);padding:3px 11px;border-radius:4px;margin-top:8px;display:inline-block;}
+.modal-tabs{display:flex;border-bottom:2px solid #eee;}
+.modal-tab{flex:1;padding:10px 6px;text-align:center;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;border:none;background:none;color:var(--ink-light);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.2s;}
+.modal-tab.active{color:var(--blue);border-bottom-color:var(--blue);}
+.modal-body{overflow-y:auto;padding:16px 24px;flex:1;}
+.result-section{display:none;}.result-section.active{display:block;}
+.result-row{display:grid;grid-template-columns:26px 1fr 1fr auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0ece6;font-size:12.5px;}
+.result-row:last-child{border-bottom:none;}
+.r-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink-light);text-align:center;}
+.r-user{color:var(--ink-mid);font-size:12px;}.r-correct{color:var(--green);font-weight:600;font-size:12px;}
+.r-badge{font-family:'DM Mono',monospace;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;}
+.r-badge.ok{background:var(--green-pale);color:var(--green);}.r-badge.bad{background:var(--red-pale);color:var(--red);}
+.result-header-row{display:grid;grid-template-columns:26px 1fr 1fr auto;gap:8px;padding:6px 0 10px;border-bottom:2px solid #eee;font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.08em;color:#aaa;}
+/* HIGHLIGHT */
+.highlight-toolbar{position:fixed;z-index:600;background:#1a1410;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,0.4);padding:5px 7px;display:none;align-items:center;gap:3px;}
+.highlight-toolbar.visible{display:flex;}
+.hl-swatch{width:26px;height:26px;border-radius:5px;border:none;cursor:pointer;font-size:13px;transition:transform 0.12s;}
+.hl-swatch:hover{transform:scale(1.18);}
+.hl-swatch.yellow{background:#ffe236;}.hl-swatch.green{background:#4fd98a;}.hl-swatch.pink{background:#ff7eb3;}.hl-swatch.blue{background:#60c4ff;}
+.hl-divider{width:1px;height:18px;background:rgba(255,255,255,0.15);margin:0 3px;}
+.hl-clear-btn,.hl-note-btn{border:none;cursor:pointer;border-radius:5px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.65);font-family:'DM Mono',monospace;font-size:10px;padding:5px 9px;}
+mark.hl{border-radius:2px;padding:0 1px;cursor:pointer;}
+mark.hl.yellow{background:#fff176;}mark.hl.green{background:#b9f6ca;}mark.hl.pink{background:#ffc8dd;}mark.hl.blue{background:#b3e5fc;}
+.hl-count-badge{position:fixed;bottom:98px;right:20px;z-index:300;background:var(--blue);color:#fff;border-radius:20px;font-family:'DM Mono',monospace;font-size:11px;padding:5px 12px;display:none;align-items:center;gap:6px;}
+.hl-count-badge.visible{display:flex;}
+.hl-count-badge button{background:rgba(255,255,255,0.15);border:none;color:#fff;cursor:pointer;border-radius:3px;font-size:10px;padding:1px 6px;}
+/* SENT ENDINGS */
+.sent-end-block{background:#fff;border:1px solid var(--parchment);border-radius:8px;padding:16px 20px;box-shadow:0 2px 8px var(--shadow);margin-bottom:14px;}
+.se-list{font-size:12.5px;color:var(--ink-light);line-height:2.2;margin-top:10px;padding-top:10px;border-top:1px solid var(--parchment);}
+.se-item{display:flex;gap:8px;margin-bottom:2px;}
+.se-item strong{color:var(--blue);font-family:'DM Mono',monospace;font-size:11px;min-width:20px;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--cream);}::-webkit-scrollbar-thumb{background:var(--parchment);border-radius:10px;}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-brand">
+    <span class="brand-badge">IELTS</span>
+    <span class="brand-title">Full Reading Test</span>
+    <a href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" class="tg-link">
+      <span class="tg-icon"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.012 9.478c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.393c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.08 14.6l-2.95-.92c-.642-.2-.655-.642.136-.953l11.527-4.447c.535-.194 1.003.13.769.968z"/></svg></span>
+     Jasurbek’s blog| READING 9.0
+    </a>
+  </div>
+  <div class="header-right">
+    <div class="progress-wrap">
+      <div id="progress-bar-outer"><div id="progress-bar-inner"></div></div>
+      <span id="progress-text">0 / 40</span>
+    </div>
+    <div class="timer-wrap">
+      <span style="color:var(--gold-light);font-size:14px;">&#9201;</span>
+      <span id="timer-display">60:00</span>
+      <button class="timer-btn" id="timer-toggle">&#9208;</button>
+      <button class="timer-btn" id="timer-reset">&#8634;</button>
+    </div>
+    <button class="fullscreen-btn" id="fullscreen-btn">
+      <svg id="fs-expand-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      <svg id="fs-compress-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="21" y1="3" x2="14" y2="10"/></svg>
+    </button>
+  </div>
+</header>
+
+<button class="note-toggle-btn" id="note-toggle-btn">&#128221; Notes <span id="note-count-badge" style="display:none;background:var(--red);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:4px;">0</span></button>
+<div id="highlight-toolbar" class="highlight-toolbar">
+  <button class="hl-swatch yellow" data-color="yellow">&#11044;</button>
+  <button class="hl-swatch green" data-color="green">&#11044;</button>
+  <button class="hl-swatch pink" data-color="pink">&#11044;</button>
+  <button class="hl-swatch blue" data-color="blue">&#11044;</button>
+  <div class="hl-divider"></div>
+  <button class="hl-note-btn" id="hl-note-btn">&#128221;</button>
+  <div class="hl-divider"></div>
+  <button class="hl-clear-btn" id="hl-clear-btn">&#10005;</button>
+</div>
+<div class="hl-count-badge" id="hl-count-badge"><span id="hl-count-text">0 highlights</span><button id="hl-clear-all-btn">clear all</button></div>
+
+<div class="layout">
+<div class="passage-panel" id="passage-panel" style="position:relative;">
+
+  <!-- NOTE PANEL -->
+  <div class="note-panel" id="note-panel">
+    <div class="note-panel-head"><span class="note-panel-title">&#128221; My Notes</span><button class="note-close-btn" id="note-close-btn">&#10005; Close</button></div>
+    <div class="note-list" id="note-list"><div style="color:var(--ink-light);font-size:12px;text-align:center;margin-top:30px;font-family:'DM Mono',monospace;">No notes yet.<br>Ctrl+Enter to save.</div></div>
+    <div class="note-input-area">
+      <textarea class="note-textarea" id="note-textarea" placeholder="Write a note..."></textarea>
+      <button class="note-add-btn" id="note-add-btn">+ Add Note</button>
+    </div>
+  </div>
+
+<!-- PASSAGE 1: Plain English Campaign -->
+<div class="passage-view active" id="pv-1">
+<div class="passage-eyebrow"><span class="eyebrow-tag">Passage 1 &middot; Q 1&ndash;13</span><span class="eyebrow-line"></span></div>
+<h1 class="passage-title">Plain English Campaign</h1>
+<div class="passage-divider"></div>
+<div class="passage-body">
+<p><span class="para-label">A</span>We launched Plain English Campaign in 1979 with a ritual shredding of appalling government and municipal council forms in Parliament Square, London. We had become so fed up of people visiting our advice centre in Salford, Greater Manchester, to complain about incomprehensible forms that we thought we ought to take action. At the time the shredding seemed like merely throwing sand in the eyes of the charging lion, but it briefly caught the public imagination and left an impression on government and business. Although we&rsquo;re pleased with the new plain English awareness in government departments, many local councils and businesses maintain a stout resistance to change. One council began a letter to its tenants about a rent increase with two sentences averaging 95 words, full of bizarre housing finance jargon and waffle about Acts of Parliament. The London Borough of Ealing sent such an incomprehensible letter to 150 residents that 40 of them wrote or telephoned to complain and ask for clarification. Many were upset and frightened that the council was planning to imprison them if they didn&rsquo;t fill in the accompanying form. In fact, the letter meant nothing of the sort, and the council had to send another letter to explain.</p>
+<p><span class="para-label">B</span>Plain legal English can be used as a marketing tactic. Provincial Insurance issued their plain English Home Cover policy in 1983 and sold it heavily as such. In the first 18 months, its sales rocketed, drawing in about an extra &pound;1.5 million of business. Recently, the Eagle Star Group launched a plain English policy to a chorus of congratulatory letters from policyholders. People, it seems, prefer to buy a policy they can understand.</p>
+<p><span class="para-label">C</span>Two kinds of instructions give us a lot of concern &ndash; medical labels and do-it-yourself products. With medical labels, there is a serious gap between what the professionals think is clear and what is really clear to patients. A survey by pharmacists Raynor and Sillito found that 31% of patients misunderstood the instruction on eye drops &lsquo;To be instilled&rsquo;, while 33% misunderstood &lsquo;Use sparingly&rsquo;. The instruction &lsquo;Take two tablets 4 hourly&rsquo; is so prone to misunderstanding (for example, as 8 tablets an hour) that we think it should be banned. Unclear instructions on do-it-yourself products cause expense and frustration to customers. Writing the necessary instructions for these products is usually entrusted to someone who knows the product inside out, yet the best qualification for writing instructions is ignorance. The writer is then like a first-time user, discovering how to use the product in a step-by-step way. Instructions never seem to be tested with first-time users before being issued. So vital steps are missed out or components are mislabeled or not labelled at all. For example, the instructions for assembling a sliding door gear say: &lsquo;The pendant bolt centres are fixed and should be at an equal distance from the centre of the door.&rsquo; This neglects to explain who should do the fixing and how the bolt centres will get into the correct position. By using an imperative and an active verb the instruction becomes much clearer: &lsquo;Make sure you fix the centres of the pendant bolts at an equal distance from the centre of the door.&rsquo;</p>
+<p><span class="para-label">D</span>Effectively, the Plain English movement in the US began with President Jimmy Carter&rsquo;s Executive Order 12044 of 23 March 1978, that required regulations to be written in plain language. There were earlier government efforts to inform consumers about their rights and obligations, such as the Truth in Lending Act (1969) and the Fair Credit Billing Act (1975), which emphasized a body of information that consumers need in simple language. But President Carter&rsquo;s executive order gave the prestige and force of a president to the movement. All over the country isolated revolts or efforts against legalistic gobbledygook at the federal, state and corporate levels seemed to grow into a small revolution.</p>
+<p><span class="para-label">E</span>The Bastille has not fallen yet. The forces of resistance are strong, as one can see from the case of Pennsylvania as cited in the Scorecard. In addition, President Ronald Reagan&rsquo;s executive order of 19 February 1981, revoking President Carter&rsquo;s earlier executive order, has definitely slowed the pace of plain English legislation in the United States. There are three main objections to the idea of plain English: (1) The statute would cause unending litigation and clog the courts; (2) The cost of compliance would be enormous; (3) Some documents simply can&rsquo;t be simplified.</p>
+<p><span class="para-label">F</span>Simply not true in all the ten states with plain English laws for consumer contracts and the 34 states with laws or regulations for insurance policies. Since 1978 when plain English law went into effect in New York there have been only four litigations and only two decisions. Massachusetts had zero cases. Citibank of New York made history in 1975 by introducing a simplified promissory note and afterwards simplified all their forms. Citibank counsel Carl Falsenfield says: &lsquo;We have lost no money and there has been no litigation as a result of simplification.&rsquo; The cost-effectiveness of clarity is demonstrable. The only legal language that has been tested for centuries in the courts is precise enough to deal with a mortgage, a deed, a lease, or an insurance policy. Experience of several corporations and insurance companies has proved that contracts and policies can be made more understandable without sacrificing legal effectiveness.</p>
+<p><span class="para-label">G</span>What does the future hold for the Plain English movement? Today, American consumers are buffeted by an assortment of pressures. Never before have consumers had as many choices in areas like financial services, travel, telephone services, and supermarket products. There are about 300 long-distance phone companies in the US. Not long ago, the average supermarket carried 9,000 items; today, it carries 22,000. More importantly, this expansion of options is faced by a staggering 30 million Americans lacking the reading skills to handle the minimal demands of daily living. The consumer&rsquo;s need, therefore, for information expressed in plain English is more critical than ever.</p>
+<p><span class="para-label">H</span>What is needed today is not a brake on the movement&rsquo;s momentum but another push toward plain English contracts from consumers. Despite some victories, the war against gobbledygook is not over yet. We do well to remember the warning of Chrissie Maher, organizer of Plain English Campaign in the UK: &lsquo;People are not just injured when medical labels are written in gobbledygook &ndash; they die. Drivers are not just hurt when their medicines don&rsquo;t tell them they could fall asleep at the wheel &ndash; they are killed.&rsquo;</p>
+</div>
+</div>
+
+<!-- PASSAGE 2: Follow Your Nose -->
+<div class="passage-view" id="pv-2">
+<div class="passage-eyebrow"><span class="eyebrow-tag">Passage 2 &middot; Q 14&ndash;26</span><span class="eyebrow-line"></span></div>
+<h1 class="passage-title">Follow Your Nose</h1>
+<div class="passage-divider"></div>
+<div class="passage-body">
+<p><span class="para-label">A</span>Aromatherapy is the most widely used complementary therapy in the National Health Service, and doctors use it most often for treating dementia. For elderly patients who have difficulty interacting verbally, and to whom conventional medicine has little to offer, aromatherapy can bring benefits in terms of better sleep, improved motivation, and less disturbed behaviour. So the thinking goes. But last year, a systematic review of health care databases found almost no evidence that aromatherapy is effective in the treatment of dementia. Other findings suggest that aromatherapy works only if you believe it will. In fact, the only research that has unequivocally shown it to have an effect has been carried out on animals.</p>
+<p><span class="para-label">B</span>Behavioural studies have consistently shown that odours elicit emotional memories far more readily than other sensory cues. And earlier this year, Rachel Herz, of Brown University in Providence, Rhode Island, and colleagues peered into people&rsquo;s heads using functional Magnetic Resonance Imaging (fMRI) to corroborate that. They scanned the brains of five women while they either looked at a photo of a bottle of perfume that evoked a pleasant memory for them, or smelled that perfume. One woman remembered how as a child living in Paris she would watch with excitement as her mother dressed to go out and sprayed herself with that perfume. The women themselves described the perfume as far more evocative than the photo, and Herz and co-workers found that the scent did indeed activate the amygdala and other brain regions associated with emotion processing far more strongly than the photograph. But the interesting thing was that the memory itself was no better recalled by the odour than by the picture. &ldquo;People don&rsquo;t remember any more detail or with any more clarity when the memory is recalled with an odour,&rdquo; she says. &ldquo;However, with the odour, you have this intense emotional feeling that&rsquo;s really visceral.&rdquo;</p>
+<p><span class="para-label">C</span>That&rsquo;s hardly surprising, Herz thinks, given how the brain has evolved. &ldquo;The way I like to think about it is that emotion and olfaction are essentially the same things,&rdquo; she says. &ldquo;The part of the brain that controls emotion literally grew out of the part of the brain that controls smell.&rdquo; That, she says, probably explains why memories for odours that are associated with intense emotions are so strongly entrenched in us, because the smell was initially a survival skill: a signal to approach or to avoid.</p>
+<p><span class="para-label">D</span>Eric Vermetten, a psychiatrist at the University of Utrecht in the Netherlands, says that doctors have long known about the potential of smells to act as traumatic reminders, but the evidence has been largely anecdotal. Last year, he and others set out to document it by describing three cases of post-traumatic stress disorder (PTSD) in which patients reported either that a certain smell triggered their flashbacks, or that smell was a feature of the flashback itself. The researchers concluded that odours could be made use of in exposure therapy, or for reconditioning patients&rsquo; fear responses.</p>
+<p><span class="para-label">E</span>Whether odour-linked memories can be eliminated by some kind of therapy remains to be seen. For now, Herz is working with patients who suffer from drug addiction. She is trying to discover whether a drug-related odour can be used as a cue to intensify drug cravings in the laboratory setting, in order to enable patients to deal with it, and thereby overcome the addictive pull of the drug itself. A drug-related odour could act as a cue to trigger a craving in patients in a controlled environment, in order to allow the craving to be overcome, and the patient to eventually end their addiction. If such methods prove to be successful, it will be the first time that a purely olfactory cue has been used therapeutically. &ldquo;What&rsquo;s exciting for me,&rdquo; says Herz, &ldquo;is that this would be a case where odour memory is being used to erase or attenuate emotional memories.&rdquo;</p>
+<p><span class="para-label">F</span>The evidence suggests that odour-linked memories can be strong, but are they really more accurate than other kinds of memories? Research suggests not. Chris Miles, a psychologist at Bournemouth University, UK, and his colleagues tested whether adding an odour to events during a learning session affects memory. They found that it didn&rsquo;t, and in a separate study, Miles found that even though people thought their memories of an event were clearer when the associated odour was present, they were not actually any more accurate. &ldquo;People may have a metacognitive illusion when it comes to odour,&rdquo; he says &ndash; in other words, they believe they are recalling more clearly when they are not.</p>
+<p><span class="para-label">G</span>Perhaps the most compelling evidence that smell has direct access to the emotional memory centres comes from a study using people with a neurological condition called temporal lobe epilepsy. Normally when we recall an event, we can also remember where and when we learned something about it, as well as general information about the topic. But some people with temporal lobe epilepsy have an impaired ability to remember the source or context of a memory. It turned out that odour was no better than other cues at triggering these specific kinds of memories in epileptics, suggesting that the emotional tagging of odour memories is carried out by neural circuits that can be disrupted by seizures, in the same way as other circuits controlling memory sources.</p>
+</div>
+</div>
+
+<!-- PASSAGE 3: Musicophilia -->
+<div class="passage-view" id="pv-3">
+<div class="passage-eyebrow"><span class="eyebrow-tag">Passage 3 &middot; Q 27&ndash;40</span><span class="eyebrow-line"></span></div>
+<h1 class="passage-title">Book Review: Musicophilia</h1>
+<p class="passage-subtitle"><em>Norman M. Weinberger reviews the latest work of Oliver Sacks on music.</em></p>
+<div class="passage-divider"></div>
+<div class="passage-body">
+<p><span class="para-label">A</span>Music and the brain are both endlessly fascinating subjects, and as a neuroscientist specialising in auditory learning and memory, I find them especially intriguing. So I had high expectations of Musicophilia, the latest offering from neurologist and prolific author Oliver Sacks. And I confess to feeling a little guilty reporting that my reactions to the book are mixed.</p>
+<p><span class="para-label">B</span>Sacks himself is the best part of Musicophilia. He richly documents his own life in the book and reveals highly personal experiences. The photograph of him on the cover of the book &ndash; which shows him wearing headphones, eyes closed, clearly enchanted as he listens to Alfred Brendel perform Beethoven&rsquo;s Pathetique Sonata &ndash; makes a positive impression that is borne out by the contents of the book. Sacks&rsquo; voice throughout is steady and erudite but never pontifical. He is neither self-conscious nor self-promoting.</p>
+<p><span class="para-label">C</span>The preface gives a good idea of what the book will deliver. In it, Sacks explains that he wants to convey the insights gleaned from the &ldquo;enormous and rapidly growing body of work on the neural underpinnings of musical perception and imagery, and the complex and often bizarre disorders to which these are prone.&rdquo; He also stresses the importance of &ldquo;the simple art of observation&rdquo; and &ldquo;the richness of the human context.&rdquo; He wants to combine &ldquo;observation and description with the latest in technology,&rdquo; he says, and to imaginatively enter into the experience of his patients and subjects. The reader can see that Sacks, who has been practicing neurology for 40 years, is torn between the &ldquo;old-fashioned&rdquo; path of observation and the new-fangled, high-tech approach: He knows that he needs to take heed of the latter, but his heart lies with the former.</p>
+<p><span class="para-label">D</span>The book consists mainly of detailed descriptions of cases. Part I, &ldquo;Haunted by Music,&rdquo; begins with the strange case of Tony Cicoria, a nonmusical, middle-aged surgeon who was consumed by a love of music after being hit by lightning. He suddenly began to crave listening to piano music, which he had never cared for in the past. He started to play the piano and then to compose music, which arose spontaneously in his mind in a &ldquo;torrent&rdquo; of notes. How could this happen? Was the cause psychological? Or was it the direct result of a change in the auditory regions of his cerebral cortex? Electroencephalography (EEG) showed his brain waves to be normal in the mid-1990s, just after his trauma and subsequent &ldquo;conversion&rdquo; to music. There are now more sensitive tests, but Cicoria has declined to undergo them; he does not want to delve into the causes of his musicality. What a shame!</p>
+<p><span class="para-label">E</span>Part II, &ldquo;A Range of Musicality,&rdquo; covers a wider variety of topics, but unfortunately, some of the chapters offer little or nothing that is new. For example, chapter 13, which is five pages long, merely notes that the blind often has better hearing than the sighted. The most interesting chapters are those that present the strangest cases. Chapter 8 is about &ldquo;amusia,&rdquo; an inability to hear sounds like music, and &ldquo;dysharmonia,&rdquo; a highly specific impairment of the ability to hear harmony, with the ability to understand melody left intact. Such specific &ldquo;dissociations&rdquo; are found throughout the cases Sacks recounts.</p>
+<p><span class="para-label">F</span>To Sacks&rsquo;s credit, part III, &ldquo;Memory, Movement and Music,&rdquo; brings us into the underappreciated realm of music therapy. Chapter 16 explains how &ldquo;melodic intonation therapy&rdquo; is being used to help expressive aphasic patients once again become capable of fluent speech. In chapter 20, Sacks demonstrates the near-miraculous power of music to animate Parkinson&rsquo;s patients and other people with severe movement disorders, even those who are frozen into odd postures. Scientists cannot yet explain how music achieves this effect.</p>
+<p><span class="para-label">G</span>To readers who are unfamiliar with neuroscience and music behaviour, Musicophilia may be something of a revelation. But the book will not satisfy those seeking the causes and implications of the phenomena Sacks describes. For one thing, Sacks appears to be more at ease discussing patients than discussing experiments. And he tends to be rather uncritical in accepting scientific findings and theories.</p>
+<p><span class="para-label">H</span>It&rsquo;s true that the causes of music-brain oddities remain poorly understood. However, Sacks could have done more to draw out some of the implications of the careful observations that he and other neurologists have made. For example, he might have noted that the many specific dissociations among components of music comprehension, such as loss of the ability to perceive harmony but not melody, indicate that there is no music centre in the brain.</p>
+<p><span class="para-label">I</span>Another conclusion one could draw is that there seem to be no &ldquo;cures&rdquo; for neurological problems involving music. A drug can alleviate a symptom in one patient and aggravate it in another or can have both positive and negative effects in the same patient. Treatments mentioned seem to be almost exclusively antiepileptic medications, which &ldquo;damp down&rdquo; the excitability of the brain in general; their effectiveness varies widely.</p>
+<p><span class="para-label">J</span>Finally, in many of the cases described here the patient with music-brain symptoms is reported to have &ldquo;normal&rdquo; EEG results. Although Sacks recognises the existence of new technologies, among them far more sensitive ways to analyse brain waves than the standard neurological EEG test, he does not call for their use. In fact, although he exhibits the greatest compassion for patients, he conveys no sense of urgency about the pursuit of new avenues in the diagnosis and treatment of music-brain disorders. This absence echoes the book&rsquo;s preface, in which Sacks expresses fear that &ldquo;the simple art of observation may be lost&rdquo; if we rely too much on new technologies. He does call for both approaches, though, and we can only hope that the neurological community will respond.</p>
+</div>
+</div>
+
+</div><!-- /passage-panel -->
+<div class="divider-line"></div>
+<div class="questions-panel" id="questions-panel">
+
+<!-- PART 1 -->
+<div class="questions-view active" id="qv-1">
+<div class="q-section-header"><span class="q-section-badge">Questions 1&ndash;6</span><span class="q-section-title">True / False / Not Given</span></div>
+<div class="instruction-box">
+  <p>Do the following statements agree with the information given in Reading Passage 1?</p>
+  <p>Write <strong>TRUE</strong>, <strong>FALSE</strong> or <strong>NOT GIVEN</strong>.</p>
+  <div class="tf-legend">
+    <div class="legend-item"><span class="legend-key">TRUE</span><span>if the statement is true</span></div>
+    <div class="legend-item"><span class="legend-key">FALSE</span><span>if the statement is false</span></div>
+    <div class="legend-item"><span class="legend-key">NOT GIVEN</span><span>if the information is not given in the passage</span></div>
+  </div>
+</div>
+<div class="tf-card" id="card-1"><div class="tf-card-head"><span class="q-num-badge">1</span><span class="q-text">In marketing area, the spread of Plain English can generate economic benefit.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="1" data-val="TRUE">TRUE</button><button class="tf-opt-btn" data-q="1" data-val="FALSE">FALSE</button><button class="tf-opt-btn" data-q="1" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+<div class="tf-card" id="card-2"><div class="tf-card-head"><span class="q-num-badge">2</span><span class="q-text">Because doctors tend to use jargon when they talk with patients, thereafter many patients usually get confused with medicine dose.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="2" data-val="TRUE">TRUE</button><button class="tf-opt-btn" data-q="2" data-val="FALSE">FALSE</button><button class="tf-opt-btn" data-q="2" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+<div class="tf-card" id="card-3"><div class="tf-card-head"><span class="q-num-badge">3</span><span class="q-text">After successive election over U.S president Jimmy Carter, the effect of Plain English Campaign is less distinctive than that of the previous one.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="3" data-val="TRUE">TRUE</button><button class="tf-opt-btn" data-q="3" data-val="FALSE">FALSE</button><button class="tf-opt-btn" data-q="3" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+<div class="tf-card" id="card-4"><div class="tf-card-head"><span class="q-num-badge">4</span><span class="q-text">The Plain English campaigner has a problem of talking with the officials.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="4" data-val="TRUE">TRUE</button><button class="tf-opt-btn" data-q="4" data-val="FALSE">FALSE</button><button class="tf-opt-btn" data-q="4" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+<div class="tf-card" id="card-5"><div class="tf-card-head"><span class="q-num-badge">5</span><span class="q-text">Work check is made regularly by the judge in the court scenario.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="5" data-val="TRUE">TRUE</button><button class="tf-opt-btn" data-q="5" data-val="FALSE">FALSE</button><button class="tf-opt-btn" data-q="5" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+<div class="tf-card" id="card-6"><div class="tf-card-head"><span class="q-num-badge">6</span><span class="q-text">Compared with the situation of the past, consumers are now facing less intensity of label reading pressure in a supermarket in America.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="6" data-val="TRUE">TRUE</button><button class="tf-opt-btn" data-q="6" data-val="FALSE">FALSE</button><button class="tf-opt-btn" data-q="6" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+
+<div class="q-section-gap">
+<div class="q-section-header"><span class="q-section-badge">Questions 7&ndash;13</span><span class="q-section-title">Summary Completion (max 3 words)</span></div>
+<div class="instruction-box"><p>Complete the following summary. Use <strong>NO MORE THAN THREE WORDS</strong> from the passage for each answer.</p></div>
+</div>
+<div class="summary-block" id="card-7">
+  <p>Campaigners experienced a council renting document full of strange <span class="q-num-inline">7</span><input type="text" class="inline-input" id="q7" placeholder="&hellip;" autocomplete="off" spellcheck="false"> of housing in terms of an Act. They are anxious in some other field, for instance, when reading a label of medicine, there was an obvious <span class="q-num-inline">8</span><input type="text" class="inline-input" id="q8" placeholder="&hellip;" autocomplete="off" spellcheck="false" style="width:80px"> for patients.</p>
+  <p style="margin-top:10px;">Another notable field was on <span class="q-num-inline">9</span><input type="text" class="inline-input" id="q9" placeholder="&hellip;" autocomplete="off" spellcheck="false"> products, it not only additionally cost buyers but caused <span class="q-num-inline">10</span><input type="text" class="inline-input" id="q10" placeholder="&hellip;" autocomplete="off" spellcheck="false" style="width:120px">, thus writer should regard himself as a <span class="q-num-inline">11</span><input type="text" class="inline-input" id="q11" placeholder="&hellip;" autocomplete="off" spellcheck="false" style="width:140px">. However, oppositions against the Plain English Campaign under certain circumstances, e.g. <span class="q-num-inline">12</span><input type="text" class="inline-input" id="q12" placeholder="&hellip;" autocomplete="off" spellcheck="false" style="width:80px"> language had been embellished as an accurate language used in the <span class="q-num-inline">13</span><input type="text" class="inline-input" id="q13" placeholder="&hellip;" autocomplete="off" spellcheck="false" style="width:80px">.</p>
+</div>
+</div>
+
+<!-- PART 2 -->
+<div class="questions-view" id="qv-2">
+<div class="q-section-header"><span class="q-section-badge">Questions 14&ndash;18</span><span class="q-section-title">Paragraph Heading Matching (i&ndash;ix)</span></div>
+<div class="instruction-box">
+  <p>Match each paragraph heading to the correct paragraph (A, C, D, E, G).</p>
+  <p style="margin-top:6px;font-size:12.5px;line-height:2;color:var(--ink-light);">
+    <strong>i</strong> Remembering the past more clearly &nbsp; <strong>ii</strong> Bringing back painful memories<br>
+    <strong>iii</strong> Originally an alarm signal &nbsp; <strong>iv</strong> The physical effects of scent versus image<br>
+    <strong>v</strong> Checking unreliable evidence &nbsp; <strong>vi</strong> Reinforcing one sense with another<br>
+    <strong>vii</strong> Protection against reliving the past &nbsp; <strong>viii</strong> The overriding power of sight and sound<br>
+    <strong>ix</strong> Conflicting views
+  </p>
+  <p style="margin-top:6px;font-size:12px;color:var(--ink-light);">Examples: Paragraph B &rarr; <strong>iv</strong> &nbsp;|&nbsp; Paragraph F &rarr; <strong>v</strong></p>
+</div>
+<div class="matching-block" id="card-14">
+  <div class="matching-row"><span class="q-num-badge">14</span><span class="match-label">Paragraph A</span><select class="q-select" id="q14"><option value="">&#8212;</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select><span class="match-result-icon" id="ri-14"></span></div>
+  <div class="matching-row"><span class="q-num-badge">15</span><span class="match-label">Paragraph C</span><select class="q-select" id="q15"><option value="">&#8212;</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select><span class="match-result-icon" id="ri-15"></span></div>
+  <div class="matching-row"><span class="q-num-badge">16</span><span class="match-label">Paragraph D</span><select class="q-select" id="q16"><option value="">&#8212;</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select><span class="match-result-icon" id="ri-16"></span></div>
+  <div class="matching-row"><span class="q-num-badge">17</span><span class="match-label">Paragraph E</span><select class="q-select" id="q17"><option value="">&#8212;</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select><span class="match-result-icon" id="ri-17"></span></div>
+  <div class="matching-row"><span class="q-num-badge">18</span><span class="match-label">Paragraph G</span><select class="q-select" id="q18"><option value="">&#8212;</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select><span class="match-result-icon" id="ri-18"></span></div>
+</div>
+
+<div class="q-section-gap">
+<div class="q-section-header"><span class="q-section-badge">Questions 19&ndash;26</span><span class="q-section-title">Multiple Choice (A&ndash;D)</span></div>
+<div class="instruction-box"><p>Choose the correct letter, <strong>A, B, C or D</strong>.</p></div>
+</div>
+
+<div class="mcq-card" id="card-19">
+  <div class="mcq-head"><span class="q-num-badge">19</span><span class="q-text">The review of health care databases found</span></div>
+  <div>
+    <div class="mcq-option" data-q="19" data-val="A"><span class="opt-letter">A</span><span class="opt-text">aromatherapy is effective for dementia patients.</span></div>
+    <div class="mcq-option" data-q="19" data-val="B"><span class="opt-letter">B</span><span class="opt-text">little evidence that aromatherapy works for dementia.</span></div>
+    <div class="mcq-option" data-q="19" data-val="C"><span class="opt-letter">C</span><span class="opt-text">aromatherapy is purely effective if tested on animals only.</span></div>
+    <div class="mcq-option" data-q="19" data-val="D"><span class="opt-letter">D</span><span class="opt-text">doctors should use more complementary therapies.</span></div>
+  </div>
+</div>
+<div class="mcq-card" id="card-20">
+  <div class="mcq-head"><span class="q-num-badge">20</span><span class="q-text">In the perfume study by Rachel Herz, participants who smelled the perfume</span></div>
+  <div>
+    <div class="mcq-option" data-q="20" data-val="A"><span class="opt-letter">A</span><span class="opt-text">activated stronger emotional brain regions than when viewing the photo.</span></div>
+    <div class="mcq-option" data-q="20" data-val="B"><span class="opt-letter">B</span><span class="opt-text">could recall more details of the memory than from the photo.</span></div>
+    <div class="mcq-option" data-q="20" data-val="C"><span class="opt-letter">C</span><span class="opt-text">showed no difference in brain activity compared to the photo.</span></div>
+    <div class="mcq-option" data-q="20" data-val="D"><span class="opt-letter">D</span><span class="opt-text">remembered more clearly and with more precision.</span></div>
+  </div>
+</div>
+<div class="mcq-card" id="card-21">
+  <div class="mcq-head"><span class="q-num-badge">21</span><span class="q-text">Herz explains that the link between smell and emotion is due to</span></div>
+  <div>
+    <div class="mcq-option" data-q="21" data-val="A"><span class="opt-letter">A</span><span class="opt-text">learned behaviour from childhood.</span></div>
+    <div class="mcq-option" data-q="21" data-val="B"><span class="opt-letter">B</span><span class="opt-text">cultural associations with certain smells.</span></div>
+    <div class="mcq-option" data-q="21" data-val="C"><span class="opt-letter">C</span><span class="opt-text">the structure of the brain and its evolutionary development.</span></div>
+    <div class="mcq-option" data-q="21" data-val="D"><span class="opt-letter">D</span><span class="opt-text">the complexity of the olfactory system.</span></div>
+  </div>
+</div>
+<div class="mcq-card" id="card-22">
+  <div class="mcq-head"><span class="q-num-badge">22</span><span class="q-text">What is Herz currently researching?</span></div>
+  <div>
+    <div class="mcq-option" data-q="22" data-val="A"><span class="opt-letter">A</span><span class="opt-text">the use of aromatherapy to treat anxiety disorders</span></div>
+    <div class="mcq-option" data-q="22" data-val="B"><span class="opt-letter">B</span><span class="opt-text">using odour cues to help patients overcome drug addiction</span></div>
+    <div class="mcq-option" data-q="22" data-val="C"><span class="opt-letter">C</span><span class="opt-text">whether PTSD can be cured through smell therapy</span></div>
+    <div class="mcq-option" data-q="22" data-val="D"><span class="opt-letter">D</span><span class="opt-text">the accuracy of olfactory memories versus visual memories</span></div>
+  </div>
+</div>
+<div class="mcq-card" id="card-23">
+  <div class="mcq-head"><span class="q-num-badge">23</span><span class="q-text">According to Chris Miles, odour-triggered memories are</span></div>
+  <div>
+    <div class="mcq-option" data-q="23" data-val="A"><span class="opt-letter">A</span><span class="opt-text">always more accurate than visual memories.</span></div>
+    <div class="mcq-option" data-q="23" data-val="B"><span class="opt-letter">B</span><span class="opt-text">less emotionally intense than other memories.</span></div>
+    <div class="mcq-option" data-q="23" data-val="C"><span class="opt-letter">C</span><span class="opt-text">not actually more accurate, despite feeling that way.</span></div>
+    <div class="mcq-option" data-q="23" data-val="D"><span class="opt-letter">D</span><span class="opt-text">more accurate only in people with epilepsy.</span></div>
+  </div>
+</div>
+<div class="mcq-card" id="card-24">
+  <div class="mcq-head"><span class="q-num-badge">24</span><span class="q-text">The study with temporal lobe epilepsy patients showed that</span></div>
+  <div>
+    <div class="mcq-option" data-q="24" data-val="A"><span class="opt-letter">A</span><span class="opt-text">odour had no special advantage over other cues in triggering contextual memories.</span></div>
+    <div class="mcq-option" data-q="24" data-val="B"><span class="opt-letter">B</span><span class="opt-text">epileptics are more sensitive to smell than healthy people.</span></div>
+    <div class="mcq-option" data-q="24" data-val="C"><span class="opt-letter">C</span><span class="opt-text">smell is the most direct path to emotional memory in all people.</span></div>
+    <div class="mcq-option" data-q="24" data-val="D"><span class="opt-letter">D</span><span class="opt-text">emotional tagging of memories is unique to the olfactory system.</span></div>
+  </div>
+</div>
+<div class="mcq-card" id="card-25">
+  <div class="mcq-head"><span class="q-num-badge">25</span><span class="q-text">The main claim of Vermetten&rsquo;s research is that</span></div>
+  <div>
+    <div class="mcq-option" data-q="25" data-val="A"><span class="opt-letter">A</span><span class="opt-text">PTSD patients always experience smell-triggered flashbacks.</span></div>
+    <div class="mcq-option" data-q="25" data-val="B"><span class="opt-letter">B</span><span class="opt-text">smells can trigger traumatic flashbacks and might be used in therapy.</span></div>
+    <div class="mcq-option" data-q="25" data-val="C"><span class="opt-letter">C</span><span class="opt-text">anecdotal evidence is more reliable than clinical evidence for smell therapy.</span></div>
+    <div class="mcq-option" data-q="25" data-val="D"><span class="opt-letter">D</span><span class="opt-text">exposure therapy should not use odour cues.</span></div>
+  </div>
+</div>
+<div class="mcq-card" id="card-26">
+  <div class="mcq-head"><span class="q-num-badge">26</span><span class="q-text">What is Rachel Hertz&rsquo;s conclusion?</span></div>
+  <div>
+    <div class="mcq-option" data-q="26" data-val="A"><span class="opt-letter">A</span><span class="opt-text">The area of the brain which activates emotion has the same physiological structure as the part controlling olfaction.</span></div>
+    <div class="mcq-option" data-q="26" data-val="B"><span class="opt-letter">B</span><span class="opt-text">We cannot depend on smell, and people have more confidence in sight and spoken or written words.</span></div>
+    <div class="mcq-option" data-q="26" data-val="C"><span class="opt-letter">C</span><span class="opt-text">Odours can recall real memories even after the perfume-bottle experiment.</span></div>
+    <div class="mcq-option" data-q="26" data-val="D"><span class="opt-letter">D</span><span class="opt-text">Smell has proved its therapeutic effect over a long time span.</span></div>
+  </div>
+</div>
+</div>
+
+<!-- PART 3 -->
+<div class="questions-view" id="qv-3">
+<div class="q-section-header"><span class="q-section-badge">Questions 27&ndash;30</span><span class="q-section-title">Multiple Choice (A&ndash;D)</span></div>
+<div class="instruction-box"><p>Choose the correct answer.</p></div>
+
+<div class="mcq-card" id="card-27">
+  <div class="mcq-head"><span class="q-num-badge">27</span><span class="q-text">Why does the writer have a mixed feeling about the book?</span></div>
+  <div>
+    <div class="mcq-option" data-q="27" data-val="A"><span class="opt-letter">A</span><span class="opt-text">The guilty feeling made him so.</span></div>
+    <div class="mcq-option" data-q="27" data-val="B"><span class="opt-letter">B</span><span class="opt-text">The writer expected it to be better than it was.</span></div>
+    <div class="mcq-option" data-q="27" data-val="C"><span class="opt-letter">C</span><span class="opt-text">Sacks failed to include his personal stories in the book.</span></div>
+    <div class="mcq-option" data-q="27" data-val="D"><span class="opt-letter">D</span><span class="opt-text">This is the only book written by Sacks.</span></div>
+  </div>
+</div>
+<div class="mcq-card" id="card-28">
+  <div class="mcq-head"><span class="q-num-badge">28</span><span class="q-text">What is the best part of the book?</span></div>
+  <div>
+    <div class="mcq-option" data-q="28" data-val="A"><span class="opt-letter">A</span><span class="opt-text">the photo of Sacks listening to music</span></div>
+    <div class="mcq-option" data-q="28" data-val="B"><span class="opt-letter">B</span><span class="opt-text">the tone of voice of the book</span></div>
+    <div class="mcq-option" data-q="28" data-val="C"><span class="opt-letter">C</span><span class="opt-text">the autobiographical description in the book</span></div>
+    <div class="mcq-option" data-q="28" data-val="D"><span class="opt-letter">D</span><span class="opt-text">the description of Sacks&rsquo; wealth</span></div>
+  </div>
+</div>
+<div class="mcq-card" id="card-29">
+  <div class="mcq-head"><span class="q-num-badge">29</span><span class="q-text">In the preface, what did Sacks try to achieve?</span></div>
+  <div>
+    <div class="mcq-option" data-q="29" data-val="A"><span class="opt-letter">A</span><span class="opt-text">make a herald introduction of the research work and technique applied</span></div>
+    <div class="mcq-option" data-q="29" data-val="B"><span class="opt-letter">B</span><span class="opt-text">give a detailed description of various musical disorders</span></div>
+    <div class="mcq-option" data-q="29" data-val="C"><span class="opt-letter">C</span><span class="opt-text">explain why he needs to do away with the simple observation</span></div>
+    <div class="mcq-option" data-q="29" data-val="D"><span class="opt-letter">D</span><span class="opt-text">combine old and new approaches to understanding music and the brain</span></div>
+  </div>
+</div>
+<div class="mcq-card" id="card-30">
+  <div class="mcq-head"><span class="q-num-badge">30</span><span class="q-text">What is disappointing about Tony Cicoria&rsquo;s case?</span></div>
+  <div>
+    <div class="mcq-option" data-q="30" data-val="A"><span class="opt-letter">A</span><span class="opt-text">He refuses to have further tests.</span></div>
+    <div class="mcq-option" data-q="30" data-val="B"><span class="opt-letter">B</span><span class="opt-text">He can&rsquo;t determine the cause of his sudden musicality.</span></div>
+    <div class="mcq-option" data-q="30" data-val="C"><span class="opt-letter">C</span><span class="opt-text">He nearly died because of the lightning.</span></div>
+    <div class="mcq-option" data-q="30" data-val="D"><span class="opt-letter">D</span><span class="opt-text">His brain waves were too normal to show anything.</span></div>
+  </div>
+</div>
+
+<div class="q-section-gap">
+<div class="q-section-header"><span class="q-section-badge">Questions 31&ndash;36</span><span class="q-section-title">Yes / No / Not Given</span></div>
+<div class="instruction-box">
+  <p>Do the following statements agree with the views of the writer in Reading Passage 3?</p>
+  <p>Write <strong>YES</strong>, <strong>NO</strong> or <strong>NOT GIVEN</strong>.</p>
+  <div class="tf-legend">
+    <div class="legend-item"><span class="legend-key">YES</span><span>if the statement agrees with the views of the writer</span></div>
+    <div class="legend-item"><span class="legend-key">NO</span><span>if the statement contradicts the views of the writer</span></div>
+    <div class="legend-item"><span class="legend-key">NOT GIVEN</span><span>if it is impossible to say what the writer thinks</span></div>
+  </div>
+</div>
+</div>
+<div class="tf-card" id="card-31"><div class="tf-card-head"><span class="q-num-badge">31</span><span class="q-text">It is difficult to give a well-reputable writer a less than totally favorable review.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="31" data-val="YES">YES</button><button class="tf-opt-btn" data-q="31" data-val="NO">NO</button><button class="tf-opt-btn" data-q="31" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+<div class="tf-card" id="card-32"><div class="tf-card-head"><span class="q-num-badge">32</span><span class="q-text">Beethoven&rsquo;s Pathetique Sonata is a good treatment for musical disorders.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="32" data-val="YES">YES</button><button class="tf-opt-btn" data-q="32" data-val="NO">NO</button><button class="tf-opt-btn" data-q="32" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+<div class="tf-card" id="card-33"><div class="tf-card-head"><span class="q-num-badge">33</span><span class="q-text">Sacks believes technological methods is of little importance compared with traditional observation when studying his patients.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="33" data-val="YES">YES</button><button class="tf-opt-btn" data-q="33" data-val="NO">NO</button><button class="tf-opt-btn" data-q="33" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+<div class="tf-card" id="card-34"><div class="tf-card-head"><span class="q-num-badge">34</span><span class="q-text">It is difficult to understand why music therapy is undervalued.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="34" data-val="YES">YES</button><button class="tf-opt-btn" data-q="34" data-val="NO">NO</button><button class="tf-opt-btn" data-q="34" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+<div class="tf-card" id="card-35"><div class="tf-card-head"><span class="q-num-badge">35</span><span class="q-text">Sacks held little skepticism when borrowing other theories and findings in describing reasons and notion for phenomena he depicts in the book.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="35" data-val="YES">YES</button><button class="tf-opt-btn" data-q="35" data-val="NO">NO</button><button class="tf-opt-btn" data-q="35" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+<div class="tf-card" id="card-36"><div class="tf-card-head"><span class="q-num-badge">36</span><span class="q-text">Sacks is in a rush to use new testing methods to do treatment for patients.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="36" data-val="YES">YES</button><button class="tf-opt-btn" data-q="36" data-val="NO">NO</button><button class="tf-opt-btn" data-q="36" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+
+<div class="q-section-gap">
+<div class="q-section-header"><span class="q-section-badge">Questions 37&ndash;40</span><span class="q-section-title">Sentence Endings (A&ndash;F)</span></div>
+<div class="instruction-box"><p>Complete each sentence with the correct ending, <strong>A&ndash;F</strong>, below.</p></div>
+</div>
+<div class="sent-end-block" id="card-37">
+  <div class="matching-block" style="box-shadow:none;border:none;margin-bottom:0;">
+    <div class="matching-row"><span class="q-num-badge">37</span><span class="match-label">The content covered dissociations in understanding between harmony and melody</span><select class="q-select" id="q37"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="match-result-icon" id="ri-37"></span></div>
+    <div class="matching-row"><span class="q-num-badge">38</span><span class="match-label">The study of treating musical disorders</span><select class="q-select" id="q38"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="match-result-icon" id="ri-38"></span></div>
+    <div class="matching-row"><span class="q-num-badge">39</span><span class="match-label">The EEG scans of Sacks&rsquo; patients</span><select class="q-select" id="q39"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="match-result-icon" id="ri-39"></span></div>
+    <div class="matching-row"><span class="q-num-badge">40</span><span class="match-label">Sacks believes testing based on new technologies</span><select class="q-select" id="q40"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select><span class="match-result-icon" id="ri-40"></span></div>
+  </div>
+  <div class="se-list">
+    <div class="se-item"><strong>A</strong><span>show no music-brain disorders.</span></div>
+    <div class="se-item"><strong>B</strong><span>indicates that medication can have varied results.</span></div>
+    <div class="se-item"><strong>C</strong><span>is key for the neurological community to unravel the mysteries.</span></div>
+    <div class="se-item"><strong>D</strong><span>should not be used in isolation.</span></div>
+    <div class="se-item"><strong>E</strong><span>indicate that not everyone can receive a good education.</span></div>
+    <div class="se-item"><strong>F</strong><span>show a misconception that there is a function centre localised in the brain.</span></div>
+  </div>
+</div>
+</div>
+
+</div><!-- /questions-panel -->
+</div><!-- /layout -->
+
+<footer class="site-footer">
+  <div class="footer-left">
+    <div class="part-tabs">
+      <button class="part-tab active" id="tab-1" onclick="switchPart(1)">Part 1 <span id="tab1-count" style="opacity:0.6;font-size:10px">0/13</span></button>
+      <button class="part-tab" id="tab-2" onclick="switchPart(2)">Part 2 <span id="tab2-count" style="opacity:0.6;font-size:10px">0/13</span></button>
+      <button class="part-tab" id="tab-3" onclick="switchPart(3)">Part 3 <span id="tab3-count" style="opacity:0.6;font-size:10px">0/14</span></button>
+    </div>
+    <div class="q-pills" id="q-pills"></div>
+  </div>
+  <button class="submit-btn" id="submit-btn">Check All Answers &#10003;</button>
+</footer>
+
+<div class="modal-overlay" id="results-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <button class="modal-close" id="modal-close">&#10005;</button>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:3px;">Your Final Results</div>
+      <div class="score-row"><span class="score-big" id="score-big">0</span><span class="score-denom">/ 40</span></div>
+      <div class="band-badge" id="band-badge">IELTS Band &mdash;</div>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchModalTab(1)">Passage 1</button>
+      <button class="modal-tab" onclick="switchModalTab(2)">Passage 2</button>
+      <button class="modal-tab" onclick="switchModalTab(3)">Passage 3</button>
+    </div>
+    <div class="modal-body">
+      <div class="result-section active" id="rs-1"></div>
+      <div class="result-section" id="rs-2"></div>
+      <div class="result-section" id="rs-3"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var CORRECT={
+  1:'TRUE',2:'NOT GIVEN',3:'TRUE',4:'NOT GIVEN',5:'NOT GIVEN',6:'FALSE',
+  7:['jargon and waffle'],8:['gap','Gap'],9:['do-it-yourself'],10:['frustration'],11:['first-time user'],12:['legal'],13:['courts'],
+  14:'ix',15:'iii',16:'ii',17:'vii',18:'vi',
+  19:'B',20:'A',21:'C',22:'B',23:'C',24:'A',25:'B',26:'B',
+  27:'B',28:'C',29:'A',30:'A',
+  31:'YES',32:'NOT GIVEN',33:'FALSE',34:'NOT GIVEN',35:'TRUE',36:'FALSE',
+  37:'F',38:'B',39:'A',40:'D'
+};
+var PARTS={1:[1,13],2:[14,26],3:[27,40]};
+var userAnswers={},currentPart=1,submitted=false,timeLeft=3600,timerRunning=false,timerInterval=null;
+var notes=[];
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function startTimer(){if(timerRunning)return;timerRunning=true;document.getElementById('timer-toggle').textContent='||';timerInterval=setInterval(function(){timeLeft--;document.getElementById('timer-display').textContent=fmt(timeLeft);if(timeLeft<=300)document.getElementById('timer-display').style.color='#ff9898';if(timeLeft<=0){clearInterval(timerInterval);timerRunning=false;}},1000);}
+function pauseTimer(){clearInterval(timerInterval);timerRunning=false;document.getElementById('timer-toggle').textContent='>';}
+document.getElementById('timer-toggle').addEventListener('click',function(){timerRunning?pauseTimer():startTimer();});
+document.getElementById('timer-reset').addEventListener('click',function(){clearInterval(timerInterval);timerRunning=false;timeLeft=3600;document.getElementById('timer-display').textContent=fmt(timeLeft);document.getElementById('timer-display').style.color='';document.getElementById('timer-toggle').textContent='>';});
+startTimer();
+
+function switchPart(p){
+  currentPart=p;
+  document.querySelectorAll('.passage-view').forEach(function(el){el.classList.remove('active');});
+  document.getElementById('pv-'+p).classList.add('active');
+  document.querySelectorAll('.questions-view').forEach(function(el){el.classList.remove('active');});
+  document.getElementById('qv-'+p).classList.add('active');
+  document.querySelectorAll('.part-tab').forEach(function(t,i){t.classList.toggle('active',i+1===p);});
+  buildPills(p);
+  document.getElementById('passage-panel').scrollTop=0;
+  document.getElementById('questions-panel').scrollTop=0;
+}
+window.switchPart=switchPart;
+
+function buildPills(p){
+  var range=PARTS[p],wrap=document.getElementById('q-pills');wrap.innerHTML='';
+  for(var i=range[0];i<=range[1];i++){
+    (function(n){
+      var btn=document.createElement('button');btn.className='q-pill';btn.textContent=n;btn.id='pill-'+n;
+      btn.addEventListener('click',function(){scrollToCard(n);});
+      if(submitted)btn.classList.add(checkAnswer(n)?'correct':'incorrect');
+      else if(isAnswered(n))btn.classList.add('answered');
+      wrap.appendChild(btn);
+    })(i);
+  }
+}
+
+function scrollToCard(n){
+  var card=document.getElementById('card-'+n);
+  if(!card){
+    if(n>=7&&n<=13)card=document.getElementById('card-7');
+    else if(n>=14&&n<=18)card=document.getElementById('card-14');
+    else if(n>=19&&n<=26){card=document.getElementById('card-'+n);}
+    else if(n>=37&&n<=40)card=document.getElementById('card-37');
+  }
+  if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.style.outline='2px solid var(--gold)';card.style.outlineOffset='3px';setTimeout(function(){card.style.outline='';card.style.outlineOffset='';},1200);}
+}
+
+function isAnswered(q){return userAnswers[q]!==undefined&&userAnswers[q]!=='';}
+function countAnswered(s,e){var c=0;for(var i=s;i<=e;i++)if(isAnswered(i))c++;return c;}
+function updateProgress(){
+  var ans=0;for(var i=1;i<=40;i++)if(isAnswered(i))ans++;
+  document.getElementById('progress-text').textContent=ans+' / 40';
+  document.getElementById('progress-bar-inner').style.width=(ans/40*100)+'%';
+  document.getElementById('tab1-count').textContent=countAnswered(1,13)+'/13';
+  document.getElementById('tab2-count').textContent=countAnswered(14,26)+'/13';
+  document.getElementById('tab3-count').textContent=countAnswered(27,40)+'/14';
+  var range=PARTS[currentPart];
+  for(var i=range[0];i<=range[1];i++){var pill=document.getElementById('pill-'+i);if(!pill)continue;if(!submitted){pill.classList.remove('answered','correct','incorrect');if(isAnswered(i))pill.classList.add('answered');}}
+}
+
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim();}
+
+document.querySelectorAll('.tf-opt-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    if(submitted)return;
+    var q=parseInt(btn.dataset.q);
+    document.querySelectorAll('.tf-opt-btn[data-q="'+q+'"]').forEach(function(b){b.classList.remove('selected');});
+    btn.classList.add('selected');userAnswers[q]=btn.dataset.val;updateProgress();
+  });
+});
+
+document.querySelectorAll('.mcq-option').forEach(function(opt){
+  opt.addEventListener('click',function(){
+    if(submitted||opt.classList.contains('locked'))return;
+    var q=parseInt(opt.dataset.q);
+    document.querySelectorAll('.mcq-option[data-q="'+q+'"]').forEach(function(o){o.classList.remove('selected');});
+    opt.classList.add('selected');userAnswers[q]=opt.dataset.val;updateProgress();
+  });
+});
+
+[14,15,16,17,18,37,38,39,40].forEach(function(n){
+  var sel=document.getElementById('q'+n);if(!sel)return;
+  sel.addEventListener('change',function(){if(sel.value)userAnswers[n]=sel.value;else delete userAnswers[n];updateProgress();});
+});
+
+[7,8,9,10,11,12,13].forEach(function(n){
+  var inp=document.getElementById('q'+n);if(!inp)return;
+  inp.addEventListener('input',function(){var v=inp.value.trim();if(v)userAnswers[n]=v;else delete userAnswers[n];updateProgress();});
+});
+
+document.querySelectorAll('.passage-body p').forEach(function(p){
+  p.addEventListener('click',function(){
+    if(p.classList.contains('hl-para'))p.classList.remove('hl-para');
+    else{p.closest('.passage-body').querySelectorAll('p.hl-para').forEach(function(x){x.classList.remove('hl-para');});p.classList.add('hl-para');}
+  });
+});
+
+function checkAnswer(q){
+  var user=userAnswers[q];if(!user)return false;
+  var cor=CORRECT[q];
+  if(Array.isArray(cor))return cor.some(function(c){return norm(c)===norm(user);});
+  return norm(cor)===norm(user);
+}
+
+document.getElementById('submit-btn').addEventListener('click',function(){
+  if(submitted){document.getElementById('results-modal').classList.add('open');return;}
+  submitted=true;pauseTimer();
+  document.querySelectorAll('.tf-opt-btn').forEach(function(el){el.disabled=true;});
+  document.querySelectorAll('.q-select').forEach(function(el){el.disabled=true;});
+  document.querySelectorAll('.inline-input').forEach(function(el){el.disabled=true;});
+  document.querySelectorAll('.mcq-option').forEach(function(el){el.classList.add('locked');});
+
+  var totalScore=0,rowsByPart={1:'',2:'',3:''};
+  var hdr='<div class="result-header-row"><span>#</span><span>Your Answer</span><span>Correct</span><span>Result</span></div>';
+
+  for(var i=1;i<=40;i++){
+    var ok=checkAnswer(i);if(ok)totalScore++;
+    var part=i<=13?1:i<=26?2:3;
+
+    if((i>=1&&i<=6)||(i>=31&&i<=36)){
+      var card=document.getElementById('card-'+i);if(card)card.classList.add(ok?'is-correct':'is-incorrect');
+      var sb=document.querySelector('.tf-opt-btn[data-q="'+i+'"].selected');if(sb)sb.classList.add(ok?'correct-sel':'incorrect-sel');
+      if(!ok){var cb=document.querySelector('.tf-opt-btn[data-q="'+i+'"][data-val="'+CORRECT[i]+'"]');if(cb)cb.classList.add('show-correct');}
+    } else if(i>=7&&i<=13){
+      var inp=document.getElementById('q'+i);
+      if(inp){inp.classList.add(ok?'correct':'incorrect');if(!ok){var sp=document.createElement('span');sp.className='inline-correct-reveal';var ca=Array.isArray(CORRECT[i])?CORRECT[i][0]:CORRECT[i];sp.innerHTML='&rarr; '+ca;inp.parentNode.insertBefore(sp,inp.nextSibling);}}
+    } else if([14,15,16,17,18,37,38,39,40].indexOf(i)!==-1){
+      var se=document.getElementById('q'+i);
+      if(se){se.classList.add(ok?'correct':'incorrect');var row=se.closest('.matching-row');if(row)row.classList.add(ok?'is-correct':'is-incorrect');if(!ok){var ri=document.getElementById('ri-'+i);if(ri){var dc=Array.isArray(CORRECT[i])?CORRECT[i][0]:CORRECT[i];ri.innerHTML='<span style="font-family:monospace;font-size:11px;color:var(--green);background:var(--green-pale);padding:2px 6px;border-radius:3px;">&rarr;'+dc+'</span>';}}}
+    } else if(i>=19&&i<=30){
+      var mc=document.querySelector('.mcq-option[data-q="'+i+'"].selected');
+      var mcard=document.getElementById('card-'+i);if(mcard)mcard.classList.add(ok?'is-correct':'is-incorrect');
+      if(mc)mc.classList.add(ok?'correct-opt':'incorrect-opt');
+      if(!ok){var rv=document.querySelector('.mcq-option[data-q="'+i+'"][data-val="'+CORRECT[i]+'"]');if(rv)rv.classList.add('reveal-opt');}
+    }
+
+    var ud=userAnswers[i]||'&#8212;';
+    var cd=Array.isArray(CORRECT[i])?CORRECT[i][0]:CORRECT[i];
+    rowsByPart[part]+='<div class="result-row"><span class="r-num">'+i+'</span><span class="r-user">'+ud+'</span><span class="r-correct">'+cd+'</span><span class="r-badge '+(ok?'ok':'bad')+'">'+(ok?'&#10003;':'&#10007;')+'</span></div>';
+  }
+
+  [1,2,3].forEach(function(p){document.getElementById('rs-'+p).innerHTML=hdr+rowsByPart[p];});
+  document.getElementById('score-big').textContent=totalScore;
+  var pct=totalScore/40;
+  var band=pct>=0.90?'Band 8.5-9.0':pct>=0.80?'Band 7.5-8.0':pct>=0.70?'Band 7.0':pct>=0.60?'Band 6.0-6.5':pct>=0.45?'Band 5.0-5.5':pct>=0.30?'Band 4.0-4.5':'Band 3.5 or below';
+  document.getElementById('band-badge').textContent=band;
+  buildPills(currentPart);
+  for(var j=1;j<=40;j++){var pill=document.getElementById('pill-'+j);if(pill){pill.classList.remove('answered');pill.classList.add(checkAnswer(j)?'correct':'incorrect');}}
+  var sbtn=document.getElementById('submit-btn');sbtn.textContent='Results: '+totalScore+'/40 \u2192';sbtn.classList.add('result-mode');
+  document.getElementById('results-modal').classList.add('open');
+});
+
+function switchModalTab(p){document.querySelectorAll('.modal-tab').forEach(function(t,i){t.classList.toggle('active',i+1===p);});document.querySelectorAll('.result-section').forEach(function(s,i){s.classList.toggle('active',i+1===p);});}
+window.switchModalTab=switchModalTab;
+document.getElementById('modal-close').addEventListener('click',function(){document.getElementById('results-modal').classList.remove('open');});
+document.getElementById('results-modal').addEventListener('click',function(e){if(e.target===e.currentTarget)e.currentTarget.classList.remove('open');});
+buildPills(1);updateProgress();
+
+// NOTES
+function renderNotes(){
+  var list=document.getElementById('note-list');
+  if(notes.length===0){list.innerHTML='<div style="color:var(--ink-light);font-size:12px;text-align:center;margin-top:30px;font-family:\'DM Mono\',monospace;">No notes yet.</div>';return;}
+  list.innerHTML='';
+  notes.forEach(function(note,idx){
+    var div=document.createElement('div');div.className='note-item';
+    div.innerHTML='<button class="note-item-del" onclick="deleteNote('+idx+')">&#10005;</button><span style="font-size:11px;color:var(--ink-light);font-family:\'DM Mono\',monospace;">'+note.time+'</span><br>'+note.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    list.appendChild(div);
+  });
+  var badge=document.getElementById('note-count-badge');badge.textContent=notes.length;badge.style.display='inline';
+}
+function deleteNote(idx){notes.splice(idx,1);renderNotes();if(notes.length===0)document.getElementById('note-count-badge').style.display='none';}
+window.deleteNote=deleteNote;
+document.getElementById('note-add-btn').addEventListener('click',function(){
+  var ta=document.getElementById('note-textarea');var txt=ta.value.trim();if(!txt)return;
+  var now=new Date();var time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  notes.push({text:txt,time:time});ta.value='';renderNotes();
+});
+document.getElementById('note-textarea').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.ctrlKey)document.getElementById('note-add-btn').click();});
+document.getElementById('note-toggle-btn').addEventListener('click',function(){document.getElementById('note-panel').classList.toggle('open');});
+document.getElementById('note-close-btn').addEventListener('click',function(){document.getElementById('note-panel').classList.remove('open');});
+
+// FULLSCREEN
+(function(){
+  var btn=document.getElementById('fullscreen-btn'),ei=document.getElementById('fs-expand-icon'),ci=document.getElementById('fs-compress-icon'),isFull=false;
+  var st=document.createElement('style');st.textContent='body.fs-active{position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100vh!important;overflow:hidden!important;}body.fs-active .site-header{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:10000!important;}body.fs-active .layout{height:calc(100vh - 60px - 88px)!important;}body.fs-active .passage-panel,body.fs-active .questions-panel{max-height:calc(100vh - 60px - 88px)!important;height:calc(100vh - 60px - 88px)!important;}body.fs-active .site-footer{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:10000!important;}';document.head.appendChild(st);
+  function enter(){isFull=true;document.body.classList.add('fs-active');ei.style.display='none';ci.style.display='block';try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}catch(e){}}
+  function exit(){isFull=false;document.body.classList.remove('fs-active');ei.style.display='block';ci.style.display='none';try{if(document.exitFullscreen)document.exitFullscreen();}catch(e){}}
+  btn.addEventListener('click',function(){isFull?exit():enter();});
+  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&isFull)exit();});
+  document.addEventListener('keydown',function(e){if(e.key==='F'&&!e.ctrlKey&&!e.metaKey&&['INPUT','TEXTAREA','SELECT'].indexOf(document.activeElement.tagName)===-1)btn.click();});
+})();
+
+// HIGHLIGHT
+(function(){
+  var toolbar=document.getElementById('highlight-toolbar'),badge=document.getElementById('hl-count-badge'),countText=document.getElementById('hl-count-text');
+  var currentRange=null,activeHlMark=null;
+  function isInside(n){return document.getElementById('passage-panel').contains(n)||document.getElementById('questions-panel').contains(n);}
+  function hide(){toolbar.classList.remove('visible');currentRange=null;activeHlMark=null;}
+  function show(x,y){toolbar.classList.add('visible');var tw=toolbar.offsetWidth||220,th=toolbar.offsetHeight||42;toolbar.style.left=Math.max(8,Math.min(x-tw/2,window.innerWidth-tw-8))+'px';toolbar.style.top=Math.max(8,y-th-12)+'px';}
+  function updateBadge(){var c=document.querySelectorAll('mark.hl').length;if(c>0){countText.textContent=c+' highlight'+(c>1?'s':'');badge.classList.add('visible');}else badge.classList.remove('visible');}
+  function applyHL(color,note){if(!currentRange||currentRange.collapsed)return;try{var m=document.createElement('mark');m.className='hl '+color;if(note)m.dataset.note=note;currentRange.surroundContents(m);m.addEventListener('mouseup',onMark);}catch(e){try{var f=currentRange.extractContents();var m2=document.createElement('mark');m2.className='hl '+color;if(note)m2.dataset.note=note;m2.appendChild(f);currentRange.insertNode(m2);m2.addEventListener('mouseup',onMark);}catch(e2){}}window.getSelection().removeAllRanges();updateBadge();hide();}
+  function removeHL(m){if(!m)return;var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();updateBadge();}
+  function onMark(e){e.stopPropagation();activeHlMark=e.currentTarget;currentRange=null;window.getSelection().removeAllRanges();show(e.pageX,e.pageY);}
+  document.addEventListener('selectionchange',function(){var sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.toString().trim())return;try{var r=sel.getRangeAt(0);if(isInside(r.commonAncestorContainer)){currentRange=r.cloneRange();activeHlMark=null;}}catch(e){}});
+  function onMouseUp(){setTimeout(function(){var sel=window.getSelection();if(sel&&!sel.isCollapsed&&sel.toString().trim()&&currentRange){var r=sel.getRangeAt(0).getBoundingClientRect();show(r.left+r.width/2+window.scrollX,r.top+window.scrollY);}},10);}
+  document.getElementById('passage-panel').addEventListener('mouseup',onMouseUp);
+  document.getElementById('questions-panel').addEventListener('mouseup',onMouseUp);
+  toolbar.querySelectorAll('.hl-swatch').forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault();var c=b.dataset.color;if(activeHlMark){activeHlMark.className='hl '+c;hide();}else applyHL(c,null);});});
+  document.getElementById('hl-note-btn').addEventListener('mousedown',function(e){e.preventDefault();if(activeHlMark){var ex=activeHlMark.dataset.note||'';var n=prompt('Edit note:',ex);if(n===null){hide();return;}if(n.trim())activeHlMark.dataset.note=n.trim();else{delete activeHlMark.dataset.note;activeHlMark.removeAttribute('data-note');}hide();}else if(currentRange&&!currentRange.collapsed){var n2=prompt('Add note:');if(n2===null){hide();return;}applyHL('yellow',n2.trim()||null);}else hide();});
+  document.getElementById('hl-clear-btn').addEventListener('mousedown',function(e){e.preventDefault();if(activeHlMark)removeHL(activeHlMark);else window.getSelection().removeAllRanges();hide();});
+  document.getElementById('hl-clear-all-btn').addEventListener('click',function(){document.querySelectorAll('mark.hl').forEach(function(m){removeHL(m);});updateBadge();});
+  document.addEventListener('mousedown',function(e){if(!toolbar.contains(e.target))hide();});
+  updateBadge();
+})();
+</script>
+<script src="/lexis-reporter.js"></script></body>
+</html>

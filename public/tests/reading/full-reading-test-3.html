@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/lexis-shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Full Reading Test — Passages 1–3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f3ec;--parchment:#efe9df;--ink:#1a1410;--ink-mid:#3d3228;--ink-light:#6b5c4e;--gold:#b8972a;--gold-light:#d4af37;--gold-pale:#f5edd8;--blue:#1e3a5f;--red:#8b1a1a;--green:#1a5c2e;--green-pale:#e8f5ec;--red-pale:#fdf0f0;--shadow:rgba(26,20,16,0.12);--shadow-deep:rgba(26,20,16,0.22);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Source Serif 4',Georgia,serif;background:var(--cream);color:var(--ink);min-height:100vh;line-height:1.7;overflow-x:hidden;}
+.site-header{position:sticky;top:0;z-index:200;background:var(--blue);border-bottom:3px solid var(--gold);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:60px;box-shadow:0 4px 20px var(--shadow-deep);}
+.header-brand{display:flex;align-items:center;gap:12px;}
+.brand-badge{background:var(--gold);color:var(--ink);font-family:'DM Mono',monospace;font-size:10px;font-weight:500;letter-spacing:0.1em;padding:3px 9px;border-radius:3px;text-transform:uppercase;}
+.brand-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:#fff;}
+.tg-link{display:flex;align-items:center;gap:7px;text-decoration:none;color:rgba(255,255,255,0.8);font-family:'DM Mono',monospace;font-size:12px;border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:5px 12px 5px 8px;transition:all 0.2s;white-space:nowrap;}
+.tg-link:hover{background:rgba(255,255,255,0.1);color:#fff;}
+.tg-icon{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#2aabee,#1e88d4);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tg-icon svg{width:13px;height:13px;fill:#fff;}
+.header-right{display:flex;align-items:center;gap:14px;}
+.timer-wrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:5px 12px;}
+#timer-display{font-family:'DM Mono',monospace;font-size:17px;font-weight:500;color:#fff;min-width:56px;letter-spacing:0.04em;}
+.timer-btn{background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.55);font-size:13px;padding:0 2px;}
+.progress-wrap{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.65);font-size:12px;font-family:'DM Mono',monospace;}
+#progress-bar-outer{width:100px;height:5px;background:rgba(255,255,255,0.15);border-radius:10px;overflow:hidden;}
+#progress-bar-inner{height:100%;background:var(--gold);border-radius:10px;transition:width 0.4s;width:0%;}
+.fullscreen-btn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:6px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,0.7);}
+.layout{display:grid;grid-template-columns:1fr 1px 1fr;min-height:calc(100vh - 60px - 88px);position:relative;z-index:1;}
+.divider-line{background:linear-gradient(to bottom,transparent,var(--gold) 10%,var(--gold) 90%,transparent);opacity:0.3;}
+.passage-panel,.questions-panel{overflow-y:auto;max-height:calc(100vh - 60px - 88px);position:sticky;top:60px;height:calc(100vh - 60px - 88px);}
+.passage-panel{padding:36px 36px 36px 40px;}
+.questions-panel{padding:36px 40px 36px 36px;}
+.passage-view{display:none;}.passage-view.active{display:block;}
+.passage-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.eyebrow-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:3px 9px;border-radius:2px;}
+.eyebrow-line{flex:1;height:1px;background:linear-gradient(to right,var(--gold),transparent);opacity:0.4;}
+.passage-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1.25;color:var(--ink);margin-bottom:5px;}
+.passage-subtitle{font-style:italic;font-size:13px;color:var(--ink-light);margin-bottom:22px;}
+.passage-divider{height:1px;background:linear-gradient(to right,var(--gold),transparent);margin-bottom:22px;opacity:0.4;}
+.passage-body p{font-size:15px;line-height:1.82;color:var(--ink-mid);margin-bottom:18px;border-radius:3px;cursor:pointer;transition:background 0.2s,padding-left 0.2s;}
+.passage-body p.hl-para{background:#fff8dc;box-shadow:2px 0 0 var(--gold) inset;padding-left:10px;}
+.para-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--gold);letter-spacing:0.12em;text-transform:uppercase;display:inline-block;margin-right:6px;border:1px solid var(--gold);padding:1px 5px;border-radius:2px;vertical-align:middle;}
+.questions-view{display:none;}.questions-view.active{display:block;}
+.q-section-header{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+.q-section-badge{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;background:var(--blue);color:#fff;padding:4px 10px;border-radius:3px;white-space:nowrap;}
+.q-section-title{font-family:'Playfair Display',serif;font-size:13px;color:var(--ink-light);font-style:italic;}
+.q-section-gap{margin-top:32px;}
+.instruction-box{background:var(--gold-pale);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 6px 6px 0;margin-bottom:20px;font-size:13px;color:var(--ink-mid);}
+.instruction-box strong{color:var(--blue);}
+.instruction-box p{margin-bottom:5px;}.instruction-box p:last-child{margin-bottom:0;}
+.tf-legend{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:12.5px;}
+.legend-item{display:flex;gap:8px;}
+.legend-key{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--blue);min-width:72px;}
+.example-box{background:rgba(30,58,95,0.06);border:1px solid rgba(30,58,95,0.2);border-radius:6px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:var(--ink-mid);}
+.example-box strong{color:var(--blue);}
+.tf-card{background:#fff;border:1px solid var(--parchment);border-radius:8px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);transition:border-color 0.3s;}
+.tf-card.is-correct{border-color:var(--green);}.tf-card.is-incorrect{border-color:var(--red);}
+.tf-card-head{display:flex;align-items:flex-start;gap:10px;padding:13px 16px 11px;border-bottom:1px solid var(--parchment);}
+.q-num-badge{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;background:var(--blue);color:#fff;padding:3px 8px;border-radius:4px;flex-shrink:0;margin-top:1px;}
+.q-text{font-size:14px;line-height:1.5;color:var(--ink);}
+.tf-options{display:flex;}
+.tf-opt-btn{flex:1;border:none;background:none;padding:10px 6px;font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;letter-spacing:0.06em;cursor:pointer;color:var(--ink-light);border-top:1px solid var(--parchment);border-right:1px solid var(--parchment);transition:all 0.2s;}
+.tf-opt-btn:last-child{border-right:none;}
+.tf-opt-btn:hover:not([disabled]){background:var(--gold-pale);color:var(--blue);}
+.tf-opt-btn.selected{background:var(--blue);color:#fff;}
+.tf-opt-btn.correct-sel{background:var(--green)!important;color:#fff!important;}
+.tf-opt-btn.incorrect-sel{background:var(--red)!important;color:#fff!important;}
+.tf-opt-btn.show-correct{background:var(--green-pale)!important;color:var(--green)!important;}
+.matching-block{background:#fff;border:1px solid var(--parchment);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);margin-bottom:14px;}
+.matching-row{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--parchment);transition:background 0.15s;}
+.matching-row:last-child{border-bottom:none;}
+.matching-row.is-correct{background:var(--green-pale);}.matching-row.is-incorrect{background:var(--red-pale);}
+.match-label{font-size:13.5px;color:var(--ink-mid);flex:1;}
+.q-select{border:1.5px solid #d6cfc6;border-radius:5px;padding:5px 8px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ink);background:var(--cream);min-width:80px;outline:none;cursor:pointer;}
+.q-select.correct{border-color:var(--green);background:var(--green-pale);color:var(--green);}
+.q-select.incorrect{border-color:var(--red);background:var(--red-pale);}
+.match-result-icon{font-size:14px;min-width:20px;}
+.summary-block{background:#fff;border:1px solid var(--parchment);border-radius:8px;padding:18px 20px;box-shadow:0 2px 8px var(--shadow);font-size:14.5px;line-height:2.3;color:var(--ink-mid);margin-bottom:14px;}
+.inline-input{border:none;border-bottom:2px solid var(--gold);background:transparent;font-family:'Source Serif 4',serif;font-size:14px;color:var(--ink);padding:1px 6px;width:160px;outline:none;transition:border-color 0.2s;vertical-align:baseline;}
+.inline-input:focus{border-bottom-color:var(--blue);}
+.inline-input.correct{border-bottom-color:var(--green);color:var(--green);}
+.inline-input.incorrect{border-bottom-color:var(--red);}
+.inline-correct-reveal{font-family:'DM Mono',monospace;font-size:11px;color:var(--green);background:var(--green-pale);border:1px solid rgba(26,92,46,0.2);padding:1px 6px;border-radius:3px;margin-left:2px;}
+.q-num-inline{font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;background:var(--blue);color:#fff;padding:1px 6px;border-radius:3px;margin-right:4px;vertical-align:middle;}
+.checkbox-card{background:#fff;border:1px solid var(--parchment);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px var(--shadow);margin-bottom:14px;}
+.checkbox-option{display:flex;align-items:flex-start;gap:10px;padding:10px 16px;border-bottom:1px solid var(--parchment);cursor:pointer;transition:background 0.15s;}
+.checkbox-option:last-of-type{border-bottom:none;}
+.checkbox-option:hover:not(.locked){background:var(--gold-pale);}
+.checkbox-option.selected{background:rgba(30,58,95,0.1);border-left:3px solid var(--blue);}
+.checkbox-option.correct-cb{background:var(--green-pale);border-left:3px solid var(--green);}
+.checkbox-option.incorrect-cb{background:var(--red-pale);border-left:3px solid var(--red);}
+.checkbox-option.reveal-cb{background:var(--green-pale);border-left:3px solid var(--green);}
+.checkbox-option.locked{cursor:default;}
+.sel-count-notice{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-light);padding:8px 16px;border-top:1px solid var(--parchment);background:var(--cream);}
+.opt-letter{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;background:var(--parchment);color:var(--ink-mid);padding:2px 7px;border-radius:3px;flex-shrink:0;margin-top:2px;}
+.checkbox-option.selected .opt-letter{background:var(--blue);color:#fff;}
+.checkbox-option.correct-cb .opt-letter,.checkbox-option.reveal-cb .opt-letter{background:var(--green);color:#fff;}
+.checkbox-option.incorrect-cb .opt-letter{background:var(--red);color:#fff;}
+.opt-text{font-size:13.5px;color:var(--ink-mid);line-height:1.5;}
+.site-footer{position:sticky;bottom:0;z-index:200;background:var(--ink);border-top:2px solid var(--gold);height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;}
+.footer-left{display:flex;flex-direction:column;gap:6px;}
+.part-tabs{display:flex;gap:4px;}
+.part-tab{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:0.06em;padding:5px 14px;border-radius:4px;border:1px solid rgba(255,255,255,0.2);background:none;color:rgba(255,255,255,0.5);cursor:pointer;transition:all 0.2s;}
+.part-tab:hover{background:rgba(255,255,255,0.1);color:#fff;}
+.part-tab.active{background:var(--gold);color:var(--ink);border-color:var(--gold);}
+.q-pills{display:flex;gap:4px;flex-wrap:wrap;}
+.q-pill{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:10px;font-weight:500;cursor:pointer;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.12);transition:all 0.2s;}
+.q-pill:hover{background:rgba(255,255,255,0.2);color:#fff;}
+.q-pill.answered{background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.3);}
+.q-pill.correct{background:var(--green);color:#fff;border-color:var(--green);}
+.q-pill.incorrect{background:var(--red);color:#fff;border-color:var(--red);}
+.submit-btn{background:var(--gold);color:var(--ink);border:none;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;padding:11px 28px;border-radius:5px;cursor:pointer;transition:all 0.25s;white-space:nowrap;}
+.submit-btn:hover{background:var(--gold-light);}
+.submit-btn.result-mode{background:var(--green);color:#fff;}
+.modal-overlay{position:fixed;inset:0;background:rgba(26,20,16,0.6);backdrop-filter:blur(4px);z-index:999;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:#fff;border-radius:12px;width:600px;max-width:92vw;max-height:82vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.4);transform:translateY(20px);transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+.modal-overlay.open .modal-box{transform:translateY(0);}
+.modal-header{background:var(--blue);padding:22px 26px;color:#fff;position:relative;}
+.modal-close{position:absolute;top:14px;right:18px;background:rgba(255,255,255,0.1);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;}
+.score-row{display:flex;align-items:flex-end;gap:6px;margin-top:6px;}
+.score-big{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;line-height:1;color:var(--gold-light);}
+.score-denom{font-family:'DM Mono',monospace;font-size:18px;color:rgba(255,255,255,0.45);margin-bottom:7px;}
+.band-badge{font-family:'DM Mono',monospace;font-size:12px;background:var(--gold);color:var(--ink);padding:3px 11px;border-radius:4px;margin-top:8px;display:inline-block;}
+.modal-tabs{display:flex;border-bottom:2px solid #eee;}
+.modal-tab{flex:1;padding:10px 6px;text-align:center;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;border:none;background:none;color:var(--ink-light);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.2s;}
+.modal-tab.active{color:var(--blue);border-bottom-color:var(--blue);}
+.modal-body{overflow-y:auto;padding:16px 24px;flex:1;}
+.result-section{display:none;}.result-section.active{display:block;}
+.result-row{display:grid;grid-template-columns:26px 1fr 1fr auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f0ece6;font-size:12.5px;}
+.result-row:last-child{border-bottom:none;}
+.r-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink-light);text-align:center;}
+.r-user{color:var(--ink-mid);font-size:12px;}.r-correct{color:var(--green);font-weight:600;font-size:12px;}
+.r-badge{font-family:'DM Mono',monospace;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600;}
+.r-badge.ok{background:var(--green-pale);color:var(--green);}.r-badge.bad{background:var(--red-pale);color:var(--red);}
+.result-header-row{display:grid;grid-template-columns:26px 1fr 1fr auto;gap:8px;padding:6px 0 10px;border-bottom:2px solid #eee;font-family:'DM Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.08em;color:#aaa;}
+.highlight-toolbar{position:fixed;z-index:600;background:#1a1410;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,0.4);padding:5px 7px;display:none;align-items:center;gap:3px;}
+.highlight-toolbar.visible{display:flex;}
+.hl-swatch{width:26px;height:26px;border-radius:5px;border:none;cursor:pointer;font-size:13px;transition:transform 0.12s;}
+.hl-swatch:hover{transform:scale(1.18);}
+.hl-swatch.yellow{background:#ffe236;}.hl-swatch.green{background:#4fd98a;}.hl-swatch.pink{background:#ff7eb3;}.hl-swatch.blue{background:#60c4ff;}
+.hl-divider{width:1px;height:18px;background:rgba(255,255,255,0.15);margin:0 3px;}
+.hl-clear-btn,.hl-note-btn{border:none;cursor:pointer;border-radius:5px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.65);font-family:'DM Mono',monospace;font-size:10px;padding:5px 9px;}
+mark.hl{border-radius:2px;padding:0 1px;cursor:pointer;}
+mark.hl.yellow{background:#fff176;}.mark.hl.green{background:#b9f6ca;}.mark.hl.pink{background:#ffc8dd;}.mark.hl.blue{background:#b3e5fc;}
+.hl-count-badge{position:fixed;bottom:98px;right:20px;z-index:300;background:var(--blue);color:#fff;border-radius:20px;font-family:'DM Mono',monospace;font-size:11px;padding:5px 12px;display:none;align-items:center;gap:6px;}
+.hl-count-badge.visible{display:flex;}
+.hl-count-badge button{background:rgba(255,255,255,0.15);border:none;color:#fff;cursor:pointer;border-radius:3px;font-size:10px;padding:1px 6px;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--cream);}::-webkit-scrollbar-thumb{background:var(--parchment);border-radius:10px;}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-brand">
+    <span class="brand-badge">IELTS</span>
+    <span class="brand-title">Full Reading Test</span>
+    <a href="https://t.me/jasurbekisaev" target="_blank" class="tg-link">
+      <span class="tg-icon"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.012 9.478c-.148.658-.537.818-1.084.508l-3-2.21-1.447 1.393c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.08 14.6l-2.95-.92c-.642-.2-.655-.642.136-.953l11.527-4.447c.535-.194 1.003.13.769.968z"/></svg></span>
+     Jasurbek’s blog| READING 9.0
+    </a>
+  </div>
+  <div class="header-right">
+    <div class="progress-wrap">
+      <div id="progress-bar-outer"><div id="progress-bar-inner"></div></div>
+      <span id="progress-text">0 / 40</span>
+    </div>
+    <div class="timer-wrap">
+      <span style="color:var(--gold-light);font-size:14px;">&#9201;</span>
+      <span id="timer-display">60:00</span>
+      <button class="timer-btn" id="timer-toggle">&#9208;</button>
+      <button class="timer-btn" id="timer-reset">&#8634;</button>
+    </div>
+    <button class="fullscreen-btn" id="fullscreen-btn">
+      <svg id="fs-expand-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+      <svg id="fs-compress-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="21" y1="3" x2="14" y2="10"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="highlight-toolbar" class="highlight-toolbar">
+  <button class="hl-swatch yellow" data-color="yellow">&#9679;</button>
+  <button class="hl-swatch green" data-color="green">&#9679;</button>
+  <button class="hl-swatch pink" data-color="pink">&#9679;</button>
+  <button class="hl-swatch blue" data-color="blue">&#9679;</button>
+  <div class="hl-divider"></div>
+  <button class="hl-note-btn" id="hl-note-btn">note</button>
+  <div class="hl-divider"></div>
+  <button class="hl-clear-btn" id="hl-clear-btn">clear</button>
+</div>
+<div class="hl-count-badge" id="hl-count-badge">
+  <span id="hl-count-text">0 highlights</span>
+  <button id="hl-clear-all-btn">clear all</button>
+</div>
+
+<div class="layout">
+  <div class="passage-panel" id="passage-panel">
+
+    <div class="passage-view active" id="pv-1">
+      <div class="passage-eyebrow"><span class="eyebrow-tag">Passage 1 &middot; Q 1&ndash;13</span><span class="eyebrow-line"></span></div>
+      <h1 class="passage-title">Footprints in the Muds of Time</h1>
+      <p class="passage-subtitle">The dinosaurs may have risen to power in as little as 10,000 years</p>
+      <div class="passage-divider"></div>
+      <div class="passage-body">
+        <p>Everybody knows that the dinosaurs became extinct as a result of a large asteroid; something big hit the Earth 65 million years ago and, when the dust had fallen, so had the great reptiles. There is thus a nice, if ironic, symmetry in the idea that a similar impact brought about the dinosaurs&rsquo; rise. That is the thesis proposed by Paul Olsen of Columbia University.</p>
+        <p>Dinosaurs first appear in the fossil record 230 million years ago, during the Triassic period. But they were mostly small, and they shared the Earth with lots of other sorts of reptile. It was in the subsequent Jurassic period, which began 202 million years ago, that they overran the planet and turned into the monsters realistically depicted in modern books and movies. Dr Olsen and his colleagues are not the first to suggest that the dinosaurs inherited the Earth as the result of an asteroid strike. But they are the first to show that the takeover did, indeed, happen in a geological eye blink.</p>
+        <p>Dinosaur skeletons are rare. Dinosaur footprints are, however, surprisingly abundant. And the size of the prints is as good an indication of the size of the beasts as are the skeletons themselves. Dr Olsen and his colleagues therefore concentrated on prints, not bones. The prints in question were made in Eastern North America, a part of the world then full of rift valleys similar to those in East Africa today. Like the modern African rift valleys, the Triassic/Jurassic American ones contained lakes, and these lakes grew and shrank at regular intervals because of climatic changes. Rocks from this place and period can be dated to within a few thousand years. As a bonus, squishy lake-edge sediments are just the things for recording the tracks of passing animals.</p>
+        <p>By dividing the labour between them, the research team were able to study such tracks at 80 sites and look at 18 so-called &lsquo;ichnotaxa&rsquo;. These are recognisable types of footprint that cannot be matched precisely within the species of animal that left them. But they can be matched with a general sort of animal, and thus act as an indicator of the fate of that group, even when there are no bones to tell the story.</p>
+        <p>Their findings show that five of the ichnotaxa disappear before the end of the Triassic, and four march confidently across the boundary into the Jurassic. Six, however, vanish at the boundary, or only just splutter across it; and three appear from nowhere, almost as soon as the Jurassic begins. That boundary itself is suggestive. The first geological indication of the impact that killed the dinosaurs was an unusually high level of iridium in rocks at the end of the Cretaceous period. Iridium is normally rare at the Earth&rsquo;s surface, but it is more abundant in meteorites. A fern spike in the rocks is thus a good indication that something terrible has happened.</p>
+        <p>The surprises are how rapidly the new ichnotaxa appeared and how quickly they increased in size. Dr Olsen and his colleagues suggest that the explanation for this may be a phenomenon called ecological release. This is seen today when reptiles reach islands where they face no competitors. The most spectacular example is on the Indonesian island of Komodo, where local lizards have grown so large that they are often referred to as dragons. The dinosaurs, in other words, could flourish only when the competition had been knocked out.</p>
+        <p>That leaves the question of where the impact happened. No large hole in the Earth&rsquo;s crust seems to be 202 million years old. It may, of course, have been overlooked. Old craters are eroded and buried, and not always easy to find. Alternatively, it may have vanished. Although continental crust is more or less permanent, the ocean floor is constantly recycled by the tectonic processes that bring about continental drift. There is no ocean floor left that is more than 200 million years old, so a crater that formed in the ocean would have been swallowed up by now.</p>
+        <p>There is a third possibility, however. This is that the crater is known, but has been misdated. The Manicouagan &lsquo;structure&rsquo;, a crater in Quebec, is thought to be 214 million years old. It is huge &mdash; some 100 kilometres across &mdash; and seems to be the largest of between three and five craters that formed within a few hours of each other. It is possible, therefore, that Manicouagan has been misdated. That will be the next thing to check.</p>
+      </div>
+    </div>
+
+    <div class="passage-view" id="pv-2">
+      <div class="passage-eyebrow"><span class="eyebrow-tag">Passage 2 &middot; Q 14&ndash;26</span><span class="eyebrow-line"></span></div>
+      <h1 class="passage-title">Playing Soccer</h1>
+      <p class="passage-subtitle">Street soccer vs. organized youth leagues in the USA</p>
+      <div class="passage-divider"></div>
+      <div class="passage-body">
+        <p><span class="para-label">A</span>Street soccer is an informal variation of the sport, often played on the street in urban areas. There are many reasons for the widespread popularity of street soccer. Unlike youth soccer, no large space is needed, and goal posts and marked lines are absent, as are referees. It does not necessarily require standard 11-a-side teams or fixed playing positions. Inexperienced street soccer players rarely learn from repetitive drills. Instead, they learn from poor performance in competition, and soon attain an almost natural feeling for the sport.</p>
+        <p><span class="para-label">B</span>However, there are lots of cities where street soccer is no longer possible. Congested traffic now dominates where games were once played. Parks are used by older teenagers with other interests. Add the requirement for official permits to use public spaces and the managed schedules many young people have today, and spontaneous play is hard to imagine.</p>
+        <p><span class="para-label">C</span>In spite of these obstacles, there is another sociological explanation of why street soccer doesn&rsquo;t enjoy the same popularity. Franklin Foer observes: the 1960s parenting style had a far less relaxed side. Like the 1960s consumer movement which brought seat belts and airbags to cars, the youth soccer movement felt it could create regulations to protect the child&rsquo;s body and mind. Soccer leagues handed out &lsquo;participation&rsquo; prizes to every player, no matter how few games their team won. Some parents worried about injury from heading the ball. An entire industry grew up to manufacture protective headgear. Even though very little medical evidence supports this fear, some youth leagues prohibited heading the ball altogether.</p>
+        <p><span class="para-label">D</span>A growing body of people don&rsquo;t believe street soccer involves a legitimate educational method. They argue that children need to be taught by experts. Youth soccer instruction now begins with four-year-olds. This need to get ahead brings with it a fear of falling behind that only expert instruction can prevent. This leaves no room for the trial and error approach of street soccer.</p>
+        <p><span class="para-label">E</span>One of the basic ideas of street soccer is that young players are assigned a particular role by a better player and are expected to play for the good of the team. This runs counter to the idea of youth soccer that every child needs to learn every position. In street soccer, you fill the role you are best suited to at a particular time. The purpose is always to get the best out of each individual at any given moment.</p>
+        <p><span class="para-label">F</span>In street soccer, children have to learn patience, to wait their turn, to realize they are not entitled to make decisions simply because they show up. Positions of responsibility are earned through competition within the team. In youth soccer, however, with its overly democratic values, youngsters are guaranteed their time in the spotlight. Youth soccer players come to believe that hard work and patience aren&rsquo;t really necessary.</p>
+        <p><span class="para-label">G</span>Not only does every youth soccer player get a chance, it is assumed each individual has played well. &lsquo;Everyone&rsquo;s a winner; no one&rsquo;s a loser&rsquo; is a guiding principle of youth soccer. But, if there really are no losers, then why try at all? Since giving less than your best receives the same reward as giving your best, why go to any extra effort? In street soccer, every game results in a winner and a loser. Losing a game is a common experience and players learn how to handle this &mdash; they acquire resilience. A further difference is that in street soccer a formal record is not kept. But in organized youth soccer, the position each person plays and the results are formally noted and maintained throughout a season.</p>
+      </div>
+    </div>
+
+    <div class="passage-view" id="pv-3">
+      <div class="passage-eyebrow"><span class="eyebrow-tag">Passage 3 &middot; Q 27&ndash;40</span><span class="eyebrow-line"></span></div>
+      <h1 class="passage-title">Tourism</h1>
+      <p class="passage-subtitle">The social significance of travel and holidaymaking</p>
+      <div class="passage-divider"></div>
+      <div class="passage-body">
+        <p><span class="para-label">A</span>Tourism, holidaymaking and travel are these days more significant social phenomena than most commentators have considered. On the face of it there could not be a more trivial subject for a book. However, there are interesting parallels with the study of deviance. This involves the investigation of bizarre and idiosyncratic social practices which happen to be defined as deviant in some societies but not necessarily in others. The assumption is that the investigation of deviance can reveal interesting and significant aspects of normal societies. It could be said that a similar analysis can be applied to tourism.</p>
+        <p><span class="para-label">B</span>Tourism is a leisure activity which presupposes its opposite, namely regulated and organised work. It is one manifestation of how work and leisure are organised as separate spheres of social practice in modern societies. Indeed acting as a tourist is one of the defining characteristics of being &lsquo;modern&rsquo;. Tourist relationships arise from a movement of people to, and their stay in, various destinations. &lsquo;The journey and the stay&rsquo; are by definition outside the normal places of residence and work and are of a short term and temporary nature and there is a clear intention to return &lsquo;home&rsquo; within a relatively short period of time.</p>
+        <p><span class="para-label">C</span>A substantial proportion of the population of modern societies engages in such tourist practices; new socialised forms of provision have developed in order to cope with the mass character of the gazes of tourists as opposed to the individual character of travel. Places are chosen to be visited and be gazed upon because there is an anticipation especially through daydreaming and fantasy of intense pleasures. Such anticipation is constructed and sustained through a variety of non-tourist practices such as films, TV, literature, magazines, records and videos which construct and reinforce this daydreaming.</p>
+        <p><span class="para-label">D</span>Tourists tend to visit features of landscape and townscape which separate them off from everyday experience. Such aspects are viewed because they are taken to be out of the ordinary. The viewing of these tourist sights often involves different forms of social patterning with a much greater sensitivity to visual elements than is normally found in everyday life. People linger over these sights in a way that they would not normally do in their home environment and the vision is objectified or captured through photographs, postcards and films which enable the memory to be endlessly reproduced and recaptured.</p>
+        <p><span class="para-label">E</span>One of the earliest dissertations on the subject of tourism is Boorstin&rsquo;s analysis of the pseudo event (1964) where he argues that contemporary Americans cannot experience reality directly but thrive on pseudo events. Isolated from the host environment and the local people, the mass tourist travels in guided groups and finds pleasure in inauthentic contrived attractions, gullibly enjoying the pseudo events and disregarding the real world outside. Over time the images generated of different tourist sights come to constitute a closed self-perpetuating system of illusions which provide the tourist with the basis for selecting and evaluating potential places to visit.</p>
+        <p><span class="para-label">F</span>To service the burgeoning tourist industry, an array of professionals has developed who attempt to reproduce ever-new objects for the tourist to look at. It has been said that to be a tourist is one of the characteristics of the modern experience. Not to go away is like not possessing a car or a nice house. Travel is a marker of status in modern societies and is also thought to be necessary for good health. The role of the professional, therefore, is to cater for the needs and tastes of the tourists in accordance with their class and overall expectations.</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="divider-line"></div>
+  <div class="questions-panel" id="questions-panel">
+
+    <!-- PART 1 -->
+    <div class="questions-view active" id="qv-1">
+      <div class="q-section-header">
+        <span class="q-section-badge">Questions 1&ndash;6</span>
+        <span class="q-section-title">True / False / Not Given</span>
+      </div>
+      <div class="instruction-box">
+        <p>Do the following statements agree with the information given in the passage?</p>
+        <p>Write <strong>TRUE</strong>, <strong>FALSE</strong> or <strong>NOT GIVEN</strong>.</p>
+        <div class="tf-legend">
+          <div class="legend-item"><span class="legend-key">TRUE</span><span>agrees with the information</span></div>
+          <div class="legend-item"><span class="legend-key">FALSE</span><span>contradicts the information</span></div>
+          <div class="legend-item"><span class="legend-key">NOT GIVEN</span><span>no information on this</span></div>
+        </div>
+      </div>
+
+      <div class="tf-card" id="card-1">
+        <div class="tf-card-head"><span class="q-num-badge">1</span><span class="q-text">There is still doubt about the theory that an asteroid strike killed the dinosaurs.</span></div>
+        <div class="tf-options"><button class="tf-opt-btn" data-q="1" data-val="TRUE">TRUE</button><button class="tf-opt-btn" data-q="1" data-val="FALSE">FALSE</button><button class="tf-opt-btn" data-q="1" data-val="NOT GIVEN">NOT GIVEN</button></div>
+      </div>
+      <div class="tf-card" id="card-2">
+        <div class="tf-card-head"><span class="q-num-badge">2</span><span class="q-text">Books and the cinema have exaggerated the size of dinosaurs.</span></div>
+        <div class="tf-options"><button class="tf-opt-btn" data-q="2" data-val="TRUE">TRUE</button><button class="tf-opt-btn" data-q="2" data-val="FALSE">FALSE</button><button class="tf-opt-btn" data-q="2" data-val="NOT GIVEN">NOT GIVEN</button></div>
+      </div>
+      <div class="tf-card" id="card-3">
+        <div class="tf-card-head"><span class="q-num-badge">3</span><span class="q-text">Other scientists have rejected Olsen&rsquo;s idea of a sudden dinosaur occupation of the Earth.</span></div>
+        <div class="tf-options"><button class="tf-opt-btn" data-q="3" data-val="TRUE">TRUE</button><button class="tf-opt-btn" data-q="3" data-val="FALSE">FALSE</button><button class="tf-opt-btn" data-q="3" data-val="NOT GIVEN">NOT GIVEN</button></div>
+      </div>
+      <div class="tf-card" id="card-4">
+        <div class="tf-card-head"><span class="q-num-badge">4</span><span class="q-text">Dinosaur footprints are found more frequently than dinosaur skeletons.</span></div>
+        <div class="tf-options"><button class="tf-opt-btn" data-q="4" data-val="TRUE">TRUE</button><button class="tf-opt-btn" data-q="4" data-val="FALSE">FALSE</button><button class="tf-opt-btn" data-q="4" data-val="NOT GIVEN">NOT GIVEN</button></div>
+      </div>
+      <div class="tf-card" id="card-5">
+        <div class="tf-card-head"><span class="q-num-badge">5</span><span class="q-text">Ichnotaxa offer an exact identification of a dinosaur species.</span></div>
+        <div class="tf-options"><button class="tf-opt-btn" data-q="5" data-val="TRUE">TRUE</button><button class="tf-opt-btn" data-q="5" data-val="FALSE">FALSE</button><button class="tf-opt-btn" data-q="5" data-val="NOT GIVEN">NOT GIVEN</button></div>
+      </div>
+      <div class="tf-card" id="card-6">
+        <div class="tf-card-head"><span class="q-num-badge">6</span><span class="q-text">There is evidence that some groups of dinosaur survived from the Triassic period into the Jurassic period.</span></div>
+        <div class="tf-options"><button class="tf-opt-btn" data-q="6" data-val="TRUE">TRUE</button><button class="tf-opt-btn" data-q="6" data-val="FALSE">FALSE</button><button class="tf-opt-btn" data-q="6" data-val="NOT GIVEN">NOT GIVEN</button></div>
+      </div>
+
+      <div class="q-section-gap">
+        <div class="q-section-header"><span class="q-section-badge">Questions 7&ndash;13</span><span class="q-section-title">Summary Completion (max 3 words)</span></div>
+        <div class="instruction-box"><p>Complete the summary. Choose <strong>NO MORE THAN THREE WORDS</strong> from the passage.</p></div>
+      </div>
+      <div class="summary-block" id="card-7">
+        <p>Dr Olsen&rsquo;s group believe the sudden increase in size of dinosaurs may have been due to something known as <span class="q-num-inline">7</span><input type="text" class="inline-input" id="q7" placeholder="&hellip;" autocomplete="off" spellcheck="false">. A current example can be found on Komodo Island, where lizards are commonly called <span class="q-num-inline">8</span><input type="text" class="inline-input" id="q8" placeholder="&hellip;" autocomplete="off" spellcheck="false"> because of their size. They have grown this big because they have no <span class="q-num-inline">9</span><input type="text" class="inline-input" id="q9" placeholder="&hellip;" autocomplete="off" spellcheck="false">.</p>
+        <p style="margin-top:14px;">There are three possible reasons why no crater has been found. First, it may have been <span class="q-num-inline">10</span><input type="text" class="inline-input" id="q10" placeholder="&hellip;" autocomplete="off" spellcheck="false">. Or, it could have <span class="q-num-inline">11</span><input type="text" class="inline-input" id="q11" placeholder="&hellip;" autocomplete="off" spellcheck="false">; if it was in the ocean, it would no longer exist because of the <span class="q-num-inline">12</span><input type="text" class="inline-input" id="q12" placeholder="&hellip;" autocomplete="off" spellcheck="false"> that produce continental drift. Thirdly, the hole could still exist but have been <span class="q-num-inline">13</span><input type="text" class="inline-input" id="q13" placeholder="&hellip;" autocomplete="off" spellcheck="false">.</p>
+      </div>
+    </div>
+
+    <!-- PART 2 -->
+    <div class="questions-view" id="qv-2">
+      <div class="q-section-header"><span class="q-section-badge">Questions 14&ndash;19</span><span class="q-section-title">Paragraph Matching (A&ndash;G)</span></div>
+      <div class="instruction-box"><p>Which section <strong>(A&ndash;G)</strong> contains the following information? Write the correct letter.</p></div>
+      <div class="matching-block" id="card-14">
+        <div class="matching-row"><span class="q-num-badge">14</span><span class="match-label">a contrast between ways of gaining experience of different positions</span><select class="q-select" id="q14"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select><span class="match-result-icon" id="ri-14"></span></div>
+        <div class="matching-row"><span class="q-num-badge">15</span><span class="match-label">examples outside sport of emphasis on individual safety</span><select class="q-select" id="q15"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select><span class="match-result-icon" id="ri-15"></span></div>
+        <div class="matching-row"><span class="q-num-badge">16</span><span class="match-label">methods of selection for leadership on soccer teams</span><select class="q-select" id="q16"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select><span class="match-result-icon" id="ri-16"></span></div>
+        <div class="matching-row"><span class="q-num-badge">17</span><span class="match-label">details of urban changes that discourage street soccer</span><select class="q-select" id="q17"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select><span class="match-result-icon" id="ri-17"></span></div>
+        <div class="matching-row"><span class="q-num-badge">18</span><span class="match-label">mention of the lesson that failure teaches</span><select class="q-select" id="q18"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select><span class="match-result-icon" id="ri-18"></span></div>
+        <div class="matching-row"><span class="q-num-badge">19</span><span class="match-label">explanation why youth soccer emphasises need for coaches</span><select class="q-select" id="q19"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select><span class="match-result-icon" id="ri-19"></span></div>
+      </div>
+
+      <div class="q-section-gap">
+        <div class="q-section-header"><span class="q-section-badge">Questions 20&ndash;21</span><span class="q-section-title">Choose TWO reasons for street soccer popularity</span></div>
+        <div class="instruction-box"><p>Choose <strong>TWO</strong> letters, A&ndash;E.</p></div>
+      </div>
+      <div class="checkbox-card" id="card-20">
+        <div class="checkbox-option" data-grp="1" data-val="A"><span class="opt-letter">A</span><span class="opt-text">It can be played in a small space.</span></div>
+        <div class="checkbox-option" data-grp="1" data-val="B"><span class="opt-letter">B</span><span class="opt-text">It develops players&rsquo; ball skills through practice drills.</span></div>
+        <div class="checkbox-option" data-grp="1" data-val="C"><span class="opt-letter">C</span><span class="opt-text">It does not have to be played with a full-size team.</span></div>
+        <div class="checkbox-option" data-grp="1" data-val="D"><span class="opt-letter">D</span><span class="opt-text">It makes use of competitions to motivate players.</span></div>
+        <div class="checkbox-option" data-grp="1" data-val="E"><span class="opt-letter">E</span><span class="opt-text">It teaches players to improve their performance naturally.</span></div>
+        <div class="sel-count-notice" id="cb-notice-1">Select exactly 2 options (0 selected)</div>
+      </div>
+
+      <div class="q-section-gap">
+        <div class="q-section-header"><span class="q-section-badge">Questions 22&ndash;23</span><span class="q-section-title">Choose TWO results of 1960s parenting style</span></div>
+        <div class="instruction-box"><p>Choose <strong>TWO</strong> letters, A&ndash;E.</p></div>
+      </div>
+      <div class="checkbox-card" id="card-22">
+        <div class="checkbox-option" data-grp="2" data-val="A"><span class="opt-letter">A</span><span class="opt-text">Teams started to have more than 11 players.</span></div>
+        <div class="checkbox-option" data-grp="2" data-val="B"><span class="opt-letter">B</span><span class="opt-text">Prizes were given to all players regardless of success.</span></div>
+        <div class="checkbox-option" data-grp="2" data-val="C"><span class="opt-letter">C</span><span class="opt-text">Players began to wear protective clothing on their heads.</span></div>
+        <div class="checkbox-option" data-grp="2" data-val="D"><span class="opt-letter">D</span><span class="opt-text">Heading the ball was banned from all leagues.</span></div>
+        <div class="checkbox-option" data-grp="2" data-val="E"><span class="opt-letter">E</span><span class="opt-text">Referees were no longer used in games.</span></div>
+        <div class="sel-count-notice" id="cb-notice-2">Select exactly 2 options (0 selected)</div>
+      </div>
+
+      <div class="q-section-gap">
+        <div class="q-section-header"><span class="q-section-badge">Questions 24&ndash;26</span><span class="q-section-title">Summary Completion (ONE WORD)</span></div>
+        <div class="instruction-box"><p>Complete the summary. Choose <strong>ONE WORD ONLY</strong> from the passage.</p></div>
+      </div>
+      <div class="summary-block" id="card-24">
+        <p style="font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:10px;">Winners and Losers</p>
+        <p>For youth soccer players, a key <span class="q-num-inline">24</span><input type="text" class="inline-input" id="q24" placeholder="&hellip;" autocomplete="off" spellcheck="false"> is that they should always come away from the game with a positive attitude. Regardless of the effort the players make, they get some kind of <span class="q-num-inline">25</span><input type="text" class="inline-input" id="q25" placeholder="&hellip;" autocomplete="off" spellcheck="false"> at the end of a game. In street soccer, players gain resilience because they have to learn to cope with failure. But the outcome of a match isn&rsquo;t remembered for long &mdash; no-one ever keeps a <span class="q-num-inline">26</span><input type="text" class="inline-input" id="q26" placeholder="&hellip;" autocomplete="off" spellcheck="false"> of the results.</p>
+      </div>
+    </div>
+
+    <!-- PART 3 -->
+    <div class="questions-view" id="qv-3">
+      <div class="q-section-header"><span class="q-section-badge">Questions 27&ndash;31</span><span class="q-section-title">Paragraph Headings</span></div>
+      <div class="instruction-box">
+        <p>Choose the most suitable heading for each paragraph from the list below.</p>
+        <p>Paragraph D has been done as an example (answer: <strong>ix</strong>).</p>
+        <p style="margin-top:8px;font-size:12.5px;line-height:2;color:var(--ink-light);">
+          <strong>i.</strong> The politics of tourism &nbsp;
+          <strong>ii.</strong> The cost of tourism &nbsp;
+          <strong>iii.</strong> Justifying the study of tourism<br>
+          <strong>iv.</strong> Tourism contrasted with travel &nbsp;
+          <strong>v.</strong> The essence of modern tourism<br>
+          <strong>vi.</strong> Tourism versus leisure &nbsp;
+          <strong>vii.</strong> The artificiality of modern tourism<br>
+          <strong>viii.</strong> The role of modern tour guides &nbsp;
+          <strong>ix.</strong> Creating an alternative to the everyday experience
+        </p>
+      </div>
+      <div class="example-box"><strong>Example:</strong> Paragraph D &rarr; <strong>ix</strong></div>
+      <div class="matching-block" id="card-27">
+        <div class="matching-row"><span class="q-num-badge">27</span><span class="match-label">Paragraph A</span><select class="q-select" id="q27"><option value="">&#8212;</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select><span class="match-result-icon" id="ri-27"></span></div>
+        <div class="matching-row"><span class="q-num-badge">28</span><span class="match-label">Paragraph B</span><select class="q-select" id="q28"><option value="">&#8212;</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select><span class="match-result-icon" id="ri-28"></span></div>
+        <div class="matching-row"><span class="q-num-badge">29</span><span class="match-label">Paragraph C</span><select class="q-select" id="q29"><option value="">&#8212;</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select><span class="match-result-icon" id="ri-29"></span></div>
+        <div class="matching-row"><span class="q-num-badge">30</span><span class="match-label">Paragraph E</span><select class="q-select" id="q30"><option value="">&#8212;</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select><span class="match-result-icon" id="ri-30"></span></div>
+        <div class="matching-row"><span class="q-num-badge">31</span><span class="match-label">Paragraph F</span><select class="q-select" id="q31"><option value="">&#8212;</option><option>i</option><option>ii</option><option>iii</option><option>iv</option><option>v</option><option>vi</option><option>vii</option><option>viii</option><option>ix</option></select><span class="match-result-icon" id="ri-31"></span></div>
+      </div>
+
+      <div class="q-section-gap">
+        <div class="q-section-header"><span class="q-section-badge">Questions 32&ndash;36</span><span class="q-section-title">Yes / No / Not Given</span></div>
+        <div class="instruction-box">
+          <p>Do the following statements agree with the views of the writer?</p>
+          <p>Write <strong>YES</strong>, <strong>NO</strong> or <strong>NOT GIVEN</strong>.</p>
+          <div class="tf-legend">
+            <div class="legend-item"><span class="legend-key">YES</span><span>agrees with the writer</span></div>
+            <div class="legend-item"><span class="legend-key">NO</span><span>contradicts the writer</span></div>
+            <div class="legend-item"><span class="legend-key">NOT GIVEN</span><span>impossible to say what the writer thinks</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tf-card" id="card-32"><div class="tf-card-head"><span class="q-num-badge">32</span><span class="q-text">Tourism is a trivial subject.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="32" data-val="YES">YES</button><button class="tf-opt-btn" data-q="32" data-val="NO">NO</button><button class="tf-opt-btn" data-q="32" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+      <div class="tf-card" id="card-33"><div class="tf-card-head"><span class="q-num-badge">33</span><span class="q-text">An analysis of deviance can act as a model for the analysis of tourism.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="33" data-val="YES">YES</button><button class="tf-opt-btn" data-q="33" data-val="NO">NO</button><button class="tf-opt-btn" data-q="33" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+      <div class="tf-card" id="card-34"><div class="tf-card-head"><span class="q-num-badge">34</span><span class="q-text">Tourists usually choose to travel overseas.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="34" data-val="YES">YES</button><button class="tf-opt-btn" data-q="34" data-val="NO">NO</button><button class="tf-opt-btn" data-q="34" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+      <div class="tf-card" id="card-35"><div class="tf-card-head"><span class="q-num-badge">35</span><span class="q-text">Tourists focus more on places they visit than those at home.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="35" data-val="YES">YES</button><button class="tf-opt-btn" data-q="35" data-val="NO">NO</button><button class="tf-opt-btn" data-q="35" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+      <div class="tf-card" id="card-36"><div class="tf-card-head"><span class="q-num-badge">36</span><span class="q-text">Tour operators try to cheat tourists.</span></div><div class="tf-options"><button class="tf-opt-btn" data-q="36" data-val="YES">YES</button><button class="tf-opt-btn" data-q="36" data-val="NO">NO</button><button class="tf-opt-btn" data-q="36" data-val="NOT GIVEN">NOT GIVEN</button></div></div>
+
+      <div class="q-section-gap">
+        <div class="q-section-header"><span class="q-section-badge">Questions 37&ndash;40</span><span class="q-section-title">Phrase Matching (A&ndash;H)</span></div>
+        <div class="instruction-box">
+          <p>Choose one phrase <strong>(A&ndash;H)</strong> to complete each key point.</p>
+          <p style="margin-top:8px;font-size:12.5px;line-height:2;color:var(--ink-light);">
+            <strong>A</strong> local people and their environment &nbsp;
+            <strong>B</strong> the expectations of tourists &nbsp;
+            <strong>C</strong> the phenomena of holiday making<br>
+            <strong>D</strong> the distinction we make between work and leisure &nbsp;
+            <strong>E</strong> the individual character of travel<br>
+            <strong>F</strong> places seen in everyday life &nbsp;
+            <strong>G</strong> photographs which recapture our holidays &nbsp;
+            <strong>H</strong> sights designed specially for tourists
+          </p>
+        </div>
+      </div>
+      <div class="matching-block" id="card-37">
+        <div class="matching-row"><span class="q-num-badge">37</span><span class="match-label">Our concept of tourism arises from&hellip;</span><select class="q-select" id="q37"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select><span class="match-result-icon" id="ri-37"></span></div>
+        <div class="matching-row"><span class="q-num-badge">38</span><span class="match-label">The media can be used to enhance&hellip;</span><select class="q-select" id="q38"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select><span class="match-result-icon" id="ri-38"></span></div>
+        <div class="matching-row"><span class="q-num-badge">39</span><span class="match-label">People view tourist landscapes in a different way from&hellip;</span><select class="q-select" id="q39"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select><span class="match-result-icon" id="ri-39"></span></div>
+        <div class="matching-row"><span class="q-num-badge">40</span><span class="match-label">Group tours encourage participants to look at&hellip;</span><select class="q-select" id="q40"><option value="">&#8212;</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option></select><span class="match-result-icon" id="ri-40"></span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-left">
+    <div class="part-tabs">
+      <button class="part-tab active" id="tab-1" onclick="switchPart(1)">Part 1 <span id="tab1-count" style="opacity:0.6;font-size:10px">0/13</span></button>
+      <button class="part-tab" id="tab-2" onclick="switchPart(2)">Part 2 <span id="tab2-count" style="opacity:0.6;font-size:10px">0/13</span></button>
+      <button class="part-tab" id="tab-3" onclick="switchPart(3)">Part 3 <span id="tab3-count" style="opacity:0.6;font-size:10px">0/14</span></button>
+    </div>
+    <div class="q-pills" id="q-pills"></div>
+  </div>
+  <button class="submit-btn" id="submit-btn">Check All Answers &#10003;</button>
+</footer>
+
+<div class="modal-overlay" id="results-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <button class="modal-close" id="modal-close">&#10005;</button>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:3px;">Your Final Results</div>
+      <div class="score-row"><span class="score-big" id="score-big">0</span><span class="score-denom">/ 40</span></div>
+      <div class="band-badge" id="band-badge">IELTS Band &mdash;</div>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchModalTab(1)">Passage 1</button>
+      <button class="modal-tab" onclick="switchModalTab(2)">Passage 2</button>
+      <button class="modal-tab" onclick="switchModalTab(3)">Passage 3</button>
+    </div>
+    <div class="modal-body">
+      <div class="result-section active" id="rs-1"></div>
+      <div class="result-section" id="rs-2"></div>
+      <div class="result-section" id="rs-3"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var CORRECT={1:'FALSE',2:'FALSE',3:'NOT GIVEN',4:'TRUE',5:'FALSE',6:'TRUE',7:['ecological release'],8:['dragons'],9:['competitors'],10:['overlooked'],11:['vanished'],12:['tectonic processes'],13:['misdated'],14:'E',15:'C',16:'F',17:'B',18:'G',19:'D',20:'C',21:'E',22:'B',23:'C',24:['principle'],25:['reward'],26:['record'],27:'iii',28:'v',29:'iv',30:'vii',31:'viii',32:'NO',33:'YES',34:'NOT GIVEN',35:'YES',36:'NOT GIVEN',37:'D',38:'B',39:'F',40:'H'};
+var PARTS={1:[1,13],2:[14,26],3:[27,40]};
+var userAnswers={};
+var currentPart=1,submitted=false,timeLeft=3600,timerRunning=false,timerInterval=null;
+
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function startTimer(){if(timerRunning)return;timerRunning=true;document.getElementById('timer-toggle').textContent='||';timerInterval=setInterval(function(){timeLeft--;document.getElementById('timer-display').textContent=fmt(timeLeft);if(timeLeft<=300)document.getElementById('timer-display').style.color='#ff9898';if(timeLeft<=0){clearInterval(timerInterval);timerRunning=false;}},1000);}
+function pauseTimer(){clearInterval(timerInterval);timerRunning=false;document.getElementById('timer-toggle').textContent='>';}
+document.getElementById('timer-toggle').addEventListener('click',function(){timerRunning?pauseTimer():startTimer();});
+document.getElementById('timer-reset').addEventListener('click',function(){clearInterval(timerInterval);timerRunning=false;timeLeft=3600;document.getElementById('timer-display').textContent=fmt(timeLeft);document.getElementById('timer-display').style.color='';document.getElementById('timer-toggle').textContent='>';});
+startTimer();
+
+function switchPart(p){
+  currentPart=p;
+  document.querySelectorAll('.passage-view').forEach(function(el){el.classList.remove('active');});
+  document.getElementById('pv-'+p).classList.add('active');
+  document.querySelectorAll('.questions-view').forEach(function(el){el.classList.remove('active');});
+  document.getElementById('qv-'+p).classList.add('active');
+  document.querySelectorAll('.part-tab').forEach(function(t,i){t.classList.toggle('active',i+1===p);});
+  buildPills(p);
+  document.getElementById('passage-panel').scrollTop=0;
+  document.getElementById('questions-panel').scrollTop=0;
+}
+window.switchPart=switchPart;
+
+function buildPills(p){
+  var range=PARTS[p];
+  var wrap=document.getElementById('q-pills');
+  wrap.innerHTML='';
+  for(var i=range[0];i<=range[1];i++){
+    (function(n){
+      var btn=document.createElement('button');
+      btn.className='q-pill';
+      btn.textContent=n;
+      btn.id='pill-'+n;
+      btn.addEventListener('click',function(){scrollToCard(n);});
+      if(submitted){btn.classList.add(checkAnswer(n)?'correct':'incorrect');}
+      else if(isAnswered(n)){btn.classList.add('answered');}
+      wrap.appendChild(btn);
+    })(i);
+  }
+}
+
+function scrollToCard(n){
+  var card=document.getElementById('card-'+n);
+  if(!card){
+    if(n>=7&&n<=13)card=document.getElementById('card-7');
+    else if(n>=20&&n<=21)card=document.getElementById('card-20');
+    else if(n>=22&&n<=23)card=document.getElementById('card-22');
+    else if(n>=24&&n<=26)card=document.getElementById('card-24');
+  }
+  if(card){card.scrollIntoView({behavior:'smooth',block:'center'});card.style.outline='2px solid var(--gold)';card.style.outlineOffset='3px';setTimeout(function(){card.style.outline='';card.style.outlineOffset='';},1200);}
+}
+
+function isAnswered(q){return userAnswers[q]!==undefined&&userAnswers[q]!=='';}
+function countAnswered(s,e){var c=0;for(var i=s;i<=e;i++)if(isAnswered(i))c++;return c;}
+function updateProgress(){
+  var ans=0;for(var i=1;i<=40;i++)if(isAnswered(i))ans++;
+  document.getElementById('progress-text').textContent=ans+' / 40';
+  document.getElementById('progress-bar-inner').style.width=(ans/40*100)+'%';
+  document.getElementById('tab1-count').textContent=countAnswered(1,13)+'/13';
+  document.getElementById('tab2-count').textContent=countAnswered(14,26)+'/13';
+  document.getElementById('tab3-count').textContent=countAnswered(27,40)+'/14';
+  var range=PARTS[currentPart];
+  for(var i=range[0];i<=range[1];i++){var pill=document.getElementById('pill-'+i);if(!pill)continue;if(!submitted){pill.classList.remove('answered','correct','incorrect');if(isAnswered(i))pill.classList.add('answered');}}
+}
+
+function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim();}
+
+document.querySelectorAll('.tf-opt-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    if(submitted)return;
+    var q=parseInt(btn.dataset.q);
+    document.querySelectorAll('.tf-opt-btn[data-q="'+q+'"]').forEach(function(b){b.classList.remove('selected');});
+    btn.classList.add('selected');
+    userAnswers[q]=btn.dataset.val;
+    updateProgress();
+  });
+});
+
+[14,15,16,17,18,19,27,28,29,30,31,37,38,39,40].forEach(function(n){
+  var sel=document.getElementById('q'+n);
+  if(!sel)return;
+  sel.addEventListener('change',function(){if(sel.value)userAnswers[n]=sel.value;else delete userAnswers[n];updateProgress();});
+});
+
+[7,8,9,10,11,12,13,24,25,26].forEach(function(n){
+  var inp=document.getElementById('q'+n);
+  if(!inp)return;
+  inp.addEventListener('input',function(){var v=inp.value.trim();if(v)userAnswers[n]=v;else delete userAnswers[n];updateProgress();});
+});
+
+document.querySelectorAll('.checkbox-option[data-grp="1"]').forEach(function(opt){
+  opt.addEventListener('click',function(){
+    if(submitted||opt.classList.contains('locked'))return;
+    var grp=document.querySelectorAll('.checkbox-option[data-grp="1"]');
+    var already=opt.classList.contains('selected');
+    var selCount=Array.from(grp).filter(function(o){return o.classList.contains('selected');}).length;
+    if(!already&&selCount>=2)return;
+    if(!already)opt.classList.add('selected');else opt.classList.remove('selected');
+    var sel=Array.from(grp).filter(function(o){return o.classList.contains('selected');}).map(function(o){return o.dataset.val;});
+    if(sel.length>0)userAnswers[20]=sel[0];else delete userAnswers[20];
+    if(sel.length>1)userAnswers[21]=sel[1];else delete userAnswers[21];
+    document.getElementById('cb-notice-1').textContent='Select exactly 2 options ('+sel.length+' selected)';
+    updateProgress();
+  });
+});
+
+document.querySelectorAll('.checkbox-option[data-grp="2"]').forEach(function(opt){
+  opt.addEventListener('click',function(){
+    if(submitted||opt.classList.contains('locked'))return;
+    var grp=document.querySelectorAll('.checkbox-option[data-grp="2"]');
+    var already=opt.classList.contains('selected');
+    var selCount=Array.from(grp).filter(function(o){return o.classList.contains('selected');}).length;
+    if(!already&&selCount>=2)return;
+    if(!already)opt.classList.add('selected');else opt.classList.remove('selected');
+    var sel=Array.from(grp).filter(function(o){return o.classList.contains('selected');}).map(function(o){return o.dataset.val;});
+    if(sel.length>0)userAnswers[22]=sel[0];else delete userAnswers[22];
+    if(sel.length>1)userAnswers[23]=sel[1];else delete userAnswers[23];
+    document.getElementById('cb-notice-2').textContent='Select exactly 2 options ('+sel.length+' selected)';
+    updateProgress();
+  });
+});
+
+document.querySelectorAll('.passage-body p').forEach(function(p){
+  p.addEventListener('click',function(){
+    if(p.classList.contains('hl-para'))p.classList.remove('hl-para');
+    else{p.closest('.passage-body').querySelectorAll('p.hl-para').forEach(function(x){x.classList.remove('hl-para');});p.classList.add('hl-para');}
+  });
+});
+
+function checkAnswer(q){
+  if(q===20||q===21){var s=Array.from(document.querySelectorAll('.checkbox-option[data-grp="1"].selected')).map(function(o){return o.dataset.val;});return s.indexOf(CORRECT[q])!==-1;}
+  if(q===22||q===23){var s=Array.from(document.querySelectorAll('.checkbox-option[data-grp="2"].selected')).map(function(o){return o.dataset.val;});return s.indexOf(CORRECT[q])!==-1;}
+  var user=userAnswers[q];if(!user)return false;
+  var cor=CORRECT[q];
+  if(Array.isArray(cor))return cor.some(function(c){return norm(c)===norm(user);});
+  return norm(cor)===norm(user);
+}
+
+document.getElementById('submit-btn').addEventListener('click',function(){
+  if(submitted){document.getElementById('results-modal').classList.add('open');return;}
+  submitted=true;pauseTimer();
+  document.querySelectorAll('.tf-opt-btn').forEach(function(el){el.disabled=true;});
+  document.querySelectorAll('.q-select').forEach(function(el){el.disabled=true;});
+  document.querySelectorAll('.inline-input').forEach(function(el){el.disabled=true;});
+  document.querySelectorAll('.checkbox-option').forEach(function(el){el.classList.add('locked');});
+
+  var totalScore=0,rowsByPart={1:'',2:'',3:''};
+  var hdr='<div class="result-header-row"><span>#</span><span>Your Answer</span><span>Correct</span><span>Result</span></div>';
+
+  for(var i=1;i<=40;i++){
+    var ok=checkAnswer(i);
+    if(ok)totalScore++;
+    var part=i<=13?1:i<=26?2:3;
+
+    if((i>=1&&i<=6)||(i>=32&&i<=36)){
+      var card=document.getElementById('card-'+i);
+      if(card)card.classList.add(ok?'is-correct':'is-incorrect');
+      var sb=document.querySelector('.tf-opt-btn[data-q="'+i+'"].selected');
+      if(sb)sb.classList.add(ok?'correct-sel':'incorrect-sel');
+      if(!ok){var cb=document.querySelector('.tf-opt-btn[data-q="'+i+'"][data-val="'+CORRECT[i]+'"]');if(cb)cb.classList.add('show-correct');}
+    } else if((i>=7&&i<=13)||(i>=24&&i<=26)){
+      var inp=document.getElementById('q'+i);
+      if(inp){inp.classList.add(ok?'correct':'incorrect');if(!ok){var sp=document.createElement('span');sp.className='inline-correct-reveal';var ca=Array.isArray(CORRECT[i])?CORRECT[i][0]:CORRECT[i];sp.innerHTML='&rarr; '+ca;inp.parentNode.insertBefore(sp,inp.nextSibling);}}
+    } else if((i>=14&&i<=19)||(i>=27&&i<=31)||(i>=37&&i<=40)){
+      var se=document.getElementById('q'+i);
+      if(se){se.classList.add(ok?'correct':'incorrect');var row=se.closest('.matching-row');if(row)row.classList.add(ok?'is-correct':'is-incorrect');if(!ok){var ri=document.getElementById('ri-'+i);if(ri){var dc=Array.isArray(CORRECT[i])?CORRECT[i][0]:CORRECT[i];ri.innerHTML='<span style="font-family:monospace;font-size:11px;color:var(--green);background:var(--green-pale);padding:2px 6px;border-radius:3px;">&rarr;'+dc+'</span>';}}}
+    } else if(i===20){
+      document.querySelectorAll('.checkbox-option[data-grp="1"]').forEach(function(opt){
+        var l=opt.dataset.val,isSel=opt.classList.contains('selected'),isC=(l===CORRECT[20]||l===CORRECT[21]);
+        if(isSel&&isC)opt.classList.add('correct-cb');else if(isSel&&!isC)opt.classList.add('incorrect-cb');else if(!isSel&&isC)opt.classList.add('reveal-cb');
+      });
+    } else if(i===22){
+      document.querySelectorAll('.checkbox-option[data-grp="2"]').forEach(function(opt){
+        var l=opt.dataset.val,isSel=opt.classList.contains('selected'),isC=(l===CORRECT[22]||l===CORRECT[23]);
+        if(isSel&&isC)opt.classList.add('correct-cb');else if(isSel&&!isC)opt.classList.add('incorrect-cb');else if(!isSel&&isC)opt.classList.add('reveal-cb');
+      });
+    }
+
+    var ud='&#8212;';
+    if(i===20||i===21){var s1=Array.from(document.querySelectorAll('.checkbox-option[data-grp="1"].selected')).map(function(o){return o.dataset.val;});ud=s1.join(' & ')||'&#8212;';}
+    else if(i===22||i===23){var s2=Array.from(document.querySelectorAll('.checkbox-option[data-grp="2"].selected')).map(function(o){return o.dataset.val;});ud=s2.join(' & ')||'&#8212;';}
+    else ud=userAnswers[i]||'&#8212;';
+    var cd=Array.isArray(CORRECT[i])?CORRECT[i][0]:CORRECT[i];
+    rowsByPart[part]+='<div class="result-row"><span class="r-num">'+i+'</span><span class="r-user">'+ud+'</span><span class="r-correct">'+cd+'</span><span class="r-badge '+(ok?'ok':'bad')+'">'+(ok?'&#10003;':'&#10007;')+'</span></div>';
+  }
+
+  [1,2,3].forEach(function(p){document.getElementById('rs-'+p).innerHTML=hdr+rowsByPart[p];});
+  document.getElementById('score-big').textContent=totalScore;
+  var pct=totalScore/40;
+  var band=pct>=0.90?'Band 8.5-9.0':pct>=0.80?'Band 7.5-8.0':pct>=0.70?'Band 7.0':pct>=0.60?'Band 6.0-6.5':pct>=0.45?'Band 5.0-5.5':pct>=0.30?'Band 4.0-4.5':'Band 3.5 or below';
+  document.getElementById('band-badge').textContent=band;
+  buildPills(currentPart);
+  for(var j=1;j<=40;j++){var pill=document.getElementById('pill-'+j);if(pill){pill.classList.remove('answered');pill.classList.add(checkAnswer(j)?'correct':'incorrect');}}
+  var sbtn=document.getElementById('submit-btn');sbtn.textContent='Results: '+totalScore+'/40 \u2192';sbtn.classList.add('result-mode');
+  document.getElementById('results-modal').classList.add('open');
+});
+
+function switchModalTab(p){document.querySelectorAll('.modal-tab').forEach(function(t,i){t.classList.toggle('active',i+1===p);});document.querySelectorAll('.result-section').forEach(function(s,i){s.classList.toggle('active',i+1===p);});}
+window.switchModalTab=switchModalTab;
+document.getElementById('modal-close').addEventListener('click',function(){document.getElementById('results-modal').classList.remove('open');});
+document.getElementById('results-modal').addEventListener('click',function(e){if(e.target===e.currentTarget)e.currentTarget.classList.remove('open');});
+
+buildPills(1);
+updateProgress();
+
+(function(){
+  var btn=document.getElementById('fullscreen-btn'),ei=document.getElementById('fs-expand-icon'),ci=document.getElementById('fs-compress-icon'),isFull=false;
+  var st=document.createElement('style');
+  st.textContent='body.fs-active{position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100vh!important;overflow:hidden!important;}body.fs-active .site-header{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:10000!important;}body.fs-active .layout{height:calc(100vh - 60px - 88px)!important;}body.fs-active .passage-panel,body.fs-active .questions-panel{max-height:calc(100vh - 60px - 88px)!important;height:calc(100vh - 60px - 88px)!important;}body.fs-active .site-footer{position:fixed!important;bottom:0!important;left:0!important;right:0!important;z-index:10000!important;}';
+  document.head.appendChild(st);
+  function enter(){isFull=true;document.body.classList.add('fs-active');ei.style.display='none';ci.style.display='block';try{if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}catch(e){}}
+  function exit(){isFull=false;document.body.classList.remove('fs-active');ei.style.display='block';ci.style.display='none';try{if(document.exitFullscreen)document.exitFullscreen();}catch(e){}}
+  btn.addEventListener('click',function(){isFull?exit():enter();});
+  document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&isFull)exit();});
+  document.addEventListener('keydown',function(e){if(e.key==='F'&&!e.ctrlKey&&!e.metaKey&&['INPUT','TEXTAREA','SELECT'].indexOf(document.activeElement.tagName)===-1)btn.click();});
+})();
+
+(function(){
+  var toolbar=document.getElementById('highlight-toolbar'),badge=document.getElementById('hl-count-badge'),countText=document.getElementById('hl-count-text');
+  var currentRange=null,activeHlMark=null;
+  function isInside(n){return document.getElementById('passage-panel').contains(n)||document.getElementById('questions-panel').contains(n);}
+  function hide(){toolbar.classList.remove('visible');currentRange=null;activeHlMark=null;}
+  function show(x,y){toolbar.classList.add('visible');var tw=toolbar.offsetWidth||220,th=toolbar.offsetHeight||42;toolbar.style.left=Math.max(8,Math.min(x-tw/2,window.innerWidth-tw-8))+'px';toolbar.style.top=Math.max(8,y-th-12)+'px';}
+  function updateBadge(){var c=document.querySelectorAll('mark.hl').length;if(c>0){countText.textContent=c+' highlight'+(c>1?'s':'');badge.classList.add('visible');}else badge.classList.remove('visible');}
+  function applyHL(color,note){
+    if(!currentRange||currentRange.collapsed)return;
+    try{var m=document.createElement('mark');m.className='hl '+color;if(note)m.dataset.note=note;currentRange.surroundContents(m);m.addEventListener('mouseup',onMark);}
+    catch(e){try{var f=currentRange.extractContents();var m2=document.createElement('mark');m2.className='hl '+color;if(note)m2.dataset.note=note;m2.appendChild(f);currentRange.insertNode(m2);m2.addEventListener('mouseup',onMark);}catch(e2){}}
+    window.getSelection().removeAllRanges();updateBadge();hide();
+  }
+  function removeHL(m){if(!m)return;var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();updateBadge();}
+  function onMark(e){e.stopPropagation();activeHlMark=e.currentTarget;currentRange=null;window.getSelection().removeAllRanges();show(e.pageX,e.pageY);}
+  document.addEventListener('selectionchange',function(){var sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.toString().trim())return;try{var r=sel.getRangeAt(0);if(isInside(r.commonAncestorContainer)){currentRange=r.cloneRange();activeHlMark=null;}}catch(e){}});
+  function onMouseUp(){setTimeout(function(){var sel=window.getSelection();if(sel&&!sel.isCollapsed&&sel.toString().trim()&&currentRange){var r=sel.getRangeAt(0).getBoundingClientRect();show(r.left+r.width/2+window.scrollX,r.top+window.scrollY);}},10);}
+  document.getElementById('passage-panel').addEventListener('mouseup',onMouseUp);
+  document.getElementById('questions-panel').addEventListener('mouseup',onMouseUp);
+  toolbar.querySelectorAll('.hl-swatch').forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault();var c=b.dataset.color;if(activeHlMark){activeHlMark.className='hl '+c;hide();}else applyHL(c,null);});});
+  document.getElementById('hl-note-btn').addEventListener('mousedown',function(e){
+    e.preventDefault();
+    if(activeHlMark){var ex=activeHlMark.dataset.note||'';var n=prompt('Edit note:',ex);if(n===null){hide();return;}if(n.trim())activeHlMark.dataset.note=n.trim();else{delete activeHlMark.dataset.note;activeHlMark.removeAttribute('data-note');}hide();}
+    else if(currentRange&&!currentRange.collapsed){var n2=prompt('Add note (optional):');if(n2===null){hide();return;}applyHL('yellow',n2.trim()||null);}
+    else hide();
+  });
+  document.getElementById('hl-clear-btn').addEventListener('mousedown',function(e){e.preventDefault();if(activeHlMark)removeHL(activeHlMark);else window.getSelection().removeAllRanges();hide();});
+  document.getElementById('hl-clear-all-btn').addEventListener('click',function(){document.querySelectorAll('mark.hl').forEach(function(m){removeHL(m);});updateBadge();});
+  document.addEventListener('mousedown',function(e){if(!toolbar.contains(e.target))hide();});
+  updateBadge();
+})();
+</script>
+<script src="/lexis-reporter.js"></script></body>
+</html>

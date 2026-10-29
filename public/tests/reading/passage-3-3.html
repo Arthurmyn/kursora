@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/lexis-shim.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Academic Reading – Rebranding art museums</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; font-family: Arial, sans-serif; font-size: 14px; color: #222; background: #fff; overflow: hidden; }
+    body { display: flex; flex-direction: column; }
+    
+    #idScreen { position: fixed; inset: 0; background: #f0f0ec; display: flex; align-items: center; justify-content: center; z-index: 9000; }
+    .id-card { background: #fff; border-radius: 6px; padding: 40px 44px; box-shadow: 0 8px 40px rgba(0,0,0,.18); width: 380px; text-align: center; }
+    .id-card .logo-big { background: #c8102e; color: #fff; font-weight: 900; font-size: 28px; padding: 6px 14px; letter-spacing: 3px; display: inline-block; margin-bottom: 22px; }
+    .id-card h2 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .id-card p { font-size: 13px; color: #666; margin-bottom: 22px; }
+    .id-card input { width: 100%; border: 1.5px solid #ccc; border-radius: 3px; padding: 10px 14px; font-size: 15px; outline: none; margin-bottom: 6px; font-family: Arial, sans-serif; text-align: center; letter-spacing: 1px; }
+    .id-card input:focus { border-color: #c8102e; }
+    .id-err { color: #c8102e; font-size: 12px; min-height: 16px; margin-bottom: 10px; }
+    .id-card button { width: 100%; background: #c8102e; color: #fff; border: none; padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer; border-radius: 3px; }
+    .id-card button:hover { background: #a80e26; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 0 18px; height: 50px; border-bottom: 2px solid #ddd; background: #fff; flex-shrink: 0; }
+    .logo { background: #c8102e; color: #fff; font-weight: 900; font-size: 19px; padding: 4px 9px; letter-spacing: 2px; }
+    .tid { font-size: 13px; color: #444; margin-left: 12px; font-weight: 600; }
+    .topbar-right { display: flex; align-items: center; gap: 12px; }
+    .timer { display: flex; align-items: center; gap: 7px; border: 1px solid #ccc; border-radius: 3px; padding: 5px 14px; font-size: 15px; font-weight: 700; color: #222; background: #f7f7f7; }
+    .timer.warn { color: #c8102e; border-color: #c8102e; background: #fff4f4; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .5 } }
+    .tg-btn { display: flex; align-items: center; gap: 7px; background: #229ED9; color: #fff; border: none; padding: 7px 14px; border-radius: 3px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    .tg-btn:hover { background: #1a8ec2; }
+    .tg-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .submit-btn { background: #c8102e; color: #fff; border: none; padding: 8px 20px; font-size: 13px; font-weight: 700; cursor: pointer; border-radius: 2px; }
+    .submit-btn:hover { background: #a80e26; }
+
+    .part-hdr { background: #f5f5f5; padding: 10px 18px; border-bottom: 1px solid #ccc; flex-shrink: 0; }
+    .part-hdr strong { display: block; font-size: 14px; }
+    .part-hdr span { font-size: 13px; color: #555; }
+
+    .split { display: flex; flex: 1; overflow: hidden; }
+    .left { width: 52%; min-width: 280px; overflow-y: auto; padding: 26px 32px; line-height: 1.78; font-size: 14px; flex-shrink: 0; }
+    .left h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+    .left p { margin-bottom: 12px; text-align: justify; }
+    
+    .hl-yellow { background: #fff176; border-radius: 2px; }
+    .hl-note { background: #b3e5fc; border-radius: 2px; position: relative; cursor: help; }
+    .hl-note::after { content: attr(data-note); display: none; position: absolute; bottom: calc(100% + 8px); left: 0; background: #333; color: #fff; font-size: 12px; line-height: 1.45; padding: 6px 10px; border-radius: 4px; white-space: pre-wrap; max-width: 240px; z-index: 600; pointer-events: none; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+    .hl-note:hover::after { display: block; }
+
+    .handle { width: 9px; flex-shrink: 0; background: #e0e0e0; border-left: 1px solid #ccc; border-right: 1px solid #ccc; cursor: col-resize; display: flex; align-items: center; justify-content: center; }
+    .handle::after { content: '⋮'; font-size: 18px; color: #bbb; pointer-events: none; }
+    .handle:hover, .handle.active { background: #c8102e; }
+    .handle:hover::after, .handle.active::after { color: #fff; }
+
+    .right { flex: 1; min-width: 320px; overflow-y: auto; padding: 22px 26px; }
+    .right h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+    .instr { font-size: 13px; color: #333; line-height: 1.55; margin-bottom: 14px; padding: 10px 14px; background: #fafaf8; border-left: 3px solid #c8102e; }
+    
+    .qblock { margin-bottom: 20px; scroll-margin-top: 20px; }
+    .qrow { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; padding: 8px; border: 1px solid #eee; border-radius: 4px; background: #fff; transition: all 0.2s; }
+    .qrow:hover { border-color: #ccc; background: #fcfcfc; }
+    .qnum { min-width: 28px; height: 28px; border: 1.5px solid #888; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; background: #f9f9f9; }
+    .qtext { font-size: 14px; line-height: 1.5; flex: 1; }
+    
+    .tfng-input, .mcq-input { 
+      padding: 6px 10px; border: 1.5px solid #ccc; border-radius: 3px; 
+      font-size: 13px; font-weight: 700; outline: none; text-transform: uppercase; 
+      text-align: center; background: #f5f5f5; flex-shrink: 0; transition: all 0.2s;
+      margin-top: 2px;
+    }
+    .tfng-input { width: 110px; }
+    .mcq-input { width: 55px; }
+    .tfng-input:focus, .mcq-input:focus { border-color: #c8102e; background: #fffde7; box-shadow: 0 0 0 2px rgba(200,16,46,0.1); }
+    .tfng-input::placeholder, .mcq-input::placeholder { color: #bbb; font-weight: normal; font-size: 11px; text-transform: none; }
+
+    .match-list { 
+      background: #f9f9f6; border: 1px solid #ddd; padding: 16px 20px; border-radius: 6px; 
+      margin: 14px 0; font-size: 13.5px; line-height: 1.8; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .match-list strong.title { color: #c8102e; font-size: 14px; display: block; margin-bottom: 10px; }
+    
+    .inline-num { 
+      display: inline-flex; width: 22px; height: 22px; border: 1.5px solid #888; 
+      align-items: center; justify-content: center; font-size: 11px; font-weight: 700; 
+      vertical-align: middle; margin-right: 3px; background: #f9f9f9; border-radius: 2px;
+    }
+    .inline-input { 
+      display: inline-block; width: 50px; padding: 2px 8px; font-size: 14px; font-weight: 600;
+      vertical-align: middle; border: none; border-bottom: 2px solid #888; border-radius: 0; 
+      background: #fff; text-align: center; outline: none; transition: all 0.2s; margin: 0 6px;
+      text-transform: uppercase;
+    }
+    .inline-input:focus { border-bottom-color: #c8102e; background: #fffde7; }
+    .inline-input::placeholder { color: #ccc; font-weight: normal; font-size: 12px; }
+
+    .opt-list { font-size: 13px; color: #444; line-height: 1.7; padding: 10px 14px; background: #f0f0f0; border-radius: 4px; margin-top: 8px; }
+    .opt-list strong { color: #c8102e; }
+
+    .mcq-options { font-size: 13px; color: #555; margin-top: 4px; padding-left: 4px; line-height: 1.6; }
+
+    .bot { display: flex; align-items: center; justify-content: space-between; padding: 8px 18px; border-top: 1px solid #ccc; background: #fff; flex-shrink: 0; }
+    .bot-left { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .plabel { font-size: 13px; font-weight: 700; color: #333; margin-right: 6px; }
+    .dot { width: 28px; height: 28px; border: 1.5px solid #aaa; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; cursor: pointer; border-radius: 2px; color: #555; background: #fff; transition: all .15s; }
+    .dot:hover { background: #f0f0f0; border-color: #888; }
+    .dot.ans { background: #555; color: #fff; border-color: #555; }
+    .dot.cur { border: 2.5px solid #c8102e !important; color: #c8102e !important; background: #fff !important; }
+    .navbtns { display: flex; gap: 8px; }
+    .nav { width: 44px; height: 38px; background: #555; color: #fff; border: none; font-size: 20px; cursor: pointer; border-radius: 2px; display: flex; align-items: center; justify-content: center; }
+    .nav:hover { background: #333; }
+
+    .ctx-menu { position: fixed; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 4px 18px rgba(0,0,0,.18); z-index: 8999; min-width: 140px; overflow: hidden; display: none; }
+    .ctx-item { padding: 10px 16px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 9px; user-select: none; }
+    .ctx-item:hover { background: #f5f5f5; }
+    .ctx-sep { height: 1px; background: #eee; }
+
+    .note-dialog { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 9500; display: none; align-items: center; justify-content: center; }
+    .note-dialog.show { display: flex; }
+    .note-box { background: #fff; border-radius: 4px; padding: 22px 24px; width: 340px; box-shadow: 0 8px 32px rgba(0,0,0,.22); }
+    .note-box h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+    .note-box textarea { width: 100%; height: 90px; border: 1px solid #ccc; border-radius: 3px; padding: 8px; font-size: 13px; font-family: Arial, sans-serif; resize: none; outline: none; }
+    .note-box textarea:focus { border-color: #c8102e; }
+    .note-btns { display: flex; gap: 8px; margin-top: 12px; justify-content: flex-end; }
+    .note-btns button { padding: 7px 18px; border: none; border-radius: 2px; font-size: 13px; cursor: pointer; font-weight: 600; }
+    .note-save { background: #c8102e; color: #fff; }
+    .note-cancel { background: #eee; color: #333; }
+
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 7000; align-items: center; justify-content: center; }
+    .overlay.on { display: flex; }
+    .revbox { background: #fff; border-radius: 6px; padding: 28px 32px; max-width: 680px; width: 93%; max-height: 86vh; overflow-y: auto; }
+    .revbox h2 { font-size: 18px; font-weight: 700; color: #c8102e; margin-bottom: 18px; }
+    .scorecard { background: #f9f9f6; border: 1px solid #ccc; padding: 16px 20px; border-radius: 3px; margin-bottom: 20px; text-align: center; }
+    .band { font-size: 44px; font-weight: 900; color: #c8102e; }
+    .ritem { margin-bottom: 12px; padding: 10px 14px; border: 1px solid #e0e0e0; border-radius: 3px; font-size: 13px; }
+    .ok-lbl { color: #28a745; font-weight: 700; }
+    .bad-lbl { color: #c8102e; font-weight: 700; }
+    .close-btn { background: #c8102e; color: #fff; border: none; padding: 10px 28px; font-size: 14px; cursor: pointer; border-radius: 2px; margin-top: 16px; font-weight: 700; }
+    .close-btn:hover { background: #a80e26; }
+  </style>
+</head>
+<body>
+
+<div id="idScreen">
+  <div class="id-card">
+    <div class="logo-big">IELTS</div>
+    <h2>Enter Your Test Taker ID</h2>
+    <p>Please type your ID to begin the test</p>
+    <input type="text" id="idInput" value="STUDENT" maxlength="30" onkeydown="if(event.key==='Enter') startTest()">
+    <div class="id-err" id="idErr"></div>
+    <button onclick="startTest()">Start Test &rarr;</button>
+  </div>
+</div>
+
+<div class="topbar">
+  <div style="display:flex;align-items:center;">
+    <div class="logo">IELTS</div>
+    <span class="tid" id="tidDisplay">Test taker ID: —</span>
+  </div>
+  <div class="topbar-right">
+    <div class="timer" id="timerBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span id="timerTxt">20:00</span>
+    </div>
+    <a class="tg-btn" href="https://t.me/jasurbekisaev" target="_blank">
+      <svg viewBox="0 0 24 24" fill="white" width="18" height="18"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8l-1.68 7.92c-.12.56-.46.7-.93.43l-2.56-1.88-1.23 1.19c-.14.13-.25.24-.51.24l.18-2.57 4.65-4.2c.2-.18-.04-.28-.31-.1L7.9 14.6 5.37 13.8c-.55-.17-.56-.55.12-.82l8.92-3.44c.46-.16.86.11.23.26z"/></svg>
+      Jasurbek's blog | READING 9.0
+    </a>
+    <button class="submit-btn" onclick="openReview()">Submit Test</button>
+  </div>
+</div>
+
+<div class="part-hdr">
+  <strong>Reading Passage 3</strong>
+  <span>You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.</span>
+</div>
+
+<div class="split" id="splitWrap">
+  <div class="left" id="passagePane">
+    <h2>Rebranding art museums: A study of the reopened National Gallery of Victoria</h2>
+    
+    <p>As anyone with even a passing interest in cultural institutions will know, art museums are adapting to keep up with changes in society. Do any of these newly developed spaces indicate a fundamental shift in the ways we engage with art at the beginning of the twenty-first century? The answer is a qualified Yes and also, it must be said, No. A clear sense of this can be gained by considering the 2003 redevelopment of the National Gallery of Victoria (NGV) in Melbourne, Australia's second largest city, in the light of the aspirations embodied in the original building that served as its template.</p>
+
+    <p>The first building was considered a thoroughly modern museum when it opened to the public in 1968. We should not forget that it was also bold, entrepreneurial and innovative in ways that have done great credit to the vision and foresight of the architect, Roy Grounds. For one thing, the 1968 building signalled a strong sense of engagement with Asian and Pacific cultures, both in its architecture and through the layout of its collections. Its entrance lobby was designed to facilitate the rapid and efficient circulation of visitors. It also contained a series of greatly expanded temporary exhibition galleries and a vast Great Hall, which represented an unprecedented emphasis on the ancillary roles of corporate functions and public performances in the contemporary museum.</p>
+
+    <p>This last feature might have seemed excessive to some, yet how wise it has proven over the years as museums have come to place increasing emphasis on corporate sponsorship, and on the need to generate additional funds via room hire. Furthermore, the Great Hall has for forty years provided an area for children to roam at large before being escorted through the much less spatially accommodating galleries themselves. As an unintimidating introduction to the lifelong rigours of visiting art museums, its impact on attendance cannot be overestimated.</p>
+
+    <p>At the same time, other aspects of the 1968 NGV have not withstood the test of time so well. Foremost among these are the huge expanse of the exterior's windowless wall and the surrounding moat, which creates a rather unwelcoming expression of the museum as a temple of culture set apart from the everyday world. Over time, this idea has been questioned, and has been superseded by the growing impetus towards the alternative model of the museum as a more open-ended and visitor-friendly forum that engages the public more effectively.</p>
+
+    <p>With these considerations in mind, Mario Bellini's redeveloped NGV opened in 2003 and his design reflects what the new, improved, twenty-first century global museum feels it should be emphasising to its visitors. Here the institution's energies are focused, not so much on the technical subtleties of how to design the galleries themselves, as on presenting to the public a spectacular image of the museum itself as a welcoming yet efficient facilitator of social interaction, popular entertainment and public knowledge. All of this is certainly impressive, but where has the art gone? We are not allowed to see the exhibitions until we have completed the necessary inductions. We are greeted by a hugely expanded cloakroom screening off our vision to the right, followed by a large visitor information office leading to the ticket booths. Above us is the cafe and to our left we cannot escape the NGV shop set alongside the exit.</p>
+
+    <p>And what of the redesigned galleries themselves? In fact, they represent a wonderfully elegant reframing of the permanent collections in ways that should offer first-time visitors and seasoned members alike many new avenues for engagement in the years to come. But herein lies the conundrum posed by the NGV renovation and by the global sweep of new museum projects more generally. The mainstay elements of a permanent collection can become all too easily lost in the increased prominence that these rebranding exercises tend to place on the more glamorously spectacular aspects of the institution itself. At its most extreme, this results in the construction of new buildings that supplant the artworks inside them to become the major attractions themselves.</p>
+
+    <p>These challenges are most keenly felt in the area of the temporary exhibition. Entrance to the NGV permanent collection is now free, so the NGV needs something to keep the paying public coming back. The answer lies in the international 'blockbuster' exhibition. The Impressionists, for example, netted a total of 380,000 visitors, making it one of the most popular exhibitions in Australian history. There has also been, it needs to be said, a commendable attempt to leave the international masterpieces with selected highlights from the permanent collection. Overall, though, the prevalence of these 'rental' blockbusters cannot but help introduce a certain 'off the rack' feeling to the institution's exhibition programme. More importantly perhaps, they clearly narrow the options for other worthy but less glamorous projects, and they take energy away from the curators' potential to do further work on and around the permanent collection itself.</p>
+
+    <p>Yet the show must go on, and shows can't exist without the public. Even the most adroit organisation, as the NGV assuredly is, needs to be able to juggle numerous, often conflicting priorities: the need to advance scholarship, on the one hand, versus the imperative of access on the other; the need to introduce audiences to new areas, versus the necessity of luring them in with instant brand recognition. Nobody said it was going to be easy, and the effect of too much innovation in museums can be disastrous.</p>
+  </div>
+
+  <div class="handle" id="dragHandle"></div>
+
+  <div class="right" id="qPane">
+
+    <!-- Q27–30: Multiple Choice -->
+    <div class="qblock">
+      <h3>Questions 27–30</h3>
+      <p class="instr">Choose the correct letter, <strong>A, B, C</strong> or <strong>D</strong>. Write the correct letter in boxes 27–30 on your answer sheet.</p>
+      
+      <div class="qrow">
+        <span class="qnum">27</span>
+        <div class="qtext">
+          What is the writer doing in paragraph 1?
+          <div class="mcq-options">
+            A comparing the old NGV with the new NGV<br>
+            B describing the role of art museums in Australian culture<br>
+            C considering the influence of gallery design on art appreciation<br>
+            D suggesting there has been little recent change in gallery design
+          </div>
+        </div>
+        <input type="text" class="mcq-input" id="q27" placeholder="A-D" oninput="pick('q27',this.value.toLowerCase().trim())">
+      </div>
+
+      <div class="qrow">
+        <span class="qnum">28</span>
+        <div class="qtext">
+          The writer criticises the old NGV because
+          <div class="mcq-options">
+            A the permanent collection was poorly displayed.<br>
+            B the building tended to make art seem remote.<br>
+            C Asian and Pacific art was neglected.<br>
+            D the foyer resembled a shop.
+          </div>
+        </div>
+        <input type="text" class="mcq-input" id="q28" placeholder="A-D" oninput="pick('q28',this.value.toLowerCase().trim())">
+      </div>
+
+      <div class="qrow">
+        <span class="qnum">29</span>
+        <div class="qtext">
+          What does the writer notice about the new NGV?
+          <div class="mcq-options">
+            A He thinks the ticket booths are well positioned.<br>
+            B He is upset that he is made to move so quickly.<br>
+            C He is frustrated because the art is obscured by the entrance.<br>
+            D He thinks the redevelopment fails to keep up with international trends.
+          </div>
+        </div>
+        <input type="text" class="mcq-input" id="q29" placeholder="A-D" oninput="pick('q29',this.value.toLowerCase().trim())">
+      </div>
+
+      <div class="qrow">
+        <span class="qnum">30</span>
+        <div class="qtext">
+          The writer argues that rental 'blockbuster' exhibitions
+          <div class="mcq-options">
+            A should be cheaper.<br>
+            B are a financial necessity.<br>
+            C should be increased in number.<br>
+            D allow the museum to present an original programme.
+          </div>
+        </div>
+        <input type="text" class="mcq-input" id="q30" placeholder="A-D" oninput="pick('q30',this.value.toLowerCase().trim())">
+      </div>
+    </div>
+
+    <!-- Q31–35: Yes / No / Not Given -->
+    <div class="qblock">
+      <h3>Questions 31–35</h3>
+      <p class="instr">Do the following statements agree with the claims of the writer in Reading Passage 3? In boxes 31–35 on your answer sheet, write:<br><br><strong>YES</strong> if the statement agrees with the claims of the writer<br><strong>NO</strong> if the statement contradicts the claims of the writer<br><strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this</p>
+      
+      <div class="qrow">
+        <span class="qnum">31</span>
+        <div class="qtext">Roy Grounds's design failed to recognise the importance of functions and performances in museums.</div>
+        <input type="text" class="tfng-input" id="q31" placeholder="Y / N / NG" oninput="pick('q31',this.value.toLowerCase().trim())">
+      </div>
+      
+      <div class="qrow">
+        <span class="qnum">32</span>
+        <div class="qtext">Mario Bellini's new NGV design reflects international museum design trends.</div>
+        <input type="text" class="tfng-input" id="q32" placeholder="Y / N / NG" oninput="pick('q32',this.value.toLowerCase().trim())">
+      </div>
+      
+      <div class="qrow">
+        <span class="qnum">33</span>
+        <div class="qtext">Mario Bellini's work on subsequent museum projects has been less successful than that on the NGV.</div>
+        <input type="text" class="tfng-input" id="q33" placeholder="Y / N / NG" oninput="pick('q33',this.value.toLowerCase().trim())">
+      </div>
+      
+      <div class="qrow">
+        <span class="qnum">34</span>
+        <div class="qtext">The NGV monitors the number of first-time visitors to permanent collections.</div>
+        <input type="text" class="tfng-input" id="q34" placeholder="Y / N / NG" oninput="pick('q34',this.value.toLowerCase().trim())">
+      </div>
+      
+      <div class="qrow">
+        <span class="qnum">35</span>
+        <div class="qtext">Too much change may have negative impacts on museums.</div>
+        <input type="text" class="tfng-input" id="q35" placeholder="Y / N / NG" oninput="pick('q35',this.value.toLowerCase().trim())">
+      </div>
+    </div>
+
+    <!-- Q36–40: Matching Sentence Endings -->
+    <div class="qblock">
+      <h3>Questions 36–40</h3>
+      <p class="instr">Complete each sentence with the correct ending, <strong>A–G</strong>, below. Write the correct letter, <strong>A–G</strong>, in boxes 36–40 on your answer sheet.</p>
+      
+      <div class="match-list">
+        <strong class="title">List of Endings</strong>
+        <strong>A</strong> the museum programme will lose its individuality.<br>
+        <strong>B</strong> the museum will lose credibility.<br>
+        <strong>C</strong> the art loses its importance.<br>
+        <strong>D</strong> it will have to balance opposing demands.<br>
+        <strong>E</strong> this will encourage museum visitors in the future.<br>
+        <strong>F</strong> it will have the capability of increasing revenue.<br>
+        <strong>G</strong> the architect's reputation might suffer.
+      </div>
+
+      <div class="qrow">
+        <span class="qnum">36</span>
+        <div class="qtext">If a large space is available in the museum, <input type="text" class="inline-input" id="q36" placeholder="A-G" oninput="pick('q36',this.value.toLowerCase().trim())"></div>
+      </div>
+
+      <div class="qrow">
+        <span class="qnum">37</span>
+        <div class="qtext">If children are allowed to move freely in parts of the gallery, <input type="text" class="inline-input" id="q37" placeholder="A-G" oninput="pick('q37',this.value.toLowerCase().trim())"></div>
+      </div>
+
+      <div class="qrow">
+        <span class="qnum">38</span>
+        <div class="qtext">If too much emphasis is placed on the museum building itself, <input type="text" class="inline-input" id="q38" placeholder="A-G" oninput="pick('q38',this.value.toLowerCase().trim())"></div>
+      </div>
+
+      <div class="qrow">
+        <span class="qnum">39</span>
+        <div class="qtext">If there is an over-reliance on 'blockbuster' exhibitions, <input type="text" class="inline-input" id="q39" placeholder="A-G" oninput="pick('q39',this.value.toLowerCase().trim())"></div>
+      </div>
+
+      <div class="qrow">
+        <span class="qnum">40</span>
+        <div class="qtext">If the NGV wants to continue to be successful, <input type="text" class="inline-input" id="q40" placeholder="A-G" oninput="pick('q40',this.value.toLowerCase().trim())"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="bot">
+  <div class="bot-left" id="dotsBar"></div>
+  <div class="navbtns">
+    <button class="nav" onclick="navQ(-1)">&#8592;</button>
+    <button class="nav" onclick="navQ(1)">&#8594;</button>
+  </div>
+</div>
+
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-item" onclick="doHighlight()">🖊 Highlight</div>
+  <div class="ctx-sep"></div>
+  <div class="ctx-item" onclick="openNoteDialog()">📝 Note</div>
+  <div class="ctx-sep" id="ctxSep2" style="display:none"></div>
+  <div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑 Clear</div>
+</div>
+
+<div class="note-dialog" id="noteDialog">
+  <div class="note-box">
+    <h4>📝 Add Note</h4>
+    <textarea id="noteText" placeholder="Type your note here…"></textarea>
+    <div class="note-btns">
+      <button class="note-cancel" onclick="closeNote()">Cancel</button>
+      <button class="note-save" onclick="saveNote()">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="revbox">
+    <h2>📋 Test Results &amp; Review</h2>
+    <div class="scorecard" id="scoreCard"></div>
+    <div id="revItems"></div>
+    <button class="close-btn" onclick="closeReview()">✕ Close</button>
+  </div>
+</div>
+
+<script>
+// ✅ ANSWER KEYS
+const MCQ_CORRECT = { q27:'a', q28:'b', q29:'c', q30:'b' };
+const YNNG_CORRECT = { q31:'no', q32:'no', q33:'not given', q34:'not given', q35:'yes' };
+const MATCH_CORRECT = { q36:'f', q37:'e', q38:'c', q39:'a', q40:'d' };
+
+const Q_IDS = ['q27','q28','q29','q30','q31','q32','q33','q34','q35','q36','q37','q38','q39','q40'];
+const DOT_LABELS = ['27','28','29','30','31','32','33','34','35','36','37','38','39','40'];
+
+const answers = {};
+let currentQ = 0;
+
+function startTest(){
+  const val=document.getElementById('idInput').value.trim();
+  document.getElementById('tidDisplay').textContent='Test taker ID: '+val;
+  document.getElementById('idScreen').style.display='none';
+  startTimer(); renderDots();
+}
+
+let secs=20*60;
+function startTimer(){
+  const tTxt=document.getElementById('timerTxt'),tBox=document.getElementById('timerBox');
+  setInterval(()=>{
+    if(secs<=0)return; secs--;
+    tTxt.textContent=Math.floor(secs/60)+':'+(secs%60).toString().padStart(2,'0');
+    if(secs<=180) tBox.classList.add('warn');
+  },1000);
+}
+
+function pick(id,val){ answers[id]=val; renderDots(); }
+function isFilled(id){ return answers[id] && answers[id].toString().trim()!==''; }
+
+function renderDots(){
+  let d='<span class="plabel">Passage 3</span>';
+  Q_IDS.forEach((id,i)=>{
+    const filled=isFilled(id);
+    d+=`<div class="dot ${filled?'ans':''} ${i===currentQ?'cur':''}" onclick="jump(${i})">${DOT_LABELS[i]}</div>`;
+  });
+  document.getElementById('dotsBar').innerHTML=d;
+}
+
+function jump(i){
+  currentQ=i;
+  const id=Q_IDS[i];
+  let el=document.getElementById(id);
+  if(el) {
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.focus();
+  }
+  renderDots();
+}
+function navQ(dir){ currentQ=Math.max(0,Math.min(Q_IDS.length-1,currentQ+dir)); jump(currentQ); }
+
+// Highlight & Note
+const ctxMenu=document.getElementById('ctxMenu');
+let savedRange=null,clickedHL=null;
+document.addEventListener('mouseup',e=>{
+  const sel=window.getSelection(),txt=sel.toString().trim(),hl=e.target.closest('.hl-yellow,.hl-note');
+  if(txt.length>0){savedRange=sel.getRangeAt(0).cloneRange();clickedHL=null;showMenu(e.pageX,e.pageY,true);}
+  else if(hl){clickedHL=hl;savedRange=null;showMenu(e.pageX,e.pageY,false);}
+  else{ctxMenu.style.display='none';}
+});
+function showMenu(x,y,isNew){
+  ctxMenu.style.left=x+'px';ctxMenu.style.top=y+'px';ctxMenu.style.display='block';
+  document.getElementById('ctxSep2').style.display=isNew?'none':'block';
+  document.getElementById('ctxClear').style.display=isNew?'none':'block';
+}
+function doHighlight(){
+  if(!savedRange)return;
+  const sp=document.createElement('span');sp.className='hl-yellow';
+  try{savedRange.surroundContents(sp);}catch(e){sp.appendChild(savedRange.extractContents());savedRange.insertNode(sp);}
+  ctxMenu.style.display='none';window.getSelection().removeAllRanges();
+}
+function openNoteDialog(){ctxMenu.style.display='none';document.getElementById('noteText').value='';document.getElementById('noteDialog').classList.add('show');}
+function saveNote(){
+  const val=document.getElementById('noteText').value.trim();
+  if(!val||!savedRange){closeNote();return;}
+  const sp=document.createElement('span');sp.className='hl-note';sp.setAttribute('data-note',val);
+  try{savedRange.surroundContents(sp);}catch(e){sp.appendChild(savedRange.extractContents());savedRange.insertNode(sp);}
+  closeNote();window.getSelection().removeAllRanges();
+}
+function closeNote(){document.getElementById('noteDialog').classList.remove('show');}
+function doClear(){
+  if(!clickedHL)return;
+  const p=clickedHL.parentNode;
+  while(clickedHL.firstChild)p.insertBefore(clickedHL.firstChild,clickedHL);
+  p.removeChild(clickedHL);ctxMenu.style.display='none';
+}
+
+// Resize panels
+(function(){
+  const h=document.getElementById('dragHandle'),l=document.getElementById('passagePane'),w=document.getElementById('splitWrap');
+  let drag=false;
+  h.addEventListener('mousedown',()=>{drag=true;h.classList.add('active');});
+  document.addEventListener('mousemove',e=>{if(!drag)return;let p=(e.clientX/w.offsetWidth)*100;if(p>20&&p<80)l.style.width=p+'%';});
+  document.addEventListener('mouseup',()=>{drag=false;h.classList.remove('active');});
+})();
+
+// Review & Scoring
+function formatYNNG(str) {
+  if(!str) return '(blank)';
+  if(str==='y') return 'YES'; if(str==='n') return 'NO'; if(str==='ng') return 'NOT GIVEN';
+  return str.toUpperCase();
+}
+
+function openReview(){
+  let score=0, html='', qn=27;
+  
+  // Q27-30 Multiple Choice
+  Object.entries(MCQ_CORRECT).forEach(([id,corr])=>{
+    const user=(answers[id]||'').toLowerCase().trim();
+    const ok=user===corr; if(ok)score++;
+    html+=`<div class="ritem">Q${qn}: ${ok?'<b class="ok-lbl">Correct</b>':`<b class="bad-lbl">Incorrect</b> — Your: <em>${user.toUpperCase()||'(blank)'}</em> | Correct: <em>${corr.toUpperCase()}</em>`}</div>`;
+    qn++;
+  });
+
+  // Q31-35 Yes/No/Not Given
+  Object.entries(YNNG_CORRECT).forEach(([id,corr])=>{
+    let user=(answers[id]||'').toLowerCase().trim();
+    if(user==='y') user='yes'; if(user==='n') user='no'; if(user==='ng') user='not given';
+    const ok=user===corr; if(ok)score++;
+    html+=`<div class="ritem">Q${qn}: ${ok?'<b class="ok-lbl">Correct</b>':`<b class="bad-lbl">Incorrect</b> — Your: <em>${formatYNNG(user)}</em> | Correct: <em>${corr.toUpperCase()}</em>`}</div>`;
+    qn++;
+  });
+
+  // Q36-40 Matching
+  Object.entries(MATCH_CORRECT).forEach(([id,corr])=>{
+    const user=(answers[id]||'').toLowerCase().trim();
+    const ok=user===corr; if(ok)score++;
+    html+=`<div class="ritem">Q${qn}: ${ok?'<b class="ok-lbl">Correct</b>':`<b class="bad-lbl">Incorrect</b> — Your: <em>${user.toUpperCase()||'(blank)'}</em> | Correct: <em>${corr.toUpperCase()}</em>`}</div>`;
+    qn++;
+  });
+  
+  const total=14;
+  const band=score>=13?9:score>=11?8.5:score>=9?7.5:score>=7?6.5:score>=5?5.5:4.0;
+  document.getElementById('scoreCard').innerHTML=`<div class="band">${band}</div><p>${score} / ${total} correct</p>`;
+  document.getElementById('revItems').innerHTML=html;
+  document.getElementById('overlay').classList.add('on');
+}
+function closeReview(){document.getElementById('overlay').classList.remove('on');}
+</script>
+<script src="/lexis-reporter.js"></script></body>
+</html>

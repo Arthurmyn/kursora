@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/lexis-shim.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading – Brassicas</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:Arial,sans-serif;font-size:14px;color:#222;background:#fff;overflow:hidden}
+body{display:flex;flex-direction:column}
+#idScreen{position:fixed;inset:0;background:#f0f0ec;display:flex;align-items:center;justify-content:center;z-index:9000}
+.id-card{background:#fff;border-radius:6px;padding:40px 44px;box-shadow:0 8px 40px rgba(0,0,0,.18);width:380px;max-width:92vw;text-align:center}
+.logo-big{background:#c8102e;color:#fff;font-weight:900;font-size:28px;padding:6px 14px;letter-spacing:3px;display:inline-block;margin-bottom:22px}
+.id-card h2{font-size:17px;font-weight:700;margin-bottom:6px}
+.id-card p{font-size:13px;color:#666;margin-bottom:22px}
+.id-card input{width:100%;border:1.5px solid #ccc;border-radius:3px;padding:10px 14px;font-size:15px;outline:none;margin-bottom:6px;text-align:center;letter-spacing:1px}
+.id-card input:focus{border-color:#c8102e}
+.id-err{color:#c8102e;font-size:12px;min-height:16px;margin-bottom:10px}
+.id-card button{width:100%;background:#c8102e;color:#fff;border:none;padding:12px;font-size:15px;font-weight:700;cursor:pointer;border-radius:3px}
+.id-card button:hover{background:#a80e26}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:50px;border-bottom:2px solid #ddd;background:#fff;flex-shrink:0}
+.topbar-left{display:flex;align-items:center}
+.topbar-logo{background:#c8102e;color:#fff;font-weight:900;font-size:19px;padding:4px 9px;letter-spacing:2px}
+.tid{font-size:13px;color:#444;margin-left:12px;font-weight:600}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.timer{display:flex;align-items:center;gap:7px;border:1px solid #ccc;border-radius:3px;padding:5px 14px;font-size:15px;font-weight:700;color:#222;background:#f7f7f7}
+.timer svg{width:17px;height:17px}
+.submit-btn{background:#c8102e;color:#fff;border:none;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;border-radius:2px}
+.submit-btn:hover{background:#a80e26}
+.promo-banner{width:100%;background:#1d3557;border-bottom:1px solid #17304d;flex-shrink:0;line-height:0}
+.promo-banner a,.promo-banner img{display:block;width:100%;max-width:100%}
+.part-hdr{background:#f5f5f5;padding:10px 18px;border-bottom:1px solid #ccc;flex-shrink:0}
+.part-hdr strong{display:block;font-size:14px}
+.part-hdr span{font-size:13px;color:#555}
+.split{display:flex;flex:1;overflow:hidden}
+.left{width:52%;min-width:280px;overflow-y:auto;padding:26px 32px;line-height:1.78;font-size:14px;flex-shrink:0}
+.left h2{font-size:20px;font-weight:700;margin-bottom:6px;line-height:1.4;text-align:center}
+.subtitle{text-align:center;font-style:italic;margin-bottom:20px;color:#444}
+.left p{margin-bottom:12px;text-align:justify}
+.paragraph-block{margin:0 0 20px;scroll-margin-top:18px}
+.para-letter{font-size:20px;font-weight:700;margin-right:6px}
+.handle{width:9px;flex-shrink:0;background:#e0e0e0;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;display:flex;align-items:center;justify-content:center}
+.handle::after{content:'⋮';font-size:18px;color:#bbb;pointer-events:none}
+.handle:hover,.handle.active{background:#c8102e}
+.handle:hover::after,.handle.active::after{color:#fff}
+.right{flex:1;min-width:300px;overflow-y:auto;padding:22px 26px}
+.right h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.instr{font-size:13px;color:#333;line-height:1.55;margin-bottom:18px;padding:10px 14px;background:#fafaf8;border-left:3px solid #c8102e}
+.qblock{margin-bottom:14px;scroll-margin-top:20px}
+.match-row{display:grid;grid-template-columns:48px minmax(0,1fr) 96px;align-items:stretch;border:1px solid #c7c7c7;border-radius:4px;overflow:hidden;margin-bottom:9px;background:#fff}
+.match-row .qnum{min-height:58px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-right:1px solid #b9c2cc;font-weight:800}
+.match-row .person{padding:10px 12px;font-weight:600;line-height:1.45;display:flex;align-items:center}
+.q-select{font-size:14px;border:1.5px solid #ccc;border-radius:3px;padding:6px 8px;outline:none;cursor:pointer;background:#fff;align-self:center;margin:8px}
+.q-select:focus{border-color:#c8102e}
+.summary-box{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:2.15;margin-bottom:22px}
+.summary-box h4{font-size:15px;font-weight:800;text-align:center;margin-bottom:12px}
+.word-input{width:150px;border:1.5px solid #ccc;border-radius:3px;padding:4px 8px;outline:none;font-size:14px;text-align:center;background:#fff;margin:0 6px;vertical-align:middle}
+.word-input:focus{border-color:#c8102e}
+.inline-qnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid #888;border-radius:2px;font-size:12px;font-weight:700;vertical-align:middle;margin:0 4px}
+.multi-card{border:1px solid #c7c7c7;border-radius:4px;background:#fff;margin-bottom:22px;overflow:hidden;scroll-margin-top:20px}
+.multi-title{padding:12px 14px;background:#fafafa;border-bottom:1px solid #e1e1e1;font-weight:700;line-height:1.45}
+.multi-options{padding:8px 10px 10px}
+.multi-option{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:0;margin:7px 0;padding:9px 11px;border:1px solid #c7c7c7;border-radius:3px;background:#fff;cursor:pointer;transition:.12s;font-size:13px;line-height:1.45;user-select:none}
+.multi-option:hover{border-color:#888;background:#f7f7f7}
+.multi-option .letter{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border:1.5px solid #999;border-radius:2px;background:#fff;font-weight:800}
+.multi-option.selected{border-color:#c8102e;background:#fff4f4;box-shadow:0 0 0 1px rgba(200,16,46,.08)}
+.multi-option.selected .letter{border-color:#c8102e;color:#c8102e}
+.multi-note{font-size:11px;color:#666;padding:0 14px 12px}
+.bot{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-top:1px solid #ccc;background:#fff;flex-shrink:0}
+.bot-left{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.plabel{font-size:13px;font-weight:700;color:#333;margin-right:6px}
+.dot{width:28px;height:28px;border:1.5px solid #aaa;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;cursor:pointer;border-radius:2px;color:#555;background:#fff;transition:all .15s}
+.dot:hover{background:#f0f0f0;border-color:#888}
+.dot.ans{background:#555;color:#fff;border-color:#555}
+.dot.cur{border:2.5px solid #c8102e!important;color:#c8102e!important;background:#fff!important}
+.navbtns{display:flex;gap:8px}
+.nav{width:44px;height:38px;background:#555;color:#fff;border:none;font-size:20px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.nav:hover{background:#333} .nav:disabled{background:#ccc;cursor:not-allowed}
+.hl-yellow{background:#fff176;border-radius:2px}
+.hl-note{background:#b3e5fc;border-radius:2px;position:relative}
+.hl-note::after{content:attr(data-note);display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:#333;color:#fff;font-size:12px;line-height:1.45;padding:6px 10px;border-radius:4px;white-space:pre-wrap;max-width:240px;z-index:600;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.hl-note:hover::after{display:block}
+.ctx-menu{position:fixed;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:8999;min-width:140px;overflow:hidden;display:none}
+.ctx-menu.show{display:block}
+.ctx-item{padding:10px 16px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:9px;user-select:none}
+.ctx-item:hover{background:#f5f5f5} .ctx-sep{height:1px;background:#eee}
+.note-dialog{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9500;display:none;align-items:center;justify-content:center}
+.note-dialog.show{display:flex}
+.note-box{background:#fff;border-radius:4px;padding:22px 24px;width:340px;max-width:92vw;box-shadow:0 8px 32px rgba(0,0,0,.22)}
+.note-box h4{font-size:14px;font-weight:700;margin-bottom:10px}
+.note-box textarea{width:100%;height:90px;border:1px solid #ccc;border-radius:3px;padding:8px;font-size:13px;font-family:Arial,sans-serif;resize:none;outline:none}
+.note-btns{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.note-btns button{padding:7px 18px;border:none;border-radius:2px;font-size:13px;cursor:pointer;font-weight:600}
+.note-save{background:#c8102e;color:#fff} .note-cancel{background:#eee;color:#333}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:7000;align-items:center;justify-content:center}
+.overlay.on{display:flex}
+.revbox{background:#fff;border-radius:4px;padding:28px 32px;max-width:760px;width:93%;max-height:86vh;overflow-y:auto}
+.revbox h2{font-size:18px;font-weight:700;color:#c8102e;margin-bottom:18px}
+.scorecard{background:#f9f9f6;border:1px solid #ccc;padding:16px 20px;border-radius:3px;margin-bottom:20px}
+.band{font-size:44px;font-weight:900;color:#c8102e}
+.ritem{margin-bottom:12px;padding:10px 14px;border:1px solid #e0e0e0;border-radius:3px;font-size:13px}
+.ritem .rlabel{font-size:11px;font-weight:700;text-transform:uppercase;color:#999;margin-bottom:4px}
+.ok-lbl{color:#28a745;font-weight:700} .bad-lbl{color:#c8102e;font-weight:700}
+.explain-box{margin-top:9px;padding:10px 12px;background:#f7f9fb;border-left:3px solid #1d3557;border-radius:2px;line-height:1.55;color:#333}
+.explain-box b{color:#1d3557} .evidence{margin-top:6px;color:#555;font-style:italic}
+.close-btn{background:#c8102e;color:#fff;border:none;padding:10px 28px;font-size:14px;cursor:pointer;border-radius:2px;margin-top:16px;font-weight:700}
+@media(max-width:760px){
+  .topbar{padding:0 8px} .tid{display:none} .topbar-right{gap:6px} .timer{padding:5px 8px} .submit-btn{padding:8px 10px}
+  .split{display:block;overflow-y:auto} .left,.right{width:100%!important;min-width:0!important;overflow:visible;padding:18px} .handle{display:none}
+  .bot{padding:7px 8px} .dot{width:24px;height:24px;font-size:9px} .match-row{grid-template-columns:42px minmax(0,1fr) 88px}
+}
+</style>
+
+<style>
+.tfng-row{grid-template-columns:48px minmax(0,1fr) 150px}
+.tfng-row .q-select{width:132px;justify-self:center}
+.note-section{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:1.65;margin-bottom:22px}
+.note-section h4{font-size:15px;font-weight:800;margin:0 0 12px}
+.note-line{display:flex;align-items:flex-start;gap:8px;margin:10px 0;scroll-margin-top:20px}
+.note-bullet{font-weight:800;line-height:30px}
+.note-text{flex:1}
+.note-line .word-input{width:145px;margin:0 4px}
+@media(max-width:760px){
+  .tfng-row{grid-template-columns:42px minmax(0,1fr)}
+  .tfng-row .q-select{grid-column:2;width:150px;justify-self:start;margin:0 10px 10px}
+  .note-line{display:block}
+  .note-bullet{display:inline}
+  .note-line .word-input{width:135px;margin:6px 4px}
+}
+</style>
+
+<style>
+.completion-table{width:100%;border-collapse:collapse;margin:0 0 24px;font-size:13px}
+.completion-table th,.completion-table td{border:1px solid #c7c7c7;padding:9px 10px;vertical-align:top;line-height:1.5}
+.completion-table th{background:#eef3f9;font-weight:800;text-align:left}
+.completion-table td{background:#fff}
+.completion-table ul{margin:0;padding-left:18px}
+.completion-table li{margin:4px 0}
+.table-title{text-align:center;font-size:14px;font-weight:800;padding:10px;border:1px solid #c7c7c7;border-bottom:0;background:#fafafa}
+.museum-input{width:125px;max-width:100%;border:1.5px solid #aaa;border-radius:3px;padding:5px 7px;outline:none;font-size:13px;text-align:center;background:#fff}
+.museum-input:focus{border-color:#c8102e}
+.notes-card{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:1.75;margin-bottom:26px}
+.notes-card h4{text-align:center;font-size:15px;margin-bottom:10px}
+.note-item{margin:8px 0;scroll-margin-top:20px}
+.tfng-row{grid-template-columns:48px minmax(0,1fr) 150px}
+.tfng-row .q-select{width:132px;justify-self:center}
+@media(max-width:760px){
+  .completion-table{font-size:12px}
+  .completion-table th,.completion-table td{padding:6px}
+  .museum-input{width:100px}
+  .tfng-row{grid-template-columns:42px minmax(0,1fr) 112px}
+  .tfng-row .q-select{width:98px;font-size:12px}
+}
+</style>
+
+
+<style>
+.answer-choice:focus{outline:2px solid #c8102e;outline-offset:2px}
+.left .paragraph-block p{margin-bottom:0}
+</style>
+</head>
+<body>
+<div id="idScreen">
+  <div class="id-card">
+    <div class="logo-big">IELTS</div>
+    <h2>Enter Your Test Taker ID</h2>
+    <p>Please type your ID to begin the test</p>
+    <input type="text" id="idInput" value="STUDENT" maxlength="30" onkeydown="if(event.key==='Enter') startTest()">
+    <div class="id-err" id="idErr"></div>
+    <button onclick="startTest()">Start Test →</button>
+  </div>
+</div>
+<div class="promo-banner"><a href="https://t.me/jasurbekisaev" target="_blank" rel="noopener noreferrer" aria-label="Open @jasurbekisaev on Telegram"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAB10AAABECAIAAABF8btEAAAACXBIWXMAABJ0AAASdAHeZh94AAAgAElEQVR4nO3de1xTZ7ov8CfkBkkgCSBBbKJy8YKFogWqnbhxQ2mtWEsp25miHS+tWrF2W9vj6ByPjh7naJ3WsscWp7ZeOlp66jCWOtLaUjlll6kWqaXQwQuKSqoQ7oEEyAU4f4TLSoAkQDCIv+/HP8jKWu961rsufvLkzfOyZA89RQAAAAAAAAAAAABw33BzdQAAAAAAAAAAAAAAcFchLwwAAAAAAAAAAABwf+G4OgAAAAAAABhTQqYEhYaGBAVNekA+QSbzlUrE7gIPDpvt6rgAXMDU3t7W0trQqFGra39R3b5+/WZpaVnZ1euujgsAAIBYqC8MAAAAAADDFzPvUaXykUdmz5JIxK6OBWBUa2zUfH/+Yn7+93nffOfqWAAA4P6FvDAAAAAAAAzd+PGyxMQnn0yI60kH17SYbmj0qmZDdYuxrtXUZGjXmzrbOztdGyeAS7BZLD6H5cVj+3hw/ARcuSdvspg/TtD1y93GRs0X2Wezsr6orFS7Nk4AALgPIS8MAAAAAABD4efnu/T55MRnFphf3moy/Fit+7mmtUpndG1gAKOcv5D74DiPmX7CiV4885KsTz8/fiyzurrWtYEBAMB9BXlhAAAAAAAYtCXPJ7/w4hJz1eCCSl3+7ebyRr2rgwK4xwRK+MoJntHjhURkam8/9MFHHx3LdHVQAABwv0BeGAAAAAAABiFkStCGV1eHhU0noh+qdF/d1NzWYoAwwNBNEHEfnyR+2F9IRCUll9LePoiJ6QAA4C5gi/ynujoGAAAAAAC4Nyx8Kn7vn7bJZOPUOuNHpXVf3mxqNnS4OiiAe1uzoaOoukXVZJB78gIfkD399PyamtqrV8tdHRcAAIxxyAsDAAAAAIBDVq16PnXdCiL6523tX4pqqlowTBjAaapbTP+8rfXisxVevF8pH+GwORcvFrs6KAAAGMuQFwYAAAAAAPs2vvbSr3+TSER/u1J/+npjp6vjARh7Ool+rm3VGTtm+Ho8FDFDKhWfO1fo6qAAAGDMQl4YAAAAAADs2PjaS4nPLCCi94trvq/UuTocgLHsVpPhttb4sEw4bXoIUsMAADBykBcGAAAAAABbVq163jxS+EBRdUlNq6vDARj71DrjrSZDlL9w2vQQFJQAAIARgrwwAAAAAAAMaOFT8eaawu8X1yApDHDX1LSYzKOGH4qYgWnoAABgJLBkDz3l6hgAAAAAAGA0CpkSdOjw20T0tyv1earmkdsR140VLfMI8+UHi3kBQq6Y78Z1Yxk7OjX6jjs64zWNoaRWX6BuNXagrDHcX2Lknv8x1ZuIXlj5atnV664OBwAAxhTkhQEAAAAAoH/vHngjLGz6P29rP75UN0K7mCrlL5wkipULuW4s22saOzpzVbrTN7VXGvQjFAzAKPTcdJ9fTRCVlFxat/Z3ro4FAADGFNSRAAAAAACAfix5PnnBgsfUOuNfimpGYpjueCHn5XDvdeHewRIem2UnKUxEbBYrWMJbMEk0Qci93mTQGjtGICiAUedSXdssmSDwAZnBaCwpLnV1OAAAMHa4uToAAAAAAAAYdfz8fF94cQkRZZU1tHc6Py28YJLog7iAWLlwCNvGyoUfxAUsmCRyelQAo1B7Z2dWWQMRvfDiEj8/X1eHAwAAYwfGCwMAAAAAgLU1L/02NHTqD1W6L282Ob3xl8KkK0KljowRHgibxZrtLxBy3Qqr25wYGMDoVN1ikgm4D3jxeTzuuXOFrg4HAADGCI6rAwAAABjbZMr4aX6+cuUMmWxCoMKT5xcgdWfz+Koc/+T9ro5t9AqLiQnxlEXNlvvJ5FOkXLFMJubx+K3FW+ZtPeLq2JxMnpD+9tKEyUI+m/R3ig+/sXVHnqtDus+N8BmJe3XX7qRwhSdRu67si+NLtmZXOLN5pxk/Xpb4zAIi+uqmxumNvzbT54mJzhnqmxTkJeS4vfXjSNU+Bhg9vrqpedhfmPjMgo8zPq2sVLs6HAAAGAuQFwYAABhB+z59P2Vyf2+w73Yk95C173+8Paq/n5YbyP2uBzPCwve9vSIpmGd+wQ8IX7tjV/W8rQdcG9R9bYTPyNJd6cvCxea/2cKQhSs+Mqjm7ix2VvNOlJj4JBEVVOpua43ObfmlMKmzksJmT0wU6UwdfylpcGKbAKPQba2xoFIXPV6YmPjkgQNHXR0OAACMBcgLAwDAXbb+26L4kKFurLlweOqqLGeGM8KOpL1XHfNw3L+Fh/nyXB3LPSP74J/51+YpleHKIRUevZfI45XBlheGZFpCKh1Id1E8MMJnZG1MkNhiAS9kdoKSivOd07wzPZkQR0T5t5ud2+yCSaKkIC/ntklESUFeFc3Gz29qnd4ywKiSf7s5erzwyYQ45IUBAMApkBcGAIC7LPvAIYoLn6acJRdbj5ltKDxdbPGTaoksbIJMMVnKv4vxOVdJXnZJXvYe+ZqcrIQwjBF2TMWFc2kXzqW9Ef/R1+vjML8OwF0XM+9RiUR8q8lQ3qh3YrPjhZx14d5ObJBpXbj3jzVtlTrTCLUPMBqUN+pvNRkmSsQx8x7N++Y7V4cDAAD3POSFAQDgLivP2L8/g4jkK3M+SQwTMN/SXt361sY+GyiefO2jP8SEjNbcsHXRgxs5/s/0KRyseq+kIiGs34IS9yWHOo1y8m+sjPO9Z4cML9115fVwxuBQVUbEOuvLW5WTf21OCnOAauPl7JEcLOxYz99FjvTS3TTCZ+RA3vUNUczjNZSdzx6Fg4WVykeI6MdqnXObXTZNwnUb+kRztnHdWMumSfb8UDtC7QOMEj9W6yZ68ZTKR5AXBgCA4XNzdQAAAHC/Uh0ucWzSlIov3lqSXuz8mY8AXK9446tHTl7ryr7p7xQf2I7iwq7VdUb07UQjcUaOb039sLiihYiI2nVlp48sGZXFhR+ZPYuIfq5pdWKbU6X82BGuDBMrF069h39eAuAQ841pvkkBAACGCeOFAQDgHlDx4da0OR9vn33PDh0FGIgqOzU5O9XVUUAvVXZqcvbINX/27a3Rb49c804QMiVIIhHXtJiqdM6ccW7hpIHnmutsq6oyisaJRJzhjiZeOEl0pWGItS+CFZKUicIIMbs3jPaOep2hQKXJKGursljX54NEkaL3pfFM1p19Q9urywXJToa5954bY9vBbHWms3eyMW7ifM/elxUVt168aHuLMdTDzlalM9a0mMZJxCFTgsquXnd1OAAAcG/DeGEAALg3HPjjNyXtrg4CAGCsCw0NIaIbGmdWFua6sWwNFjYa8n+u/+3ZylM3tYbOYe0oVi4cSqkKiefmWHn6LLHSh2ORm2a7eXu5z58h++Bx2Wr/YQUG4ETm29N8qwIAAAwHxgsDAMA9QvVe/MPvuToIAIAxLihoEhGpmg1ObDNa5mE3XattNb5TVJd5Q/fyDHG0n/vQdsR1Y0XLPP5Z2TKIbfy90x/2DOYSEWmb2woqW3LvNBc0EhEnYoJQqRDG+nFFAvfkqADRhTv7quw0BnAXqJoN0eOF5lsVAABgOJAXBgCAUW1f5qkUto2psWTKZYlr54WHBcvEAh6fTURE7Qa93qi+cunsN1kHPiyusNpCHp7wkDRkRuQUX2nIZKm7p7fCk8sXqDMi1m0kWdLra15dGB4i4RGRXn05I+2tLV/0XwXZev6uHpPjq4riu1/o8t98Lvm4jeMLXLFt5cpfBSl8hebg9Y2qC7mf79iZXTLgJjLlssUbnooMCxCKBd2zY+kNmkZ1yT9z0o5k5ats7K6fAFLWP5M0Z1rYJGlva0T6Fp3mzvWv/3EizbIDFVFzImXyqNlysUQW5i8Uy2RiHo9/p/cEKaLmRMq8p8yapvBjrNBavGXe1iNO6zRZUurKlQvDw2TdndbccPVCzoG3j58c8NgH02m2rhAKe2799mcjw+RSsbmKqV5XVvzd4bf3Hynt3tx6IrXedlOKTqV0v9BcODx1Z3nXjjyFimkycdeOjPlvPJf8cb9HEZiy/tcpT4aH+Qj5PTVU9QZNXXn+Fzlp+3MGvmaG3PNDuNhkSalLU2LDe7vIfDmpVRdyczTK9SkBxTvmbj3geC+tyuo5/BW/W/pszHTm4etbdOqb1/PPFiqeW6lsHvYceqGRSYFChfWpH+iMDPrhExYTExIgV86QiWXyKVKhX4DUnc3jq3L8k3vCDoxbKFdMDo+SSRXTZGKBt0LSG4DiyaXbF8coQ2U911719eKMY4f3DPCMGrIH5BOIqLrFmUUkwnwdLftbpWnb+p0+QiZY/aA42JM7tH0NIi8s9No7yzOYS9Smz/y59uAvJsZ7pqLbmqLbmnckntuipEohd/4sWUWeOlNHRHUvZtUNITZwGHrYFvPtab5VAQAAhgN5YQAAGMXka8ImE1lndrsonly5b/0CZUBXukpz7dyBv393leQJzyYkBAsVMyNXzIxM+XXx4f37d/TmTdZ/+4/4/n94KU84lL4iQd6bG+XLpq34X69pft60p79sY1uLVt/CJSLid6eEzNoN+t6fX2v1NmpfxKw8/b8SI30tlvElcmXSmsxpshdSDufbPmS9+uyhrL/XSs3HK5bJlUkrlQkJZw/tXnKwfOC99gpbve3QC5EKc7qmsTz745zsGxT19OKUKClfIPQLDk95NfzZp3JWJu8/a95gx7sFT8tttTjQCgYyj/1zQqf1OU1ExPeUhsUufnuGXPbE7r5ThA2y0wa+QihwwzvbX1VaTmvFF4ZExe8+Mi1s07qNeV3HomkxuBMRm8e3TIXpW3oHYGpaHv32Hyv725GR2P0sjXt11+7fhHedLH1D4emcv59XiWOXbo6ViQOmJbww7bGFc/a8uPPAAJnxIfT8UC620MUfvbk4ruuWNFT8mJfx9+IKkkXNj0maMy3hhWlERM2D6iVjdzBrDv0+Icxcn7RdV5abfThXpfGUP/Z4TMLM8JTQ8N6Wh2zAVHU/Z2QID58BU/O9jSdmfrtS6dl3DSOxZUm/37J7caBFeHyhX+icDbumRfptSv7QmalhmcyXiOpaTXbXdFywmGd/pV6dRWpdanXr/Imi5aFib97gCt8NZl+c5Q9LInhEhraD36ozdbxFDwcsD+CK2EQmU9GN+gyB994JHOo0ZH7dWBQjjeC5J4eJMs9r7VW/5cROly4K4Cs83CyqUrR3Gtrbr6mbj15uKtJZxqzwXh4sCBVYrG8wtlfV6zKKG3J7Vx54v7MCvlIw0ujN2sfP1hFZlw/W1jak3ubtmi5U8IiIDG1tGWXWncIL9Nk7WRAqcuOxiIi0rYaCsro95X3Hj3MiQsQpCkGowI3XfRkbTB3aFkPBzYZ9/azfH3+fD6JECuYt1mY+FzZ7WOiePE2ySMbz5rJ4PR3W3qnVGwqu1fcNNTjQZ7XCPVjEtj4dHR1V9S2Zl+rPNPaNjDc/VLxI7q5wd+vZhcHUUa9py73RcLTr+wNJ2kJxaO/n6Y6iEtWmnnq/Qu/0xzyDe3bYaTj1deU7lud9yMy3p/lWBQAAGA7khQEAYPSKeyUyrL8cGREplu06/Uq4X/e7+uIT8b89bk4gn/w4Z/sn766dyiMifkD42l17w3rzJtl/2G9IUT762EyrSeu9Hzuyxs+XNHca3AMYbwmmxf2a9rzZTwBH/nPVESIi2vfpqZTJjDcq8iY6MmhRMO3bvfIQjqH6hlpDIoVCyszWiUMXbH89O/5Ni1yPYtm206mRfl3B6fL3r1pynIjoZD6d/mRxpICIiPiyuNQ/Zuo32M0TKZbtykxlZMHUxS/szyaik6cL6ZP3V0ztWswPjn/7vy6H/2cOEdEnR7bUznks5tG44AHqhH5yJPVCYNT8mCSlvL/82rA7jWQpR9aE+JLmjqq6hec3WSZmdBpfNmftf8UfMIfae5iD7bSBrhBRVObelGCeXq0qaya+TK5g5u/48mdTV6blHa4goo93RpvHlu54t8oiS676+6PrNva+DIx7IX5l3KPKUKm9gZSytf+1d3NMz2q6/PSu61kZs5Rx+JGbdy4+sOJEv00MtueHdLHFf/TnpXHdaYrq/PeiX+46FydPn9gSujjzz0uVvkQCkR853ktERCRfeegPCWHdx19yYkP8G12X98mPjyuefO2jP8SE8Ik8pUlEJ/s9fkfkndghVSfMibR7Rob28Mk+eFisjkmICQ/pJ/Nrdi7tbVFF7JyEPrePInFverCUGtVltQaSyEJ8GXlPtlT5/JqUD3dmDOGQByCViImoyeDMgu4BwsGP/O3sOHOz6cydluXBnslBXrwB/i8Y1r4U3vO9WUSm/IvqTB0nWSlb7dudg+ZwIkJ8vc1ZPGNHla7p4HXB6el8b19RCmlt9rbHxthx8736K5rBZvHYnFC5dO84j4PfmscdExFFzwrYpuD2TWbzuGyFzGtzDM87r3flYXPf9qBHTx6WZzTlEieZ+T7XfXm4xQYiD15suH+wpObFi629S4XCl6O9F4mtU/Y8jpu3l/v88PFKRfOeb+oLbMci9No7yzIp3JWgt7fVXGlE30IjbJZIwO8TKif5Uf/Vfv1dPWwWj81WyDw3+rqHWlUIkYh3PSKO9rA+iTyOm7+PIMXHI/aBxk3nm6qosUDjFerTs5qbYpyQrndHH8gPZjRgqG9xVlKYum9P860KAAAwHJh3DgAARiNFVPzmd94/HC/r/+2Y9R+lhjM+6Km/Tj/OGFWs3pFRXN3zii1Vpm7bF2N+UX720HsvrNh0oNhqPJFQ3F584D8XTc1QtVm+4S4YznEMTCb3u5mdmpgc/sy6uc8sm7gxr8IiCcMLm73YYn35ykO9eTqiO8VpPb/3Vx2/YDFKVKh8fk0K2bHhKcuhkQGBa7v+Uh8os8gp+z0Us8L8V2nhkf37lyS/lT1Qzrm08OTpE1teXnfEunudxFOmaC/ck7Jo6oJ1c5NXTU08nG85RLQ3VLOhdNpAV4g0RPbLkS2rJj6xbm7yuui5O61qVvCnPrxhcAdTfvbQe0tSlq08bSeDH7djGyMpTHTlm43dSf+kYIsbhB8cvpacYWgX2+sJcYyxa22tlsdVeiJ5xYnCFiI2d7CZjKTXY8J6j9+gb7ZoueKLt+ZuOldBRHzeAM8Lx6iKM/bvt39GhvrwqbiQs2fr1rkp1hctgzr/5PGNL69LzbEKQKiQ09n0Df7zVs1NXjf3sXU7Lliml3ynJz3nwAE6zF3gQUR60/AmgLMk5g/1Q4fBdLS04Te5lbm/OFoawvF9pUx09yYy1Gl3VpF/2Ljlvm5EpNVo931z67eFzddMbgqhGxFRm+kUEV1pKTUScbgRgbbajI7y7j8pzOTunjLTq+tvhd/G/pLCvXjuy6Olzpr0TuTjEczIkV6r0ThWMJmlUPjuDep56bFxtk/fpLDFjiSe2/7ddtgeG2dLIphHbmg7+p3dDDhndbSkn6SwRag+u7pHGvtP913eb1KYic2dP8Mnouel0Gvvo5K+SWHmLvz9pWmzRUSUcautnvGGt5egp53lUub3Ex2ldzR2whgM8+1pvlUBAACGA3lhAAAYPeQpRaeqik5VFZ0qeH/9BqVsgFF7su2pMSHM9xrV+ectV/ms+Coz+cKXP5u6kvGLVPWeG1aZF3X2i1t35BFZjZDTqy58NdijcIz6XOqv3+vNLea9lX3NcgWZjJnj27BzASM1Rprbl5hVJqqbrPJEQQkL7ey/rMFyk3bqSYhXtFumRCXSMIvXhRp7+RmN3pmVSXu1lB9+cWdaTyVfVVbGxQaLFSxDHUan9b1CGrK3bmAUmy5MzbMq1uGtWEpDcPay2la2QL5y83w582Ivu5zVm4W0ulwbG2yUGHbc0PpthWWSWvGrlbuftMzTqo6nfuZQhRMryglSxiteZNKuDaGWa+TtTsu3vBKGweYZGfbDR5VVUWsvgJ+sAjCU/N9NjHod6gOfXaq2WEEom2anzUHhsNlE1N7pzLyw3UnnbNPqDHsKa178trqoXm93ZYf35RXhxSJqL7qlIRK9PIHHIyJjW8b/qzvTSFW/1B9Ud1XS0LaZH4lN11qIyM1bYqNN4SIfi59jGjTaffm3H8+6veeGgflgFUkE5i9UYgN43r2LO0ovVT6edSv1vKaIsTZPLHzZZgmfQWD2jUmfX9xftRCDPrPw9uPfNBZZ/FfgFqHwNud5I2ZJ53sy6l3oWo6er3w861bqxeZSi7A9N0+lAXCSlb7MRshoOHVRndFPPQcrnhHMtLtOtyfn1uM56n0qI2PP7OigrofGIn++Rc69rS3DHGpxKzOfS57u8/26/kyeKWZmq7X1zeYzuOlfLVWMR663v3izH1GF7hrzy2QBr7sdsUWcbfrc6+RE5tvTfKsCAAAMB/LCAAAwejQUns47eTrv5Om87Auq6oGSj/LFj021HFzVoD5ivdK5asuPl/zg8LW2Plcb2swp2o/37zmt0pgzDy3qs4fe2njexlbD0KI9a7nAOt3GJF+TEG5rPFlJo9ZygVQxy87+D+z85Oyd7j22qM8e2d/Th2HsQVUCvYvatdWWo3RPWh84g5M7TavJs1xQpXXm6K8BWA6VJSKd+nJvwnrj/qz8npPYqDp57HjfmtSDNtR+K2u2XC4IXLH7/VvfvJv5pzUb4sPNidGKNzb4R/QpE2FPdYvlFxW+4ZszTl35Mu2jbUtXxHQN3cx4eZn/3K19q0s72Yg8fOwyamosv6U43TCi156pvZ2I2KxhZXKtGDuckGWuqGvd9N/qrRfqKlps1T52dF9Cnj+XyGgsqiCaKjIPQa2v02Z2v1/U3tVOfVtXpr/e2GGvUd07hTXvXNXm1xqqDJ2GTmNuQd2ZWhORKfcng8XIXI6bOccqssxi8/i8CCFdq2rc9Pmtx7N6/v2ydXATitrUbswtvP14jvpgab8FMTqv3ao9+IuJGjWbrrRZ3NVC3nwiIvdFvsyRsMbc72oyqgxEdK2ifoPFJqxgWf9JdJHUb7kv43Nou/HMD5XvODR0ubfaLxERi+XvySNd25kf7izMYvTY/+v6oujgj9V7Sptz1fqK1g5DZ0dRmfqoOdTytgqLry/dvLsKvEiUEkZgxraM/643n8GisppNt5nbcEInuhPpMmuZVyMn+AEOEVGQu4LxBUFVbdMZRw7OYebb03yrAgAADAfqCwMAwOihvbr1rd6ckTwmPf21pL75lKfkCssFmtq+n5jVbVajytiykFiiD+3GoD6ydd2RrY7Fe9c8FTTFclSQOGplVdFKW5vYHUWkylqyIIvxWqZMWpry5BzlNLnfgPVP7ykj0Wl3W3hCiNRySX3Fx4xXeYeT8w47eZ9D7bf8fFV1vMzP8h2+RK6MlyvjEza368oufnf47f1HSvtrwaaMf/2yIdz6p/tiWWBcUmBc0uLdLQ0l53MOvH38pBMTZwMZ2YfPaNHW0iryFPE5rBaj04YMa/Qdvh7OuMFYLBGXxbM5Ilijt5u9JSIif7aIiAzt+USLfMyVHDoqanq/n/Pvyox31A8mDV9V23KqtuVU7wJOxAShUuERLeVbFlVg+wcRXadTdcbVfj1jWt2CA332Bvp0TYmmM1bUt566bj1J3TBVVdbv+cVEZMrsf/i+6dq/uhOd1w1VD7r3FsnlsBV+RNVChUV5Je78+InzB9gXT8RfRHSqz3JvT8sa0J0d9Y7OG6m7phMpekrcCwTLZwuWExlMnQaDqaJZX3S7+WgF45ukxtbcxtZcxvbB/p7KCQKlL19hEYKbt7nATSCfmc8lrvvqxImrBwjF31NI1FZ0qfXahN755RRiT6KG2HHcnrn+qNNQcKmt/yaGis9hEVFbS6vdNQEAAGxDXhgAAEYrVV7qBzHKHZFWmSaSCe3N00XUVSeBOT2aUGazKOSo1ueQNcVZW07Y+lWqxtHf6wemrH8mKTYySiE0T3ynb1TlXxEpp0rtbTjqjWCn3TWB4rufox9yv3323oGF07dHDTAnIVsYEhW/+9ijKSfein+jcFARVbxxPGP25pTJA4xiFkjDYhen/yrm2fStS+xNtzhc98fDp6FRI/IUefHYLfaHxzrqjs447LwwK1Tm8fKDkmBPO9PK3dENpo5NR2cVUbCHeYhoexXjSlf2WejNdSMig/3mefNDvWL9eAohx5trb9j1FU3uA+MsKipQ95RoErZC4q6c7FV6rW7Dv5yVAWyvUNvMURrbGfWy27Umot7+dhN5Eok43v1sNgA3lkMrc/jzw0RHzw/8+49ebUdvtkXPcBdZLuVxWDwON1TADZWJkqe2HPyu5lRvMp0TEeKV7O+u8OR4c1k82yfEiy2y+b5l2G4RREW6ptImz+CeuulC/nJyV3gxrvYmvfOmDexinoexofEu/GoFAADGOOSFAQBgFPss68KayARXRzEa6etPns6zv5otgSt2vbb5Sbm4+9Or/k5xxnuHt3xWTjverRoDeeG+nNBpLsdzlxPdhYGxTI72m/rAqv/Jf2fLqwNWBidiC8Oe23y6ed3C9EElcAs3vrJf/8ZLK0IHSDoTEV8W9+quQzdXvXCvn+FRQK2ulcsn+HhwqgaVYLXpmsYQ7mtrsjDb/MX81aFipcyhWbauaYY676VFStQ9VOBmudArWEBEpiqbF69/iN/eaR7+g8iBt+47W6OdI53vyxX1uxWLHRriu7dNtck5BWo76of5ABlUfRGOm4NJZG+Z10Y/7b5q+2tWlalTTb7bpnh0Z/Ot8YSC1Y/4VOTWFRGRv3f6w57Bdr5KYBhUkUWuWzBREZneuaOfL+4e9M3hhk739O8dUt1Zeqfescn9BsHHg0NEarW9auUAAAD2IC8MAACjWXFGVo6ef9limVqnJ7I7ai9EapVC0qnLnBra3dTnkMXSYU5CJFv7/h8thnaq8lY+9dbZgTe49zi/0+6+ck0zkcWQYaniKaL0kdznsPqtPO3lVSejEtcuezTuwUCFpN8RvrzIJ5cq098aXClkVd6WlLyMp5euXWij1InsseWLKe/EoBoenHzb9a0AABeCSURBVPvj4fOL6nZk5EN+Au6/yGm/Ui+p1ScFDWVDnjt3+RTPRZM97QzztNyXQ+sZOg1ExOcs6vddYXe1BEO7+Vr1ny4I5RLp9Kds5S7Fm6daJoU7O7WtxmsN+iKVW+xsoaL/rVoPnms9SBTsL4z28wj24iqEHH93ZiFdtwiFlK73nVyRxRMS6YiIkgWOpaJNHfW2V+CyGUFyvS0yquah06b6MGIWScj8rPKgQ/u21Nle0eKmEHYfJIurnOK1r7rJkU2rbtSm3iASuitl7tFSnkLMVQg5zKw6z8sjWU5FKvfNYdZJYW2rsaJJX1TZHjpDHNE3X6xp1xKjBERb654z1bl91rJ2pfVaCD+064O1m2Iivzcb3tZ25oojxzQ4fgIuEf2iuu38pgEA4D6DeecAAGBUO3twf+r+HItF/1BVWK4j9u0vb2X1GbldXXLcuaENgMMb4JP/MPQ5ZJoctHs4Sc6n16y1+L2/ofCLgZPCzQ12klrDP+R7otOGi+c+6L0XF962+vkxLyxqsbMCIuqv54fYb4mZ354qfieeiCouZG15eVP0vGT/lJ1bDp0rUfcZvCmRhg3YTp9ekr9WUHQq53cyIir57HjqqnXhcxdFr9q952RxWaP1xnyJzG6gwzLKHz5Ocv36TSKSezpz/skCdeugp55jsxcFif8aNz45cBBJYWNHZ4HasXS2ylBlIuKxg4VUb66kzGX3FK6NmO5uvjW0rYYqIhJ6bZzM51Fn6S+NRTbanO4RzBx1Y2w7+HVF0leVmy7UZ3Sw7HbotSpdRnHtzvzKF79ULfy66RpzPjO3fj+1caJnioOJgqfKkn0c+1jX2WmvWANHMb37z6lci5rIXUOn26qYhShY3NDpQxhp1FFUWvXiTy3MgbQiX89t/gNu0A9dW355474fqjfk3k76x62tlcxJ2Fg8HpGfp8VvDDpNuedvJX15Z8O5uqM3qf+L6rqhinmdunOVDoWkOVPXu3dv995HQH2jzrkzzpmZb0/zrQoAADAcyAsDAMC9RnUiu9gy0ySVrbBeKVHha/FaX/zdjhGKx2o+cInU+YUvVCfyrQYcsQOTtiX2n0uNWZPzzcc5v4+xlWmdZTU/mLGNMUhLwbaTviirtUxWDuGQ78VOGyzrieJFfrGDbuNA3nWr+pH8mc9kLusn+6lYtqv423fTF9tLjNrt+WH0m9+cxekxjHdLC4/s3x3/RPKSz1QDDuC020sqg54obOH6tYwEbMWFc2k7t86dt2rHhYHKdspW7Hr3yg+nqopOVX334WlnndnR9vAZGaWlZUQ0WexILWVHGTs6c1WO11hlRYwXfhDr/3KYxH59Xku5Kp3DCejGUh0RcSOmux+tMxqIiLjKmZIIIQUHjts4vivXaTAagxXeaXOlETzS1jbuuWSy0SLx3Syeniw3fymHiBMR4pM+S9BfglGStnDiV4k9/xR/fcQrQkhEvPlBfH9GutVgMO+3XWu5f5GvJD1xYvp0d+/B9ZMNrNDJ/qsf4JBEvDeIzzwcraY1k4hIl1lttFg/WLYtkEfEiZjknTafeTgT/xrVf+mPKlXlpjITVTfm1jNPFid6utR2GjYiagKz/a8W+L+s4BGRv6/XfC/mB9uO+mYikZtFsWAWSyTgEVGwQrIr3iu0/2x2Q24ds6w2RznLf/UDHCJe9JRxf33K4mSlMRLiZ67r+ysWYSoqd3ZpYSLqvj3NtyoAAMBwIC8MAAD3HPWe9LwyZp5JIn9soeUqT4dPYf7SXF9+eNtI/bq8rMHyU59nUFx/abvhUW9JP2c9UDFqaea+RKXFaEVZ0uu7ivcmhEm47pwG61GftginzI7v+jNm/UfxduJXt1imxjynJb3aM6+WLOn3aRusJh9j88QWr8dGp9lT3mCZ0hWGKQfIrtpw/ET2NavxtkJl6q5DzzEnMpMlvb739CvhfjxqU9up2+tAzw+j39iypB271vYZQXt2+2Vmg/prxQd6XjjYS57hm/+8Ps56qdoqb15xubu68OrX/rCwu3a2QBq5eH16qlMusNH18BkhZVevNzZqxgk4/kLHy7Lad/qmI7OKkULivkvpt/cRX4VwKPXuHNyL2cE7egORv0ycfLMxt7mTiES+4r3xE9PDBf7UXm8iIvIe75c+yzPUnbSNzXvym+wUir1jsFiBw1sUOeGrxAl7Z4iC+6+u3Him1mKUq/946d74iV8ljt8YyGfkNNuLbpmvdO21EUkzWuLxkyMnfDVPEsHMCnca8692fX9YdLHhTDMjn8vmKMPHf5U4YW+EZyjjMA3N2ncu9D9229BpTm+bjt5sY9a14IlFG23WGykqbbnG7DAef9Gs8V8lTvyrUqoU9qbGDZqWo9VE5W0VFml0dnT4+K8SJ6bPEkcLB8yjZ/6oKWI+dM29kTh+V6iAWSHE+kuC6ubSvqdG03rUgYrJg+Uv5I4TcBobNWVXnVNzGgAA7meoLwwAAK4SL7MuEiqSPU30mQObnt+/JF12+pVwv64PaVLl4qWK08e7c0+y7SnhveNh9erst3bvsJxpp8+QWJ54NtH5QcXf5cAF1eaoaYyRdULlK+8WJ6o17URsEb/iRPR/ZhPJ3K3+y+XwFES2spBWudS83Vs+Tkt/LpCxkKeIXZkZs1SjVle3ELFFfgFSMZ+IDGWn9y/ZWWwr6Ivq6qflzCHDfsr1t75MrGgRKRTStjtqvZwxdZhnUNwy2YEPexOOJ3Mu/yFmDmNzXtiytCvxquoWEgfI/QSG6kYDMWvLCqat/ccuv6/OnT1fmH1BTY522hBYnsdhdFrfK8TehG9CsdU4t+PFZanhkb2zD5E4auW3X8ZXNBMRifnqt5/aeaTfdibIiHp6u3jjq8cVx1YqJYxV+LKE36XdWqOuqDUwDkGX/95bG+3NuuZQzw+l37rz1JLwzR9s47+6M62Usdenpb1N6VV/P8rIk9rvpa6aqvzJ8emfGLa8/t5JxllQTBD1ttxYfCS96wyujZJbDnYdUlHjfg374WPNU5pClMFc0rdOrL3KsWJJDJEzZ9z7/vzFJ+b/+4PjPJw49dyVBn2uShcrH3DyQJGAu3yKeP5EoeNVI6zkqnRXGhwrLtwVU2PuA7L5nu7LZ5t2nq/TzpQs8uHwWGQwGM4U12R6+KSFunuzyGAwFtzQHLyksz97WHXjqVqP1b79jbxp0xcYeNFejGNzIyI6c74uNHbcfC8bx9xxrbxua9cVZnrnkjYiSqSwviQ6SsvaRCGC4Y+LN7SYDAKOyHpxx7UbDYxJ4Vr3nW/0VkqiPQYM29DSevR8XYHd/VXU5wYFJIt72nGLCBoXfb1mwA11DTsv88znZcBdt7YeLWioIiLSZNwRblNw+/kJTLupoJEV7dPbjzwWh8hERKRr2nSRY3u2uv6+JGg7qjbEBlqk0kurnD/jHBE9OM6DiL4/f3EE2gYAgPsOW+Q/1dUxAADAfSUw7rmE9b9JfP33CbN9rT7aegT+26Kno6aETRKbtGU3amy1ovkpN1vlMT00UOHJJiKObMbixyaJ2Gy/sLmv/+GVlCldv13V3DiX9sqm33/TO4wnLCZh5bLnNsdO8bHIG4mmxChnhwYF+nZofr4zuPE9PzQonpgTJmUcixtbKBX7eIt9pB6askvlvrPWv7T0iTCxxXAxccDTj8jFpM6/0qCImpP07PO/jQ30YX4K5frOXDQz7AFhfcXliiYiohv/PHOqPmBexCSLyN3Y7p5d+3LnELWoz76/feGfiqyKD1i7cpkejps3weLDMkck9pF61P+U9cqvPzdZHBFPMWfR+t8++2qcNO3vPxARXc2nB+fPU1j8QNgchtCtofDYvgz2I9aNi2VhsyLnja995x+XHei0okv00Nq1y1KiAyyGDPJlMx8LmeDRUPaTWhMambTo2T8tmBkgYO5HNCVGOVPu7V5TXFIzxE4b6AoJjJs5RUoVBeXV8vCE/0jcnfzIFLHFBSybGjtvkpia1SV3zNfbv9QK5cJpYuYRcERiH2+xj7dYqLuVd7X9355/fmtieKDIsp3QuKfDfcW6hvO3GoiImi6fONsUGD19urdll7qLeg+hWXXyrS3L/voL2WWn5/Pez7k1pH4LWrwsUuFuPsYAZeKip6MmyUQ8v0mTnvjNqj8/PzPA3E6z6mTazlc+Zw6rs9NLJz8yzHkpyIeIiNx9pyQ8O/+JCJmPmyhgyoNPv7Ru9xOB5itEf6f4/V1b3+xO7BcGz10fIbX4LkbUUXfwjEOp0/DY9Y/KGHerseK7v59gfM8y1IdPYNxzCetfWpPwkOWjQBAwb9HMKd6kqSynqXNWPP/81kVWlwRP8aByph+vuuJyRVNg3HMJ/+P3ccpxFheDUP6QxTUzbG5ubrGxSg8O+7vbgxh+a9f1JsPCyZ5sVp+Unlunt5D/6xm+Yd489lCTwsaOzv99oUZr7LC/ai/TuVZOzHietztP6U95RVXbf9Icu6zJKNMWNHVo63WZV8wvm28LPF+ePe5/hEmeDxGOa2o+pxUsmsb86q7j2uXmc0REHaUVLRo+z1/IFncficFgulLdfKiwNttd8EzvrcfidbZn/mIgMp27obvN4ngL2GIWsd0Yg16N7bcbWj65WPunG4zxq9rWgha3yRKuN4fFZhF1dmq1badKav54nW8RksFw7EYrEZG36NcyTu/l0mH6oUzH/NbGaoVWjSa11DjBkzuO191+q+FMafX2K5Y/XDDqc6+3aty5/nw3DzcWuycT3t6pbTMUlDdu/76xgPGdwpxASTDjYaLRaE5VdgX0Qwc/YTy3978TLsefpTtT6z5AD5O2Xpep7hgn4nhz3dhurN4LxrzrG5o/nW/I79717crma508hYgt4nStae7VY4XqA23uzP2KiJVzs1Xb3cnZd0xsAXscn81j7MJg6tBo9XlXajb8qO0745tWzZ0zld+bsDYZsr/TlvRZbfieneIt4bM/PPrJrZu2v3QCAACwjyV76ClXxwAAAPeV9d8WxYfYW6nss0VztzvUXNhzazY/Hhk5VSoWdH+wbTfoW3QVl4uzT3+657Nyq/X3fXoqZbKN9lQZEes2OrRnpsgN+5aujHrAr3umJn1zQ8XlwoyDJw5cWGzreG/k+D+zf+37H2+PGmgMnS7/zeeSLSatkiWlLk2JDQ8LEPYest6gqSvP/yInbX+Ow59CZUmvr3l1YXiIeWBvu0GjLj977C+pH5cTEckT0t9YHBck7Soxqjdo6soLv8hZ0jsHoOXm5kP+6bsD6e9llNKKv3y8O4qr1xs16npNo7rkdkPFv4qv3lGdzGOeDhudNifz25VK6+Hk3ZqLd8zdemDHu1VPDzgbWp/rZxCdZvMKUWVErNu4dNeV18PFA6yhuXB46qqsnpdxq7dsfjZ8iq+Qb04H6XXVqutf/+NE2ofFCbbOe9e1wVygiErcsHqeMuQBmSevq7V2g6ZWXfLPz3fszB5M9sFGz1uVoRhkv3kW7thfHrYwMpIZpPmo76gu5A54fdropQpKzPx2pfJO9pLPaeW88LBgmVjQ27K+Rae+eT3/S/OaFpGv2LVtc7ycUSPX4Vvb+vw2nN26bMnpflYc5MPH9qNPl//mc2dj7D4KbDbS55oZjlOnj0kk4n2FVeWNgxmBa8+CSaINET5ObLBHWlHd54MpItHDf/K4vQ8K/NlEnR0Vda35d1qK1C1FOiLiRcv5oX4CpS9fYR4Y26bPvFx76qZJ8fCEXXKLCebOZN3Z55TDALApUMLfGOnf2KhZtPB5V8cCAABjAfLCAAAAADBmKf/0fma8bOh54ZbLaY9u2jNi4Y1aa9cuf25JUkGl7q//qnVuyy+FSZOCvJzb5snrTX8pGcZYaYl4V7Q4WjDwWOXOjoqqpoPfawoiAr6a1Ke+gEmfcbrq6NB3D+Co387wjR4v/PijkwcOHHV1LAAAMBZg3jkAAAAAGLPiFDIiIlX5yaFtr7p8HyaFiSgr6wsiih4vnCBy5uxzRPSXkoYvbzmzPMWXt7TDSgoTUaNm61cVqRc1+XUmrYkxo1p7p7ZFX1DesOlr1YvfawqIFgn6K/asNxUNa/cADpkg4kaPF1L37QkAADB8mHcOAAAAAMao2a8lTCUiQ0ne8f4mnYvcnfHailAhEWlunNvzyu4jKqtJ3gyFZw/flUBHncpKddannyc+s+DxSeIjPzt5yPBbP9bpTB1OGTU83JHCDNcqGndWNNpchRMq7DuqpqP0l0bkheEueHySmIiyPv28slJtd2UAAABHYLwwAAAAAIxJkft+N0dBpL+Wt+PNftIoyt1rzElhIhJPnvOHN1cqiBQhsp4iEvorn6cevFvBjj7Hj2Wa2tsf9heG+XrYX3uQ/lLSkFZUZ+zotL/qAIwdnWlFdc5KCjuGb9C3MwcUGwzGgrLaDZdMdzEGuE+F+Xo87C80tbcfP5bp6lgAAGDswHhhAAAAABhz5DG733wpZTKPGov3vLq/v8HCFOYrYr7kT43ftzS7LETW9bq2eM/rhyv62e5+UV1de+iDj9as+W1iiLS0rq29c+g53H59flP7Y03bsmmSWPnAEzAOIFel+/ByY6XuLidkdfv+W4f55eDuY7NYiSFSIjr0wUfV1U4evw8AAPcztsh/qqtjAAAAAABwnifX56QtfSKAp1cX/nHF9gOq/tcqHP/I+ihfxigJniIsLjSAxyHSlGZvfPlPxwbY8P5RUlwaGRUR+IDMi8/+ubbV6e1rjR35lS0F6jY2iyZ6cdmsgWd+IyIiY0fn1xW6//qp/rPyZq2xw+nxAIxOv5nuM93Ho6Tk0p7/82dXxwIAAGMKS/bQU66OAQAAAADAiRaf/vYZcd7x1K3ZJTbXi3t12x+eDg+R8Mwv9S069ZXik1mf7Pms/C5EeU8ImRJ06PDbRPS3K/V5quaR2xHXjRUt8wjz5QeLeQFCrpjvxnVjGTs6NfqOOzrjNY2hpFZfoG4dTukJgHtRjNzzP6Z6E9ELK18tu3rd1eEAAMCYgrwwAAAAAAAMaOFT8Zt+t56I3i+u+am6xdXhANxHHvITrAofR0R739h/+h85rg4HAADGGtSRAAAAAACAAV29Ws5hcx6KmPGwTHiryVDTgmnWAO6GGb4eax7yI6JjH/7t/378qavDAQCAMQh5YQAAAAAAsOXixWKpVDxtekiUv/C21qjWGV0dEcAY95CfwJwUzvr083ffOezqcAAAYGxCXhgAAAAAAOw4d67QnBp+WCbUGTtuNRlcHRHAmBUj93x+hi8RZX36+b63/uLqcAAAYMxCXhgAAAAAAOw7d67QXFBihq+HmM+5VNeGOeAAnIvNYv1mus/8yWIiOvbh3zBSGAAARhTywgAAAAAA4JCLF4tramp/pXxE4cWbJRM0tJmqUW4YwEnCfD1WPTRuuo8HEe19Yz9qCgMAwEhDXhgAAAAAABx19Wp5fn5BYODEwAdkkf5CmYBb02JsNnS4Oi6Ae9gEETd5ivdTwVIRj11Scun3W/7P+XOFrg4KAADGPpbsoadcHQMAAAAAANxjljyf/MKLSzhsNhEVVOrybzeXN+pdHRTAPSZQwldO8IweLyQiU3v7oQ8++uhYpquDAgCA+wXywgAAAAAAMBR+fr5Ln09OfGaB+eWtJsOP1bqfa1qrdEbXBgYwyvkLuQ+O85jpJ5zoxTMvyfr08+PHMqura10bGAAA3FeQFwYAAAAAgKEbP16WmPjkkwlxEonYvKSmxXRDo1c1G6pbjHWtpiZDu97U2d6JaergfsRmsfgclheP7ePB8RNw5Z68yWL+OAHH/G5jo+aL7LNZWV9UVqpdGycAANyHkBcGAAAAAAAniJn3qFL5yCOzZ/UkiAGgX42Nmu/PX8zP/z7vm+9cHQsAANy/kBcGAAAAAABnCpkSFBoaEhQ06QH5BJnMVyoRuws8zJWIAe43pvb2tpbWhkaNWl37i+r29es3S0vLyq5ed3VcAAAAyAsDAAAAAAAAAAAA3GfcXB0AAAAAAAAAAAAAANxVyAsDAAAAAAAAAAAA3F+QFwYAAAAAAAAAAAC4v/x/e6joUpFmBJ0AAAAASUVORK5CYII=" alt="For the authentic tests, join @jasurbekisaev"></a></div>
+<div class="topbar">
+  <div class="topbar-left"><div class="topbar-logo">IELTS</div><span class="tid" id="tidDisplay">Test taker ID: —</span></div>
+  <div class="topbar-right">
+    <div class="timer" id="timerBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span id="timerTxt">00:00</span></div>
+    <button class="submit-btn" onclick="openReview()">Check Answers</button>
+  </div>
+</div>
+
+
+<div class="part-hdr"><strong>Reading Passage 1</strong><span>You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.</span></div>
+<div class="split" id="splitWrap">
+  <div class="left" id="passagePane">
+    <h2>Brassicas</h2>
+    <div class="paragraph-block"><p>The group of plants known as Brassicas comprises a wide range of common vegetables including cabbages, kale, broccoli, cauliflower, kohlrabi, Brussels sprouts, horseradish, rocket and mustard. Some are so familiar that they have come to be seen as rather boring vegetables. But the Brassicas provide much more than the greens on our plates, and have played their part in plant-breeding, medicine and warfare.</p></div>
+<div class="paragraph-block"><p>The diversity of Brassicas we see today is the result of selective breeding at different times by different cultures, but they are all ultimately descended from one type of wild cabbage. The ease with which wild cabbage can be adapted by selective breeding was demonstrated in 1860, when researchers at Cirencester Agricultural College in the UK used simple selection experiments to produce broccoli and other cabbage-like species from wild cabbages found on the English coast. Variations in leaf form produced the tightly packed heads of today&#x27;s cabbages and also other species with loose heads, while the development through selective breeding of various flower formations resulted in cauliflowers and broccolis.</p></div>
+<div class="paragraph-block"><p>When the British naturalist Charles Darwin came to investigate crop origins in the mid-nineteenth century, he complained that botanists had generally neglected cultivated varieties. The leafy parts of plants tend to be poorly preserved in archaeological remains, but in the course of the past hundred years or so, developments in areas as diverse as physics, genetics and computing have all contributed data to the search for the origins of Brassicas.</p></div>
+<div class="paragraph-block"><p>Kales, with their dark green, loose leaves, are the most ancient Brassica species. They were among the first to have been cultivated in the eastern Mediterranean and Asia Minor, where they are thought to have originated. However, early Brassica domestication also appears to have extended into the southern parts of China, to provide the origin of Chinese kale and the multitude of oriental variations.</p></div>
+<div class="paragraph-block"><p>However, kales are not well suited to the continental climates of northern Europe, where headed cabbages, in which the leaves are tightly packed together in the form of a ball, were found to be better at tolerating cold conditions. Headed cabbages were apparently unknown in the ancient world, and since no accurate descriptions have survived, it is difficult to be sure whether or not they were known in the fourteenth and fifteenth centuries. But in 1536, the Frenchman Jean Ruel wrote about a species that was clearly a headed cabbage, and its western migration started soon after, when the French navigator Jacques Cartier introduced it to Canada in 1541. By the mid-seventeenth century, headed cabbage was being cultivated in the English colonies of North America.</p></div>
+<div class="paragraph-block"><p>Kohlrabi and Brussels sprouts are much more recent cultivated forms. Kohlrabi, which is distinguished from other forms of Brassica by the greater width of its stem, was known in late-fifteenth-century northern Europe, and was first described by the Italian botanist Pierandrea Mattioli. By the end of the sixteenth century, it was being cultivated from the Iberian Peninsula in the west, Libya in the south and across the eastern Mediterranean, but it was not found extensively in England until the late nineteenth century. Broccoli has become extremely popular in recent years; today the Calabrese type, with its large green head, is the type of broccoli most frequently consumed by westerners. Brussels sprouts, where the part of the plant consumed is the large lateral buds on the plant stems, only became widely known during the twentieth century.</p></div>
+<div class="paragraph-block"><p>Many people are surprised to find that the diverse Brassica genus includes such uncabbage-like members as turnip, horseradish, rocket and mustard. This last is a clue to their common ancestry: it is the chemicals in mustard oils, which were evolved to protect the Brassicas from attack by insects, that give them their distinctive smell and taste.</p></div>
+<div class="paragraph-block"><p>One last member of this varied genus remains: oilseed rape. A crop in Europe since medieval times, oilseed rape emerged as a twentieth-century global industrial commodity for oil and fodder, and fields of rape, with its bright yellow flowers, are now common in Europe. In the early 1960s, global oilseed rape production was just under 4 million tonnes; by 2012 this had risen to approximately 65 million tonnes. Furthermore, oilseed rape has become important in research being carried out in the area of plant breeding.</p></div>
+<div class="paragraph-block"><p>Through generations of selection, we have changed almost every part of wild cabbages to meet our varying needs. The fact that cabbage can be developed in this way means that it is likely to remain an important food source as climates change and new means of producing food must be found.</p></div>
+  </div>
+  <div class="handle" id="dragHandle"></div>
+  <div class="right" id="qPane">
+    <h3>Questions 1–5</h3>
+    <div class="instr">Do the following statements agree with the information given in the text?<br><br>
+      Select <b>TRUE</b> if the statement agrees with the information,
+      <b>FALSE</b> if it contradicts the information, or
+      <b>NOT GIVEN</b> if there is no information on this.
+    </div>
+    <div class="match-row tfng-row qblock" id="qb-1">
+      <div class="qnum">1</div>
+      <div class="person">Every kind of Brassica now available has been developed from the same wild cabbage species.</div>
+      <select class="q-select answer-select" data-q="q1" aria-label="Question 1">
+        <option value="">—</option>
+        <option value="TRUE">TRUE</option>
+        <option value="FALSE">FALSE</option>
+        <option value="NOT GIVEN">NOT GIVEN</option>
+      </select>
+    </div>
+<div class="match-row tfng-row qblock" id="qb-2">
+      <div class="qnum">2</div>
+      <div class="person">Today&#x27;s cabbages have larger leaves than those grown in the past.</div>
+      <select class="q-select answer-select" data-q="q2" aria-label="Question 2">
+        <option value="">—</option>
+        <option value="TRUE">TRUE</option>
+        <option value="FALSE">FALSE</option>
+        <option value="NOT GIVEN">NOT GIVEN</option>
+      </select>
+    </div>
+<div class="match-row tfng-row qblock" id="qb-3">
+      <div class="qnum">3</div>
+      <div class="person">The flower formations of cauliflowers and broccolis were originally produced by selective breeding.</div>
+      <select class="q-select answer-select" data-q="q3" aria-label="Question 3">
+        <option value="">—</option>
+        <option value="TRUE">TRUE</option>
+        <option value="FALSE">FALSE</option>
+        <option value="NOT GIVEN">NOT GIVEN</option>
+      </select>
+    </div>
+<div class="match-row tfng-row qblock" id="qb-4">
+      <div class="qnum">4</div>
+      <div class="person">Charles Darwin felt that botanists should pay less attention to cultivated plants and more to wild plants.</div>
+      <select class="q-select answer-select" data-q="q4" aria-label="Question 4">
+        <option value="">—</option>
+        <option value="TRUE">TRUE</option>
+        <option value="FALSE">FALSE</option>
+        <option value="NOT GIVEN">NOT GIVEN</option>
+      </select>
+    </div>
+<div class="match-row tfng-row qblock" id="qb-5">
+      <div class="qnum">5</div>
+      <div class="person">Over the last century, knowledge about the history of Brassicas has come from a number of different sources.</div>
+      <select class="q-select answer-select" data-q="q5" aria-label="Question 5">
+        <option value="">—</option>
+        <option value="TRUE">TRUE</option>
+        <option value="FALSE">FALSE</option>
+        <option value="NOT GIVEN">NOT GIVEN</option>
+      </select>
+    </div>
+    
+<h3 style="margin-top:26px">Questions 6–13</h3>
+<div class="instr">Complete the table below.<br>Write <b>ONE WORD ONLY</b> from the text for each answer.</div>
+<div class="summary-box">
+  <table style="width:100%;border-collapse:collapse;line-height:1.7">
+    <tr>
+      <th style="text-align:left;border:1px solid #ccc;padding:8px">Species of Brassica</th>
+      <th style="text-align:left;border:1px solid #ccc;padding:8px">Description and features</th>
+      <th style="text-align:left;border:1px solid #ccc;padding:8px">History and use</th>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ccc;padding:8px"><b>kales</b></td>
+      <td style="border:1px solid #ccc;padding:8px">have dark green loose leaves</td>
+      <td style="border:1px solid #ccc;padding:8px">one of the earliest species of Brassica to be
+        <span class="inline-qnum" id="qb-6">6</span>
+        <input type="text" class="word-input answer-input" data-q="q6" placeholder="6" autocomplete="off"><br>
+        originated in the Mediterranean and Asia Minor
+      </td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ccc;padding:8px"><b>headed cabbages</b></td>
+      <td style="border:1px solid #ccc;padding:8px">have tightly packed leaves which are not harmed by cold weather</td>
+      <td style="border:1px solid #ccc;padding:8px">there are no correct
+        <span class="inline-qnum" id="qb-7">7</span>
+        <input type="text" class="word-input answer-input" data-q="q7" placeholder="7" autocomplete="off">
+        of the cabbage from before 1536<br>they were introduced to North America from France in 1541
+      </td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ccc;padding:8px"><b>kohlrabi</b></td>
+      <td style="border:1px solid #ccc;padding:8px">has a thick
+        <span class="inline-qnum" id="qb-8">8</span>
+        <input type="text" class="word-input answer-input" data-q="q8" placeholder="8" autocomplete="off">
+      </td>
+      <td style="border:1px solid #ccc;padding:8px">originated in northern Europe and spread around the Mediterranean</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ccc;padding:8px"><b>Calabrese broccoli</b></td>
+      <td style="border:1px solid #ccc;padding:8px">has a large green head</td>
+      <td style="border:1px solid #ccc;padding:8px">has become the most popular variety among
+        <span class="inline-qnum" id="qb-9">9</span>
+        <input type="text" class="word-input answer-input" data-q="q9" placeholder="9" autocomplete="off">
+      </td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ccc;padding:8px"><b>Brussels sprouts</b></td>
+      <td style="border:1px solid #ccc;padding:8px">consist of the
+        <span class="inline-qnum" id="qb-10">10</span>
+        <input type="text" class="word-input answer-input" data-q="q10" placeholder="10" autocomplete="off">
+        of the plant
+      </td>
+      <td style="border:1px solid #ccc;padding:8px">only became widely known in the 20th century</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ccc;padding:8px"><b>mustard</b></td>
+      <td style="border:1px solid #ccc;padding:8px">contains oils which defend it against
+        <span class="inline-qnum" id="qb-11">11</span>
+        <input type="text" class="word-input answer-input" data-q="q11" placeholder="11" autocomplete="off">
+      </td>
+      <td style="border:1px solid #ccc;padding:8px"></td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ccc;padding:8px"><b>oilseed rape</b></td>
+      <td style="border:1px solid #ccc;padding:8px">has bright yellow flowers</td>
+      <td style="border:1px solid #ccc;padding:8px">
+        <span class="inline-qnum" id="qb-12">12</span>
+        <input type="text" class="word-input answer-input" data-q="q12" placeholder="12" autocomplete="off">
+        has recently increased<br>
+        used as a source of oil and to feed animals<br>
+        also used for
+        <span class="inline-qnum" id="qb-13">13</span>
+        <input type="text" class="word-input answer-input" data-q="q13" placeholder="13" autocomplete="off">
+        on plant breeding
+      </td>
+    </tr>
+  </table>
+</div>
+
+  </div>
+</div>
+<div class="bot"><div class="bot-left" id="dotsBar"></div><div class="navbtns"><button class="nav" id="btnPrev" onclick="navQ(-1)">←</button><button class="nav" id="btnNext" onclick="navQ(1)">→</button></div></div>
+
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-item" id="ctxHL" onclick="doHighlight()">🖊&nbsp; Highlight</div>
+  <div class="ctx-sep" id="ctxSep1"></div>
+  <div class="ctx-item" id="ctxNote" onclick="openNoteDialog()">📝&nbsp; Note</div>
+  <div class="ctx-sep" id="ctxSep2" style="display:none"></div>
+  <div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑&nbsp; Clear</div>
+</div>
+
+<div class="note-dialog" id="noteDialog"><div class="note-box"><h4>📝 Add Note</h4><textarea id="noteText" placeholder="Type your note here…"></textarea><div class="note-btns"><button class="note-cancel" onclick="closeNote()">Cancel</button><button class="note-save" onclick="saveNote()">Save Note</button></div></div></div>
+
+<div class="overlay" id="overlay"><div class="revbox"><h2>📋 Test Results</h2><div class="scorecard" id="scoreCard"></div><div id="revItems"></div><button class="close-btn" onclick="closeReview()">✕ Close</button></div></div>
+
+
+<script>
+const CORRECT={
+  "q1": "TRUE",
+  "q2": "NOT GIVEN",
+  "q3": "TRUE",
+  "q4": "FALSE",
+  "q5": "TRUE",
+  "q6": "cultivated",
+  "q7": "descriptions",
+  "q8": "stem",
+  "q9": "westerners",
+  "q10": "buds",
+  "q11": "insects",
+  "q12": "production",
+  "q13": "research"
+};
+const ACCEPT={};
+const EXPLAIN={
+  "q1": "The passage says all Brassicas are ultimately descended from one type of wild cabbage.",
+  "q2": "The passage discusses variation in leaf form, but does not say modern cabbages have larger leaves.",
+  "q3": "The passage says selective breeding of flower formations resulted in cauliflowers and broccolis.",
+  "q4": "Darwin complained that botanists had neglected cultivated varieties, so the statement reverses his view.",
+  "q5": "Physics, genetics and computing are all mentioned as sources contributing to knowledge of Brassica origins.",
+  "q6": "Kales were among the first Brassicas to have been cultivated.",
+  "q7": "The text says no accurate descriptions have survived.",
+  "q8": "Kohlrabi is distinguished by the greater width of its stem.",
+  "q9": "Calabrese broccoli is the type most frequently consumed by westerners.",
+  "q10": "The edible part of Brussels sprouts is the large lateral buds.",
+  "q11": "Mustard oils protect Brassicas from insects.",
+  "q12": "Global oilseed rape production rose sharply from the 1960s to 2012.",
+  "q13": "Oilseed rape is important in research on plant breeding."
+};
+const Q_IDS=["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13"];
+const Q_LABELS=["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"];
+const QTEXT={
+  "q1": "Every kind of Brassica now available has been developed from the same wild cabbage species.",
+  "q2": "Today's cabbages have larger leaves than those grown in the past.",
+  "q3": "The flower formations of cauliflowers and broccolis were originally produced by selective breeding.",
+  "q4": "Charles Darwin felt that botanists should pay less attention to cultivated plants and more to wild plants.",
+  "q5": "Over the last century, knowledge about the history of Brassicas has come from a number of different sources.",
+  "q6": "one of the earliest species of Brassica to be _____",
+  "q7": "there are no correct _____ of the cabbage from before 1536",
+  "q8": "kohlrabi has a thick _____",
+  "q9": "most popular variety among _____",
+  "q10": "Brussels sprouts consist of the _____ of the plant",
+  "q11": "mustard oils defend it against _____",
+  "q12": "_____ has recently increased",
+  "q13": "also used for _____ on plant breeding"
+};
+const answers={};
+let currentQ=0;
+
+function normalizeAnswer(v){return String(v||'').trim().toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ');}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function answersMatch(id,user){
+ const u=normalizeAnswer(user); if(!u)return false;
+ const list=ACCEPT[id]||[CORRECT[id]];
+ return list.some(x=>normalizeAnswer(x)===u);
+}
+function setCurrent(id){const i=Q_IDS.indexOf(id);if(i>=0){currentQ=i;renderDots();}}
+function isAnswered(id){return normalizeAnswer(answers[id])!=='';}
+
+document.querySelectorAll('.answer-select').forEach(el=>{
+ el.addEventListener('change',()=>{answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+ el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+document.querySelectorAll('.answer-input').forEach(el=>{
+ el.addEventListener('input',()=>{answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+ el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+
+function renderDots(){
+ let d='<span class="plabel">Passage 1</span>';
+ Q_IDS.forEach((id,i)=>{d+=`<div class="dot ${isAnswered(id)?'ans':''} ${i===currentQ?'cur':''}" onclick="jumpToQ(${i})">${Q_LABELS[i]}</div>`;});
+ document.getElementById('dotsBar').innerHTML=d;
+ document.getElementById('btnPrev').disabled=currentQ===0;
+ document.getElementById('btnNext').disabled=currentQ===Q_IDS.length-1;
+}
+function jumpToQ(i){
+ currentQ=Math.max(0,Math.min(Q_IDS.length-1,i));
+ const n=Q_LABELS[currentQ], el=document.getElementById('qb-'+n);
+ if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+ const inp=document.querySelector(`[data-q="q${n}"]`); if(inp&&inp.focus)inp.focus();
+ renderDots();
+}
+function navQ(dir){jumpToQ(currentQ+dir);}
+
+// Highlight + notes
+const ctxMenu=document.getElementById('ctxMenu');let savedRange=null,clickedHL=null;
+function show(id){document.getElementById(id).style.display='';} function hide(id){document.getElementById(id).style.display='none';}
+function showMenu(e){ctxMenu.style.left=e.pageX+'px';ctxMenu.style.top=e.pageY+'px';ctxMenu.classList.add('show');}
+function onMU(e){
+ if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName))return;
+ const sel=window.getSelection(),txt=sel?sel.toString().trim():'',hlT=e.target.closest('.hl-yellow,.hl-note');
+ if(txt.length>0){savedRange=sel.getRangeAt(0).cloneRange();clickedHL=null;show('ctxHL');show('ctxSep1');show('ctxNote');hide('ctxSep2');hide('ctxClear');showMenu(e);e.stopPropagation();}
+ else if(hlT){clickedHL=hlT;savedRange=null;hide('ctxHL');hide('ctxSep1');hide('ctxNote');show('ctxSep2');show('ctxClear');showMenu(e);e.stopPropagation();}
+}
+document.getElementById('passagePane').addEventListener('mouseup',onMU);
+document.getElementById('qPane').addEventListener('mouseup',onMU);
+document.addEventListener('mousedown',e=>{if(!ctxMenu.contains(e.target))ctxMenu.classList.remove('show');});
+function wrapRange(cls,note){if(!savedRange)return;try{const sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;savedRange.surroundContents(sp);}catch(err){const f=savedRange.extractContents(),sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;sp.appendChild(f);savedRange.insertNode(sp);}window.getSelection().removeAllRanges();savedRange=null;}
+function doHighlight(){ctxMenu.classList.remove('show');wrapRange('hl-yellow',null);}
+function openNoteDialog(){ctxMenu.classList.remove('show');document.getElementById('noteText').value='';document.getElementById('noteDialog').classList.add('show');}
+function closeNote(){document.getElementById('noteDialog').classList.remove('show');savedRange=null;}
+function saveNote(){const v=document.getElementById('noteText').value.trim();if(!v||!savedRange){closeNote();return;}wrapRange('hl-note',v);closeNote();}
+function doClear(){ctxMenu.classList.remove('show');if(!clickedHL)return;const p=clickedHL.parentNode;while(clickedHL.firstChild)p.insertBefore(clickedHL.firstChild,clickedHL);p.removeChild(clickedHL);clickedHL=null;}
+
+// Draggable divider
+(function(){
+ const handle=document.getElementById('dragHandle');let dragging=false,startX=0,startW=0;
+ handle.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startW=document.getElementById('passagePane').offsetWidth;handle.classList.add('active');document.body.style.cursor='col-resize';document.body.style.userSelect='none';e.preventDefault();});
+ document.addEventListener('mousemove',e=>{if(!dragging)return;const total=document.getElementById('splitWrap').offsetWidth-handle.offsetWidth;let w=Math.max(240,Math.min(total-280,startW+(e.clientX-startX)));const p=document.getElementById('passagePane');p.style.width=w+'px';p.style.minWidth=w+'px';});
+ document.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;handle.classList.remove('active');document.body.style.cursor='';document.body.style.userSelect='';});
+})();
+
+function startTest(){
+ const val=document.getElementById('idInput').value.trim();
+ if(!val){document.getElementById('idErr').textContent='Please enter your ID';return;}
+ document.getElementById('idErr').textContent='';
+ document.getElementById('tidDisplay').textContent='Test taker ID: '+val;
+ document.getElementById('idScreen').style.display='none';
+ startTimer();
+}
+let secs=0,timerStarted=false,timerStopped=false,timerInterval=null;
+function renderTimer(){const mins=Math.floor(secs/60),seconds=secs%60;document.getElementById('timerTxt').textContent=String(mins).padStart(2,'0')+':'+String(seconds).padStart(2,'0');}
+function startTimer(){if(timerStarted||timerStopped)return;timerStarted=true;renderTimer();timerInterval=setInterval(()=>{secs++;renderTimer();},1000);}
+function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}timerStarted=false;timerStopped=true;}
+
+function openReview(){
+ stopTimer();
+ let score=0, items='';
+ Q_IDS.forEach(id=>{
+   const user=answers[id]||'', ok=answersMatch(id,user);
+   if(ok)score++;
+   items+=`<div class="ritem"><div class="rlabel">Question ${id.slice(1)}</div><div style="margin-bottom:5px">${escapeHTML(QTEXT[id])}</div><div>Your answer: <b>${escapeHTML(user||'—')}</b> &nbsp; ${ok?'<span class="ok-lbl">✓ Correct</span>':'<span class="bad-lbl">✗ Incorrect</span> &nbsp; Correct: <b>'+escapeHTML(CORRECT[id])+'</b>'}</div><div class="explain-box"><b>Explanation:</b> ${escapeHTML(EXPLAIN[id]||'')}</div></div>`;
+ });
+ document.getElementById('scoreCard').innerHTML=`<div class="band">${score} / ${Q_IDS.length}</div><div><b>Correct answers:</b> ${score} &nbsp; | &nbsp; <b>Time:</b> ${document.getElementById('timerTxt').textContent}</div>`;
+ document.getElementById('revItems').innerHTML=items;
+ document.getElementById('overlay').classList.add('on');
+}
+function closeReview(){document.getElementById('overlay').classList.remove('on');}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeReview();});
+renderDots();
+</script>
+<script src="/lexis-reporter.js"></script></body>
+</html>

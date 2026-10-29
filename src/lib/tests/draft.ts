@@ -72,3 +72,29 @@ export function subtractHl(list: Hl[], remove: Hl[]): Hl[] {
   }
   return cur;
 }
+
+/** Generic JSON drafts (used by Writing). */
+export function readRaw<T>(key: string): T | null {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeRaw<T>(key: string, value: T) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* best effort */
+  }
+}
+
+export function clearRaw(key: string) {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    /* ignore */
+  }
+}
