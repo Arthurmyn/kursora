@@ -12,15 +12,32 @@ npm run build && npm start   # production
 npm run lint
 ```
 
-## Data lives in your browser
+## Data and cloud backup
 
-All data (vocabulary, progress, review schedule, sentences, mistake journal, goals, settings)
-is stored in this browser's `localStorage` under keys prefixed `lexis:`.
-There is no backend, account, or sync. Data is **not shared between devices or browsers**,
-and clearing site data erases it. Use **Settings → Export JSON backup** regularly.
+Everything is stored in this browser first (`localStorage`, voice recordings in IndexedDB), so the app works offline.
+Optionally, **Settings → Cloud backup** signs you in and keeps your vocabulary, progress, sentences, test results,
+settings and voice recordings in a free [Supabase](https://supabase.com) project, so they are the same on every device.
 
-- Sample vocabulary (x
-- JSON export/import, CSV export of the vocabulary, and a confirmed full reset are in Settings.
+Set it up once (about 5 minutes):
+
+1. Create a free Supabase project.
+2. SQL Editor → paste `supabase/schema.sql` → Run. This creates the tables, a private `recordings` bucket and row level security rules, so each account only sees its own rows.
+3. Authentication → Providers → Email: turn **off** "Confirm email" (simplest for a personal app).
+4. Project Settings → API: copy the Project URL and the `anon` public key into `.env.local` (see `.env.example`):
+   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. On Vercel add the same two variables under Settings → Environment Variables and **redeploy** (they are baked in at build time).
+5. Open Settings → Cloud backup, create an account, and sign in on each device.
+
+How sync works: each data slice is uploaded a few seconds after it changes and fetched when you come back to the app.
+Reviews, test results, sentences and activity are merged by id, so nothing recorded on two devices is lost; for other edits the
+most recent one wins. A deletion made on one device can reappear after a merge. Without the two variables the app runs exactly as before.
+
+Without cloud backup, nothing syncs between devices and clearing site data erases everything, so export a JSON backup regularly (Settings).
+
+- **Study plan:** `IELTS_B2_C1_Vocabulary_1500_Enriched.csv` (1500 entries) is split into 30 days of 50 by `python3 scripts/build-plan.py`.
+  The CSV is a damaged export, so the script repairs it first. About 300 entries are main terms; the rest are collocation patterns built around them, with literal Russian translations. "Main terms only" filters them in Learn and Library.
+  Words load once on first launch; for a browser that had an older plan, untouched older words are replaced and anything you studied or favourited is kept.
+- A small hand-written sample set (`origin: "sample"`) can still be added from Settings.
+- JSON export/import, CSV export and a confirmed reset (with an option to erase the cloud copy) are in Settings.
 
 ## Practice tests
 

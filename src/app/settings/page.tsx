@@ -15,6 +15,9 @@ import { ConfirmDialog } from "@/components/ui/dialog";
 import { Field, Input } from "@/components/ui/fields";
 import { Card, PageHeader, Segmented } from "@/components/ui/misc";
 import { toast } from "@/components/ui/toast";
+import { CloudSection } from "@/components/cloud-section";
+import { wipeCloud } from "@/lib/cloud/sync";
+import { useCloud } from "@/hooks/use-cloud";
 
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
@@ -33,6 +36,8 @@ export default function SettingsPage() {
   const [reset, setReset] = useState(false);
   const [pending, setPending] = useState<{ data: AppData; name: string } | null>(null);
   const [importError, setImportError] = useState("");
+  const cloud = useCloud();
+  const [alsoCloud, setAlsoCloud] = useState(true);
   const { settings } = app;
 
   const exportJson = () => {
@@ -117,12 +122,16 @@ export default function SettingsPage() {
           <p className="mt-3 text-[13px] text-subtle">Removing a custom topic does not change words already assigned to it.</p>
         </Section>
 
-        <Section title="Your data" description="Everything lives in this browser's localStorage. There is no account and no server, and nothing syncs between devices or browsers. Clearing site data erases it, so export a backup regularly.">
+        <Section title="Cloud backup" description="Optional. Signs you in so your progress, test results and recordings are saved online and shared between your devices.">
+          <CloudSection />
+        </Section>
+
+        <Section title="Your data" description="Everything is kept in this browser first, so the app also works offline. Without cloud backup nothing syncs between devices, and clearing site data erases it, so export a backup regularly.">
           <div className="flex flex-wrap gap-2">
             <Button onClick={exportJson}><Download className="size-4" />Export JSON backup</Button>
             <Button onClick={() => fileRef.current?.click()}><Upload className="size-4" />Import JSON backup</Button>
             <Button onClick={() => { downloadText("lexis-vocabulary.csv", itemsToCsv(app.items), "text/csv"); toast(`Exported ${app.items.length} entries`); }} disabled={!app.items.length}><Database className="size-4" />Export vocabulary CSV</Button>
-            <Button onClick={() => { actions.loadPlan(); toast("7-day plan words added"); }}><Database className="size-4" />Add 7-day plan words</Button>
+            <Button onClick={() => { actions.loadPlan(); toast("30-day plan words added"); }}><Database className="size-4" />Add 30-day plan words</Button>
             <Button onClick={() => { actions.loadSamples(); toast("Sample vocabulary added"); }}><Sparkles className="size-4" />Add sample vocabulary</Button>
             <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" aria-label="Choose backup file" onChange={(e) => onFile(e.target.files?.[0])} />
           </div>
@@ -144,7 +153,11 @@ export default function SettingsPage() {
         </Section>
       </div>
 
-      <ConfirmDialog open={reset} onClose={() => setReset(false)} danger confirmLabel="Erase everything" title="Erase all data?" description="This permanently deletes your vocabulary, progress, sentences, mistake journal and settings from this browser. Export a backup first if you might need it." onConfirm={() => { actions.resetAll(); toast("All data erased"); }} />
+      <ConfirmDialog open={reset} onClose={() => setReset(false)} danger confirmLabel="Erase everything" title="Erase all data?" description="This permanently deletes your vocabulary, progress, sentences, mistake journal, test results and settings from this browser. Export a backup first if you might need it." onConfirm={() => { actions.resetAll(); if (cloud.status !== "signed-out" && cloud.email && alsoCloud) void wipeCloud(); toast("All data erased"); }}>
+        {cloud.email && (
+          <label className="mt-4 flex items-start gap-2 text-sm"><input type="checkbox" className="mt-1" checked={alsoCloud} onChange={(e) => setAlsoCloud(e.target.checked)} /><span>Also erase the cloud copy. If you leave this off, your data comes back from the cloud on the next sync.</span></label>
+        )}
+      </ConfirmDialog>
       <ConfirmDialog
         open={!!pending}
         onClose={() => setPending(null)}

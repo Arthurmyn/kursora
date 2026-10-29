@@ -28,6 +28,8 @@ export interface VocabItem {
   sourcePage?: number;
   /** Study-plan day (1-based) when the entry belongs to the built-in plan. */
   day?: number;
+  /** A main term, as opposed to a collocation pattern built around one. */
+  core?: boolean;
   origin: Origin;
   favorite: boolean;
   createdAt: string;

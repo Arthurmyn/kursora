@@ -175,7 +175,7 @@ export function loadSamples(d: AppData): AppData {
 }
 
 export function loadPlan(d: AppData): AppData {
-  return withPlan(d, { dropPristineSamples: false });
+  return withPlan(d, { dropPristine: false });
 }
 
 export function replaceAll(d: AppData, next: AppData): AppData {

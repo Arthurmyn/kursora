@@ -32,6 +32,7 @@ export default function LearnPage() {
   const [scope, setScope] = useState<"new" | "all">("new");
   const [topic, setTopic] = useState("");
   const [level, setLevel] = useState("");
+  const [coreOnly, setCoreOnly] = useState(false);
   const [rebuild, setRebuild] = useState(0);
   const [index, setIndex] = useState(0);
   const [reveal, setReveal] = useState<boolean | null>(null);
@@ -41,16 +42,16 @@ export default function LearnPage() {
   // so a word stays on screen after you mark it learned.
   const queue = useMemo(() => {
     const ids = app.items
-      .filter((i) => (!day || i.day === Number(day)) && (!topic || i.topic === topic) && (!level || i.level === level) && (scope === "all" || statusOf(app, i.id) === "new"))
+      .filter((i) => (!day || i.day === Number(day)) && (!topic || i.topic === topic) && (!level || i.level === level) && (!coreOnly || !i.day || i.core === true) && (scope === "all" || statusOf(app, i.id) === "new"))
       .map((i) => i.id);
     if (wordParam && app.items.some((i) => i.id === wordParam) && !ids.includes(wordParam)) ids.unshift(wordParam);
     return ids;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scope, day, topic, level, rebuild, wordParam, app.items.length]);
+  }, [scope, day, topic, level, coreOnly, rebuild, wordParam, app.items.length]);
 
   const startIndex = wordParam ? Math.max(0, queue.indexOf(wordParam)) : 0;
   const [prevKey, setPrevKey] = useState("");
-  const key = `${scope}|${day}|${topic}|${level}|${rebuild}|${wordParam}`;
+  const key = `${scope}|${day}|${topic}|${level}|${coreOnly}|${rebuild}|${wordParam}`;
   if (key !== prevKey) {
     setPrevKey(key);
     setIndex(startIndex);
@@ -99,6 +100,7 @@ export default function LearnPage() {
         </div>
       )}
       <div className="w-40"><Select value={topic} onChange={(e) => setTopic(e.target.value)} aria-label="Topic"><option value="">All topics</option>{allTopics(app).map((t) => <option key={t}>{t}</option>)}</Select></div>
+      {days.length > 0 && <Button onClick={() => setCoreOnly((v) => !v)} aria-pressed={coreOnly} title="Hide the collocation patterns built around each term" className={cn(coreOnly && "border-accent bg-accent-soft text-accent-ink")}>Main terms only</Button>}
       <div className="w-32"><Select value={level} onChange={(e) => setLevel(e.target.value)} aria-label="Level"><option value="">All levels</option>{LEVELS.map((l) => <option key={l}>{l}</option>)}</Select></div>
     </div>
   );

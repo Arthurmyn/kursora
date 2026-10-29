@@ -16,6 +16,9 @@ import re
 import sys
 import zipfile
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import describe as D
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BIG = 4 * 1024 * 1024
 REPORTER = '<script src="/lexis-reporter.js"></script>'
@@ -174,6 +177,7 @@ def main():
             "group": group,
             "title": ttl,
             "subtitle": sub,
+            "description": D.describe(section, group, text, ttl),
             "source": name,
             "file": f"/{'tests-local' if local else 'tests'}/{section}/{slug(name.replace('.html', ''))}.html",
             "localOnly": local,

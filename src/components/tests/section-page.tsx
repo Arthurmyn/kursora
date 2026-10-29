@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Clock, FileText, KeyRound, Play, RotateCcw, Search, Trash2 } from "lucide-react";
 import { formatBand, formatDuration } from "@/lib/tests/scoring";
 import { readDraft } from "@/lib/tests/draft";
-import { SECTION_INFO, TESTS } from "@/lib/tests/registry";
+import { SECTION_INFO, TESTS, describeTest } from "@/lib/tests/registry";
 import { isEmbedded, isReading, isWriting, type Section, type TestAttempt, type TestDef } from "@/lib/tests/types";
 import { actions, useApp } from "@/hooks/use-app";
 import { Badge } from "@/components/ui/badge";
@@ -44,7 +44,7 @@ export function SectionPage({ section }: { section: Section }) {
 
   const groups = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    const list = tests.filter((t) => !needle || `${t.title} ${"subtitle" in t ? t.subtitle : ""}`.toLowerCase().includes(needle));
+    const list = tests.filter((t) => !needle || `${t.title} ${describeTest(t)}`.toLowerCase().includes(needle));
     const full = list.filter((t) => !isEmbedded(t) || t.group === "full");
     const passages = list.filter((t) => isEmbedded(t) && t.group === "passage");
     return [["Full tests", full], ["Single passages", passages]] as [string, TestDef[]][];
@@ -60,8 +60,7 @@ export function SectionPage({ section }: { section: Section }) {
         <Card className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
           <div className="min-w-0">
             <h3 className="text-base font-semibold tracking-[-0.02em]">{t.title}</h3>
-            {"subtitle" in t && t.subtitle && <p className="mt-0.5 max-w-[64ch] truncate text-[13px] text-muted">{t.subtitle}</p>}
-            {isWriting(t) && <p className="mt-0.5 max-w-[64ch] truncate text-[13px] text-muted">{t.task2.prompt.slice(1, 2).join(" ")}</p>}
+            <p className="mt-1 line-clamp-3 max-w-[72ch] text-[13px] leading-relaxed text-muted" title={describeTest(t)}>{describeTest(t)}</p>
             <p className="num mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-subtle">
               {minutes ? <span className="inline-flex items-center gap-1"><Clock className="size-3" />{minutes} min</span> : null}
               {isReading(t) && <span>{t.total} questions</span>}

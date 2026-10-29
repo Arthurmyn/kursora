@@ -62,7 +62,7 @@ export function ItemDetailDialog({
             <Row label="Source">
               {live.source ? `${live.source}${live.sourcePage ? `, p. ${live.sourcePage}` : ""}` : <span className="text-subtle">Not recorded</span>}
               <span className="ml-2 text-subtle">
-                ({live.origin === "sample" ? "built-in sample" : live.origin === "plan" ? "from your 7-day plan spreadsheet" : live.origin === "pdf" ? "imported from PDF" : live.origin === "csv" ? "imported from CSV" : "added by you"})
+                ({live.origin === "sample" ? "built-in sample" : live.origin === "plan" ? "from your 30-day plan file" : live.origin === "pdf" ? "imported from PDF" : live.origin === "csv" ? "imported from CSV" : "added by you"})
               </span>
             </Row>
             {sentences.length > 0 && (

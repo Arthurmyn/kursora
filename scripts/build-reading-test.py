@@ -12,6 +12,9 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import describe as D
+
 src_path = pathlib.Path(sys.argv[1])
 test_id = sys.argv[2]
 title = sys.argv[3]
@@ -106,6 +109,7 @@ out = {
     "title": title,
     "subtitle": " · ".join(passages[k]["sub"] for k in ("1", "2", "3")),
     "source": src_path.name,
+    "description": D.describe("reading", "full", text, title),
     "minutes": 60,
     "total": 40,
     "parts": [part("1", part1, [1, 13]), part("2", part2, [14, 27]), part("3", part3, [28, 40])],

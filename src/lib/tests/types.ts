@@ -19,6 +19,7 @@ export interface ReadingTest {
   section: "reading";
   title: string;
   subtitle: string;
+  description?: string;
   source: string;
   minutes: number;
   total: number;
@@ -35,6 +36,8 @@ export interface EmbeddedTest {
   group: "full" | "passage";
   title: string;
   subtitle: string;
+  /** What the test contains, taken from the test itself. */
+  description: string;
   source: string;
   file: string;
   /** Too large for the repo: only available when running the app locally. */

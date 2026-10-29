@@ -7,6 +7,8 @@ import { AlertCircle, Bell, Database, Ellipsis, Flame, PanelLeft, Settings as Se
 import { cn } from "@/lib/cn";
 import { dueItems, streaks } from "@/lib/stats";
 import { actions, useApp } from "@/hooks/use-app";
+import { useCloud } from "@/hooks/use-cloud";
+import { startCloud } from "@/lib/cloud/sync";
 import { Dialog } from "@/components/ui/dialog";
 import { PageSkeleton } from "@/components/ui/misc";
 import { Toaster } from "@/components/ui/toast";
@@ -70,6 +72,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [more, setMore] = useState(false);
   const [collapsed, toggleCollapsed] = useCollapsed();
   useResolvedTheme(app.settings.theme);
+  const cloud = useCloud();
+  useEffect(() => {
+    startCloud();
+  }, []);
 
   const due = app.ready ? dueItems(app).length : 0;
   const streak = app.ready ? streaks(app.activity).current : 0;
@@ -142,11 +148,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         </nav>
         <Link
           href="/settings"
-          title="Everything is stored in this browser"
+          title={cloud.email ? `Signed in as ${cloud.email}` : "Everything is stored in this browser"}
           className={cn("flex h-10 items-center rounded-xl text-[13px] text-muted hover:bg-black/[0.04] hover:text-fg dark:hover:bg-white/[0.05]", collapsed ? "justify-center" : "gap-3 px-3")}
         >
           <Database className="size-[18px] shrink-0" strokeWidth={1.75} />
-          {!collapsed && "Saved in this browser"}
+          {!collapsed && (cloud.status === "unconfigured" ? "Saved in this browser" : cloud.email ? (cloud.status === "syncing" ? "Syncing…" : cloud.status === "error" ? "Sync problem" : "Backed up to the cloud") : "Sign in to back up")}
         </Link>
       </aside>
 

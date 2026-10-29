@@ -33,7 +33,7 @@ export const actions = {
   loadSamples: () => update(A.loadSamples),
   loadPlan: () => update(A.loadPlan),
   resetAll: () => resetStorage(A.resetAll()),
-  replaceAll: (next: Parameters<typeof A.replaceAll>[1]) => resetStorage(A.replaceAll(A.resetAll(), next)),
+  replaceAll: (next: Parameters<typeof A.replaceAll>[1]) => resetStorage(A.replaceAll(A.resetAll(), next), { force: true }),
 };
 
 export function useApp() {

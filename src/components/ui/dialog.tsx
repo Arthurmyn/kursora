@@ -58,7 +58,7 @@ export function Dialog({
 }
 
 export function ConfirmDialog({
-  open, onClose, onConfirm, title, description, confirmLabel = "Confirm", danger,
+  open, onClose, onConfirm, title, description, confirmLabel = "Confirm", danger, children,
 }: {
   open: boolean;
   onClose: () => void;
@@ -67,6 +67,7 @@ export function ConfirmDialog({
   description: string;
   confirmLabel?: string;
   danger?: boolean;
+  children?: ReactNode;
 }) {
   return (
     <Dialog
@@ -89,6 +90,7 @@ export function ConfirmDialog({
       }
     >
       <p className="text-sm text-muted">{description}</p>
+      {children}
     </Dialog>
   );
 }

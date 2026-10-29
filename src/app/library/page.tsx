@@ -35,6 +35,7 @@ export default function LibraryPage() {
   const [status, setStatus] = useState<"" | Status>("");
   const [day, setDay] = useState("");
   const [favOnly, setFavOnly] = useState(false);
+  const [coreOnly, setCoreOnly] = useState(false);
   const [sort, setSort] = useState<Sort>("newest");
   const [limit, setLimit] = useState(PAGE);
   const [form, setForm] = useState<{ open: boolean; item: VocabItem | null }>({ open: false, item: null });
@@ -52,6 +53,7 @@ export default function LibraryPage() {
       if (type && i.type !== type) return false;
       if (status && statusOf(app, i.id) !== status) return false;
       if (day && i.day !== Number(day)) return false;
+      if (coreOnly && i.core !== true) return false;
       if (favOnly && !i.favorite) return false;
       return true;
     });
@@ -63,11 +65,11 @@ export default function LibraryPage() {
       due: (a, b) => (app.progress[a.id]?.nextReview ?? "9") < (app.progress[b.id]?.nextReview ?? "9") ? -1 : 1,
     };
     return [...list].sort(cmp[sort]);
-  }, [app, q, topic, level, type, status, day, favOnly, sort]);
+  }, [app, q, topic, level, type, status, day, favOnly, coreOnly, sort]);
 
   const planDayList = useMemo(() => planDays(app), [app]);
-  const filtersActive = !!(q || topic || level || type || status || day || favOnly);
-  const clear = () => { setQ(""); setTopic(""); setLevel(""); setType(""); setStatus(""); setDay(""); setFavOnly(false); };
+  const filtersActive = !!(q || topic || level || type || status || day || favOnly || coreOnly);
+  const clear = () => { setQ(""); setTopic(""); setLevel(""); setType(""); setStatus(""); setDay(""); setFavOnly(false); setCoreOnly(false); };
 
   const exportCsv = () => {
     downloadText("lexis-vocabulary.csv", itemsToCsv(filtered), "text/csv");
@@ -138,6 +140,7 @@ export default function LibraryPage() {
                 <option value="status">By status</option>
                 <option value="due">Next review</option>
               </Select>
+              {planDayList.length > 0 && <Button onClick={() => setCoreOnly((v) => !v)} aria-pressed={coreOnly} title="Hide the collocation patterns built around each term" className={cn(coreOnly && "border-accent bg-accent-soft text-accent-ink")}>Main terms</Button>}
               <Button onClick={() => setFavOnly((v) => !v)} aria-pressed={favOnly} className={cn(favOnly && "border-warn text-warn")}>
                 <Star className={cn("size-4", favOnly && "fill-warn")} />Favourites
               </Button>

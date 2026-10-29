@@ -48,10 +48,10 @@ export default function Dashboard() {
         <EmptyState
           icon={<BookText />}
           title="Start with some vocabulary"
-          description="Load your 7-day plan or the small sample set, or bring in your own words."
+          description="Load the 30-day plan or the small sample set, or bring in your own words."
           actions={
             <>
-              <Button variant="primary" onClick={() => { actions.loadPlan(); toast("7-day plan loaded"); }}><Sparkles className="size-4" />Load 7-day plan</Button>
+              <Button variant="primary" onClick={() => { actions.loadPlan(); toast("30-day plan loaded"); }}><Sparkles className="size-4" />Load 30-day plan</Button>
               <Button onClick={() => { actions.loadSamples(); toast("Sample vocabulary loaded"); }}>Load sample set</Button>
               <LinkButton href="/library/import">Import PDF or CSV</LinkButton>
             </>
@@ -108,35 +108,40 @@ export default function Dashboard() {
 
       {days.length > 0 && (
         <section className="mb-12" aria-labelledby="plan-h">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-2">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
             <h2 id="plan-h" className="max-w-[18ch] text-3xl font-semibold leading-[1.1] tracking-[-0.035em] sm:text-4xl">
               {days.length} days, {planTotal} words.
             </h2>
             <span className="num text-sm text-muted">{planStarted} of {planTotal} started</span>
           </div>
-          <ol className="grid grid-cols-7">
-            {days.map((d, i) => {
+          <ol className="grid grid-cols-6 gap-2 sm:grid-cols-10" aria-label="Plan days">
+            {days.map((d) => {
               const done = d.started >= d.total;
               const current = curDay?.day === d.day;
+              const pct = d.total ? (d.started / d.total) * 100 : 0;
               return (
-                <li key={d.day} className="relative">
-                  {i < days.length - 1 && <span aria-hidden className={cn("absolute left-1/2 top-[19px] h-0.5 w-full sm:top-[22px]", done ? "bg-success" : "bg-line")} />}
-                  <Link href={`/learn?day=${d.day}`} title={d.topics.join(", ")} className="group relative flex flex-col items-center gap-2 text-center">
-                    <span
-                      className={cn(
-                        "grid size-10 place-items-center rounded-full border-2 text-sm font-semibold transition-transform duration-200 group-hover:scale-105 sm:size-11",
-                        done ? "border-success bg-success text-white" : current ? "border-accent bg-accent text-accent-fg" : "border-line-strong bg-bg text-muted",
-                      )}
-                    >
-                      {done ? <Check className="size-5" strokeWidth={2.5} /> : d.day}
-                    </span>
-                    <span className="text-[13px] font-medium">Day {d.day}</span>
-                    <span className="num -mt-1.5 text-xs text-muted">{d.started}/{d.total}</span>
+                <li key={d.day}>
+                  <Link
+                    href={`/learn?day=${d.day}`}
+                    title={`Day ${d.day} · ${d.topics.join(", ")} · ${d.started}/${d.total} started`}
+                    aria-label={`Day ${d.day}, ${d.started} of ${d.total} started`}
+                    className={cn(
+                      "group relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-xl border text-sm font-semibold transition-colors",
+                      done ? "border-success bg-success text-white" : current ? "border-accent bg-accent-soft text-accent-ink" : "border-line bg-surface text-muted hover:bg-surface-2",
+                    )}
+                  >
+                    {done ? <Check className="size-5" strokeWidth={2.5} /> : <span className="num">{d.day}</span>}
+                    {!done && pct > 0 && <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-line"><span className="block h-full bg-accent" style={{ width: `${pct}%` }} /></span>}
                   </Link>
                 </li>
               );
             })}
           </ol>
+          {curDay && (
+            <p className="mt-4 text-sm text-muted">
+              Next: <Link href={`/learn?day=${curDay.day}`} className="font-medium text-fg underline underline-offset-4">Day {curDay.day}</Link> · {curDay.topics.slice(0, 2).join(" · ")} · <span className="num">{curDay.started}/{curDay.total}</span> started
+            </p>
+          )}
         </section>
       )}
 

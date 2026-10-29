@@ -1,36 +1,41 @@
 import planWords from "@/data/plan-words.json";
-import { guessType } from "./parse-entries";
-import type { AppData, VocabItem } from "./types";
+import type { AppData, VocabItem, VocabType } from "./types";
 
 /**
- * The built-in 7-day study plan, generated from IELTS_45_day_vocabulary_plan.xlsx
- * by scripts/build-plan.py (440 unique words, split evenly across 7 days).
- * Only fields present in the spreadsheet are filled: no level, IPA or part of
- * speech is invented.
+ * The built-in 30-day study plan, built from IELTS_B2_C1_Vocabulary_1500_Enriched.csv by
+ * scripts/build-plan.py: 1500 entries, 50 a day, in file order. Only fields present in the file
+ * are filled: no level, IPA or part of speech is invented.
+ *
+ * Version 2 replaces the earlier 7-day plan (v1).
  */
-export const PLAN_VERSION = 1;
-export const PLAN_DAYS = 7;
+export const PLAN_VERSION = 2;
+export const PLAN_DAYS = 30;
+const PLAN_PREFIX = "b2c1-";
 
-type Row = { term: string; translation: string; example: string; topic: string; source: string; day: number };
+type Row = {
+  term: string; translation: string; example: string; exampleTranslation: string; synonyms: string[];
+  topic: string; type: VocabType; core: boolean; day: number; source: string;
+};
 
 export const PLAN_ITEMS: VocabItem[] = (planWords as Row[]).map((w, i) => ({
-  id: `plan-${String(i + 1).padStart(3, "0")}`,
+  id: `${PLAN_PREFIX}${String(i + 1).padStart(4, "0")}`,
   term: w.term,
   translation: w.translation,
   ipa: "",
   pos: "",
   level: "",
   topic: w.topic,
-  type: guessType(w.term),
+  type: w.type,
   definition: "",
   example: w.example,
-  exampleTranslation: "",
+  exampleTranslation: w.exampleTranslation,
   collocations: [],
-  synonyms: [],
+  synonyms: w.synonyms,
   antonyms: [],
   notes: "",
-  source: w.source ? `IELTS 45-day plan · ${w.source}` : "IELTS 45-day plan",
+  source: w.source,
   day: w.day,
+  core: w.core || undefined,
   origin: "plan" as const,
   favorite: false,
   createdAt: "2026-01-01T00:00:00.000Z",
@@ -68,13 +73,18 @@ export function currentPlanDay(days: PlanDay[]): PlanDay | undefined {
   return days.find((d) => d.started < d.total);
 }
 
-/** Adds the plan words that are missing. Pristine sample words are dropped (never ones you touched). */
-export function withPlan(d: AppData, opts: { dropPristineSamples: boolean }): AppData {
+/**
+ * Adds the plan words that are missing. With dropPristine, built-in material you never touched
+ * (samples and the old 7-day plan) is removed; anything you studied, wrote about or favourited stays.
+ */
+export function withPlan(d: AppData, opts: { dropPristine: boolean }): AppData {
   const have = new Set(d.items.map((i) => i.id));
   const add = PLAN_ITEMS.filter((i) => !have.has(i.id));
   const touched = new Set([...Object.keys(d.progress), ...d.sentences.map((s) => s.itemId)]);
-  const kept = opts.dropPristineSamples
-    ? d.items.filter((i) => !(i.origin === "sample" && !touched.has(i.id) && !i.favorite))
-    : d.items;
+  const oldPlan = (i: VocabItem) => i.origin === "plan" && !i.id.startsWith(PLAN_PREFIX);
+  const pristine = (i: VocabItem) => (i.origin === "sample" || oldPlan(i)) && !touched.has(i.id) && !i.favorite;
+  const kept = (opts.dropPristine ? d.items.filter((i) => !pristine(i)) : d.items)
+    // Old plan words you kept no longer belong to a plan day.
+    .map((i) => (oldPlan(i) && i.day ? { ...i, day: undefined } : i));
   return { ...d, items: [...add, ...kept], meta: { ...d.meta, seeded: true, plan: PLAN_VERSION } };
 }

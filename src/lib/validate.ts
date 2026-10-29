@@ -63,6 +63,7 @@ export function sanitizeItem(raw: unknown): VocabItem | null {
     notes: str(raw.notes),
     source: str(raw.source),
     sourcePage: page > 0 ? page : undefined,
+    core: raw.core === true ? true : undefined,
     day: Number.isInteger(raw.day) && (raw.day as number) > 0 && (raw.day as number) < 100 ? (raw.day as number) : undefined,
     origin: ORIGINS.includes(raw.origin as Origin) ? (raw.origin as Origin) : "manual",
     favorite: raw.favorite === true,

@@ -61,9 +61,22 @@ export async function saveRecording(r: Recording): Promise<void> {
   emit();
 }
 
-export async function deleteRecording(id: string): Promise<void> {
+let afterDelete: ((id: string) => void) | null = null;
+
+/** Lets the cloud layer remove the remote copy when a recording is deleted here. */
+export function setRecordingDeleteHook(fn: ((id: string) => void) | null) {
+  afterDelete = fn;
+}
+
+/** Delete without telling the cloud (used when the cloud copy is already gone). */
+export async function deleteRecordingLocalOnly(id: string): Promise<void> {
   await run("readwrite", (s) => s.delete(id));
   emit();
+}
+
+export async function deleteRecording(id: string): Promise<void> {
+  await deleteRecordingLocalOnly(id);
+  afterDelete?.(id);
 }
 
 export async function clearRecordings(): Promise<void> {

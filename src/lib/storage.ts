@@ -45,6 +45,7 @@ export function clearAllKeys() {
     for (const k of KEYS) window.localStorage.removeItem(PREFIX + k);
     // Unfinished test drafts go too.
     for (const k of Object.keys(window.localStorage)) if (k.startsWith(PREFIX + "draft:")) window.localStorage.removeItem(k);
+    window.localStorage.removeItem(PREFIX + "sync");
   } catch {
     /* ignore */
   }
