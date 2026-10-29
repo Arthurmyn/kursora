@@ -22,6 +22,17 @@ and clearing site data erases it. Use **Settings → Export JSON backup** regula
 - Sample vocabulary (x
 - JSON export/import, CSV export of the vocabulary, and a confirmed full reset are in Settings.
 
+## Practice tests (Listening / Reading / Writing / Speaking)
+
+Each section page lists its tests, lets you pick one, and keeps a history of results with the date, time used, score and band.
+Only **Reading** has a test so far (`src/data/tests/reading-full-1.json`). It opens in a full-screen, IELTS computer-delivered layout:
+60-minute countdown, passage and questions side by side, highlight and notes, contrast and text-size options, a submission page and a review table.
+
+- Answers are saved as a draft while you work. After a reload you can resume, and the clock has kept running.
+- Results are stored in `localStorage` (`lexis:attempts`) and included in JSON export/import.
+- Add another reading test from an HTML file: `python3 scripts/build-reading-test.py "reading/FILE.html" <id> "<title>"`, then register it in `src/lib/tests/registry.ts`.
+- The band is an estimate from the standard Academic Reading conversion table.
+
 ## Structure
 
 - `src/lib/` pure logic: `store.ts` (localStorage-backed external store), `actions.ts` (state transitions),

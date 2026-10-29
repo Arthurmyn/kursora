@@ -1,0 +1,140 @@
+"use client";
+
+import { useState } from "react";
+import { Clock, FileText, Play, RotateCcw, Trash2 } from "lucide-react";
+import { formatBand, formatDuration } from "@/lib/tests/scoring";
+import { readDraft } from "@/lib/tests/draft";
+import { SECTION_INFO, TESTS } from "@/lib/tests/registry";
+import type { Section, TestAttempt } from "@/lib/tests/types";
+import { actions, useApp } from "@/hooks/use-app";
+import { Badge } from "@/components/ui/badge";
+import { Button, LinkButton } from "@/components/ui/button";
+import { ConfirmDialog, Dialog } from "@/components/ui/dialog";
+import { Card, EmptyState, PageHeader } from "@/components/ui/misc";
+import { toast } from "@/components/ui/toast";
+
+const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+
+export function SectionPage({ section }: { section: Section }) {
+  const app = useApp();
+  const info = SECTION_INFO[section];
+  const tests = TESTS[section];
+  const attempts = app.attempts.filter((a) => a.section === section);
+  const [open, setOpen] = useState<TestAttempt | null>(null);
+  const [del, setDel] = useState<TestAttempt | null>(null);
+  const [wrongOnly, setWrongOnly] = useState(false);
+
+  const bands = attempts.map((a) => a.band).filter((b): b is number => b !== null);
+  const best = bands.length ? Math.max(...bands) : null;
+  const avg = bands.length ? bands.reduce((a, b) => a + b, 0) / bands.length : null;
+
+  return (
+    <>
+      <PageHeader title={info.label} description={info.blurb} />
+
+      <section aria-labelledby="pick-h" className="mb-10">
+        <h2 id="pick-h" className="mb-4 text-xl font-semibold">Choose a test</h2>
+        {tests.length === 0 ? (
+          <EmptyState icon={<FileText />} title={`No ${info.label.toLowerCase()} tests yet`} description={info.empty} />
+        ) : (
+          <ul className="space-y-3">
+            {tests.map((t) => {
+              const mine = attempts.filter((a) => a.testId === t.id);
+              const top = mine.map((a) => a.band).filter((b): b is number => b !== null);
+              const draft = readDraft(t.id);
+              return (
+                <li key={t.id}>
+                  <Card className="flex flex-wrap items-center justify-between gap-4 p-5">
+                    <div className="min-w-0">
+                      <h3 className="text-lg font-semibold tracking-[-0.02em]">{t.title}</h3>
+                      <p className="mt-0.5 max-w-[60ch] text-sm text-muted">{t.subtitle}</p>
+                      <p className="num mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-subtle">
+                        <span className="inline-flex items-center gap-1.5"><Clock className="size-3.5" />{t.minutes} min</span>
+                        <span>{t.total} questions</span>
+                        <span>{mine.length} {mine.length === 1 ? "attempt" : "attempts"}</span>
+                        {top.length > 0 && <span>Best band {formatBand(Math.max(...top))}</span>}
+                        {draft && <Badge tone="warn">Unfinished attempt</Badge>}
+                      </p>
+                    </div>
+                    <LinkButton href={`/exam/${section}?test=${encodeURIComponent(t.id)}`} variant="primary" size="lg">
+                      {draft ? <RotateCcw className="size-4" /> : <Play className="size-4" />}{draft ? "Resume" : mine.length ? "Take again" : "Start test"}
+                    </LinkButton>
+                  </Card>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby="hist-h">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <h2 id="hist-h" className="text-xl font-semibold">Your results</h2>
+          {attempts.length > 0 && (
+            <p className="num text-sm text-muted">
+              {attempts.length} {attempts.length === 1 ? "attempt" : "attempts"} · best band {formatBand(best)} · average {avg === null ? "–" : avg.toFixed(1)}
+            </p>
+          )}
+        </div>
+        {attempts.length === 0 ? (
+          <p className="rounded-[20px] border border-dashed border-line-strong px-6 py-10 text-center text-sm text-muted">
+            Nothing here yet. After you submit a test, its score, band and the time you took are saved with the date.
+          </p>
+        ) : (
+          <div className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-line text-[13px] text-muted">
+                  <th className="px-4 py-3 font-medium">Taken</th>
+                  <th className="px-4 py-3 font-medium">Test</th>
+                  <th className="px-4 py-3 font-medium">Time used</th>
+                  <th className="px-4 py-3 font-medium">Score</th>
+                  <th className="px-4 py-3 font-medium">Band</th>
+                  <th className="px-4 py-3" />
+                </tr>
+              </thead>
+              <tbody>
+                {attempts.map((a) => (
+                  <tr key={a.id} className="border-b border-line last:border-b-0">
+                    <td className="num whitespace-nowrap px-4 py-3">{when(a.startedAt)}</td>
+                    <td className="px-4 py-3">{a.testTitle}{a.status === "timed-out" && <Badge tone="warn" className="ml-2">Time ran out</Badge>}</td>
+                    <td className="num whitespace-nowrap px-4 py-3">{formatDuration(a.durationSec)}</td>
+                    <td className="num px-4 py-3 font-medium">{a.correct}/{a.total}</td>
+                    <td className="num px-4 py-3 font-semibold text-accent-ink">{formatBand(a.band)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right">
+                      <Button size="sm" onClick={() => { setWrongOnly(false); setOpen(a); }}>Review</Button>
+                      <Button size="icon" variant="ghost" className="ml-1" onClick={() => setDel(a)} aria-label="Delete result"><Trash2 className="size-4" /></Button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className="mt-3 text-xs text-subtle">Band is an estimate from the standard Academic Reading conversion; real tests vary slightly.</p>
+      </section>
+
+      <Dialog open={!!open} onClose={() => setOpen(null)} title={open?.testTitle ?? ""} description={open ? `${when(open.startedAt)} · ${formatDuration(open.durationSec)} · ${open.correct}/${open.total} · band ${formatBand(open.band)}` : ""} wide>
+        {open && (
+          <>
+            <label className="mb-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={wrongOnly} onChange={(e) => setWrongOnly(e.target.checked)} />Show only questions I missed</label>
+            <table className="w-full text-left text-sm">
+              <thead><tr className="border-b border-line text-[13px] text-muted"><th className="py-2 pr-3 font-medium">Q</th><th className="py-2 pr-3 font-medium">Your answer</th><th className="py-2 pr-3 font-medium">Correct</th><th className="py-2 font-medium" /></tr></thead>
+              <tbody>
+                {open.review.filter((r) => !wrongOnly || !r.ok).map((r) => (
+                  <tr key={r.n} className="border-b border-line last:border-b-0">
+                    <td className="num py-2 pr-3">{r.n}</td>
+                    <td className="py-2 pr-3">{r.user || <span className="text-subtle">(no answer)</span>}</td>
+                    <td className="py-2 pr-3">{r.key}</td>
+                    <td className={r.ok ? "py-2 font-medium text-success" : "py-2 font-medium text-danger"}>{r.ok ? "Correct" : "Missed"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )}
+      </Dialog>
+      <ConfirmDialog open={!!del} onClose={() => setDel(null)} danger confirmLabel="Delete" title="Delete this result?" description="The score and answers for this attempt will be removed from your history." onConfirm={() => { if (del) { actions.deleteAttempt(del.id); toast("Result deleted"); } }} />
+    </>
+  );
+}

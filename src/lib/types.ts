@@ -59,7 +59,7 @@ export interface Sentence {
   resolvedAt?: string;
 }
 
-export type ActivityKind = "learned" | "review" | "sentence" | "session" | "import";
+export type ActivityKind = "learned" | "review" | "sentence" | "session" | "import" | "test";
 
 export interface Activity {
   id: string;
@@ -87,12 +87,15 @@ export interface Meta {
   plan?: number;
 }
 
+import type { TestAttempt } from "./tests/types";
+
 export interface AppData {
   items: VocabItem[];
   progress: Record<string, Progress>;
   sentences: Sentence[];
   activity: Activity[];
   customTopics: string[];
+  attempts: TestAttempt[];
   settings: Settings;
   meta: Meta;
 }

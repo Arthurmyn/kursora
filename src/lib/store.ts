@@ -1,7 +1,7 @@
 import { clearAllKeys, backupInvalid, KEYS, readKey, writeKey, type StorageKey } from "./storage";
 import { PLAN_ITEMS, PLAN_VERSION, withPlan } from "./plan";
 import {
-  emptyData, sanitizeActivity, sanitizeItems, sanitizeMeta, sanitizeProgress,
+  emptyData, sanitizeActivity, sanitizeAttempts, sanitizeItems, sanitizeMeta, sanitizeProgress,
   sanitizeSentences, sanitizeSettings, sanitizeTopics,
 } from "./validate";
 import type { AppData } from "./types";
@@ -19,6 +19,7 @@ const SLICES: Record<StorageKey, keyof AppData> = {
   sentences: "sentences",
   activity: "activity",
   topics: "customTopics",
+  attempts: "attempts",
   settings: "settings",
   meta: "meta",
 };
@@ -44,6 +45,7 @@ function load(): Snapshot {
   const sentences = read("sentences");
   const activity = read("activity");
   const topics = read("topics");
+  const attempts = read("attempts");
   const settings = read("settings");
   const metaRead = read("meta");
 
@@ -55,6 +57,7 @@ function load(): Snapshot {
     sentences: sanitizeSentences(val(sentences)),
     activity: sanitizeActivity(val(activity)),
     customTopics: sanitizeTopics(val(topics)),
+    attempts: sanitizeAttempts(val(attempts)),
     settings: sanitizeSettings(val(settings)),
     meta,
   };

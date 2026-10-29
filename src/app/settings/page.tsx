@@ -6,7 +6,7 @@ import { downloadText, itemsToCsv } from "@/lib/csv";
 import { SRS } from "@/lib/constants";
 import { dayKey } from "@/lib/dates";
 import {
-  sanitizeActivity, sanitizeItems, sanitizeMeta, sanitizeProgress, sanitizeSentences, sanitizeSettings, sanitizeTopics,
+  sanitizeActivity, sanitizeAttempts, sanitizeItems, sanitizeMeta, sanitizeProgress, sanitizeSentences, sanitizeSettings, sanitizeTopics,
 } from "@/lib/validate";
 import type { AppData, Direction, Theme } from "@/lib/types";
 import { actions, useApp } from "@/hooks/use-app";
@@ -38,7 +38,7 @@ export default function SettingsPage() {
   const exportJson = () => {
     const payload = {
       app: "lexis", version: 1, exportedAt: new Date().toISOString(),
-      data: { items: app.items, progress: app.progress, sentences: app.sentences, activity: app.activity, customTopics: app.customTopics, settings: app.settings },
+      data: { items: app.items, progress: app.progress, sentences: app.sentences, activity: app.activity, customTopics: app.customTopics, attempts: app.attempts, settings: app.settings },
     };
     downloadText(`lexis-backup-${dayKey()}.json`, JSON.stringify(payload, null, 2), "application/json");
     toast("Backup downloaded");
@@ -61,6 +61,7 @@ export default function SettingsPage() {
           sentences: sanitizeSentences(d.sentences).filter((s) => ids.has(s.itemId)),
           activity: sanitizeActivity(d.activity),
           customTopics: sanitizeTopics(d.customTopics),
+          attempts: sanitizeAttempts(d.attempts),
           settings: sanitizeSettings(d.settings),
           meta: sanitizeMeta({ seeded: true, plan: 1 }),
         },
@@ -126,7 +127,7 @@ export default function SettingsPage() {
             <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" aria-label="Choose backup file" onChange={(e) => onFile(e.target.files?.[0])} />
           </div>
           {importError && <p role="alert" className="mt-3 text-sm text-danger">{importError}</p>}
-          <p className="mt-4 text-[13px] text-subtle">{app.items.length} entries · {app.sentences.length} sentences · {app.activity.length} activity records</p>
+          <p className="mt-4 text-[13px] text-subtle">{app.items.length} entries · {app.sentences.length} sentences · {app.activity.length} activity records · {app.attempts.length} test results</p>
           <div className="mt-6 border-t border-line pt-5">
             <Button variant="danger" onClick={() => setReset(true)}><Trash2 className="size-4" />Reset all data…</Button>
           </div>

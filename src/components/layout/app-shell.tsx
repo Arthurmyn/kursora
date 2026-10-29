@@ -79,6 +79,16 @@ export function AppShell({ children }: { children: ReactNode }) {
   };
   const trail = crumbs(path);
 
+  // The exam is a full-screen experience outside the app chrome.
+  if (path.startsWith("/exam")) {
+    return (
+      <>
+        <Suspense fallback={<PageSkeleton />}>{app.ready ? children : <PageSkeleton />}</Suspense>
+        <Toaster />
+      </>
+    );
+  }
+
   return (
     <div className="min-h-dvh bg-shell md:flex md:gap-3 md:p-3">
       {/* Desktop sidebar */}

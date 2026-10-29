@@ -17,6 +17,7 @@ import { toast } from "@/components/ui/toast";
 import { SentenceList } from "@/components/study/sentence-list";
 import { SentenceWriter } from "@/components/study/sentence-writer";
 import { SpeakButton } from "@/components/vocab/speak-button";
+import { SynonymEditor } from "@/components/vocab/synonym-editor";
 import { TermHighlight } from "@/components/vocab/term-highlight";
 
 export default function LearnPage() {
@@ -215,9 +216,11 @@ export default function LearnPage() {
                 <p className="mt-6 rounded-xl border border-dashed border-line-strong p-4 text-sm text-subtle">No example sentence stored for this entry. You can add one by editing it in the library.</p>
               )}
 
-              {(item.collocations.length > 0 || item.synonyms.length > 0 || item.antonyms.length > 0) && (
+              <SynonymEditor key={item.id} item={item} />
+
+              {(item.collocations.length > 0 || item.antonyms.length > 0) && (
                 <dl className="mt-6 space-y-3 text-sm">
-                  {([["Collocations", item.collocations], ["Synonyms", item.synonyms], ["Antonyms", item.antonyms]] as const).map(([label, list]) =>
+                  {([["Collocations", item.collocations], ["Antonyms", item.antonyms]] as const).map(([label, list]) =>
                     list.length ? (
                       <div key={label} className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
                         <dt className="w-24 shrink-0 text-[13px] text-subtle">{label}</dt>

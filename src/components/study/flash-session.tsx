@@ -181,6 +181,9 @@ function Back({ item, direction }: { item: VocabItem; direction: Direction }) {
           <TermHighlight text={item.example} term={item.term} />
         </p>
       )}
+      {item.synonyms.length > 0 && (
+        <p className="text-sm text-muted"><span className="text-subtle">Synonyms: </span>{item.synonyms.slice(0, 5).join(", ")}</p>
+      )}
       {direction === "en-ru" && item.collocations.length > 0 && (
         <p className="text-sm text-muted">{item.collocations.slice(0, 3).join(" · ")}</p>
       )}

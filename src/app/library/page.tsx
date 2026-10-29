@@ -46,7 +46,7 @@ export default function LibraryPage() {
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const list = app.items.filter((i) => {
-      if (needle && !i.term.toLowerCase().includes(needle) && !i.translation.toLowerCase().includes(needle)) return false;
+      if (needle && !i.term.toLowerCase().includes(needle) && !i.translation.toLowerCase().includes(needle) && !i.synonyms.some((s) => s.toLowerCase().includes(needle))) return false;
       if (topic && i.topic !== topic) return false;
       if (level && i.level !== level) return false;
       if (type && i.type !== type) return false;
@@ -106,7 +106,7 @@ export default function LibraryPage() {
           <div className="mb-5 space-y-3">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-subtle" />
-              <Input value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE); }} placeholder="Search English or Russian…" className="pl-10" aria-label="Search vocabulary" />
+              <Input value={q} onChange={(e) => { setQ(e.target.value); setLimit(PAGE); }} placeholder="Search English, Russian or synonyms…" className="pl-10" aria-label="Search vocabulary" />
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
               <Select value={topic} onChange={(e) => setTopic(e.target.value)} aria-label="Topic">
@@ -170,7 +170,10 @@ export default function LibraryPage() {
                             <TypeBadgeInline type={i.type} />
                           </div>
                         </div>
-                        <p className="truncate text-sm text-muted sm:pr-2">{i.translation}</p>
+                        <div className="min-w-0 sm:pr-2">
+                          <p className="truncate text-sm text-muted">{i.translation}</p>
+                          {i.synonyms.length > 0 && <p className="truncate text-xs text-subtle">≈ {i.synonyms.slice(0, 4).join(", ")}</p>}
+                        </div>
                         <div className="flex items-center gap-3 sm:justify-end">
                           <StatusBadge status={p?.status ?? "new"} />
                           {p?.nextReview && p.status !== "new" && <span className="num hidden text-xs text-subtle xl:inline">{formatDue(p.nextReview)}</span>}

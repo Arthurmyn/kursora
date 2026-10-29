@@ -4,6 +4,7 @@ import { PLAN_VERSION, withPlan } from "./plan";
 import { SAMPLE_ITEMS } from "./sample-data";
 import { applyLearned, applyRating, newProgress } from "./srs";
 import { emptyData } from "./validate";
+import type { TestAttempt } from "./tests/types";
 import type {
   Activity, ActivityKind, AppData, Rating, Sentence, SentenceStatus, Settings, VocabItem,
 } from "./types";
@@ -141,6 +142,16 @@ export function setSentenceResolved(d: AppData, id: string, resolved: boolean, n
       s.id === id ? { ...s, resolved, resolvedAt: resolved ? now.toISOString() : undefined } : s,
     ),
   };
+}
+
+export function addAttempt(d: AppData, attempt: TestAttempt): AppData {
+  if (d.attempts.some((a) => a.id === attempt.id)) return d;
+  const detail = `${attempt.testTitle} · ${attempt.correct}/${attempt.total}`;
+  return { ...d, attempts: [attempt, ...d.attempts], activity: log(d, "test", { detail, count: attempt.correct }, new Date(attempt.finishedAt)) };
+}
+
+export function deleteAttempt(d: AppData, id: string): AppData {
+  return { ...d, attempts: d.attempts.filter((a) => a.id !== id) };
 }
 
 export function addTopic(d: AppData, name: string): AppData {

@@ -3,6 +3,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import * as A from "@/lib/actions";
 import { getServerSnapshot, getSnapshot, resetStorage, subscribe, update } from "@/lib/store";
+import type { TestAttempt } from "@/lib/tests/types";
 import type { Rating, Settings, VocabItem } from "@/lib/types";
 
 export function useSnapshot() {
@@ -24,6 +25,8 @@ export const actions = {
   deleteSentence: (id: string) => update((d) => A.deleteSentence(d, id)),
   setSentenceNote: (id: string, note: string) => update((d) => A.setSentenceNote(d, id, note)),
   resolveSentence: (id: string, v: boolean) => update((d) => A.setSentenceResolved(d, id, v)),
+  addAttempt: (a: TestAttempt) => update((d) => A.addAttempt(d, a)),
+  deleteAttempt: (id: string) => update((d) => A.deleteAttempt(d, id)),
   addTopic: (name: string) => update((d) => A.addTopic(d, name)),
   removeTopic: (name: string) => update((d) => A.removeTopic(d, name)),
   updateSettings: (patch: Partial<Settings>) => update((d) => A.updateSettings(d, patch)),

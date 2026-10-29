@@ -21,6 +21,7 @@ function describe(a: Activity, items: AppData["items"]): string {
     case "review": return `Reviewed “${term ?? "a word"}” · ${a.rating === "again" ? "Again" : a.rating === "hard" ? "Hard" : "Easy"}`;
     case "sentence": return `Saved a sentence for “${term ?? "a word"}”`;
     case "session": return `Finished a ${a.detail === "review" ? "review" : "flashcard"} session (${a.count} cards)`;
+    case "test": return `Finished ${a.detail ?? "a test"}`;
     case "import": return `Imported ${a.count} ${a.count === 1 ? "entry" : "entries"}${a.detail ? ` from ${a.detail}` : ""}`;
   }
 }

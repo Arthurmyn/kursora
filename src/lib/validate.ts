@@ -1,6 +1,7 @@
 import { BUILT_IN_TOPICS, LEVELS, SRS, TYPES } from "./constants";
 import { dayKey } from "./dates";
 import { newProgress } from "./srs";
+import type { TestAttempt } from "./tests/types";
 import type {
   Activity, AppData, Level, Meta, Origin, Progress, Sentence, Settings, Status, VocabItem, VocabType,
 } from "./types";
@@ -30,6 +31,7 @@ export function emptyData(): AppData {
     sentences: [],
     activity: [],
     customTopics: [],
+    attempts: [],
     settings: defaultSettings,
     meta: { seeded: false, version: 1 },
   };
@@ -124,7 +126,7 @@ export function sanitizeSentences(raw: unknown): Sentence[] {
   return out;
 }
 
-const KINDS = ["learned", "review", "sentence", "session", "import"];
+const KINDS = ["learned", "review", "sentence", "session", "import", "test"];
 
 export function sanitizeActivity(raw: unknown): Activity[] {
   if (!Array.isArray(raw)) return [];
@@ -140,6 +142,35 @@ export function sanitizeActivity(raw: unknown): Activity[] {
       rating: v.rating === "again" || v.rating === "hard" || v.rating === "easy" ? v.rating : undefined,
       count: typeof v.count === "number" ? v.count : undefined,
       detail: typeof v.detail === "string" ? v.detail : undefined,
+    });
+  }
+  return out;
+}
+
+const SECTIONS = ["listening", "reading", "writing", "speaking"];
+
+export function sanitizeAttempts(raw: unknown): TestAttempt[] {
+  if (!Array.isArray(raw)) return [];
+  const out: TestAttempt[] = [];
+  for (const v of raw) {
+    if (!isObj(v) || !str(v.id) || !str(v.testId) || !isIso(v.startedAt) || !isIso(v.finishedAt)) continue;
+    const review = Array.isArray(v.review)
+      ? v.review.filter(isObj).map((r) => ({ n: num(r.n), user: str(r.user), key: str(r.key), ok: r.ok === true }))
+      : [];
+    out.push({
+      id: str(v.id),
+      section: SECTIONS.includes(str(v.section)) ? (v.section as TestAttempt["section"]) : "reading",
+      testId: str(v.testId),
+      testTitle: str(v.testTitle, "Test"),
+      startedAt: v.startedAt,
+      finishedAt: v.finishedAt,
+      durationSec: Math.max(0, Math.round(num(v.durationSec))),
+      limitSec: Math.max(0, Math.round(num(v.limitSec))),
+      status: v.status === "timed-out" ? "timed-out" : "completed",
+      correct: Math.max(0, Math.round(num(v.correct))),
+      total: Math.max(0, Math.round(num(v.total))),
+      band: typeof v.band === "number" && Number.isFinite(v.band) ? v.band : null,
+      review,
     });
   }
   return out;

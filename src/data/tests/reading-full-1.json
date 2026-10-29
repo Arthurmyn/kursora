@@ -1,0 +1,418 @@
+{
+ "id": "reading-full-1",
+ "section": "reading",
+ "title": "Full Reading Test 1",
+ "subtitle": "The Trans-Australian Railway (TAR) · How plants fight back · Conscious and Unconscious Thought",
+ "source": "FULL READING.html",
+ "minutes": 60,
+ "total": 40,
+ "parts": [
+  {
+   "range": [
+    1,
+    13
+   ],
+   "passage": {
+    "title": "READING PASSAGE 1",
+    "sub": "The Trans-Australian Railway (TAR)",
+    "time": "You should spend about 20 minutes on Questions 1–13.",
+    "paras": [
+     {
+      "text": "Up until the first part of the 20th century, communications across the Australian continent were relatively undeveloped. Perth, the capital of Western Australia, remained isolated from Australia's eastern states until the Trans-Australian Railway (TAR) was built across the arid area known as the Nullarbor (No Trees) Plain. During the 19th century, the only form of transport between the west coast and the eastern cities was a long and often rough sea voyage across the Great Australian Bight, while the first east-west crossing of the Nullarbor Plain on foot was achieved by the English explorer Edward Eyre and his indigenous Australian guide Wylie in 1841. In 1877 a telegraph line was built across the plain, and it was this man-made structure that a mining engineer called Arthur Richardson followed, when he set out in 1896 to be the first to ride a bicycle around the Australian continent."
+     },
+     {
+      "text": "The first railway in Western Australia had opened in 1871, and by 1896 there was a 313-mile line going eastwards through the inhospitable landscape as far as Kalgoorlie. This line was built alongside a pipeline carrying drinking water to the arid goldfields around Kalgoorlie. Meanwhile, in the south-east of the continent, a railway line from Port Augusta to Oodnadetta had opened in 1891. These early railways in both the east and the west were built to the narrow gauge of 3ft 6in."
+     },
+     {
+      "text": "In 1901, the self-governing colonies of Queensland, New South Wales, Victoria, Tasmania, South Australia and Western Australia got together to form a federation. One of the incentives held out to Western Australia to become a member had been the promise of a trans-continental railway linking Perth with the eastern cities. A survey of the route across the featureless Nullarbor Plain was completed in 1909, and construction started to join the two existing railways at each end in 1912. Despite the onset of the First World War, work progressed until the two lines finally converged, at a site in an area of desert, in 1917. The railway's claim to fame is that its route includes the longest stretch — 297 miles — of straight track in the world. Although the existing railways at each end had been built to the narrow gauge, the new 1,052-mile stretch was built to the standard gauge of 4ft 8½in. These two breaks of gauge would mean a true trans-continental service did not exist until 1970."
+     },
+     {
+      "text": "Water supplies for steam engines on the TAR route were non-existent, as the railway did not cross a permanent watercourse along its entire length. To overcome this, the TAR line's original chief engineer had requested diesel engines, but his request was not granted, so steam haulage had to be supported by extra water tankers carried on each train. Australian-built diesel-electric engines eventually replaced steam haulage in 1951."
+     },
+     {
+      "text": "As well as being an important freight route, the new line saw the introduction of the Trans-Australian Express, a service which commenced running in 1917 to serve isolated communities and settlements along its route. For much of its long-running life, this twice-weekly train consisted solely of sleeping cars; seated accommodation was only included from 1981 until the service terminated ten years later. The route of the train was extended following the conversion to standard gauge of its narrow-gauge sections in 1970, but facing increased competition from air travel it last ran in June 1991."
+     },
+     {
+      "text": "One long-lived curiosity of the trans-Australian network was the Tea and Sugar Train, which also started running in 1917. The train brought to communities along the route not only the necessities for everyday life, but also a butcher's shop, medical facilities and a cinema. It last ran in 1996."
+     },
+     {
+      "text": "Despite the withdrawal of the Trans-Australian Express between Adelaide and Perth in 1991, the Indian Pacific service has operated between Sydney on the east coast and Perth since 1970, the year that the TAR route was completely converted to standard gauge. This service is operated by Great Southern Rail. It runs twice a week between Adelaide and Perth, and once a week between Sydney and Perth. The journey time for the complete 2,704-mile journey is 66½ hours westbound and 71¼ hours eastbound."
+     },
+     {
+      "text": "The Indian Pacific service calls at the isolated outback railway settlements of Pimba, which has a population of around fifty, Kingoonya, which only has a hotel, and Tarcoola, which has a population of around forty and is a junction for the south-north line to Darwin. It then travels to Cook, which, despite having a population of fewer than ten, is a scheduled stop, before crossing the Nullarbor Plain in a dead straight line for 297 miles to Loongana, which is uninhabited and is a request stop, and Rawlinna, also a request stop serving Australia's largest sheep station. Civilisation is eventually reached at Kalgoorlie before the last leg of the journey westwards to East Perth Station. The train has carriages with seating, sleeping cars, a restaurant car, and wagons conveying passengers' motor cars."
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "instructions",
+     "title": "Questions 1–8",
+     "text": "Complete the table below. Choose **ONE WORD ONLY** from the passage for each answer."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Date",
+      "Details"
+     ],
+     "rows": [
+      [
+       "19th century",
+       "lack of public transport across the continent resulted in people travelling by {{1}}"
+      ],
+      [
+       "1841",
+       "an explorer walked across the Nullarbor Plain with the help of a {{2}}"
+      ],
+      [
+       "1877",
+       "equipment for the {{3}} was installed in the Nullarbor Plain"
+      ],
+      [
+       "1896",
+       "a new railway line in Western Australia followed the route of a {{4}}"
+      ],
+      [
+       "1901",
+       "the prospect of an interstate railway persuaded Western Australia to join a {{5}}"
+      ],
+      [
+       "1917",
+       "TAR was completed in a {{6}} location\n\nthe {{7}} section of TAR was longer than that in any other country\n\nthe new 4ft 8½in TAR track was a {{8}} width"
+      ]
+     ]
+    },
+    {
+     "type": "instructions",
+     "title": "Questions 9–13",
+     "text": "Do the following statements agree with the information given in Reading Passage 1? Write **TRUE**, **FALSE**, or **NOT GIVEN**."
+    },
+    {
+     "type": "select",
+     "items": [
+      {
+       "n": 9,
+       "text": "The first chief engineer's recommendation for TAR trains was fully implemented."
+      },
+      {
+       "n": 10,
+       "text": "The Trans-Australian Express was popular with both local residents and tourists."
+      },
+      {
+       "n": 11,
+       "text": "Demand for Trans-Australian Express services eventually fell due to the availability of alternative transport."
+      },
+      {
+       "n": 12,
+       "text": "The Tea and Sugar Train provided health services as well as food supplies."
+      },
+      {
+       "n": 13,
+       "text": "The Indian Pacific service was introduced before the entire TAR route became a standard gauge."
+      }
+     ],
+     "options": [
+      "TRUE",
+      "FALSE",
+      "NOT GIVEN"
+     ]
+    }
+   ]
+  },
+  {
+   "range": [
+    14,
+    27
+   ],
+   "passage": {
+    "title": "READING PASSAGE 2",
+    "sub": "How plants fight back",
+    "time": "You should spend about 20 minutes on Questions 14–27.",
+    "paras": [
+     {
+      "letter": "A",
+      "text": "Recent research has shown that plants are more aware of their environment and more active in their responses than was ever previously imagined. Simon Gilroy, a professor of botany at the University of Wisconsin-Madison in the USA, has spent much of his career trying to understand how plants work. Now, Gilroy and one of his postdoctoral researchers, Masatsugu Toyota, have produced a series of videos that shows how plants responded when they subjected them to wounds, including scissor cuts and caterpillar bites."
+     },
+     {
+      "letter": "B",
+      "text": "Gilroy and Toyota discovered that when one part of a plant is attacked or damaged, a wave of calcium spreads throughout the rest of the plant. The calcium alerts the plant to danger and the need to deploy defence tactics. The team were able to see this by utilising a naturally occurring fluorescent-green protein which binds to the calcium, making its path visible. While scientists already knew that plants reacted to danger via an electrical charge that moves across the plant, they didn't know exactly how it happened. Gilroy and Toyota suspected it had something to do with calcium and were able to confirm their suspicions. They were also able to reveal how glutamate — an abundant neurotransmitter in animals — triggers this wave of calcium."
+     },
+     {
+      "letter": "C",
+      "text": "The find was fortuitous given that Gilroy hadn't intended to study wounding at all. His real passion is understanding how plants sense gravity and seem to know which way is up — something that's proving extremely hard to work out. It was during the early stages of an experiment into gravity that Toyota came across the wounding response. ‘We work very intensely on the calcium signal, because it's a ubiquitous signal. Biology uses it absolutely everywhere,’ explains Gilroy. ‘It makes your heart beat, it makes your muscles contract. Plants use it for a lot of their signalling machinery. We had some hints that the gravity-sensing system is based around the calcium signal, and so we were developing the technology to image calcium cells in real-time.’ It was during this process that Gilroy and Toyota realised they'd captured something never usually visible to humans."
+     },
+     {
+      "letter": "D",
+      "text": "The team found that the calcium travels at one millimetre per second, fast enough to spread to other leaves in just a couple of minutes. From the data collected up to now, it appears that how far the calcium travels depends on the extent of the wound, or, as Gilroy puts it, ‘The more you hurt it, the louder it screams.’ That ‘scream’ can result in a range of responses. ‘Plants are masters of chemistry,’ says Gilroy. ‘We deal with the world by running away from it; plants deal with the world by growing in response to it, or by making a tonne of stuff.’ That ‘tonne of stuff’ could be chemicals that poison a hungry insect, or that make the plant unattractive, tough or unpalatable. Some plants even make proteins that block the ability of a caterpillar's gut to digest the plant material. This is dinner that fights back."
+     },
+     {
+      "letter": "E",
+      "text": "The next step for Gilroy and his team is to delve deeper into the signalling response on a cellular level, dissecting the genes and proteins responsible. In contrast to our understanding of human nerve cells, Gilroy admits that the equivalent responses in plants are still barely understood. He is also going to widen the scope of the study and look at other signals that plants send out — signals regarding temperature and changes in light and touch. Gilroy explains that there may be a wider use for the research, albeit a long way in the future. Once scientists have managed to identify the specific genes that make the signalling process work and can understand what happens when you switch those genes on and off, it's not hard to think about the potential. ‘You can imagine that we should be able to take a crop plant and switch on its defences on-call,’ says Gilroy. ‘We're nowhere near that point yet, but once we get there — say you're in a field and you predict there's going to be an outbreak of some pest — you could go in and pre-defend all of the plants in the field, but you do it on-call so the plants aren't wasting their resources defending themselves the whole time.’"
+     },
+     {
+      "letter": "F",
+      "text": "For now, though, Gilroy is happy to simply increase understanding of plants. He is energetic in his insistence that they are not the inactive and unreceptive organisms that people generally believe them to be. For that reason, he's as enthusiastic about the way the videos bring the response process to life as he is about the future potential of the research. ‘When you look at a plant, just because it doesn't do what we do, and it doesn't move, that doesn't mean it isn't doing anything. They're hugely dynamic organisms,’ he says."
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "instructions",
+     "title": "Questions 14–18",
+     "text": "Reading Passage 2 has six sections, A–F. Which section contains the following information? **You may use any letter more than once.**"
+    },
+    {
+     "type": "select",
+     "items": [
+      {
+       "n": 14,
+       "text": "an explanation of how scientists were able to observe plants sending warning signals"
+      },
+      {
+       "n": 15,
+       "text": "examples of the means used by scientists to provoke plants' signalling response"
+      },
+      {
+       "n": 16,
+       "text": "reference to the idea that we could one day manipulate plants' signalling abilities"
+      },
+      {
+       "n": 17,
+       "text": "the purpose of the research which led to Gilroy and Toyota's discovery"
+      },
+      {
+       "n": 18,
+       "text": "a comparison regarding levels of scientific knowledge about responses in plants and humans"
+      }
+     ],
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ]
+    },
+    {
+     "type": "instructions",
+     "title": "Questions 19–23",
+     "text": "Complete the summary below. Choose **ONE WORD ONLY** from the passage for each answer."
+    },
+    {
+     "type": "summary",
+     "heading": "Gilroy and Toyota's research",
+     "text": "As part of their research at the University of Wisconsin-Madison, Simon Gilroy and Masatsugu Toyota made several {{19}} revealing plants' reactions to cuts, bites and other {{20}}.\n\nThese indicated how the spread of calcium warns plants about the presence of {{21}}. The use of a brightly coloured {{22}} enabled the researchers to see the movement of calcium through the plant. The research also showed how {{23}} activates the release of calcium in the plant."
+    },
+    {
+     "type": "instructions",
+     "title": "Questions 24 and 25",
+     "text": "Choose **TWO** letters, A–E."
+    },
+    {
+     "type": "multi",
+     "start": 24,
+     "end": 25,
+     "title": "Which TWO aspects of the calcium signal in plants does the writer mention?",
+     "options": [
+      "A the volume of calcium released following an attack",
+      "B the rate at which calcium flows through plants",
+      "C the different parts of the plant where calcium is produced",
+      "D the species of plants which produce calcium as a warning signal",
+      "E the link between the severity of an attack and the distance calcium moves"
+     ]
+    },
+    {
+     "type": "instructions",
+     "title": "Questions 26 and 27",
+     "text": "Choose **TWO** letters, A–E."
+    },
+    {
+     "type": "multi",
+     "start": 26,
+     "end": 27,
+     "title": "Gilroy's team have made certain plans for the future. Which TWO plans are mentioned by the writer?",
+     "options": [
+      "A research plants' reactions to heat and cold",
+      "B use their findings to help grow a greater variety of crops",
+      "C investigate warning signals in organisms other than plants",
+      "D analyse further the chemical processes involved in signalling responses",
+      "E conduct studies to compare human cell and plant cell behaviour"
+     ]
+    }
+   ]
+  },
+  {
+   "range": [
+    28,
+    40
+   ],
+   "passage": {
+    "title": "READING PASSAGE 3",
+    "sub": "Conscious and Unconscious Thought",
+    "time": "You should spend about 20 minutes on Questions 28–40.",
+    "paras": [
+     {
+      "text": "Great scientists and artists have long known about the unconscious mind. The founder of psychoanalysis, Sigmund Freud, argued that most of our real motivation lies below conscious awareness and that we require the services of a psychoanalyst to explain ourselves to ourselves. Even those celebrated scientists who believe that Freud exaggerated the importance of the unconscious argue that it is a part of our minds which we should learn to control and take advantage of."
+     },
+     {
+      "text": "The great mathematician Alfred North Whitehead seemed to be a supporter of unconscious mental processing when he said: ‘It is a profoundly erroneous truism, repeated by all copybooks and by eminent people making speeches, that we should cultivate the habit of thinking about what we are doing. The precise opposite is the case.’ What Whitehead meant by this is that some of the greatest breakthroughs in creativity occur when a problem is consciously shelved for a while — ‘don't think about it, just sleep on it’ — after which the unconscious mind offers a solution. This is a process which psychoanalysts call ‘incubation’."
+     },
+     {
+      "text": "Now the latest psychological research confirms that we can all incubate a problem to our own advantage. Ap Dijksterhuis, a psychologist at the University of Amsterdam, has recently published a series of experiments in which students were presented with complex everyday problems to solve. In one experiment they were given the opportunity to think carefully about a decision; in another experiment they were distracted by an irrelevant task whilst making a decision. The surprising result, published in the Journal of Personality and Social Psychology, was that ‘unconscious’ thinkers made the better decisions."
+     },
+     {
+      "text": "Timothy Wilson and colleagues from the University of Virginia's psychology department conducted another experiment. Participants were presented with five posters and asked to choose one to take home. A little later, they were telephoned and asked how satisfied they were with their choice — a measure of whether they had made the right decision from a subjective point of view. Some participants had picked their poster straight away, whereas others were asked to analyse carefully the pros and cons of each poster. It turned out that people who had analysed were less satisfied with their choice than people who had not applied logic. Paradoxically, it seems that those who had consciously weighed up the various attributes had made relatively poor decisions."
+     },
+     {
+      "text": "The conclusion that has to be drawn from current research suggests the somewhat counter-intuitive idea that the more complex a problem is, the less likely it becomes that conscious thought can contribute much. If a dilemma is particularly difficult, a lot of information has to be taken into account and it appears that conscious thought is not good at this. The message is that when it comes to intricate problems with many variables, you should let the unconscious deal with it."
+     },
+     {
+      "text": "Using dreaming is one way of doing this. Dreams are the part of sleep most strongly correlated with rapid eye movement (REM) and have been associated with enhanced creativity and novel solutions. The latest research suggests that, if you want to enhance unconscious problem-solving, you should try to think about your problems immediately after dreaming. In a recent experiment, psychiatrist Matthew Walker and colleagues from the Laboratory of Neurophysiology at Harvard Medical School woke up half of their experimental subjects immediately after REM sleep, and the other half just after sleep with no dreams, and then asked them to solve crossword puzzles. REM awakenings provided a 32 per cent advantage in the number of puzzles solved, compared with non-REM awakenings."
+     },
+     {
+      "text": "But you don't have to be asleep to use the unconscious mind. When you are not thinking of anything in particular, daydreams are useful in the quest for creativity. Daniel Goleman, the famous psychologist who proposed the theory of ‘emotional intelligence’, urges us to be more aware of, and discount, a key obstacle that the conscious mind imposes on the unconscious: that of self-censorship. This is the voice that whispers to you, ‘they'll think I'm foolish’ or ‘that will never work’, keeping you imprisoned within the boundaries of what is deemed acceptable. Howard Gardner, a professor of cognition and education at Harvard University, suggests that we free ourselves from the straitjacket of always doing things the same way. In seeking to go beyond the routine and conventional, you will gain confidence in trusting your unconscious, he says."
+     }
+    ]
+   },
+   "blocks": [
+    {
+     "type": "instructions",
+     "title": "Questions 28–31",
+     "text": "Match each statement with the correct person, A–F."
+    },
+    {
+     "type": "list",
+     "title": "List of People",
+     "items": [
+      "A Alfred North Whitehead",
+      "B Ap Dijksterhuis",
+      "C Timothy Wilson",
+      "D Matthew Walker",
+      "E Daniel Goleman",
+      "F Howard Gardner"
+     ]
+    },
+    {
+     "type": "select",
+     "items": [
+      {
+       "n": 28,
+       "text": "People find it easier to solve problems at a particular point in the sleep cycle."
+      },
+      {
+       "n": 29,
+       "text": "People should change their general behaviour patterns in order to benefit more from the unconscious."
+      },
+      {
+       "n": 30,
+       "text": "When solving problems, people should try to ignore negative thoughts."
+      },
+      {
+       "n": 31,
+       "text": "People can come up with ideas which are more innovative if they temporarily put a problem aside."
+      }
+     ],
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ]
+    },
+    {
+     "type": "instructions",
+     "title": "Questions 32–34",
+     "text": "Complete the summary below. Choose **NO MORE THAN TWO WORDS** from the passage for each answer."
+    },
+    {
+     "type": "summary",
+     "text": "Many scientists argue that people should make better use of their unconscious mind. Alfred North Whitehead, for example, gave support for the idea of {{32}}: a term for people deliberately ignoring a problem over a period of time.\n\nExperiments in Amsterdam that required students to consider a tricky situation found them making good decisions while carrying out an unconnected {{33}}. Similarly, an experiment in Virginia which required subjects to make a selection from a number of different {{34}} found people feeling happier with their decisions if they had made them quickly."
+    },
+    {
+     "type": "instructions",
+     "title": "Questions 35–40",
+     "text": "Do the following statements agree with the information given in Reading Passage 3? Write **TRUE**, **FALSE**, or **NOT GIVEN**."
+    },
+    {
+     "type": "select",
+     "items": [
+      {
+       "n": 35,
+       "text": "Our unconscious mind helps us more than our conscious mind with complex problems."
+      },
+      {
+       "n": 36,
+       "text": "Resting before going to sleep can result in improved solutions to problems."
+      },
+      {
+       "n": 37,
+       "text": "Problems are more likely to be solved after dreamless sleep."
+      },
+      {
+       "n": 38,
+       "text": "Matthew Walker's team assessed their subjects using a memory test."
+      },
+      {
+       "n": 39,
+       "text": "Daydreams are more helpful to the unconscious than dreams which occur during sleep."
+      },
+      {
+       "n": 40,
+       "text": "People often create their own barriers to problem-solving."
+      }
+     ],
+     "options": [
+      "TRUE",
+      "FALSE",
+      "NOT GIVEN"
+     ]
+    }
+   ]
+  }
+ ],
+ "answers": {
+  "1": "SEA",
+  "2": "GUIDE",
+  "3": "TELEGRAPH",
+  "4": "PIPELINE",
+  "5": "FEDERATION",
+  "6": "DESERT",
+  "7": "STRAIGHT",
+  "8": "STANDARD",
+  "9": "FALSE",
+  "10": "NOT GIVEN",
+  "11": "TRUE",
+  "12": "TRUE",
+  "13": "FALSE",
+  "14": "B",
+  "15": "B",
+  "16": "E",
+  "17": "C",
+  "18": "E",
+  "19": "VIDEOS",
+  "20": "WOUNDS",
+  "21": "DANGER",
+  "22": "PROTEIN",
+  "23": "GLUTAMATE",
+  "24": "B",
+  "25": "E",
+  "26": "A",
+  "27": "D",
+  "28": "D",
+  "29": "F",
+  "30": "E",
+  "31": "A",
+  "32": "INCUBATION",
+  "33": "TASK",
+  "34": "POSTERS",
+  "35": "TRUE",
+  "36": "NOT GIVEN",
+  "37": "FALSE",
+  "38": "FALSE",
+  "39": "NOT GIVEN",
+  "40": "TRUE"
+ }
+}

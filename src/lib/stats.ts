@@ -44,7 +44,7 @@ export function learnedByDay(d: Pick<AppData, "items" | "progress">): Map<string
 
 export function activeDays(activity: Activity[]): Set<string> {
   const s = new Set<string>();
-  for (const a of activity) if (a.kind === "learned" || a.kind === "review" || a.kind === "sentence") s.add(a.day);
+  for (const a of activity) if (a.kind === "learned" || a.kind === "review" || a.kind === "sentence" || a.kind === "test") s.add(a.day);
   return s;
 }
 
