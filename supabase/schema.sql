@@ -46,3 +46,22 @@ create policy "own recording files" on storage.objects
   for all to authenticated
   using (bucket_id = 'recordings' and (storage.foldername(name))[1] = auth.uid()::text)
   with check (bucket_id = 'recordings' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Telegram reminders. One row per user: which chat to message, at which local times.
+-- The Edge Function "telegram-reminders" (see supabase/functions) reads this table with the service role.
+create table if not exists public.reminders (
+  user_id uuid primary key default auth.uid() references auth.users (id) on delete cascade,
+  enabled boolean not null default true,
+  chat_id bigint,
+  link_code text,
+  times text[] not null default array['09:00', '12:30', '16:00', '19:30', '22:00'],
+  tz text not null default 'Europe/Moscow',
+  last_slot text
+);
+
+alter table public.reminders enable row level security;
+
+drop policy if exists "own reminders" on public.reminders;
+create policy "own reminders" on public.reminders
+  for all to authenticated
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);

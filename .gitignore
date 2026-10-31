@@ -44,3 +44,9 @@ next-env.d.ts
 /Full-files.zip
 /public/tests-local/
 !.env.example
+
+# Generated cron SQL contains a secret
+supabase/*.generated.sql
+
+# Supabase CLI local state
+supabase/.temp/

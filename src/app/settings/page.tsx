@@ -6,7 +6,7 @@ import { downloadText, itemsToCsv } from "@/lib/csv";
 import { SRS } from "@/lib/constants";
 import { dayKey } from "@/lib/dates";
 import {
-  sanitizeActivity, sanitizeAttempts, sanitizeItems, sanitizeMeta, sanitizeProgress, sanitizeSentences, sanitizeSettings, sanitizeTopics,
+  sanitizeActivity, sanitizeAttempts, sanitizeItems, sanitizeMeta, sanitizePractice, sanitizeProgress, sanitizeSentences, sanitizeSettings, sanitizeTopics,
 } from "@/lib/validate";
 import type { AppData, Direction, Theme } from "@/lib/types";
 import { actions, useApp } from "@/hooks/use-app";
@@ -15,6 +15,7 @@ import { ConfirmDialog } from "@/components/ui/dialog";
 import { Field, Input } from "@/components/ui/fields";
 import { Card, PageHeader, Segmented } from "@/components/ui/misc";
 import { toast } from "@/components/ui/toast";
+import { RemindersSection } from "@/components/reminders-section";
 import { CloudSection } from "@/components/cloud-section";
 import { wipeCloud } from "@/lib/cloud/sync";
 import { useCloud } from "@/hooks/use-cloud";
@@ -43,7 +44,7 @@ export default function SettingsPage() {
   const exportJson = () => {
     const payload = {
       app: "lexis", version: 1, exportedAt: new Date().toISOString(),
-      data: { items: app.items, progress: app.progress, sentences: app.sentences, activity: app.activity, customTopics: app.customTopics, attempts: app.attempts, settings: app.settings },
+      data: { items: app.items, progress: app.progress, sentences: app.sentences, activity: app.activity, customTopics: app.customTopics, attempts: app.attempts, practice: app.practice, settings: app.settings },
     };
     downloadText(`lexis-backup-${dayKey()}.json`, JSON.stringify(payload, null, 2), "application/json");
     toast("Backup downloaded");
@@ -67,6 +68,7 @@ export default function SettingsPage() {
           activity: sanitizeActivity(d.activity),
           customTopics: sanitizeTopics(d.customTopics),
           attempts: sanitizeAttempts(d.attempts),
+          practice: sanitizePractice(d.practice),
           settings: sanitizeSettings(d.settings),
           meta: sanitizeMeta({ seeded: true, plan: 1 }),
         },
@@ -126,6 +128,10 @@ export default function SettingsPage() {
           <CloudSection />
         </Section>
 
+        <Section title="Telegram reminders" description="Spiral repetition: messages through the day with how many words are waiting.">
+          <RemindersSection />
+        </Section>
+
         <Section title="Your data" description="Everything is kept in this browser first, so the app also works offline. Without cloud backup nothing syncs between devices, and clearing site data erases it, so export a backup regularly.">
           <div className="flex flex-wrap gap-2">
             <Button onClick={exportJson}><Download className="size-4" />Export JSON backup</Button>
@@ -145,8 +151,9 @@ export default function SettingsPage() {
         <Section title="How review scheduling works" description="A simple, fixed rule set. There is no hidden model.">
           <ul className="space-y-2.5 text-sm text-muted">
             <li><strong className="text-fg">Again</strong>: due again in {SRS.againMinutes} minutes, and the interval shrinks to 30%. {SRS.lapsesToLearning} fails in a row put the word back in Learning.</li>
-            <li><strong className="text-fg">Hard</strong>: the first pass is 1 day, then the interval grows slowly (+1 day or ×1.2).</li>
-            <li><strong className="text-fg">Easy</strong>: the first pass is {SRS.firstEasyDays} days, then the interval is multiplied by the word&apos;s ease factor (starts at {SRS.startEase}, rises on Easy, falls on Again and Hard).</li>
+            <li><strong className="text-fg">Spiral</strong>: a newly learned word comes back after {SRS.stepHours[0]} hours and again {SRS.stepHours[1]} hours later (on Hard or Easy). Only then do day-long intervals start.</li>
+            <li><strong className="text-fg">Hard</strong>: after the spiral the first pass is 1 day, then the interval grows slowly (+1 day or ×1.2).</li>
+            <li><strong className="text-fg">Easy</strong>: after the spiral the first pass is {SRS.firstEasyDays} days, then the interval is multiplied by the word&apos;s ease factor (starts at {SRS.startEase}, rises on Easy, falls on Again and Hard).</li>
             <li><strong className="text-fg">Mastered</strong> only when the interval reaches {SRS.masteredDays} days after at least {SRS.masteredSuccesses} successful reviews. Opening a word never changes its status.</li>
             <li><strong className="text-fg">Due today</strong> means the next review date is today or earlier in your local time.</li>
           </ul>
