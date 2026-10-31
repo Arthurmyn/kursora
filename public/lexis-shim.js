@@ -23,4 +23,13 @@
       }
     }
   });
+
+  /* Interface tweaks for every test page: line icons instead of emoji, and one text-selection toolbar. */
+  function loadUi() {
+    var el = document.createElement("script");
+    el.src = "/lexis-ui.js";
+    document.body.appendChild(el);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadUi);
+  else loadUi();
 })();

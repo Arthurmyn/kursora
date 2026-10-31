@@ -100,7 +100,7 @@ export function EmbedRunner({ test, onExit }: { test: EmbeddedTest; onExit: () =
           title={test.title}
           className="min-h-0 w-full flex-1 border-0 bg-white"
           sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads allow-pointer-lock"
-          allow="fullscreen; autoplay"
+          allow="fullscreen; autoplay; clipboard-write"
           allowFullScreen
         />
       )}
