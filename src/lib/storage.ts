@@ -1,6 +1,6 @@
 const PREFIX = "lexis:";
 
-export const KEYS = ["items", "progress", "sentences", "activity", "topics", "attempts", "settings", "meta"] as const;
+export const KEYS = ["items", "progress", "sentences", "activity", "topics", "attempts", "practice", "settings", "meta"] as const;
 export type StorageKey = (typeof KEYS)[number];
 
 export type ReadResult = { status: "missing" } | { status: "invalid"; raw: string } | { status: "ok"; value: unknown };

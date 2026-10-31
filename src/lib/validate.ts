@@ -3,7 +3,7 @@ import { dayKey } from "./dates";
 import { newProgress } from "./srs";
 import type { TestAttempt } from "./tests/types";
 import type {
-  Activity, AppData, Level, Meta, Origin, Progress, Sentence, Settings, Status, VocabItem, VocabType,
+  Activity, AppData, Level, Meta, Origin, PracticeResult, Profile, Progress, Sentence, Settings, SkillKey, Status, VocabItem, VocabType,
 } from "./types";
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -32,6 +32,7 @@ export function emptyData(): AppData {
     activity: [],
     customTopics: [],
     attempts: [],
+    practice: [],
     settings: defaultSettings,
     meta: { seeded: false, version: 1 },
   };
@@ -99,6 +100,7 @@ export function sanitizeProgress(raw: unknown): Record<string, Progress> {
       successes: Math.max(0, num(v.successes)),
       failures: Math.max(0, num(v.failures)),
       streakFails: Math.max(0, num(v.streakFails)),
+      step: Number.isInteger(v.step) && (v.step as number) > 0 ? Math.min(v.step as number, SRS.stepHours.length) : undefined,
       interval: Math.max(0, num(v.interval)),
       ease: Math.max(SRS.minEase, num(v.ease, base.ease)),
     };
@@ -201,6 +203,56 @@ export function sanitizeTopics(raw: unknown): string[] {
   });
 }
 
+const SKILLS: SkillKey[] = ["listening", "reading", "writing", "speaking"];
+const band = (v: unknown): number | undefined => {
+  const n = typeof v === "number" ? v : NaN;
+  return Number.isFinite(n) && n >= 0 && n <= 9 ? Math.round(n * 2) / 2 : undefined;
+};
+
+export function sanitizeProfile(raw: unknown): Profile | undefined {
+  if (!isObj(raw)) return undefined;
+  const targets: Profile["targets"] = {};
+  const manual: Profile["manual"] = {};
+  for (const k of SKILLS) {
+    const t = isObj(raw.targets) ? band(raw.targets[k]) : undefined;
+    if (t !== undefined) targets[k] = t;
+    const m = isObj(raw.manual) && isObj(raw.manual[k]) ? raw.manual[k] : null;
+    const mb = m ? band(m.band) : undefined;
+    if (m && mb !== undefined && isIso(m.at)) manual[k] = { band: mb, at: m.at };
+  }
+  const lv = isObj(raw.level) ? raw.level : null;
+  const lb = lv ? band(lv.band) : undefined;
+  return {
+    name: str(raw.name).slice(0, 60),
+    examType: raw.examType === "general" ? "general" : "academic",
+    examDate: /^\d{4}-\d{2}-\d{2}$/.test(str(raw.examDate)) ? str(raw.examDate) : "",
+    reason: str(raw.reason).slice(0, 200),
+    target: band(raw.target) ?? 7,
+    targets,
+    manual,
+    level: lv && lb !== undefined && isIso(lv.at)
+      ? { at: lv.at, band: lb, cefr: str(lv.cefr), correct: Math.max(0, Math.round(num(lv.correct))), total: Math.max(0, Math.round(num(lv.total))) }
+      : undefined,
+  };
+}
+
+export function sanitizePractice(raw: unknown): PracticeResult[] {
+  if (!Array.isArray(raw)) return [];
+  const out: PracticeResult[] = [];
+  for (const v of raw) {
+    if (!isObj(v) || !str(v.id) || !isIso(v.at) || !Array.isArray(v.items)) continue;
+    out.push({
+      id: str(v.id),
+      at: v.at,
+      kind: v.kind === "level" ? "level" : "drill",
+      correct: Math.max(0, Math.round(num(v.correct))),
+      total: Math.max(0, Math.round(num(v.total))),
+      items: v.items.filter(isObj).slice(0, 60).map((i) => ({ tag: str(i.tag), prompt: str(i.prompt).slice(0, 400), user: str(i.user).slice(0, 200), key: str(i.key).slice(0, 200), ok: i.ok === true })),
+    });
+  }
+  return out.sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 150);
+}
+
 export function sanitizeSettings(raw: unknown): Settings {
   const d = defaultSettings;
   if (!isObj(raw)) return d;
@@ -211,6 +263,7 @@ export function sanitizeSettings(raw: unknown): Settings {
     dailyReviewGoal: goal(raw.dailyReviewGoal, d.dailyReviewGoal),
     direction: raw.direction === "ru-en" ? "ru-en" : "en-ru",
     showTranslation: raw.showTranslation !== false,
+    profile: sanitizeProfile(raw.profile),
   };
 }
 

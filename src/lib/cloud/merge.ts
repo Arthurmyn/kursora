@@ -1,6 +1,6 @@
 import type { SyncKey } from "../store";
 import type { TestAttempt } from "../tests/types";
-import type { Activity, Progress, Sentence, VocabItem } from "../types";
+import type { Activity, PracticeResult, Progress, Sentence, VocabItem } from "../types";
 
 /**
  * Combines this device's copy of a slice with the cloud copy when both changed since they were
@@ -28,6 +28,10 @@ export function mergeSlice(key: SyncKey, local: unknown, remote: unknown, localI
     case "attempts": {
       const all = unionById(local as TestAttempt[], remote as TestAttempt[]);
       return all.sort((a, b) => (a.finishedAt < b.finishedAt ? 1 : -1));
+    }
+    case "practice": {
+      const all = unionById(local as PracticeResult[], remote as PracticeResult[]);
+      return all.sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 150);
     }
     case "sentences": {
       const all = unionById(local as Sentence[], remote as Sentence[], (l, r) => (r.updatedAt > l.updatedAt ? r : l));

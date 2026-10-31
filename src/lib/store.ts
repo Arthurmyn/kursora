@@ -2,12 +2,12 @@ import { clearAllKeys, backupInvalid, KEYS, readKey, writeKey, type StorageKey }
 import { PLAN_ITEMS, PLAN_VERSION, withPlan } from "./plan";
 import {
   emptyData, sanitizeActivity, sanitizeAttempts, sanitizeItems, sanitizeMeta, sanitizeProgress,
-  sanitizeSentences, sanitizeSettings, sanitizeTopics,
+  sanitizePractice, sanitizeSentences, sanitizeSettings, sanitizeTopics,
 } from "./validate";
 import type { AppData } from "./types";
 
 /** The slices that are backed up to the cloud (everything except the local "meta" flags). */
-export const SYNC_KEYS = ["items", "progress", "sentences", "activity", "topics", "attempts", "settings"] as const;
+export const SYNC_KEYS = ["items", "progress", "sentences", "activity", "topics", "attempts", "practice", "settings"] as const;
 export type SyncKey = (typeof SYNC_KEYS)[number];
 
 /**
@@ -64,6 +64,7 @@ const SLICES: Record<StorageKey, keyof AppData> = {
   activity: "activity",
   topics: "customTopics",
   attempts: "attempts",
+  practice: "practice",
   settings: "settings",
   meta: "meta",
 };
@@ -90,6 +91,7 @@ function load(): Snapshot {
   const activity = read("activity");
   const topics = read("topics");
   const attempts = read("attempts");
+  const practice = read("practice");
   const settings = read("settings");
   const metaRead = read("meta");
 
@@ -102,6 +104,7 @@ function load(): Snapshot {
     activity: sanitizeActivity(val(activity)),
     customTopics: sanitizeTopics(val(topics)),
     attempts: sanitizeAttempts(val(attempts)),
+    practice: sanitizePractice(val(practice)),
     settings: sanitizeSettings(val(settings)),
     meta,
   };
@@ -228,6 +231,7 @@ export function applyRemote(slices: Partial<Record<SyncKey, unknown>>, stamps: P
       case "activity": next.activity = sanitizeActivity(raw); break;
       case "topics": next.customTopics = sanitizeTopics(raw); break;
       case "attempts": next.attempts = sanitizeAttempts(raw); break;
+      case "practice": next.practice = sanitizePractice(raw); break;
       case "settings": next.settings = sanitizeSettings(raw); break;
     }
     const e = writeKey(k, next[SLICES[k]]);

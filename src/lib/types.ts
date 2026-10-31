@@ -44,6 +44,8 @@ export interface Progress {
   failures: number;
   /** Consecutive failed reviews. */
   streakFails: number;
+  /** Same-day repetitions already done before the word moves on to day-long intervals. */
+  step?: number;
   /** Current interval in days. */
   interval: number;
   ease: number;
@@ -74,7 +76,37 @@ export interface Activity {
   detail?: string;
 }
 
+export type SkillKey = "listening" | "reading" | "writing" | "speaking";
+
+/** The learner's goal and starting point. Part of Settings, so it syncs with them. */
+export interface Profile {
+  name: string;
+  examType: "academic" | "general";
+  /** YYYY-MM-DD, empty when not decided. */
+  examDate: string;
+  reason: string;
+  /** Overall target band. */
+  target: number;
+  /** Optional per-section targets; the overall target is used where missing. */
+  targets: Partial<Record<SkillKey, number>>;
+  /** Bands entered by hand. A newer test result replaces them. */
+  manual: Partial<Record<SkillKey, { band: number; at: string }>>;
+  /** Result of the built-in level check. */
+  level?: { at: string; band: number; cefr: string; correct: number; total: number };
+}
+
+/** One finished drill or level check, with every item so mistakes can be reviewed. */
+export interface PracticeResult {
+  id: string;
+  at: string;
+  kind: "drill" | "level";
+  correct: number;
+  total: number;
+  items: { tag: string; prompt: string; user: string; key: string; ok: boolean }[];
+}
+
 export interface Settings {
+  profile?: Profile;
   theme: Theme;
   dailyNewGoal: number;
   dailyReviewGoal: number;
@@ -98,6 +130,7 @@ export interface AppData {
   activity: Activity[];
   customTopics: string[];
   attempts: TestAttempt[];
+  practice: PracticeResult[];
   settings: Settings;
   meta: Meta;
 }

@@ -6,7 +6,7 @@ import { applyLearned, applyRating, newProgress } from "./srs";
 import { emptyData } from "./validate";
 import type { TestAttempt } from "./tests/types";
 import type {
-  Activity, ActivityKind, AppData, Rating, Sentence, SentenceStatus, Settings, VocabItem,
+  Activity, ActivityKind, AppData, PracticeResult, Rating, Sentence, SentenceStatus, Settings, VocabItem,
 } from "./types";
 
 const MAX_ACTIVITY = 4000;
@@ -152,6 +152,11 @@ export function addAttempt(d: AppData, attempt: TestAttempt): AppData {
 
 export function deleteAttempt(d: AppData, id: string): AppData {
   return { ...d, attempts: d.attempts.filter((a) => a.id !== id) };
+}
+
+export function addPractice(d: AppData, result: Omit<PracticeResult, "id" | "at">, now = new Date()): AppData {
+  const entry: PracticeResult = { id: uid(), at: now.toISOString(), ...result };
+  return { ...d, practice: [entry, ...d.practice].slice(0, 150) };
 }
 
 export function addTopic(d: AppData, name: string): AppData {

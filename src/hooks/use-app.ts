@@ -27,6 +27,7 @@ export const actions = {
   resolveSentence: (id: string, v: boolean) => update((d) => A.setSentenceResolved(d, id, v)),
   addAttempt: (a: TestAttempt) => update((d) => A.addAttempt(d, a)),
   deleteAttempt: (id: string) => update((d) => A.deleteAttempt(d, id)),
+  addPractice: (r: Parameters<typeof A.addPractice>[1]) => update((d) => A.addPractice(d, r)),
   addTopic: (name: string) => update((d) => A.addTopic(d, name)),
   removeTopic: (name: string) => update((d) => A.removeTopic(d, name)),
   updateSettings: (patch: Partial<Settings>) => update((d) => A.updateSettings(d, patch)),
