@@ -94,7 +94,7 @@
     ".kx-ico{display:inline-flex;align-items:center;vertical-align:-0.14em;line-height:1}",
     ".kx-i{width:1.1em;height:1.1em;flex:none}",
     /* The pages' own highlight pop-ups and promo bars give way to the single toolbar below. */
-    ".highlight-toolbar,.ctx-menu,.hl-floating-toolbar,.hl-popup,.promo-banner,.auth-banner{display:none!important}",
+    ".highlight-toolbar,.ctx-menu,.hl-floating-toolbar,.hl-popup,.selection-menu,.mobile-selection-menu,.promo-banner,.auth-banner{display:none!important}",
     "mark.kx-hl{background:#ffe066;color:#111;border-radius:2px;padding:0;cursor:pointer}",
     "mark.kx-hl.kx-note-end::after{content:'';display:inline-block;width:.95em;height:.95em;margin-left:2px;vertical-align:-0.12em;background:no-repeat center/contain url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10'/><path d='M14 2v4a2 2 0 0 0 2 2h4'/><path d='M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4z'/></svg>\")}",
     ".kx-ui{font:12px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#111;box-sizing:border-box}",
