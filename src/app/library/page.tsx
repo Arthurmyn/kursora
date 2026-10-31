@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { BookText, Download, FileUp, Pencil, Plus, Search, Sparkles, Star, Trash2 } from "lucide-react";
+import { BookText, Download, FileUp, Pencil, Plus, Search, Star, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { downloadText, itemsToCsv } from "@/lib/csv";
 import { LEVELS, STATUSES, TYPES } from "@/lib/constants";
@@ -94,12 +94,11 @@ export default function LibraryPage() {
         <EmptyState
           icon={<BookText />}
           title="Your library is empty"
-          description="Add words by hand, import them from a PDF or CSV, or load the small built-in sample set to try the app."
+          description="Add words by hand or import them from a PDF or CSV."
           actions={
             <>
               <Button variant="primary" onClick={() => setForm({ open: true, item: null })}><Plus className="size-4" />Add a word</Button>
               <LinkButton href="/library/import"><FileUp className="size-4" />Import PDF or CSV</LinkButton>
-              <Button onClick={() => { actions.loadSamples(); toast("Sample vocabulary loaded"); }}><Sparkles className="size-4" />Load sample set</Button>
             </>
           }
         />

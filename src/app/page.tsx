@@ -2,18 +2,17 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, BookText, Check, Plus, Sparkles, Target } from "lucide-react";
+import { ArrowRight, BookText, Check, Plus, Target } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatRelative } from "@/lib/dates";
 import { currentPlanDay, planDays } from "@/lib/plan";
 import { dueItems, needsPractice, statusCounts, todayCounts } from "@/lib/stats";
 import type { Activity, AppData } from "@/lib/types";
-import { actions, useApp } from "@/hooks/use-app";
+import { useApp } from "@/hooks/use-app";
 import { GoalsDialog } from "@/components/goals-dialog";
 import { DailyAddDialog } from "@/components/vocab/daily-add";
 import { Button, LinkButton } from "@/components/ui/button";
 import { Card, EmptyState, PageHeader, Progress } from "@/components/ui/misc";
-import { toast } from "@/components/ui/toast";
 
 function describe(a: Activity, items: AppData["items"]): string {
   const term = items.find((i) => i.id === a.itemId)?.term;
@@ -49,16 +48,16 @@ export default function Dashboard() {
         <PageHeader title="Welcome" description="Build your IELTS vocabulary one word at a time." />
         <EmptyState
           icon={<BookText />}
-          title="Start with some vocabulary"
-          description="Load the 30-day plan or the small sample set, or bring in your own words."
+          title="Add your first words"
+          description="Paste a list of words with translations, or bring in a PDF or CSV."
           actions={
             <>
-              <Button variant="primary" onClick={() => { actions.loadPlan(); toast("30-day plan loaded"); }}><Sparkles className="size-4" />Load 30-day plan</Button>
-              <Button onClick={() => { actions.loadSamples(); toast("Sample vocabulary loaded"); }}>Load sample set</Button>
+              <Button variant="primary" onClick={() => setAdding(true)}><Plus className="size-4" />Add words</Button>
               <LinkButton href="/library/import">Import PDF or CSV</LinkButton>
             </>
           }
         />
+        <DailyAddDialog open={adding} onClose={() => setAdding(false)} />
       </>
     );
   }

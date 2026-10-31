@@ -1,5 +1,5 @@
 import { clearAllKeys, backupInvalid, KEYS, readKey, writeKey, type StorageKey } from "./storage";
-import { PLAN_ITEMS, PLAN_VERSION, withPlan } from "./plan";
+import { PLAN_VERSION } from "./plan";
 import {
   emptyData, sanitizeActivity, sanitizeAttempts, sanitizeItems, sanitizeMeta, sanitizeProgress,
   sanitizePractice, sanitizeSentences, sanitizeSettings, sanitizeTopics,
@@ -109,21 +109,9 @@ function load(): Snapshot {
     meta,
   };
 
-  // Seed once, and only when there is no stored library at all.
-  if (!meta.seeded && items.status === "missing") {
-    data.items = PLAN_ITEMS;
+  // The library starts empty: words come from the user, never from the app.
+  if (!meta.seeded) {
     data.meta = { seeded: true, version: 1, plan: PLAN_VERSION };
-    writeKey("items", data.items);
-    writeKey("meta", data.meta);
-  } else if (!meta.seeded) {
-    data.meta = { seeded: true, version: 1, plan: PLAN_VERSION };
-    writeKey("meta", data.meta);
-  } else if ((meta.plan ?? 0) < PLAN_VERSION) {
-    // Existing browser from before the study plan: add the plan once.
-    const next = withPlan(data, { dropPristine: true });
-    data.items = next.items;
-    data.meta = next.meta;
-    writeKey("items", data.items);
     writeKey("meta", data.meta);
   }
   return { ...data, ready: true, storageError: error };
