@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import { AlertCircle, Bell, Database, Ellipsis, Flame, PanelLeft, Settings as SettingsIcon, Sparkles, Moon, Sun } from "lucide-react";
+import { AlertCircle, Bell, Database, Ellipsis, Flame, PanelLeft, Settings as SettingsIcon, Moon, UserRound, Sun } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { dueItems, streaks } from "@/lib/stats";
 import { actions, useApp } from "@/hooks/use-app";
@@ -57,11 +57,17 @@ function useCollapsed() {
   return [value, toggle] as const;
 }
 
-const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+// The most specific nav entry wins, so /listening/training does not also light up /listening.
+const isActive = (path: string, href: string) => {
+  if (href === "/") return path === "/";
+  if (!path.startsWith(href)) return false;
+  return !NAV.some((n) => n.href.length > href.length && n.href.startsWith(href) && path.startsWith(n.href));
+};
 
 function crumbs(path: string): string[] {
   if (path === "/") return ["Home"];
   if (path === "/library/import") return ["Library", "Import"];
+  if (path === "/profile/level-check") return ["Profile", "Level check"];
   const hit = NAV.find((n) => n.href !== "/" && path.startsWith(n.href));
   return [hit?.label ?? "Lexis"];
 }
@@ -106,8 +112,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         <div className={cn("mb-6 flex items-center", collapsed ? "flex-col gap-3" : "justify-between px-2")}>
           <Link href="/" className="flex items-center gap-2.5" aria-label="Lexis home">
-            <span className="grid size-9 place-items-center rounded-[11px] bg-accent text-accent-fg"><Sparkles className="size-[18px]" strokeWidth={2.2} /></span>
-            {!collapsed && <span className="text-[19px] font-semibold tracking-[-0.03em]">Lexis</span>}
+            <span className={cn("font-semibold tracking-[-0.03em]", collapsed ? "grid size-9 place-items-center rounded-[11px] bg-surface text-[17px] shadow-[0_0_0_1px_var(--line)]" : "text-[19px]")}>{collapsed ? "L" : "Lexis"}</span>
           </Link>
           <button onClick={toggleCollapsed} className="rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-fg" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
             <PanelLeft className="size-[18px]" strokeWidth={1.75} />
@@ -146,14 +151,16 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           ))}
         </nav>
-        <Link
-          href="/settings"
-          title={cloud.email ? `Signed in as ${cloud.email}` : "Everything is stored in this browser"}
-          className={cn("flex h-10 items-center rounded-xl text-[13px] text-muted hover:bg-black/[0.04] hover:text-fg dark:hover:bg-white/[0.05]", collapsed ? "justify-center" : "gap-3 px-3")}
-        >
-          <Database className="size-[18px] shrink-0" strokeWidth={1.75} />
-          {!collapsed && (cloud.status === "unconfigured" ? "Saved in this browser" : cloud.email ? (cloud.status === "syncing" ? "Syncing…" : cloud.status === "error" ? "Sync problem" : "Backed up to the cloud") : "Sign in to back up")}
-        </Link>
+        {cloud.status !== "unconfigured" && (
+          <Link
+            href="/settings"
+            title={cloud.email ? `Signed in as ${cloud.email}` : "Sign in to back up your data"}
+            className={cn("flex h-10 items-center rounded-xl text-[13px] text-muted hover:bg-black/[0.04] hover:text-fg dark:hover:bg-white/[0.05]", collapsed ? "justify-center" : "gap-3 px-3")}
+          >
+            <Database className="size-[18px] shrink-0" strokeWidth={1.75} />
+            {!collapsed && (cloud.email ? (cloud.status === "syncing" ? "Syncing…" : cloud.status === "error" ? "Sync problem" : "Backed up to the cloud") : "Sign in to back up")}
+          </Link>
+        )}
       </aside>
 
       {/* Content panel */}
@@ -161,8 +168,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         {/* Top bar */}
         <div className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-bg/90 px-4 backdrop-blur sm:px-8 md:static md:h-[72px] md:rounded-t-[28px] md:border-b-0 md:bg-transparent md:px-10 md:backdrop-blur-none">
           <div className="flex items-center gap-2 text-sm font-medium">
-            <Link href="/" className="flex items-center gap-2 md:hidden">
-              <span className="grid size-7 place-items-center rounded-lg bg-accent text-accent-fg"><Sparkles className="size-3.5" strokeWidth={2.2} /></span>
+            <Link href="/" className="mr-2 flex items-center md:hidden" aria-label="Lexis home">
+              <span className="text-[17px] font-semibold tracking-[-0.03em]">Lexis</span>
             </Link>
             {trail.map((c, i) => (
               <span key={c} className={cn(i < trail.length - 1 ? "text-subtle" : "text-fg")}>
@@ -183,6 +190,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Sun className="hidden size-5 [[data-theme=dark]_&]:block" strokeWidth={1.75} />
               <Moon className="size-5 [[data-theme=dark]_&]:hidden" strokeWidth={1.75} />
             </button>
+            <Link href="/profile" className="rounded-full p-2.5 text-muted hover:bg-surface-2 hover:text-fg" aria-label="Profile">
+              <UserRound className="size-5" strokeWidth={1.75} />
+            </Link>
             <Link href="/settings" className="hidden rounded-full p-2.5 text-muted hover:bg-surface-2 hover:text-fg sm:block" aria-label="Settings">
               <SettingsIcon className="size-5" strokeWidth={1.75} />
             </Link>

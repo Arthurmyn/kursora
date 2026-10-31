@@ -80,7 +80,7 @@ export default function LibraryPage() {
     <>
       <PageHeader
         title="Vocabulary library"
-        description={`${app.items.length} ${app.items.length === 1 ? "entry" : "entries"} stored in this browser.`}
+        description={`${app.items.length} ${app.items.length === 1 ? "entry" : "entries"} in your library.`}
         actions={
           <>
             <LinkButton href="/library/import"><FileUp className="size-4" />Import</LinkButton>
