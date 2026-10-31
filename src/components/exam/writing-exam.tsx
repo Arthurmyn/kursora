@@ -25,7 +25,7 @@ const CHECK: Record<1 | 2, string[]> = {
   2: ["A clear position or answer to every part of the question", "One main idea per paragraph, each with a reason or example", "Linking that is natural, not mechanical", "A short conclusion", "At least 250 words"],
 };
 
-/** Writing: prompt on the left, editor on the right, timer and live word count. Lexis does not grade the text. */
+/** Writing: prompt on the left, editor on the right, timer and live word count. Kursora does not grade the text. */
 export function WritingExam({ test, onExit }: { test: WritingTest; onExit: () => void }) {
   const [draft, setDraft] = useState<WDraft | null>(() => readRaw<WDraft>(dkey(test.id)));
   const [phase, setPhase] = useState<Phase>("intro");
@@ -135,7 +135,7 @@ export function WritingExam({ test, onExit }: { test: WritingTest; onExit: () =>
             <ul>
               <li>Your text is saved in this browser as you type.</li>
               <li>The timer keeps running if you reload the page.</li>
-              <li>Lexis does not grade your writing. After submitting you get a checklist to review it yourself.</li>
+              <li>Kursora does not grade your writing. After submitting you get a checklist to review it yourself.</li>
             </ul>
             {draft && (
               <p style={{ fontSize: 13, background: "#fff7e0", padding: "8px 10px", borderRadius: 3, marginBottom: 16 }}>
@@ -163,7 +163,7 @@ export function WritingExam({ test, onExit }: { test: WritingTest; onExit: () =>
         <div className="topbar"><div className="topbar-left"><span className="ielts-logo">IELTS</span><div className="taker-id-block"><div className="label">{test.title}</div><div>Writing</div></div></div></div>
         <div className="results-wrap">
           <h1>Your writing</h1>
-          <p style={{ fontSize: 13, color: "#555" }}>Time used {formatDuration(usedSec)}{usedSec >= limit ? " · time ran out" : ""}. Lexis cannot grade writing, so review it yourself against the checklist or share it with a teacher.</p>
+          <p style={{ fontSize: 13, color: "#555" }}>Time used {formatDuration(usedSec)}{usedSec >= limit ? " · time ran out" : ""}. Kursora cannot grade writing, so review it yourself against the checklist or share it with a teacher.</p>
           {tasks.map((n) => {
             const w = wc(texts[n]);
             const under = w < spec(n).minWords;

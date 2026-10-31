@@ -88,7 +88,7 @@ export default function ImportPage() {
               <>
                 <p className="mb-2 font-medium text-fg">CSV format</p>
                 <p>First row must contain headers. Required: <code className="rounded bg-surface-2 px-1">term</code>. Recommended: <code className="rounded bg-surface-2 px-1">translation</code>, <code className="rounded bg-surface-2 px-1">example</code>. Optional: ipa, pos, level, topic, type, definition, collocations (separated by ;), synonyms, antonyms, notes, source, page.</p>
-                <Button size="sm" className="mt-3" onClick={() => downloadText("lexis-template.csv", csvTemplate(), "text/csv")}><Download className="size-4" />Download template</Button>
+                <Button size="sm" className="mt-3" onClick={() => downloadText("kursora-template.csv", csvTemplate(), "text/csv")}><Download className="size-4" />Download template</Button>
               </>
             )}
           </Card>

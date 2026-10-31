@@ -24,7 +24,7 @@ const clampInt = (v: string, max: number) => Math.min(max, Math.max(0, Math.roun
 
 /**
  * Runs a third-party test page unchanged. It is sandboxed without same-origin access, so the page
- * cannot read Lexis data. The page's score is read through a small injected reporter, and you
+ * cannot read Kursora data. The page's score is read through a small injected reporter, and you
  * confirm it before anything is saved.
  */
 export function EmbedRunner({ test, onExit }: { test: EmbeddedTest; onExit: () => void }) {

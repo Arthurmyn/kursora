@@ -6,7 +6,7 @@ import "./globals.css";
 const ui = Inter({ variable: "--font-ui", subsets: ["latin", "latin-ext", "cyrillic"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Lexis · IELTS vocabulary", template: "%s · Lexis" },
+  title: { default: "Kursora · IELTS vocabulary", template: "%s · Kursora" },
   description: "A personal, local-first IELTS vocabulary trainer with spaced repetition.",
 };
 

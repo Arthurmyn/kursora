@@ -1,4 +1,4 @@
--- Lexis cloud backup. Run this once in Supabase: Dashboard -> SQL Editor -> New query -> Run.
+-- Kursora cloud backup. Run this once in Supabase: Dashboard -> SQL Editor -> New query -> Run.
 -- Every table is protected by row level security: a signed-in user can only see and change their own rows.
 
 -- Progress, vocabulary, sentences, test results, settings. One row per data slice and user.

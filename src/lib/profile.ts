@@ -15,7 +15,7 @@ export interface Current { band: number | null; source: BandSource; at?: string 
 
 const round = (n: number) => Math.round(n * 2) / 2;
 
-/** Bands of finished Listening and Reading tests, newest first. Writing and Speaking are not scored by Lexis. */
+/** Bands of finished Listening and Reading tests, newest first. Writing and Speaking are not scored by Kursora. */
 export function testBands(d: Pick<AppData, "attempts">, skill: SkillKey): { band: number; at: string }[] {
   if (skill !== "listening" && skill !== "reading") return [];
   return d.attempts

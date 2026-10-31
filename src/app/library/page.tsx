@@ -72,7 +72,7 @@ export default function LibraryPage() {
   const clear = () => { setQ(""); setTopic(""); setLevel(""); setType(""); setStatus(""); setDay(""); setFavOnly(false); setCoreOnly(false); };
 
   const exportCsv = () => {
-    downloadText("lexis-vocabulary.csv", itemsToCsv(filtered), "text/csv");
+    downloadText("kursora-vocabulary.csv", itemsToCsv(filtered), "text/csv");
     toast(`Exported ${filtered.length} entries`);
   };
 

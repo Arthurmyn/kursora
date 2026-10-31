@@ -1,4 +1,4 @@
-# Lexis: personal IELTS vocabulary trainer
+# Kursora: personal IELTS trainer
 
 A frontend-only vocabulary app built with Next.js (App Router), TypeScript and Tailwind CSS.
 Learn a word, read an example, write your own sentence, review with flashcards, repeat.
@@ -74,9 +74,9 @@ The browser reads each item aloud (British English voice); choose slow speed and
 
 Sidebar → **Tests**: Listening, Reading, Writing, Speaking and Full Mock Test. Each page has a test picker and a history with date, time used, score and band.
 
-- **Reading** has one test scored by Lexis (`src/data/tests/reading-full-1.json`: highlight, notes, contrast, timer, answer review, resumable draft) plus the imported tests below.
-- **Listening / Reading / Full Mock**: ~90 third-party HTML tests are run **unchanged** in a sandboxed frame (`/exam/embed`). The frame cannot touch Lexis data. A small injected script reads the score the test shows (`public/lexis-reporter.js`); you confirm it, or type it in, and Lexis saves it with the date and time spent. Each test keeps its author's own password screen.
-- **Writing**: five mocks with Task 1 charts and Task 2 prompts, a 60-minute (or per-task) timer, live word count, resumable draft and saved essays. Lexis does not grade writing; you can add your own band estimate. Task 1 handbooks are under Study materials.
+- **Reading** has one test scored by Kursora (`src/data/tests/reading-full-1.json`: highlight, notes, contrast, timer, answer review, resumable draft) plus the imported tests below.
+- **Listening / Reading / Full Mock**: ~90 third-party HTML tests are run **unchanged** in a sandboxed frame (`/exam/embed`). The frame cannot touch Kursora data. A small injected script reads the score the test shows (`public/lexis-reporter.js`); you confirm it, or type it in, and Kursora saves it with the date and time spent. Each test keeps its author's own password screen.
+- **Writing**: five mocks with Task 1 charts and Task 2 prompts, a 60-minute (or per-task) timer, live word count, resumable draft and saved essays. Kursora does not grade writing; you can add your own band estimate. Task 1 handbooks are under Study materials.
 - **Speaking**: Part 1 topics, Part 2 cue cards (1 min preparation, up to 2 min recorded) and Part 3 questions, with a voice recorder, level meter and playback. Recordings are stored in IndexedDB (this browser only, not part of the JSON backup). Original guide PDFs open from each topic.
 
 Importing material from `Full-files.zip` (kept out of git):
@@ -105,5 +105,5 @@ Test files over 4 MB embed their audio. They are copied to `public/tests-local/`
 
 Sidebar → **Profile**: goal (overall and per-section target band, exam date and type), where you are now (average of your last three Listening and Reading test results, or a band you enter by hand, whichever is newer),
 a rough **level check** (24 grammar and vocabulary questions) as a starting estimate, a band chart over time, a weekly plan weighted by your gaps, the daily new-word pace needed before the exam,
-and your recent mistakes. Wrong answers are kept from Lexis-scored Reading tests, listening drills and the level check; third-party tests only report a total. "Drill my weak topics" opens the drills with the topics you miss most.
-Writing and Speaking are not scored by Lexis, so enter those bands by hand.
+and your recent mistakes. Wrong answers are kept from Kursora-scored Reading tests, listening drills and the level check; third-party tests only report a total. "Drill my weak topics" opens the drills with the topics you miss most.
+Writing and Speaking are not scored by Kursora, so enter those bands by hand.

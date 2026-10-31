@@ -84,7 +84,7 @@ export interface TestAttempt {
   /** Approximate band from the standard Academic Reading conversion. */
   band: number | null;
   review: { n: number; user: string; key: string; ok: boolean }[];
-  /** "embedded" results were entered or read from the test page, not scored by Lexis. */
+  /** "embedded" results were entered or read from the test page, not scored by Kursora. */
   kind?: "native" | "embedded";
   note?: string;
   mock?: { listening: ScorePart | null; reading: ScorePart | null; writingBand: number | null };

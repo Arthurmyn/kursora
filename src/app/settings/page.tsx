@@ -56,7 +56,7 @@ export default function SettingsPage() {
     try {
       const json = JSON.parse(await file.text());
       const d = json?.app === "lexis" ? json.data : null;
-      if (!d || !Array.isArray(d.items)) throw new Error("This file is not a Lexis backup.");
+      if (!d || !Array.isArray(d.items)) throw new Error("This file is not a Kursora backup.");
       const items = sanitizeItems(d.items);
       const ids = new Set(items.map((i) => i.id));
       const progress = Object.fromEntries(Object.entries(sanitizeProgress(d.progress)).filter(([id]) => ids.has(id)));
@@ -136,7 +136,7 @@ export default function SettingsPage() {
           <div className="flex flex-wrap gap-2">
             <Button onClick={exportJson}><Download className="size-4" />Export JSON backup</Button>
             <Button onClick={() => fileRef.current?.click()}><Upload className="size-4" />Import JSON backup</Button>
-            <Button onClick={() => { downloadText("lexis-vocabulary.csv", itemsToCsv(app.items), "text/csv"); toast(`Exported ${app.items.length} entries`); }} disabled={!app.items.length}><Database className="size-4" />Export vocabulary CSV</Button>
+            <Button onClick={() => { downloadText("kursora-vocabulary.csv", itemsToCsv(app.items), "text/csv"); toast(`Exported ${app.items.length} entries`); }} disabled={!app.items.length}><Database className="size-4" />Export vocabulary CSV</Button>
             <Button onClick={() => { actions.loadPlan(); toast("30-day plan words added"); }}><Database className="size-4" />Add 30-day plan words</Button>
             <Button onClick={() => { actions.loadSamples(); toast("Sample vocabulary added"); }}><Sparkles className="size-4" />Add sample vocabulary</Button>
             <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" aria-label="Choose backup file" onChange={(e) => onFile(e.target.files?.[0])} />

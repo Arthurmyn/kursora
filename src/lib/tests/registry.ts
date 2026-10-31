@@ -6,7 +6,7 @@ import { isEmbedded, isWriting, type EmbeddedTest, type Section, type TestDef, t
 const emb = (embedded as Omit<EmbeddedTest, "kind">[]).map((t) => ({ ...t, kind: "embed" as const })) as EmbeddedTest[];
 const by = (s: EmbeddedTest["section"]) => emb.filter((t) => t.section === s);
 
-/** Native tests are scored by Lexis; embedded ones run exactly as their authors made them. */
+/** Native tests are scored by Kursora; embedded ones run exactly as their authors made them. */
 export const TESTS: Record<Section, TestDef[]> = {
   reading: [reading1 as unknown as TestDef, ...by("reading")],
   listening: by("listening"),

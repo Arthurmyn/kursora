@@ -16,7 +16,7 @@ const WINDOW_MIN = 20;
 async function send(chatId: number, text: string, path = "/review") {
   const body: Record<string, unknown> = { chat_id: chatId, text };
   if (APP_URL.startsWith("https://")) {
-    body.reply_markup = { inline_keyboard: [[{ text: "Открыть Lexis", url: `${APP_URL}${path}` }]] };
+    body.reply_markup = { inline_keyboard: [[{ text: "Открыть Kursora", url: `${APP_URL}${path}` }]] };
   }
   const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
     method: "POST",
@@ -35,14 +35,14 @@ async function onTelegram(update: { message?: { text?: string; chat: { id: numbe
   if (start) {
     const code = start[1];
     if (!code) {
-      await send(chat, "Привет! Открой Lexis → Settings → Telegram и нажми «Подключить Telegram», чтобы связать этот чат с аккаунтом.", "/settings");
+      await send(chat, "Привет! Открой Kursora → Settings → Telegram и нажми «Подключить Telegram», чтобы связать этот чат с аккаунтом.", "/settings");
       return new Response("ok");
     }
     const { data } = await db.from("reminders").update({ chat_id: chat, link_code: null, enabled: true }).eq("link_code", code).select("user_id");
-    await send(chat, data?.length ? "Готово ✅ Напоминания подключены. Время можно поменять в Lexis → Settings." : "Эта ссылка устарела. Создай новую в Lexis → Settings → Telegram.", "/settings");
+    await send(chat, data?.length ? "Готово ✅ Напоминания подключены. Время можно поменять в Kursora → Settings." : "Эта ссылка устарела. Создай новую в Kursora → Settings → Telegram.", "/settings");
   } else if (msg.text.startsWith("/stop")) {
     await db.from("reminders").update({ enabled: false }).eq("chat_id", chat);
-    await send(chat, "Напоминания выключены. Включить обратно можно в Lexis → Settings.", "/settings");
+    await send(chat, "Напоминания выключены. Включить обратно можно в Kursora → Settings.", "/settings");
   }
   return new Response("ok");
 }
