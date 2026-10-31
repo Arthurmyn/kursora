@@ -19,7 +19,7 @@ const START_DELAY_MS = 1000;
 
 export function DrillRunner() {
   const preset = useSearchParams().get("kinds")?.split(",").filter((k): k is DrillKind => DRILL_KINDS.some((d) => d.value === k)) ?? [];
-  const [kinds, setKinds] = useState<DrillKind[]>(preset.length ? preset : DRILL_KINDS.map((k) => k.value));
+  const [kinds, setKinds] = useState<DrillKind[]>(preset.length ? preset : [DRILL_KINDS[0].value]);
   const [speed, setSpeed] = useState<"normal" | "slow">("normal");
   const [replay, setReplay] = useState<"free" | "once">("free");
   const [drills, setDrills] = useState<Drill[] | null>(null);
@@ -95,12 +95,23 @@ export function DrillRunner() {
     return (
       <Card className="space-y-6 p-6 sm:p-8">
         <div>
-          <p className="mb-2 text-[13px] font-medium text-muted">What to practise</p>
-          <div className="flex flex-wrap gap-2">
-            {DRILL_KINDS.map((k) => (
-              <Button key={k.value} onClick={() => toggleKind(k.value)} aria-pressed={kinds.includes(k.value)} className={cn(kinds.includes(k.value) && "border-accent bg-accent-soft text-accent-ink")}>{k.label}</Button>
-            ))}
+          <div className="mb-2 flex items-center gap-3">
+            <p className="text-[13px] font-medium text-muted">What to practise</p>
+            <button type="button" onClick={() => setKinds(kinds.length === DRILL_KINDS.length ? [DRILL_KINDS[0].value] : DRILL_KINDS.map((k) => k.value))} className="text-[13px] text-accent-ink underline underline-offset-2">
+              {kinds.length === DRILL_KINDS.length ? "Only the first" : "Select all"}
+            </button>
           </div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="What to practise">
+            {DRILL_KINDS.map((k) => {
+              const on = kinds.includes(k.value);
+              return (
+                <Button key={k.value} variant={on ? "primary" : "secondary"} onClick={() => toggleKind(k.value)} aria-pressed={on}>
+                  {on && <Check className="size-4" />}{k.label}
+                </Button>
+              );
+            })}
+          </div>
+          <p className="mt-2 text-[13px] text-subtle">{kinds.length === 1 ? DRILL_KINDS.find((k) => k.value === kinds[0])?.hint : `${kinds.length} topics mixed in one round.`}</p>
         </div>
         <div className="flex flex-wrap gap-x-8 gap-y-4">
           <div className="space-y-2"><p className="text-[13px] font-medium text-muted">Speed</p><Segmented label="Speed" value={speed} onChange={setSpeed} options={[{ value: "normal", label: "Normal" }, { value: "slow", label: "Slow" }]} /></div>
