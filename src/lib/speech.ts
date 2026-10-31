@@ -65,20 +65,29 @@ function currentVoice(): SpeechSynthesisVoice | undefined {
   return voices.find((v) => v.voiceURI === chosen) ?? voices[0];
 }
 
-export function speak(text: string, rate = 0.9) {
+let pending: ReturnType<typeof setTimeout> | undefined;
+
+/** Reads the text aloud, after an optional pause (ms) so the listener is ready when it starts. */
+export function speak(text: string, rate = 0.9, delayMs = 0) {
   if (!canSpeak()) return;
+  clearTimeout(pending);
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-GB";
-  u.rate = rate;
-  const voice = currentVoice();
-  if (voice) {
-    u.voice = voice;
-    u.lang = voice.lang;
-  }
-  window.speechSynthesis.speak(u);
+  const say = () => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB";
+    u.rate = rate;
+    const voice = currentVoice();
+    if (voice) {
+      u.voice = voice;
+      u.lang = voice.lang;
+    }
+    window.speechSynthesis.speak(u);
+  };
+  if (delayMs > 0) pending = setTimeout(say, delayMs);
+  else say();
 }
 
 export function stopSpeaking() {
+  clearTimeout(pending);
   if (canSpeak()) window.speechSynthesis.cancel();
 }

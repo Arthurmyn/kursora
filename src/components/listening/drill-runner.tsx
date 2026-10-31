@@ -14,6 +14,9 @@ import { Card, Kbd, Progress, Segmented } from "@/components/ui/misc";
 const COUNT = 10;
 type Result = { drill: Drill; input: string; ok: boolean };
 
+/** Pause before a drill starts talking, so the first words are not missed. */
+const START_DELAY_MS = 1000;
+
 export function DrillRunner() {
   const preset = useSearchParams().get("kinds")?.split(",").filter((k): k is DrillKind => DRILL_KINDS.some((d) => d.value === k)) ?? [];
   const [kinds, setKinds] = useState<DrillKind[]>(preset.length ? preset : DRILL_KINDS.map((k) => k.value));
@@ -33,7 +36,7 @@ export function DrillRunner() {
 
   const play = (d: Drill, count: number) => {
     if (replay === "once" && count >= 1) return;
-    speak(d.speech, rate);
+    speak(d.speech, rate, START_DELAY_MS);
     setPlays(count + 1);
   };
 
@@ -48,6 +51,7 @@ export function DrillRunner() {
   };
 
   const finish = (all: Result[]) => {
+    stopSpeaking();
     if (!drills) return;
     if (all.length === 0) return setDrills(null);
     setIndex(drills.length);
