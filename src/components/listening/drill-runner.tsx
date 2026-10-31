@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Check, RotateCcw, Volume2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { DRILL_KINDS, checkDrill, makeDrills, type Drill, type DrillKind } from "@/lib/listening-drills";
-import { getVoiceChoice, setVoiceChoice, speak, stopSpeaking, useEnglishVoices } from "@/lib/speech";
+import { getVoiceChoice, setVoiceChoice, speak, speakParts, stopSpeaking, useEnglishVoices } from "@/lib/speech";
 import { actions } from "@/hooks/use-app";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/fields";
@@ -34,9 +34,12 @@ export function DrillRunner() {
   const rate = speed === "slow" ? 0.65 : 0.9;
   useEffect(() => () => stopSpeaking(), []);
 
+  /** Letters and digits are spoken piece by piece; slow speed also stretches the pauses. */
+  const say = (d: Drill, delayMs = 0) => speakParts(d.parts ?? [d.speech], rate, delayMs, (d.gap ?? 0) * (speed === "slow" ? 1.4 : 1));
+
   const play = (d: Drill, count: number) => {
     if (replay === "once" && count >= 1) return;
-    speak(d.speech, rate, START_DELAY_MS);
+    say(d, START_DELAY_MS);
     setPlays(count + 1);
   };
 
@@ -135,7 +138,7 @@ export function DrillRunner() {
           <ul className="divide-y divide-line rounded-xl border border-line">
             {wrong.map((r, i) => (
               <li key={i} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-sm">
-                <Button variant="ghost" size="icon" onClick={() => speak(r.drill.speech, rate)} aria-label="Play again"><Volume2 className="size-4" /></Button>
+                <Button variant="ghost" size="icon" onClick={() => say(r.drill)} aria-label="Play again"><Volume2 className="size-4" /></Button>
                 <span className="text-danger line-through">{r.input || "(empty)"}</span>
                 <span className="font-medium text-success">{r.drill.answer}</span>
               </li>

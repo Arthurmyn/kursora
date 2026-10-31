@@ -16,8 +16,12 @@ export const DRILL_KINDS: { value: DrillKind; label: string; hint: string }[] = 
 
 export interface Drill {
   kind: DrillKind;
-  /** What the voice says. */
+  /** What the voice says, as text (shown after checking). */
   speech: string;
+  /** The same thing split into pieces that are spoken one by one. Defaults to [speech]. */
+  parts?: string[];
+  /** Pause between the parts in ms, at normal speed. */
+  gap?: number;
   /** Canonical answer shown after checking. */
   answer: string;
 }
@@ -46,21 +50,36 @@ const ORDINALS = [
 const DIGIT_WORDS = ["oh", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
-/** "Mackenzie" -> "M, A, C, K, E, N, Z, I, E"; repeated letters become "double L". */
-export function spellOut(word: string): string {
+/** Letter names as words, so the voice never reads "A" as the article or "I" as a pronoun. */
+const LETTER_SAY: Record<string, string> = {
+  A: "ay", B: "bee", C: "see", D: "dee", E: "ee", F: "ef", G: "jee", H: "aitch", I: "eye", J: "jay", K: "kay", L: "el", M: "em",
+  N: "en", O: "oh", P: "pee", Q: "queue", R: "ar", S: "ess", T: "tee", U: "you", V: "vee", W: "double you", X: "ex", Y: "why", Z: "zed",
+};
+
+/** "Mackenzie" -> ["M", "A", "C", "K", "E", "N", "Z", "I", "E"]; repeated letters become "double L". */
+function letterUnits(word: string): { label: string; say: string }[] {
   const chars = word.replace(/[^a-z0-9]/gi, "").toUpperCase().split("");
-  const out: string[] = [];
+  const out: { label: string; say: string }[] = [];
+  const name = (c: string) => (/\d/.test(c) ? DIGIT_WORDS[Number(c)] : LETTER_SAY[c]);
   for (let i = 0; i < chars.length; i++) {
     if (chars[i] === chars[i + 1] && /[A-Z]/.test(chars[i])) {
-      out.push(`double ${chars[i]}`);
+      out.push({ label: `double ${chars[i]}`, say: `double ${name(chars[i])}` });
       i++;
-    } else out.push(chars[i]);
+    } else out.push({ label: chars[i], say: name(chars[i]) });
   }
-  return out.join(", ");
+  return out;
 }
 
-/** "07755 889 12" -> "oh, seven, seven, five, five, ...", with "double" and "triple" like a native speaker. */
-export function sayDigits(digits: string): string {
+/** "Mackenzie" -> "M, A, C, K, E, N, Z, I, E"; repeated letters become "double L". */
+export function spellOut(word: string): string {
+  return letterUnits(word).map((u) => u.label).join(", ");
+}
+
+/** The spoken pieces of a spelled word, one per letter. */
+const spellParts = (word: string) => letterUnits(word).map((u) => u.say);
+
+/** "07755" -> ["oh", "seven", "double five"], with "double" and "triple" like a native speaker. */
+function digitUnits(digits: string): string[] {
   const out: string[] = [];
   for (let i = 0; i < digits.length; i++) {
     const d = digits[i];
@@ -74,14 +93,27 @@ export function sayDigits(digits: string): string {
       i += 1;
     } else out.push(word);
   }
-  return out.join(", ");
+  return out;
+}
+
+export function sayDigits(digits: string): string {
+  return digitUnits(digits).join(", ");
+}
+
+/** Groups of three or four spoken digits, the way numbers are read out in the recording. */
+function digitGroups(digits: string): string[] {
+  const units = digitUnits(digits);
+  const size = units.length > 8 ? 4 : 3;
+  const groups: string[] = [];
+  for (let i = 0; i < units.length; i += size) groups.push(units.slice(i, i + size).join(", "));
+  return groups;
 }
 
 function spelling(): Drill {
   const street = Math.random() < 0.25;
   const word = street ? pick(STREETS).split(" ")[0] : pick(NAMES);
   const lead = street ? "The street is spelt" : pick(["The surname is spelt", "It's spelt", "Let me spell that for you"]);
-  return { kind: "spelling", speech: `${lead}: ${spellOut(word)}.`, answer: word };
+  return { kind: "spelling", speech: `${lead}: ${spellOut(word)}.`, parts: [lead, ...spellParts(word)], gap: 750, answer: word };
 }
 
 function numbers(): Drill {
@@ -112,7 +144,7 @@ function phone(): Drill {
     const at = int(digits.length - 6, digits.length - 2);
     digits = digits.slice(0, at) + digits[at] + digits[at] + digits.slice(at + 2);
   }
-  return { kind: "phone", speech: sayDigits(digits), answer: digits };
+  return { kind: "phone", speech: sayDigits(digits), parts: digitGroups(digits), gap: 800, answer: digits };
 }
 
 function prices(): Drill {
@@ -162,7 +194,8 @@ function postcodes(): Drill {
   const [outward, inward] = code.split(" ");
   // Read in written order: area letters, district number, then the inward code.
   const speech = `${spellOut(outward.replace(/\d+/, ""))}, ${sayDigits(outward.replace(/\D+/, ""))}, ${sayDigits(inward[0])}, ${spellOut(inward.slice(1))}`;
-  return { kind: "postcodes", speech, answer: code };
+  const parts = [...spellParts(outward.replace(/\d+/, "")), ...digitUnits(outward.replace(/\D+/, "")), ...digitUnits(inward[0]), ...spellParts(inward.slice(1))];
+  return { kind: "postcodes", speech, parts, gap: 700, answer: code };
 }
 
 const MAKERS: Record<DrillKind, () => Drill> = { spelling, numbers, phone, prices, dates, times, postcodes };
