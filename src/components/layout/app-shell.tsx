@@ -112,7 +112,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         <div className={cn("mb-6 flex items-center", collapsed ? "flex-col gap-3" : "justify-between px-2")}>
           <Link href="/" className="flex items-center gap-2.5" aria-label="Kursora home">
-            <span className={cn("font-semibold tracking-[-0.03em]", collapsed ? "grid size-9 place-items-center rounded-[11px] bg-surface text-[17px] shadow-[0_0_0_1px_var(--line)]" : "text-[19px]")}>{collapsed ? "K" : "Kursora"}</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/kursora-mark.png" alt="" width={32} height={32} className="size-8 shrink-0 rounded-[9px]" />
+            {!collapsed && <span className="text-[19px] font-semibold tracking-[-0.03em]">Kursora</span>}
           </Link>
           <button onClick={toggleCollapsed} className="rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-fg" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
             <PanelLeft className="size-[18px]" strokeWidth={1.75} />
@@ -168,7 +170,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         {/* Top bar */}
         <div className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-bg/90 px-4 backdrop-blur sm:px-8 md:static md:h-[72px] md:rounded-t-[28px] md:border-b-0 md:bg-transparent md:px-10 md:backdrop-blur-none">
           <div className="flex items-center gap-2 text-sm font-medium">
-            <Link href="/" className="mr-2 flex items-center md:hidden" aria-label="Kursora home">
+            <Link href="/" className="mr-2 flex items-center gap-2 md:hidden" aria-label="Kursora home">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/kursora-mark.png" alt="" width={28} height={28} className="size-7 rounded-lg" />
               <span className="text-[17px] font-semibold tracking-[-0.03em]">Kursora</span>
             </Link>
             {trail.map((c, i) => (
