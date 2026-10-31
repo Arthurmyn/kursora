@@ -39,6 +39,37 @@ Without cloud backup, nothing syncs between devices and clearing site data erase
 - A small hand-written sample set (`origin: "sample"`) can still be added from Settings.
 - JSON export/import, CSV export and a confirmed reset (with an option to erase the cloud copy) are in Settings.
 
+## Telegram reminders (spiral repetition)
+
+A newly learned word comes back after 3 h, then 4 h later, then on day-long intervals (see Settings → How review scheduling works).
+The bot messages you through the day with the number of words that are due. The "server" is a free Supabase Edge Function triggered by `pg_cron`; nothing else to host.
+Needs Cloud backup to be on (the function reads your synced progress).
+
+**Shortcut:** after steps 1 and 2, `TELEGRAM_BOT_TOKEN=... PROJECT_REF=... APP_URL=... ./scripts/setup-telegram.sh` does steps 3 to 5 (it generates the secrets for you) and writes the cron SQL to paste into the editor. The manual steps are below.
+
+1. Telegram → @BotFather → `/newbot`. Save the **token** and the bot **username**.
+2. Run `supabase/schema.sql` again in the SQL editor (it adds the `reminders` table; safe to re-run).
+3. Install the [Supabase CLI](https://supabase.com/docs/guides/cli), `supabase login`, `supabase link --project-ref YOUR-PROJECT-REF`, then set the secrets
+   (pick any long random strings for the two secrets):
+   ```bash
+   supabase secrets set TELEGRAM_BOT_TOKEN=123:ABC TELEGRAM_WEBHOOK_SECRET=long-random-1 CRON_SECRET=long-random-2 APP_URL=https://your-app.vercel.app
+   supabase functions deploy telegram-reminders --no-verify-jwt
+   ```
+4. Point Telegram at the function:
+   ```bash
+   curl "https://api.telegram.org/bot<TOKEN>/setWebhook" \
+     -d "url=https://YOUR-PROJECT-REF.supabase.co/functions/v1/telegram-reminders" \
+     -d "secret_token=long-random-1"
+   ```
+5. Run `supabase/reminders-cron.sql` in the SQL editor after replacing the project ref and `CRON_SECRET`.
+6. Add `NEXT_PUBLIC_TELEGRAM_BOT_USERNAME=your_bot_name` to `.env.local` and Vercel, redeploy.
+7. Settings → Telegram reminders → Connect Telegram → press Start in the chat. Default times are 09:00, 12:30, 16:00, 19:30 and 22:00 in your time zone; change them in Settings. `/stop` in the chat pauses the reminders.
+
+## Listening drills
+
+Sidebar → Tests → **Listening drills**: rounds of 10 questions on spelled names, numbers, phone numbers, prices, dates, times and postcodes.
+The browser reads each item aloud (British English voice); choose slow speed and "once, like the exam" replays. Rounds count towards your streak.
+
 ## Practice tests
 
 Sidebar → **Tests**: Listening, Reading, Writing, Speaking and Full Mock Test. Each page has a test picker and a history with date, time used, score and band.
@@ -69,3 +100,10 @@ Test files over 4 MB embed their audio. They are copied to `public/tests-local/`
 
 - No grammar checking or AI: you compare your sentence with the example and rate it yourself.
 - PDF import is heuristic. It reads selectable text and matches English terms with Russian text; scanned PDFs need OCR first. Always review before importing; CSV is the reliable alternative.
+
+## Profile
+
+Sidebar → **Profile**: goal (overall and per-section target band, exam date and type), where you are now (average of your last three Listening and Reading test results, or a band you enter by hand, whichever is newer),
+a rough **level check** (24 grammar and vocabulary questions) as a starting estimate, a band chart over time, a weekly plan weighted by your gaps, the daily new-word pace needed before the exam,
+and your recent mistakes. Wrong answers are kept from Lexis-scored Reading tests, listening drills and the level check; third-party tests only report a total. "Drill my weak topics" opens the drills with the topics you miss most.
+Writing and Speaking are not scored by Lexis, so enter those bands by hand.
