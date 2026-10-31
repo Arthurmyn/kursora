@@ -13,10 +13,15 @@ const APP_URL = env("APP_URL").replace(/\/$/, "");
 /** A reminder is sent if its time passed less than this many minutes ago. */
 const WINDOW_MIN = 20;
 
-async function send(chatId: number, text: string, path = "/review") {
-  const body: Record<string, unknown> = { chat_id: chatId, text };
-  if (APP_URL.startsWith("https://")) {
-    body.reply_markup = { inline_keyboard: [[{ text: "Открыть Kursora", url: `${APP_URL}${path}` }]] };
+type Btn = [label: string, path: string];
+
+const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+async function send(chatId: number, text: string, buttons: string | Btn[] = "/review") {
+  const body: Record<string, unknown> = { chat_id: chatId, text, parse_mode: "HTML", link_preview_options: { is_disabled: true } };
+  const rows: Btn[] = typeof buttons === "string" ? [["Открыть Kursora", buttons]] : buttons;
+  if (APP_URL.startsWith("https://") && rows.length) {
+    body.reply_markup = { inline_keyboard: rows.map(([label, path]) => [{ text: label, url: `${APP_URL}${path}` }]) };
   }
   const res = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
     method: "POST",
@@ -57,26 +62,30 @@ function localNow(tz: string, at = new Date()) {
 }
 
 interface Prog { status?: string; nextReview?: string; interval?: number; learnedAt?: string }
+interface Item { id: string; term: string; translation?: string }
+
+const LIST_MAX = 10;
 
 /** Same rule as the app: spiral repetitions are due at their time, day-long ones any time that day. */
 async function counts(userId: string, tz: string) {
-  const { data: rows } = await db.from("user_data").select("key,value").eq("user_id", userId).in("key", ["progress", "settings"]);
+  const { data: rows } = await db.from("user_data").select("key,value").eq("user_id", userId).in("key", ["progress", "settings", "items"]);
   const byKey = new Map((rows ?? []).map((r) => [r.key as string, r.value]));
   const progress = (byKey.get("progress") ?? {}) as Record<string, Prog>;
+  const items = new Map(((byKey.get("items") ?? []) as Item[]).map((i) => [i.id, i]));
   const examDate = ((byKey.get("settings") as { profile?: { examDate?: string } } | undefined)?.profile?.examDate) ?? "";
   const now = new Date();
   const today = localNow(tz, now).date;
-  let due = 0;
-  let learnedToday = 0;
-  for (const p of Object.values(progress)) {
-    if (p.learnedAt && localNow(tz, new Date(p.learnedAt)).date === today) learnedToday++;
+  const dueIds: { id: string; at: number }[] = [];
+  for (const [id, p] of Object.entries(progress)) {
     if (!p.status || p.status === "new" || !p.nextReview) continue;
     const next = new Date(p.nextReview);
-    if ((p.interval ?? 0) < 1 ? next <= now : localNow(tz, next).date <= today) due++;
+    if ((p.interval ?? 0) < 1 ? next <= now : localNow(tz, next).date <= today) dueIds.push({ id, at: next.getTime() });
   }
+  // Longest overdue first.
+  const words = dueIds.sort((a, b) => a.at - b.at).map((d) => items.get(d.id)).filter((i): i is Item => !!i);
   // Whole days from today to the exam date, both read as calendar dates in the user's zone.
   const daysLeft = /^\d{4}-\d{2}-\d{2}$/.test(examDate) ? Math.round((Date.parse(examDate) - Date.parse(today)) / 86_400_000) : null;
-  return { due, learnedToday, daysLeft };
+  return { due: dueIds.length, words, daysLeft, dayNumber: Math.floor(Date.parse(today) / 86_400_000) };
 }
 
 const plural = (n: number, one: string, few: string, many: string) => {
@@ -84,17 +93,49 @@ const plural = (n: number, one: string, few: string, many: string) => {
   return m10 === 1 && m100 !== 11 ? one : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many;
 };
 
-function compose(slot: number, total: number, due: number, daysLeft: number | null) {
-  const words = `${due} ${plural(due, "слово", "слова", "слов")}`;
+type Part = "morning" | "day" | "evening" | "night";
+/** The part of the day comes from the reminder's own time, not from its place in the list. */
+const partOf = (time: string): Part => {
+  const h = Number(time.split(":")[0]);
+  return h >= 5 && h < 12 ? "morning" : h >= 12 && h < 18 ? "day" : h >= 18 && h < 23 ? "evening" : "night";
+};
+
+const PRACTICE: { text: string; path: string; button: string }[] = [
+  { text: "🎧 Сделай Listening drills: цифры, имена по буквам, даты (10 минут).", path: "/listening/training", button: "Listening drills" },
+  { text: "🎧 Пройди одну часть Listening на время.", path: "/listening", button: "Listening" },
+  { text: "📖 Reading: один пассаж на время, потом разбери ошибки.", path: "/reading", button: "Reading" },
+  { text: "✍️ Writing: напиши Task 2 или хотя бы план эссе.", path: "/writing", button: "Writing" },
+  { text: "🗣 Speaking: запиши ответ на Part 2 и послушай себя.", path: "/speaking", button: "Speaking" },
+  { text: "📝 Мини-мок: проверь, где проседаешь.", path: "/mock", button: "Mock test" },
+];
+
+function compose(o: { part: Part; first: boolean; seed: number; due: number; words: Item[]; daysLeft: number | null }) {
+  const { part, first, seed, due, words, daysLeft } = o;
   const lines: string[] = [];
-  lines.push(slot === 0 ? "☀️ Доброе утро!" : slot === total - 1 && total > 1 ? "🌙 Последнее повторение дня." : "🔁 Пора повторить слова.");
-  lines.push(due > 0 ? `Ждёт повторения: ${words}. Это займёт пару минут.` : "Повторять сейчас нечего 🎉 Выучи новые слова или потренируйся на слух.");
-  if (slot === 0) {
-    if (daysLeft !== null && daysLeft >= 0) lines.push(`⏳ До экзамена ${daysLeft} ${plural(daysLeft, "день", "дня", "дней")}.`);
-    lines.push("Начни с новых слов (Learn), потом повтори их через 3–4 часа.");
+  lines.push(
+    part === "morning" ? "☀️ Доброе утро!" : part === "day" ? "🔁 Пора повторить слова." : part === "evening" ? "🌆 Добрый вечер! Время повторить слова." : "🌙 Поздно уже: повтори слова и ложись спать.",
+  );
+  const buttons: Btn[] = [];
+  if (due > 0) {
+    lines.push(`Ждёт повторения: ${due} ${plural(due, "слово", "слова", "слов")}. Вспомни перевод, потом нажми на скрытый текст:`);
+    lines.push("");
+    for (const w of words.slice(0, LIST_MAX)) {
+      lines.push(`• <b>${esc(w.term)}</b>${w.translation ? ` — <tg-spoiler>${esc(w.translation)}</tg-spoiler>` : ""}`);
+    }
+    if (due > LIST_MAX) lines.push(`…и ещё ${due - LIST_MAX}`);
+    buttons.push(["Повторить в приложении", "/review"]);
+  } else {
+    lines.push("Повторять сейчас нечего 🎉 Выучи новые слова.");
+    buttons.push(["Выучить новые слова", "/learn"]);
   }
-  if (slot === Math.floor(total / 2)) lines.push("📝 Заодно пройди тест или Listening drills, 10 минут.");
-  return { text: lines.join("\n"), path: due > 0 ? "/review" : slot === Math.floor(total / 2) ? "/listening/training" : "/learn" };
+  if (first && daysLeft !== null && daysLeft >= 0) lines.push("", `⏳ До экзамена ${daysLeft} ${plural(daysLeft, "день", "дня", "дней")}.`);
+  if (part === "morning") lines.push("", "Начни с новых слов (Learn), потом повтори их через 3–4 часа.");
+  if (part === "day" || part === "evening") {
+    const t = PRACTICE[seed % PRACTICE.length];
+    lines.push("", t.text);
+    buttons.push([t.button, t.path]);
+  }
+  return { text: lines.join("\n"), buttons };
 }
 
 async function onCron() {
@@ -111,9 +152,12 @@ async function onCron() {
         return minutes >= start && minutes < start + WINDOW_MIN;
       });
       if (slot < 0 || r.last_slot === `${date} ${times[slot]}`) continue;
-      const { due, daysLeft } = await counts(r.user_id, r.tz);
-      const msg = compose(slot, times.length, due, daysLeft);
-      if (await send(r.chat_id, msg.text, msg.path)) {
+      const { due, words, daysLeft, dayNumber } = await counts(r.user_id, r.tz);
+      const part = partOf(times[slot]);
+      // The countdown goes in the first message of the day: the morning one, or the earliest if there is no morning time.
+      const first = part === "morning" || (slot === 0 && !times.some((t) => partOf(t) === "morning"));
+      const msg = compose({ part, first, seed: dayNumber + slot, due, words, daysLeft });
+      if (await send(r.chat_id, msg.text, msg.buttons)) {
         await db.from("reminders").update({ last_slot: `${date} ${times[slot]}` }).eq("user_id", r.user_id);
         sent++;
       }
