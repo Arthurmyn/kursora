@@ -64,4 +64,6 @@ export const SRS = {
   masteredDays: 21,
   masteredSuccesses: 4,
   lapsesToLearning: 2,
+  /** Same-day repetitions after first learning: hours until the 1st, then the 2nd review. */
+  stepHours: [3, 4],
 };
