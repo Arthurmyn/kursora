@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Cloud, CloudOff, LoaderCircle, RefreshCw } from "lucide-react";
+import { Cloud, CloudOff, Eye, EyeOff, LoaderCircle, MailCheck, RefreshCw } from "lucide-react";
 import { cloudConfigured } from "@/lib/cloud/client";
 import { restoreFromCloud, signIn, signOut, signUp, syncNow, wipeCloud } from "@/lib/cloud/sync";
 import { formatRelative } from "@/lib/dates";
@@ -15,6 +15,8 @@ export function CloudSection() {
   const c = useCloud();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
+  const [pending, setPending] = useState(false);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ tone: "error" | "info"; text: string } | null>(null);
   const [confirm, setConfirm] = useState<null | "restore" | "wipe">(null);
@@ -43,9 +45,27 @@ export function CloudSection() {
     setBusy(true);
     const r = kind === "in" ? await signIn(email.trim(), password) : await signUp(email.trim(), password);
     setBusy(false);
-    if (r.error) setMsg({ tone: "error", text: r.error });
-    else if ("needsConfirm" in r && r.needsConfirm) setMsg({ tone: "info", text: "Account created. Open the confirmation email, then come back and sign in." });
-    else setPassword("");
+    if (r.error) {
+      if (/not confirmed/i.test(r.error)) {
+        setPending(true);
+        setMsg({ tone: "info", text: "Your email is not confirmed yet. Open the link in the email, then press “I confirmed my email”." });
+      } else setMsg({ tone: "error", text: r.error });
+    } else if ("needsConfirm" in r && r.needsConfirm) {
+      setPending(true);
+      setMsg({ tone: "info", text: "Account created. Open the confirmation email, then press “I confirmed my email”." });
+    } else setPassword("");
+  };
+
+  const checkConfirmed = async () => {
+    setMsg(null);
+    if (!email.includes("@") || password.length < 6) return setMsg({ tone: "error", text: "Enter your email and password, then check again." });
+    setBusy(true);
+    const r = await signIn(email.trim(), password);
+    setBusy(false);
+    if (!r.error) return setPassword("");
+    setMsg(/not confirmed/i.test(r.error)
+      ? { tone: "info", text: "Not confirmed yet. Open the link in the email (check Spam too), then press the button again." }
+      : { tone: "error", text: r.error });
   };
 
   if (c.status === "starting") return <p className="flex items-center gap-2 text-sm text-muted"><LoaderCircle className="size-4 animate-spin" />Checking your session…</p>;
@@ -56,13 +76,24 @@ export function CloudSection() {
         <p className="max-w-[60ch] text-sm text-muted">Sign in to keep your vocabulary, progress, test results and voice recordings in the cloud and the same on every device. Your data is private to your account.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Email" htmlFor="c-email"><Input id="c-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
-          <Field label="Password" htmlFor="c-pw" hint="At least 6 characters."><Input id="c-pw" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+          <Field label="Password" htmlFor="c-pw" hint="At least 6 characters."><div className="relative">
+              <Input id="c-pw" type={show ? "text" : "password"} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="pr-11" />
+              <button type="button" onClick={() => setShow((v) => !v)} className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-r-[10px] text-subtle hover:text-fg" aria-label={show ? "Hide password" : "Show password"} aria-pressed={show}>
+                {show ? <EyeOff className="size-[18px]" /> : <Eye className="size-[18px]" />}
+              </button>
+            </div>
+          </Field>
         </div>
         {msg && <p role="alert" className={msg.tone === "error" ? "text-sm text-danger" : "text-sm text-accent-ink"}>{msg.text}</p>}
         <div className="flex flex-wrap gap-2">
           <Button type="submit" variant="primary" disabled={busy}>{busy ? <LoaderCircle className="size-4 animate-spin" /> : <Cloud className="size-4" />}Sign in</Button>
           <Button disabled={busy} onClick={() => void submit("up")}>Create account</Button>
         </div>
+        {pending && (
+          <Button variant="primary" disabled={busy} onClick={() => void checkConfirmed()}>
+            {busy ? <LoaderCircle className="size-4 animate-spin" /> : <MailCheck className="size-4" />}I confirmed my email
+          </Button>
+        )}
         <p className="text-xs text-subtle">Signing in the first time merges what is on this device with what is in the cloud. Nothing is deleted.</p>
       </form>
     );
