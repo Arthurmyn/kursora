@@ -203,7 +203,7 @@ export function startCloud() {
 export async function signUp(email: string, password: string): Promise<{ error?: string; needsConfirm?: boolean }> {
   const db = getClient();
   if (!db) return { error: "Cloud backup is not configured." };
-  const { data, error } = await db.auth.signUp({ email, password });
+  const { data, error } = await db.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
   if (error) return { error: error.message };
   if (!data.session) return { needsConfirm: true };
   return {};
