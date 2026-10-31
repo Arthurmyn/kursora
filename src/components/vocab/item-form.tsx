@@ -98,8 +98,11 @@ function ItemForm({ item, onClose }: { item: VocabItem | null; onClose: () => vo
           </Select>
         </Field>
         <Field label="Part of speech" htmlFor="f-pos">
-          <Input id="f-pos" value={f.pos} onChange={(e) => set("pos", e.target.value)} list="pos-list" placeholder="verb" />
-          <datalist id="pos-list">{POS_OPTIONS.map((p) => <option key={p} value={p} />)}</datalist>
+          <Select id="f-pos" value={f.pos} onChange={(e) => set("pos", e.target.value)}>
+            <option value="">Not set</option>
+            {f.pos && !POS_OPTIONS.includes(f.pos) && <option>{f.pos}</option>}
+            {POS_OPTIONS.map((p) => <option key={p}>{p}</option>)}
+          </Select>
         </Field>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
