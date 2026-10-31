@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { BookOpenCheck, Check, ChevronLeft, ChevronRight, Eye, EyeOff, PartyPopper, RotateCcw, Star } from "lucide-react";
+import { BookOpenCheck, Check, ChevronLeft, ChevronRight, Eye, EyeOff, PartyPopper, Plus, RotateCcw, Star } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { LEVELS } from "@/lib/constants";
 import { currentPlanDay, planDays } from "@/lib/plan";
@@ -16,6 +16,7 @@ import { Card, EmptyState, Kbd, PageHeader, Segmented } from "@/components/ui/mi
 import { toast } from "@/components/ui/toast";
 import { SentenceList } from "@/components/study/sentence-list";
 import { SentenceWriter } from "@/components/study/sentence-writer";
+import { DailyAddDialog } from "@/components/vocab/daily-add";
 import { SpeakButton } from "@/components/vocab/speak-button";
 import { SynonymEditor } from "@/components/vocab/synonym-editor";
 import { TermHighlight } from "@/components/vocab/term-highlight";
@@ -33,6 +34,8 @@ export default function LearnPage() {
   const [topic, setTopic] = useState("");
   const [level, setLevel] = useState("");
   const [coreOnly, setCoreOnly] = useState(false);
+  const [mineOnly, setMineOnly] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
   const [rebuild, setRebuild] = useState(0);
   const [index, setIndex] = useState(0);
   const [reveal, setReveal] = useState<boolean | null>(null);
@@ -42,16 +45,16 @@ export default function LearnPage() {
   // so a word stays on screen after you mark it learned.
   const queue = useMemo(() => {
     const ids = app.items
-      .filter((i) => (!day || i.day === Number(day)) && (!topic || i.topic === topic) && (!level || i.level === level) && (!coreOnly || !i.day || i.core === true) && (scope === "all" || statusOf(app, i.id) === "new"))
+      .filter((i) => (!day || i.day === Number(day)) && (!topic || i.topic === topic) && (!level || i.level === level) && (!coreOnly || !i.day || i.core === true) && (!mineOnly || i.origin === "manual") && (scope === "all" || statusOf(app, i.id) === "new"))
       .map((i) => i.id);
     if (wordParam && app.items.some((i) => i.id === wordParam) && !ids.includes(wordParam)) ids.unshift(wordParam);
     return ids;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scope, day, topic, level, coreOnly, rebuild, wordParam, app.items.length]);
+  }, [scope, day, topic, level, coreOnly, mineOnly, rebuild, wordParam, app.items.length]);
 
   const startIndex = wordParam ? Math.max(0, queue.indexOf(wordParam)) : 0;
   const [prevKey, setPrevKey] = useState("");
-  const key = `${scope}|${day}|${topic}|${level}|${coreOnly}|${rebuild}|${wordParam}`;
+  const key = `${scope}|${day}|${topic}|${level}|${coreOnly}|${mineOnly}|${rebuild}|${wordParam}`;
   if (key !== prevKey) {
     setPrevKey(key);
     setIndex(startIndex);
@@ -85,8 +88,10 @@ export default function LearnPage() {
   const learned = () => {
     if (!item) return;
     actions.markLearned(item.id);
-    toast("Marked as learned. First review is scheduled for tomorrow.");
+    toast("Marked as learned. First review in 3 hours.");
   };
+
+  const addButton = <Button variant="primary" onClick={() => setAddOpen(true)}><Plus className="size-4" />Add words</Button>;
 
   const filters = (
     <div className="mb-6 flex flex-wrap items-center gap-2">
@@ -101,6 +106,7 @@ export default function LearnPage() {
       )}
       <div className="w-40"><Select value={topic} onChange={(e) => setTopic(e.target.value)} aria-label="Topic"><option value="">All topics</option>{allTopics(app).map((t) => <option key={t}>{t}</option>)}</Select></div>
       {days.length > 0 && <Button onClick={() => setCoreOnly((v) => !v)} aria-pressed={coreOnly} title="Hide the collocation patterns built around each term" className={cn(coreOnly && "border-accent bg-accent-soft text-accent-ink")}>Main terms only</Button>}
+      <Button onClick={() => setMineOnly((v) => !v)} aria-pressed={mineOnly} title="Only words you added yourself" className={cn(mineOnly && "border-accent bg-accent-soft text-accent-ink")}>My words</Button>
       <div className="w-32"><Select value={level} onChange={(e) => setLevel(e.target.value)} aria-label="Level"><option value="">All levels</option>{LEVELS.map((l) => <option key={l}>{l}</option>)}</Select></div>
     </div>
   );
@@ -108,8 +114,9 @@ export default function LearnPage() {
   if (app.items.length === 0) {
     return (
       <>
-        <PageHeader title="Learn" />
-        <EmptyState icon={<BookOpenCheck />} title="Nothing to learn yet" description="Add some vocabulary first." actions={<LinkButton href="/library" variant="primary">Open library</LinkButton>} />
+        <PageHeader title="Learn" actions={addButton} />
+        <EmptyState icon={<BookOpenCheck />} title="Nothing to learn yet" description="Add some vocabulary first." actions={<LinkButton href="/library">Open library</LinkButton>} />
+        <DailyAddDialog open={addOpen} onClose={() => setAddOpen(false)} />
       </>
     );
   }
@@ -118,7 +125,7 @@ export default function LearnPage() {
 
   return (
     <>
-      <PageHeader title="Learn" description="One word at a time: read it, understand it, then use it in a sentence of your own." />
+      <PageHeader title="Learn" description="One word at a time: read it, understand it, then use it in a sentence of your own." actions={addButton} />
       {filters}
 
       {!item ? (
@@ -258,6 +265,7 @@ export default function LearnPage() {
           </div>
         </div>
       )}
+      <DailyAddDialog open={addOpen} onClose={() => setAddOpen(false)} />
     </>
   );
 }

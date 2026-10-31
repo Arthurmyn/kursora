@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, BookText, Check, Sparkles, Target } from "lucide-react";
+import { ArrowRight, BookText, Check, Plus, Sparkles, Target } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatRelative } from "@/lib/dates";
 import { currentPlanDay, planDays } from "@/lib/plan";
@@ -10,6 +10,7 @@ import { dueItems, needsPractice, statusCounts, todayCounts } from "@/lib/stats"
 import type { Activity, AppData } from "@/lib/types";
 import { actions, useApp } from "@/hooks/use-app";
 import { GoalsDialog } from "@/components/goals-dialog";
+import { DailyAddDialog } from "@/components/vocab/daily-add";
 import { Button, LinkButton } from "@/components/ui/button";
 import { Card, EmptyState, PageHeader, Progress } from "@/components/ui/misc";
 import { toast } from "@/components/ui/toast";
@@ -20,7 +21,7 @@ function describe(a: Activity, items: AppData["items"]): string {
     case "learned": return `Learned “${term ?? "a word"}”`;
     case "review": return `Reviewed “${term ?? "a word"}” · ${a.rating === "again" ? "Again" : a.rating === "hard" ? "Hard" : "Easy"}`;
     case "sentence": return `Saved a sentence for “${term ?? "a word"}”`;
-    case "session": return `Finished a ${a.detail === "review" ? "review" : "flashcard"} session (${a.count} cards)`;
+    case "session": return a.detail === "listening" ? `Finished a listening drill (${a.count} correct)` : `Finished a ${a.detail === "review" ? "review" : "flashcard"} session (${a.count} cards)`;
     case "test": return `Finished ${a.detail ?? "a test"}`;
     case "import": return `Imported ${a.count} ${a.count === 1 ? "entry" : "entries"}${a.detail ? ` from ${a.detail}` : ""}`;
   }
@@ -29,6 +30,7 @@ function describe(a: Activity, items: AppData["items"]): string {
 export default function Dashboard() {
   const app = useApp();
   const [goals, setGoals] = useState(false);
+  const [adding, setAdding] = useState(false);
   const now = new Date();
   const due = dueItems(app, now);
   const counts = statusCounts(app);
@@ -44,7 +46,7 @@ export default function Dashboard() {
   if (app.items.length === 0) {
     return (
       <>
-        <PageHeader title="Welcome" description="Build your IELTS vocabulary one word at a time. Everything stays in this browser." />
+        <PageHeader title="Welcome" description="Build your IELTS vocabulary one word at a time." />
         <EmptyState
           icon={<BookText />}
           title="Start with some vocabulary"
@@ -90,6 +92,7 @@ export default function Dashboard() {
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
           <LinkButton href={href} variant="primary" size="lg">Continue Learning<ArrowRight className="size-4" /></LinkButton>
+          <Button size="lg" onClick={() => setAdding(true)}><Plus className="size-4" />Add today&apos;s words</Button>
           {due.length > 0 && href !== "/review" && (
             <Link href="/review" className="border-b-2 border-line-strong pb-0.5 font-medium hover:border-fg">Review {due.length} due {due.length === 1 ? "word" : "words"}</Link>
           )}
@@ -205,6 +208,7 @@ export default function Dashboard() {
         </Card>
       </div>
       <GoalsDialog open={goals} onClose={() => setGoals(false)} />
+      <DailyAddDialog open={adding} onClose={() => setAdding(false)} />
     </>
   );
 }
