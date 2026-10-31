@@ -66,14 +66,21 @@ function currentVoice(): SpeechSynthesisVoice | undefined {
 }
 
 let pending: ReturnType<typeof setTimeout> | undefined;
+let run = 0;
 
-/** Reads the text aloud, after an optional pause (ms) so the listener is ready when it starts. */
-export function speak(text: string, rate = 0.9, delayMs = 0) {
-  if (!canSpeak()) return;
+/**
+ * Reads the parts one after another, each as its own utterance, with a pause (gapMs) between them.
+ * Speaking letters and digits one by one keeps the browser voice from rushing or swallowing them.
+ * delayMs is a pause before the first part, so the listener is ready when it starts.
+ */
+export function speakParts(parts: string[], rate = 0.9, delayMs = 0, gapMs = 0) {
+  if (!canSpeak() || parts.length === 0) return;
+  const id = ++run;
   clearTimeout(pending);
   window.speechSynthesis.cancel();
-  const say = () => {
-    const u = new SpeechSynthesisUtterance(text);
+  const step = (i: number) => {
+    if (id !== run || i >= parts.length) return;
+    const u = new SpeechSynthesisUtterance(parts[i]);
     u.lang = "en-GB";
     u.rate = rate;
     const voice = currentVoice();
@@ -81,13 +88,24 @@ export function speak(text: string, rate = 0.9, delayMs = 0) {
       u.voice = voice;
       u.lang = voice.lang;
     }
+    const advance = () => {
+      if (id === run) pending = setTimeout(() => step(i + 1), gapMs);
+    };
+    u.onend = advance;
+    u.onerror = advance;
     window.speechSynthesis.speak(u);
   };
-  if (delayMs > 0) pending = setTimeout(say, delayMs);
-  else say();
+  if (delayMs > 0) pending = setTimeout(() => step(0), delayMs);
+  else step(0);
+}
+
+/** Reads the text aloud, after an optional pause (ms). */
+export function speak(text: string, rate = 0.9, delayMs = 0) {
+  speakParts([text], rate, delayMs);
 }
 
 export function stopSpeaking() {
+  run++;
   clearTimeout(pending);
   if (canSpeak()) window.speechSynthesis.cancel();
 }
