@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, LinkButton } from "@/components/ui/button";
 import { ConfirmDialog, Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/fields";
+import { WarmupDialog } from "@/components/tests/warmup";
 import { Card, EmptyState, PageHeader } from "@/components/ui/misc";
 import { toast } from "@/components/ui/toast";
 
@@ -37,6 +38,7 @@ export function SectionPage({ section }: { section: Section }) {
   const [wrongOnly, setWrongOnly] = useState(false);
   const [q, setQ] = useState("");
   const [essay, setEssay] = useState<TestAttempt | null>(null);
+  const [warm, setWarm] = useState<TestDef | null>(null);
 
   const bands = attempts.map((a) => a.band).filter((b): b is number => b !== null);
   const best = bands.length ? Math.max(...bands) : null;
@@ -72,9 +74,12 @@ export function SectionPage({ section }: { section: Section }) {
               {isEmbedded(t) && t.localOnly && <Badge tone="warn">Local only · {t.sizeMB} MB</Badge>}
             </p>
           </div>
-          <LinkButton href={hrefFor(t)} variant="primary">
-            {draft ? <RotateCcw className="size-4" /> : <Play className="size-4" />}{draft ? "Resume" : mine.length ? "Again" : "Start"}
-          </LinkButton>
+          {/* A resumed draft goes straight back in; a fresh start offers the warm-up first. */}
+          {draft ? (
+            <LinkButton href={hrefFor(t)} variant="primary"><RotateCcw className="size-4" />Resume</LinkButton>
+          ) : (
+            <Button variant="primary" onClick={() => setWarm(t)}><Play className="size-4" />{mine.length ? "Again" : "Start"}</Button>
+          )}
         </Card>
       </li>
     );
@@ -196,6 +201,7 @@ export function SectionPage({ section }: { section: Section }) {
           </div>
         )}
       </Dialog>
+      <WarmupDialog open={!!warm} section={section} href={warm ? hrefFor(warm) : "/"} onClose={() => setWarm(null)} />
       <ConfirmDialog open={!!del} onClose={() => setDel(null)} danger confirmLabel="Delete" title="Delete this result?" description="The score and answers for this attempt will be removed from your history." onConfirm={() => { if (del) { actions.deleteAttempt(del.id); toast("Result deleted"); } }} />
     </>
   );
