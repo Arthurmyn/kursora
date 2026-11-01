@@ -114,3 +114,16 @@ It cannot be ticked by hand.
 
 Starting a test first offers a two-minute **warm-up**: a sound check and three quick listening drills before Listening and Full Mock,
 five of your own words before Reading and Writing. A test with an unfinished draft resumes directly.
+
+## Speech to text for Speaking
+
+Under each recording on the Speaking page, **Transcribe** turns the audio into text and shows the word count, pace (words per minute),
+fillers, long pauses, often repeated words and which of your library words you used. It does not grade you: there is no band estimate.
+
+The audio goes to a Supabase Edge Function (`supabase/functions/transcribe`), which checks you are signed in under Cloud backup and
+forwards it to Groq's hosted Whisper (`whisper-large-v3-turbo`, free tier, no card). Nothing runs on your computer.
+
+1. Create a free key at console.groq.com/keys.
+2. `GROQ_API_KEY=gsk_... PROJECT_REF=<your ref> ./scripts/setup-transcribe.sh` stores it as a function secret and deploys the function.
+
+Transcripts are kept on the device that made them. The free tier allows roughly 2000 requests a day, enough for personal use.
