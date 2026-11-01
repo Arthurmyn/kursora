@@ -33,10 +33,7 @@ most recent one wins. A deletion made on one device can reappear after a merge. 
 
 Without cloud backup, nothing syncs between devices and clearing site data erases everything, so export a JSON backup regularly (Settings).
 
-- **Study plan:** `IELTS_B2_C1_Vocabulary_1500_Enriched.csv` (1500 entries) is split into 30 days of 50 by `python3 scripts/build-plan.py`.
-  The CSV is a damaged export, so the script repairs it first. About 300 entries are main terms; the rest are collocation patterns built around them, with literal Russian translations. "Main terms only" filters them in Learn and Library.
-  Words load once on first launch; for a browser that had an older plan, untouched older words are replaced and anything you studied or favourited is kept.
-- A small hand-written sample set (`origin: "sample"`) can still be added from Settings.
+- **Your own words:** the library starts empty. Add words with **Add today's words** (one entry per line, `term - translation | example`) or import a PDF or CSV. Nothing is added for you.
 - JSON export/import, CSV export and a confirmed reset (with an option to erase the cloud copy) are in Settings.
 
 ## Telegram reminders (spiral repetition)
@@ -94,7 +91,7 @@ Test files over 4 MB embed their audio. They are copied to `public/tests-local/`
 - `src/lib/` pure logic: `store.ts` (localStorage-backed external store), `actions.ts` (state transitions),
   `srs.ts` (scheduling), `stats.ts` (selectors), `validate.ts` (sanitising stored data), `pdf.ts` / `parse-entries.ts` / `csv.ts` (import).
 - `src/components/` UI (`ui/` primitives, `study/`, `vocab/`, `import/`, `layout/`).
-- `src/app/` pages: Dashboard, Learn, Library (+ Import), Flashcards, Review, Sentence practice, Mistake journal, Progress, Settings.
+- `src/app/` pages: Dashboard, Learn, Library (+ Import), Flashcards, Review, Sentence practice, Profile (with Progress), Settings.
 
 ## Limits
 
@@ -104,6 +101,16 @@ Test files over 4 MB embed their audio. They are copied to `public/tests-local/`
 ## Profile
 
 Sidebar → **Profile**: goal (overall and per-section target band, exam date and type), where you are now (average of your last three Listening and Reading test results, or a band you enter by hand, whichever is newer),
-a rough **level check** (24 grammar and vocabulary questions) as a starting estimate, a band chart over time, a weekly plan weighted by your gaps, the daily new-word pace needed before the exam,
-and your recent mistakes. Wrong answers are kept from Kursora-scored Reading tests, listening drills and the level check; third-party tests only report a total. "Drill my weak topics" opens the drills with the topics you miss most.
+a rough **level check** (24 grammar and vocabulary questions) as a starting estimate, a band chart over time, your recent mistakes and your Progress charts. Wrong answers are kept from Kursora-scored Reading tests, listening drills and the level check; third-party tests only report a total. "Drill my weak topics" opens the drills with the topics you miss most.
 Writing and Speaking are not scored by Kursora, so enter those bands by hand.
+
+
+## Weekly plan and warm-up
+
+The Dashboard shows **Plan for this week**: every day has something to do. Listening is always paired with Speaking, and Reading
+with Writing (Mon/Wed/Fri/Sun Listening + Speaking, Tue/Thu/Sat Reading + Writing). A task is crossed out only when the work is recorded:
+a finished test for Listening, Reading and Writing (a full mock counts for Listening and Reading), a saved recording for Speaking.
+It cannot be ticked by hand.
+
+Starting a test first offers a two-minute **warm-up**: a sound check and three quick listening drills before Listening and Full Mock,
+five of your own words before Reading and Writing. A test with an unfinished draft resumes directly.
