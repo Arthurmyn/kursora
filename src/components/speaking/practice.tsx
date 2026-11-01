@@ -7,6 +7,7 @@ import { saveRecording } from "@/lib/recordings";
 import { canSpeak, speak } from "@/lib/speech";
 import { fmtClock } from "@/lib/speaking";
 import { useRecorder, type Take } from "@/hooks/use-recorder";
+import { actions } from "@/hooks/use-app";
 import { Button } from "@/components/ui/button";
 import { Card, Kbd } from "@/components/ui/misc";
 import { toast } from "@/components/ui/toast";
@@ -16,6 +17,7 @@ async function persist(take: Take, part: 1 | 2 | 3, topic: string, question: str
   try {
     await saveRecording({ id: uid(), createdAt: new Date().toISOString(), part, topic, question, durationSec: take.durationSec, mime: take.mime, blob: take.blob });
     toast("Recording saved");
+    actions.logSession(1, "speaking");
     return true;
   } catch (e) {
     toast(e instanceof Error ? e.message : "The recording could not be saved", "error");

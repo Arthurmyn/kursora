@@ -1,3 +1,4 @@
+import { dayKey } from "./dates";
 import { overallBand } from "./tests/scoring";
 import type { AppData, PracticeResult, Profile, SkillKey } from "./types";
 
@@ -53,34 +54,37 @@ export function daysUntil(date: string, now = new Date()): number | null {
   return Math.round(ms / 86_400_000);
 }
 
-/** New words per day needed to start every remaining new word before the exam. */
-export function wordsPerDay(newLeft: number, daysLeft: number | null): number | null {
-  if (daysLeft === null || daysLeft <= 0 || newLeft <= 0) return null;
-  return Math.ceil(newLeft / daysLeft);
-}
+export interface PlanTask { skill: SkillKey; label: string; href: string; done: boolean }
+export interface PlanDay { date: string; weekday: string; tasks: PlanTask[]; today: boolean; past: boolean }
 
-export interface SectionPlan { skill: SkillKey; gap: number | null; sessions: { text: string; href: string }[] }
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const PAIRS: Record<"ls" | "rw", SkillKey[]> = { ls: ["listening", "speaking"], rw: ["reading", "writing"] };
+// Monday to Sunday. Listening always goes with Speaking, Reading always with Writing, so every day has a task.
+const WEEK: ("ls" | "rw")[] = ["ls", "rw", "ls", "rw", "ls", "rw", "ls"];
+const HREF: Record<SkillKey, string> = { listening: "/listening", reading: "/reading", writing: "/writing", speaking: "/speaking" };
 
-/** A weekly plan weighted by the size of each gap. Plain rules, nothing hidden. */
-export function weeklyPlan(d: Pick<AppData, "attempts" | "settings">): SectionPlan[] {
-  const p = d.settings.profile ?? defaultProfile();
-  return SKILLS.map(({ key }) => {
-    const cur = currentBand(d, key).band;
-    const gap = cur === null ? null : Math.max(0, targetFor(p, key) - cur);
-    // No data yet counts as a medium gap, so every section appears in the plan.
-    const w = gap === null ? 1 : gap >= 1.5 ? 3 : gap >= 0.5 ? 2 : 1;
-    const s: { text: string; href: string }[] = [];
-    if (key === "listening") {
-      s.push({ text: `${w + 1} drill rounds`, href: "/listening/training" });
-      if (w >= 2) s.push({ text: "1 full test", href: "/listening" });
-    } else if (key === "reading") {
-      s.push({ text: `${w} ${w === 1 ? "passage" : "passages"} or tests`, href: "/reading" });
-    } else if (key === "writing") {
-      s.push({ text: `${Math.min(w, 2)} ${w === 1 ? "essay" : "essays"} (Task 1 or 2)`, href: "/writing" });
-    } else {
-      s.push({ text: `${w + 1} recorded answers`, href: "/speaking" });
-    }
-    return { skill: key, gap, sessions: s };
+/** Skills a finished attempt counts for: a full mock covers Listening and Reading. */
+const covers = (section: string): SkillKey[] => (section === "mock" ? ["listening", "reading"] : section === "listening" || section === "reading" || section === "writing" ? [section] : []);
+
+/**
+ * This week, Monday first. A task is done only when the work is recorded: a finished test for Listening,
+ * Reading and Writing, a saved recording for Speaking. Nothing can be ticked by hand.
+ */
+export function weekPlan(d: Pick<AppData, "attempts" | "activity">, now = new Date()): PlanDay[] {
+  const done = new Set<string>();
+  for (const a of d.attempts) for (const k of covers(a.section)) done.add(`${dayKey(a.finishedAt)}:${k}`);
+  for (const a of d.activity) if (a.kind === "session" && a.detail === "speaking") done.add(`${a.day}:speaking`);
+  const todayKey = dayKey(now);
+  const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+  return WEEK.map((pair, i) => {
+    const date = dayKey(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i));
+    return {
+      date,
+      weekday: WEEKDAYS[i],
+      today: date === todayKey,
+      past: date < todayKey,
+      tasks: PAIRS[pair].map((skill) => ({ skill, label: SKILLS.find((s) => s.key === skill)!.label, href: HREF[skill], done: done.has(`${date}:${skill}`) })),
+    };
   });
 }
 
