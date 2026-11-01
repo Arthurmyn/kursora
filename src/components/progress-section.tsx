@@ -7,12 +7,12 @@ import { dayKey, lastNDays, shortDay } from "@/lib/dates";
 import { countByDay, learnedByDay, statusCounts, streaks, topicProgress } from "@/lib/stats";
 import { useApp } from "@/hooks/use-app";
 import { BarChart } from "@/components/charts/bar-chart";
-import { Card, EmptyState, PageHeader, Progress, Segmented } from "@/components/ui/misc";
+import { Card, EmptyState, Progress, Segmented } from "@/components/ui/misc";
 import { cn } from "@/lib/cn";
 
 const SEG: Record<string, string> = { new: "bg-line-strong", learning: "bg-warn", review: "bg-accent/55", mastered: "bg-accent" };
 
-export default function ProgressPage() {
+export function ProgressSection() {
   const app = useApp();
   const [range, setRange] = useState<"7" | "30">("7");
   const n = Number(range);
@@ -34,12 +34,15 @@ export default function ProgressPage() {
   const hasActivity = app.activity.length > 0;
 
   if (total === 0) {
-    return (<><PageHeader title="Progress" /><EmptyState icon={<ChartNoAxesColumn />} title="No data yet" description="Add vocabulary and start studying. Progress is calculated from your own activity only." /></>);
+    return (<section aria-labelledby="progress-h" className="mt-10"><h2 id="progress-h" className="mb-4 text-xl font-semibold tracking-[-0.02em]">Progress</h2><EmptyState icon={<ChartNoAxesColumn />} title="No data yet" description="Add vocabulary and start studying. Progress is calculated from your own activity only." /></section>);
   }
 
   return (
-    <>
-      <PageHeader title="Progress" description="Calculated from the activity stored in this browser. Nothing is estimated." actions={<Segmented label="Range" value={range} onChange={setRange} options={[{ value: "7", label: "7 days" }, { value: "30", label: "30 days" }]} />} />
+    <section aria-labelledby="progress-h" className="mt-10">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <h2 id="progress-h" className="text-xl font-semibold tracking-[-0.02em]">Progress</h2>
+        <Segmented label="Range" value={range} onChange={setRange} options={[{ value: "7", label: "7 days" }, { value: "30", label: "30 days" }]} />
+      </div>
 
       <Card className="mb-6 p-6">
         <h2 className="mb-4 text-xl font-semibold">Vocabulary by status</h2>
@@ -91,6 +94,6 @@ export default function ProgressPage() {
         </ul>
       </Card>
       <p className="mt-4 text-xs text-subtle">Today is {dayKey()}. Learned-per-day counts use the date each word was first studied.</p>
-    </>
+    </section>
   );
 }

@@ -29,7 +29,7 @@ export function SentenceWriter({
   const save = () => {
     if (!status) return;
     actions.saveSentence({ id: editing?.id, itemId: item.id, text, status, note });
-    toast(status === "needs-improvement" ? "Saved to your Mistake Journal" : "Sentence saved");
+    toast(status === "needs-improvement" ? "Saved to “Needs more practice”" : "Sentence saved");
     setText("");
     setNote("");
     setStatus(null);

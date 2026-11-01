@@ -1,5 +1,5 @@
 import {
-  AudioLines, BookOpen, BookOpenCheck, BookText, ClipboardCheck, Headphones, Mic, SquarePen, ChartNoAxesColumn, UserRound, Layers, LayoutDashboard, NotebookPen, PenLine, RotateCcw, Settings,
+  AudioLines, BookOpen, BookOpenCheck, BookText, ClipboardCheck, Headphones, Mic, SquarePen, UserRound, Layers, LayoutDashboard, PenLine, RotateCcw, Settings,
   type LucideIcon,
 } from "lucide-react";
 
@@ -32,17 +32,17 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/library", label: "Library", icon: BookText },
       { href: "/practice", label: "Sentence practice", icon: PenLine },
-      { href: "/mistakes", label: "Mistake journal", icon: NotebookPen },
     ],
   },
   {
     label: "You",
     items: [
-      { href: "/profile", label: "Profile", icon: UserRound },
-      { href: "/progress", label: "Progress", icon: ChartNoAxesColumn },
       { href: "/settings", label: "Settings", icon: Settings },
     ],
   },
 ];
 
-export const NAV: NavItem[] = NAV_GROUPS.flatMap((g) => g.items);
+/** Pinned to the bottom of the sidebar, outside the groups. Progress lives inside it. */
+export const PROFILE_NAV: NavItem = { href: "/profile", label: "Profile", icon: UserRound };
+
+export const NAV: NavItem[] = [...NAV_GROUPS.flatMap((g) => g.items), PROFILE_NAV];

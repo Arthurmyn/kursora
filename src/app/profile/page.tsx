@@ -1,22 +1,20 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo } from "react";
 import { ArrowRight, Target } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/dates";
 import {
-  SKILLS, currentBand, daysUntil, defaultProfile, overallCurrent, targetFor, testBands, weakSpots, weeklyPlan, wordsPerDay, type BandSource,
+  SKILLS, currentBand, daysUntil, defaultProfile, overallCurrent, targetFor, testBands, weakSpots, type BandSource,
 } from "@/lib/profile";
-import { statusCounts } from "@/lib/stats";
 import { DRILL_KINDS } from "@/lib/listening-drills";
 import type { Profile, SkillKey } from "@/lib/types";
 import { actions, useApp } from "@/hooks/use-app";
 import { BandChart } from "@/components/charts/band-chart";
-import { Button, LinkButton } from "@/components/ui/button";
+import { ProgressSection } from "@/components/progress-section";
+import { LinkButton } from "@/components/ui/button";
 import { Field, Input, Select } from "@/components/ui/fields";
 import { Card, PageHeader } from "@/components/ui/misc";
-import { toast } from "@/components/ui/toast";
 
 const BANDS = Array.from({ length: 11 }, (_, i) => 4 + i * 0.5);
 const SOURCE: Record<BandSource, string> = { tests: "from your tests", manual: "entered by you", none: "no data yet" };
@@ -31,10 +29,7 @@ export default function ProfilePage() {
   const save = (patch: Partial<Profile>) => actions.updateSettings({ profile: { ...p, ...patch } });
 
   const left = daysUntil(p.examDate);
-  const counts = statusCounts(app);
-  const perDay = wordsPerDay(counts.new, left);
   const overall = overallCurrent(app);
-  const plan = useMemo(() => weeklyPlan(app), [app]);
   const weak = useMemo(() => weakSpots(app.practice), [app]);
 
   const mistakes = useMemo(() => {
@@ -155,36 +150,6 @@ export default function ProfilePage() {
         </Card>
       )}
 
-      <div className="mb-6 grid gap-6 lg:grid-cols-2">
-        <Card className="p-6">
-          <H>Plan for this week</H>
-          <ul className="space-y-3">
-            {plan.map((s) => (
-              <li key={s.skill} className="flex flex-wrap items-baseline gap-x-3">
-                <span className="w-24 font-medium">{SKILLS.find((x) => x.key === s.skill)!.label}</span>
-                <span className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  {s.sessions.map((x) => <Link key={x.text} href={x.href} className="border-b border-line-strong hover:border-fg">{x.text}</Link>)}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 text-[13px] text-subtle">Bigger gaps get more sessions. With no result yet, a section counts as a medium gap.</p>
-        </Card>
-
-        <Card className="p-6">
-          <H>Vocabulary pace</H>
-          {perDay !== null ? (
-            <>
-              <p className="text-sm text-muted"><span className="num text-3xl font-semibold text-fg">{perDay}</span> new words a day</p>
-              <p className="mt-2 text-sm text-muted">to start the {counts.new} words you have not begun before the exam ({left} days). Your daily goal is {app.settings.dailyNewGoal}.</p>
-              {perDay !== app.settings.dailyNewGoal && <Button className="mt-4" size="sm" onClick={() => { actions.updateSettings({ dailyNewGoal: Math.min(500, perDay) }); toast(`Daily goal set to ${perDay}`); }}>Use {perDay} as my daily goal</Button>}
-            </>
-          ) : (
-            <p className="text-sm text-muted">{counts.new === 0 ? "Every word has been started." : "Set an exam date to see how many new words a day you need."}</p>
-          )}
-        </Card>
-      </div>
-
       <Card className="p-6">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
           <H>Mistakes to work on</H>
@@ -216,6 +181,7 @@ export default function ProfilePage() {
         )}
         <p className="mt-4 text-[13px] text-subtle">Third-party tests run in their own frame, so only their total score is saved, not each answer.</p>
       </Card>
+      <ProgressSection />
     </>
   );
 }

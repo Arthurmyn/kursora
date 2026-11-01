@@ -3,16 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
-import { AlertCircle, Bell, Database, Ellipsis, Flame, PanelLeft, Settings as SettingsIcon, Moon, UserRound, Sun } from "lucide-react";
+import { AlertCircle, Bell, Ellipsis, Flame, PanelLeft, Settings as SettingsIcon, Moon, UserRound, Sun } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { dueItems, streaks } from "@/lib/stats";
 import { actions, useApp } from "@/hooks/use-app";
-import { useCloud } from "@/hooks/use-cloud";
 import { startCloud } from "@/lib/cloud/sync";
 import { Dialog } from "@/components/ui/dialog";
 import { PageSkeleton } from "@/components/ui/misc";
 import { Toaster } from "@/components/ui/toast";
-import { NAV, NAV_GROUPS } from "./nav";
+import { NAV, NAV_GROUPS, PROFILE_NAV } from "./nav";
 
 function useResolvedTheme(theme: "system" | "light" | "dark") {
   useEffect(() => {
@@ -78,7 +77,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [more, setMore] = useState(false);
   const [collapsed, toggleCollapsed] = useCollapsed();
   useResolvedTheme(app.settings.theme);
-  const cloud = useCloud();
   useEffect(() => {
     startCloud();
   }, []);
@@ -153,16 +151,19 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           ))}
         </nav>
-        {cloud.status !== "unconfigured" && (
-          <Link
-            href="/settings"
-            title={cloud.email ? `Signed in as ${cloud.email}` : "Sign in to back up your data"}
-            className={cn("flex h-10 items-center rounded-xl text-[13px] text-muted hover:bg-black/[0.04] hover:text-fg dark:hover:bg-white/[0.05]", collapsed ? "justify-center" : "gap-3 px-3")}
-          >
-            <Database className="size-[18px] shrink-0" strokeWidth={1.75} />
-            {!collapsed && (cloud.email ? (cloud.status === "syncing" ? "Syncing…" : cloud.status === "error" ? "Sync problem" : "Backed up to the cloud") : "Sign in to back up")}
-          </Link>
-        )}
+        <Link
+          href={PROFILE_NAV.href}
+          title={collapsed ? PROFILE_NAV.label : undefined}
+          aria-current={isActive(path, PROFILE_NAV.href) ? "page" : undefined}
+          className={cn(
+            "flex h-10 items-center rounded-xl text-[14.5px] font-medium transition-colors",
+            collapsed ? "justify-center" : "gap-3 px-3",
+            isActive(path, PROFILE_NAV.href) ? "bg-surface text-fg shadow-[0_0_0_1px_var(--line)]" : "text-muted hover:bg-black/[0.04] hover:text-fg dark:hover:bg-white/[0.05]",
+          )}
+        >
+          <PROFILE_NAV.icon className={cn("size-[19px] shrink-0", isActive(path, PROFILE_NAV.href) && "text-accent")} strokeWidth={1.75} />
+          {!collapsed && PROFILE_NAV.label}
+        </Link>
       </aside>
 
       {/* Content panel */}
