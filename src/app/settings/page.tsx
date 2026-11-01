@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Database, Download, Moon, Plus, Sparkles, Sun, Monitor, Trash2, Upload, X } from "lucide-react";
+import { Database, Download, Moon, Plus, Sun, Monitor, Trash2, Upload, X } from "lucide-react";
 import { downloadText, itemsToCsv } from "@/lib/csv";
 import { SRS } from "@/lib/constants";
 import { dayKey } from "@/lib/dates";
@@ -137,8 +137,6 @@ export default function SettingsPage() {
             <Button onClick={exportJson}><Download className="size-4" />Export JSON backup</Button>
             <Button onClick={() => fileRef.current?.click()}><Upload className="size-4" />Import JSON backup</Button>
             <Button onClick={() => { downloadText("kursora-vocabulary.csv", itemsToCsv(app.items), "text/csv"); toast(`Exported ${app.items.length} entries`); }} disabled={!app.items.length}><Database className="size-4" />Export vocabulary CSV</Button>
-            <Button onClick={() => { actions.loadPlan(); toast("30-day plan words added"); }}><Database className="size-4" />Add 30-day plan words</Button>
-            <Button onClick={() => { actions.loadSamples(); toast("Sample vocabulary added"); }}><Sparkles className="size-4" />Add sample vocabulary</Button>
             <input ref={fileRef} type="file" accept="application/json,.json" className="sr-only" aria-label="Choose backup file" onChange={(e) => onFile(e.target.files?.[0])} />
           </div>
           {importError && <p role="alert" className="mt-3 text-sm text-danger">{importError}</p>}
