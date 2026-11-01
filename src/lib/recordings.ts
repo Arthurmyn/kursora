@@ -1,3 +1,5 @@
+import type { Transcript } from "./transcribe";
+
 /** Voice recordings live in IndexedDB: audio blobs are far too big for localStorage. */
 export interface Recording {
   id: string;
@@ -8,6 +10,8 @@ export interface Recording {
   durationSec: number;
   mime: string;
   blob: Blob;
+  /** Set after "Transcribe". Kept on this device only. */
+  transcript?: Transcript;
 }
 
 const DB = "lexis-recordings";
