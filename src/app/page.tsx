@@ -10,6 +10,7 @@ import { dueItems, needsPractice, statusCounts, todayCounts } from "@/lib/stats"
 import type { Activity, AppData } from "@/lib/types";
 import { useApp } from "@/hooks/use-app";
 import { GoalsDialog } from "@/components/goals-dialog";
+import { WeekPlan } from "@/components/week-plan";
 import { DailyAddDialog } from "@/components/vocab/daily-add";
 import { Button, LinkButton } from "@/components/ui/button";
 import { Card, EmptyState, PageHeader, Progress } from "@/components/ui/misc";
@@ -20,7 +21,7 @@ function describe(a: Activity, items: AppData["items"]): string {
     case "learned": return `Learned “${term ?? "a word"}”`;
     case "review": return `Reviewed “${term ?? "a word"}” · ${a.rating === "again" ? "Again" : a.rating === "hard" ? "Hard" : "Easy"}`;
     case "sentence": return `Saved a sentence for “${term ?? "a word"}”`;
-    case "session": return a.detail === "listening" ? `Finished a listening drill (${a.count} correct)` : `Finished a ${a.detail === "review" ? "review" : "flashcard"} session (${a.count} cards)`;
+    case "session": return a.detail === "speaking" ? "Recorded a speaking answer" : a.detail === "listening" ? `Finished a listening drill (${a.count} correct)` : `Finished a ${a.detail === "review" ? "review" : "flashcard"} session (${a.count} cards)`;
     case "test": return `Finished ${a.detail ?? "a test"}`;
     case "import": return `Imported ${a.count} ${a.count === 1 ? "entry" : "entries"}${a.detail ? ` from ${a.detail}` : ""}`;
   }
@@ -57,6 +58,7 @@ export default function Dashboard() {
             </>
           }
         />
+        <div className="mt-10"><WeekPlan /></div>
         <DailyAddDialog open={adding} onClose={() => setAdding(false)} />
       </>
     );
@@ -80,16 +82,8 @@ export default function Dashboard() {
 
   return (
     <>
-      <section className="rise pb-10 pt-2 md:pt-6">
-        <h1 className="max-w-[16ch] text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[5rem]">
-          Know your words
-          <span className="block text-muted">and what to learn next.</span>
-        </h1>
-        <p className="mt-6 max-w-[46ch] text-lg text-muted">
-          {due.length > 0 ? `${due.length} ${due.length === 1 ? "word is" : "words are"} due for review today. ` : "Nothing is due for review today. "}
-          {newLeft > 0 ? `${newLeft} new ${newLeft === 1 ? "word is" : "words are"} waiting to be learned.` : "Every word has been started."}
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <section className="rise pb-8 pt-1">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <LinkButton href={href} variant="primary" size="lg">Continue Learning<ArrowRight className="size-4" /></LinkButton>
           <Button size="lg" onClick={() => setAdding(true)}><Plus className="size-4" />Add today&apos;s words</Button>
           {due.length > 0 && href !== "/review" && (
@@ -98,6 +92,8 @@ export default function Dashboard() {
         </div>
         <p className="mt-3 text-sm text-subtle">{hint}</p>
       </section>
+
+      <WeekPlan />
 
       <dl className="mb-12 grid grid-cols-2 gap-px overflow-hidden rounded-[20px] border border-line bg-line sm:grid-cols-4">
         {stats.map((s) => (
