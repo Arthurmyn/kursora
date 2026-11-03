@@ -338,12 +338,117 @@
     noteTarget = null;
   });
 
+  /* ---------- one look for every test ---------- */
+  var ACCENT = "#3745ff";
+  var skinCss = document.createElement("style");
+  skinCss.textContent = [
+    "html,body{background:#f7f7f5!important}",
+    "body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,li,td,th,label,a,span,div,b,strong,em{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif!important}",
+    "code,pre,kbd,samp{font-family:ui-monospace,Menlo,Consolas,monospace!important}",
+    "button,input,select,textarea{font-synthesis:none}",
+    "input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid " + ACCENT + "!important;outline-offset:2px}",
+    ".kx-primary{background:" + ACCENT + "!important;color:#fff!important;border:1px solid " + ACCENT + "!important;border-radius:10px!important;box-shadow:none!important;text-shadow:none!important}",
+    ".kx-primary:hover:not(:disabled){background:#2a36e6!important;border-color:#2a36e6!important}",
+    ".kx-primary *{color:inherit!important}",
+    ".kx-light{background:#fff!important;color:#111!important;border-color:#e5e5e0!important;box-shadow:none!important;background-image:none!important}",
+    ".kx-light *{text-shadow:none!important}",
+    ".kx-light :is(a,span,div,h1,h2,h3,p,b,strong,small,label){color:#111!important}",
+    ".kx-light button:not(.kx-primary),.kx-light [role=button]{color:#111!important}",
+    ".kx-light svg{color:#111}",
+  ].join("\n");
+  document.head.appendChild(skinCss);
+
+  var lum = function (rgb) { return (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255; };
+  var parseRgb = function (c) {
+    var m = /rgba?\(([^)]+)\)/.exec(c || "");
+    if (!m) return null;
+    var p = m[1].split(",").map(function (x) { return parseFloat(x); });
+    return p.length >= 3 && (p[3] === undefined || p[3] > 0.6) ? p : null;
+  };
+  var isGreen = function (c) { return c[1] > c[0] + 25 && c[1] > c[2] + 25; };
+
+  /* Dark or coloured bars at the very top and bottom of the page become white with the same border. */
+  function lightenBars() {
+    [20, window.innerHeight - 20].forEach(function (y) {
+      var stack = document.elementsFromPoint(window.innerWidth / 2, y);
+      stack.forEach(function (el) {
+        if (el === document.documentElement || el === document.body || inUi(el) || el.classList.contains("kx-light")) return;
+        var r = el.getBoundingClientRect();
+        if (r.width < window.innerWidth * 0.9 || r.height > 130 || r.height < 24) return;
+        var bg = parseRgb(getComputedStyle(el).backgroundColor);
+        if (!bg || lum(bg) > 0.82) return;
+        el.classList.add("kx-light");
+      });
+    });
+  }
+
+  /* The big action buttons (Continue, Start, Check answers ...) share one colour. Small controls keep their states. */
+  function recolourButtons() {
+    document.querySelectorAll("button, a.btn, [role=button], input[type=submit], input[type=button]").forEach(function (b) {
+      if (b.dataset.kx || inUi(b)) return;
+      b.dataset.kx = "1";
+      if (b.offsetWidth < 90 || b.offsetHeight < 32 || b.offsetHeight > 80) return;
+      var cs = getComputedStyle(b);
+      var bg = parseRgb(cs.backgroundColor);
+      var fg = parseRgb(cs.color);
+      if (!bg || !fg || lum(bg) > 0.72 || isGreen(bg)) return;
+      b.classList.add("kx-primary");
+    });
+  }
+
+  function skin() {
+    try { lightenBars(); recolourButtons(); } catch (e) { /* cosmetic only */ }
+  }
+
+  /* The author's promo links and bars are not part of the test. */
+  var promoBudget = 40; // some pages put the link back; do not fight them forever
+  function dropPromos() {
+    if (promoBudget <= 0) return;
+    document.querySelectorAll('a[href*="t.me"], a[href*="telegram.me"]').forEach(function (a) {
+      var p = a.parentElement;
+      promoBudget--;
+      // A full-width bar at the very top holds the page's layout: keep its space, show Kursora in it.
+      var bar = null;
+      for (var up2 = a, depth = 0; up2 && up2 !== document.body && depth < 5; up2 = up2.parentElement, depth++) {
+        var r = up2.getBoundingClientRect();
+        var rest = up2.textContent.replace(a.textContent, "").trim();
+        if (r.top < 4 && r.width >= window.innerWidth * 0.9 && r.height >= 24 && r.height <= 64 && !rest && !up2.querySelector("button,input,audio,select,img:not([src^=data])")) { bar = up2; break; }
+      }
+      if (bar) {
+        bar.removeAttribute("href");
+        bar.textContent = "Kursora";
+        bar.classList.add("kx-light");
+        bar.style.cssText += ";text-align:center;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;pointer-events:none";
+        return;
+      }
+      a.remove();
+      for (var i = 0; i < 3 && p && p !== document.body && !p.textContent.trim() && !p.querySelector("input,audio,video,canvas,img,svg"); i++) {
+        var up = p.parentElement;
+        p.remove();
+        p = up;
+      }
+      if (p && p.firstChild && p.lastChild && p.lastChild.nodeType === 3) p.lastChild.nodeValue = p.lastChild.nodeValue.replace(/\s*[\u2014\u2013|-]\s*$/, "");
+    });
+  }
+
   /* ---------- icons: now and whenever the page re-renders ---------- */
   sweep(document.body);
+  dropPromos();
+  skin();
   var queued = false;
-  new MutationObserver(function () {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(function () { queued = false; sweep(document.body); });
+  new MutationObserver(function (records) {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(function () { queued = false; sweep(document.body); dropPromos(); });
+    }
+    // Restyle only when elements were added; a ticking timer changes text only.
+    var added = records.some(function (r) {
+      for (var i = 0; i < r.addedNodes.length; i++) if (r.addedNodes[i].nodeType === 1 && !inUi(r.addedNodes[i])) return true;
+      return false;
+    });
+    if (added) {
+      clearTimeout(skin.t);
+      skin.t = setTimeout(skin, 400);
+    }
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
