@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, CircleAlert, Clock, Save } from "lucide-react";
 import { uid } from "@/lib/cn";
+import { itemFromTest, TEST_TOPIC } from "@/lib/quick-add";
 import { getSnapshot } from "@/lib/store";
 import { bandFor, formatBand, formatDuration, overallBand } from "@/lib/tests/scoring";
 import type { EmbeddedTest, ScorePart, TestAttempt } from "@/lib/tests/types";
@@ -55,12 +56,21 @@ export function EmbedRunner({ test, onExit }: { test: EmbeddedTest; onExit: () =
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
       if (e.source !== frameRef.current?.contentWindow) return;
-      const d = e.data as { source?: string; result?: Detected };
+      const d = e.data as { source?: string; result?: Detected; type?: string; text?: string; context?: string };
       if (d && d.source === "lexis-reporter" && d.result) setDetected(d.result);
+      if (d && d.source === "kursora-ui" && d.type === "save-word") {
+        const r = itemFromTest(getSnapshot().items, String(d.text ?? ""), String(d.context ?? ""), `Test: ${test.title}`);
+        if ("item" in r) {
+          actions.addItems([r.item], `test: ${test.title}`);
+          toast(`“${r.item.term}” saved. Translate it in Library → ${TEST_TOPIC}.`);
+        } else {
+          toast(r.error === "duplicate" ? `“${r.term}” is already in your library` : r.error === "long" ? "Select one word or a short phrase" : "Select a word first", r.error === "duplicate" ? "success" : "error");
+        }
+      }
     };
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
-  }, []);
+  }, [test.title]);
 
   const elapsed = Math.floor((now - startedAt) / 1000);
   const mm = String(Math.floor(elapsed / 60)).padStart(2, "0");

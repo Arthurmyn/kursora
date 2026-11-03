@@ -38,6 +38,7 @@
     redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13"/>',
     rotate: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
     copy: '<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    bookadd: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M12 6v6"/><path d="M9 9h6"/>',
     marker: '<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>',
     eraser: '<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>',
   };
@@ -127,6 +128,7 @@
     ["rm", "eraser", "Remove"],
     ["nt", "note", "Notes"],
     ["cp", "copy", "Copy"],
+    ["sw", "bookadd", "Save word"],
   ].map(function (b) {
     return '<button type="button" class="kx-btn" data-a="' + b[0] + '" title="' + b[2] + (b[0] === "rm" ? " highlight" : "") + '" aria-label="' + b[2] + (b[0] === "rm" ? " highlight" : "") + '">' + icon(b[1]) + "<span>" + b[2] + "</span></button>";
   }).join("");
@@ -291,6 +293,16 @@
     var rect = bar.getBoundingClientRect();
     if (a === "cp") {
       copyText(st.text);
+      hide();
+    } else if (a === "sw") {
+      // The page cannot touch Kursora's data; the parent app saves the word and shows the confirmation.
+      var node = st.range ? st.range.commonAncestorContainer : (marksOf(st.group)[0] || document.body);
+      var el = node.nodeType === 3 ? node.parentElement : node;
+      var block = (el && el.closest("p,li,td,.question,[class*=para],[class*=passage]")) || el || document.body;
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ source: "kursora-ui", type: "save-word", text: st.text, context: block.textContent || "" }, "*");
+      } else say("Open this test inside Kursora to save words");
+      sel.removeAllRanges();
       hide();
     } else if (a === "hl") {
       if (st.range) {

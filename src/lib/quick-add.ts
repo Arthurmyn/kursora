@@ -62,3 +62,35 @@ export function buildDailyItems(
   }
   return { items, duplicates };
 }
+
+export const TEST_TOPIC = "From tests";
+
+/** Cleans a selection from a test page into a library term: no edge punctuation, one line, a word or short phrase. */
+export function cleanSelection(raw: string): string {
+  return raw.replace(/\s+/g, " ").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "").trim();
+}
+
+/** The sentence around a selection, used as the word's example. */
+export function sentenceAround(block: string, term: string): string {
+  const flat = block.replace(/\s+/g, " ").trim();
+  const hit = flat.split(/(?<=[.!?])\s+/).find((s) => s.toLowerCase().includes(term.toLowerCase()));
+  return (hit ?? "").slice(0, 260);
+}
+
+/** A library entry for a word picked in a test, to translate and learn later. */
+export function itemFromTest(
+  existing: Pick<VocabItem, "term">[], selection: string, context: string, source: string, now = new Date(),
+): { item: VocabItem } | { error: "empty" | "long" | "duplicate"; term: string } {
+  const term = cleanSelection(selection);
+  if (term.length < 2) return { error: "empty", term };
+  if (term.split(" ").length > 6 || term.length > 60) return { error: "long", term };
+  if (existing.some((i) => normalizeTerm(i.term) === normalizeTerm(term))) return { error: "duplicate", term };
+  return {
+    item: {
+      id: uid(), term, translation: "", ipa: "", pos: "", level: "", topic: TEST_TOPIC,
+      type: term.includes(" ") ? "expression" : "word", definition: "", example: sentenceAround(context, term), exampleTranslation: "",
+      collocations: [], synonyms: [], antonyms: [], notes: "", source,
+      origin: "manual", favorite: false, createdAt: now.toISOString(),
+    },
+  };
+}

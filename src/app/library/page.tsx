@@ -173,7 +173,7 @@ export default function LibraryPage() {
                           </div>
                         </div>
                         <div className="min-w-0 sm:pr-2">
-                          <p className="truncate text-sm text-muted">{i.translation}</p>
+                          <p className="truncate text-sm text-muted">{i.translation || <span className="text-warn">Needs translation. Open the word to add it.</span>}</p>
                           {i.synonyms.length > 0 && <p className="truncate text-xs text-subtle">≈ {i.synonyms.slice(0, 4).join(", ")}</p>}
                         </div>
                         <div className="flex items-center gap-3 sm:justify-end">

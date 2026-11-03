@@ -4,11 +4,13 @@ import "./exam.css";
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import { Bell, Check, Menu, SquarePen, Wifi } from "lucide-react";
 import { uid } from "@/lib/cn";
+import { itemFromTest, TEST_TOPIC } from "@/lib/quick-add";
 import { getSnapshot } from "@/lib/store";
 import { clearDraft, mergeHl, readDraft, subtractHl, writeDraft, type Draft, type Hl, type Note } from "@/lib/tests/draft";
 import { formatBand, formatDuration, scoreReading } from "@/lib/tests/scoring";
 import type { Block, Passage, ReadingTest, TestAttempt } from "@/lib/tests/types";
 import { actions } from "@/hooks/use-app";
+import { toast } from "@/components/ui/toast";
 
 type Phase = "intro" | "test" | "final" | "results";
 type Contrast = "bw" | "wb" | "yb";
@@ -192,7 +194,7 @@ export function ReadingExam({ test, onExit }: { test: ReadingTest; onExit: () =>
   const [notesOpen, setNotesOpen] = useState(false);
   const [contrast, setContrast] = useState<Contrast>("bw");
   const [textSize, setTextSize] = useState<TextSize>("regular");
-  const [sel, setSel] = useState<{ x: number; y: number; quote: string; ranges: Hl[] } | null>(null);
+  const [sel, setSel] = useState<{ x: number; y: number; quote: string; context: string; ranges: Hl[] } | null>(null);
   const [result, setResult] = useState<{ attempt: TestAttempt; saved: boolean; persisted: boolean } | null>(null);
 
   const submittedRef = useRef(false);
@@ -310,7 +312,15 @@ export function ReadingExam({ test, onExit }: { test: ReadingTest; onExit: () =>
       if (end > start) ranges.push({ p: Number(el.dataset.para), s: start, e: end });
     });
     const rect = range.getBoundingClientRect();
-    setSel({ x: Math.min(Math.max(8, rect.left), window.innerWidth - 230), y: Math.min(rect.bottom + 6, window.innerHeight - 50), quote: s.toString().trim().slice(0, 400), ranges });
+    setSel({ x: Math.min(Math.max(8, rect.left), window.innerWidth - 230), y: Math.min(rect.bottom + 6, window.innerHeight - 50), quote: s.toString().trim().slice(0, 400), context: (range.commonAncestorContainer instanceof Element ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement)?.closest("p,li,td,[data-para]")?.textContent ?? "", ranges });
+  };
+
+  const saveWord = (text: string, context: string) => {
+    const r = itemFromTest(getSnapshot().items, text, context, `Test: ${test.title}`);
+    if ("item" in r) {
+      actions.addItems([r.item], `test: ${test.title}`);
+      toast(`“${r.item.term}” saved. Translate it in Library → ${TEST_TOPIC}.`);
+    } else toast(r.error === "duplicate" ? `“${r.term}” is already in your library` : r.error === "long" ? "Select one word or a short phrase" : "Select a word first", r.error === "duplicate" ? "success" : "error");
   };
 
   const dropSelection = () => {
@@ -520,6 +530,7 @@ export function ReadingExam({ test, onExit }: { test: ReadingTest; onExit: () =>
             </>
           )}
           <button onClick={() => { setNotes((l) => [...l, { id: uid(), quote: sel.quote, text: "" }]); setNotesOpen(true); dropSelection(); }}>Note</button>
+          <button onClick={() => { saveWord(sel.quote, sel.context); dropSelection(); }}>Save word</button>
         </div>
       )}
 
