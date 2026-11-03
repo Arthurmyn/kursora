@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "red";
 type Size = "sm" | "md" | "lg" | "icon";
 
 const base =
@@ -13,6 +13,8 @@ const variants: Record<Variant, string> = {
   secondary: "border border-line-strong bg-surface text-fg hover:bg-surface-2 hover:border-subtle",
   ghost: "text-muted hover:bg-surface-2 hover:text-fg",
   danger: "border border-line-strong bg-surface text-danger hover:bg-danger-soft",
+  /** Solid red, readable in both themes. */
+  red: "bg-[#d92d20] text-white hover:bg-[#b42318]",
 };
 
 const sizes: Record<Size, string> = {

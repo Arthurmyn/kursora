@@ -5,6 +5,7 @@ import { ArrowLeft, CircleAlert, Clock, Save } from "lucide-react";
 import { uid } from "@/lib/cn";
 import { itemFromTest, TEST_TOPIC } from "@/lib/quick-add";
 import { getSnapshot } from "@/lib/store";
+import { clearStarted, markStarted } from "@/lib/tests/started";
 import { bandFor, formatBand, formatDuration, overallBand } from "@/lib/tests/scoring";
 import type { EmbeddedTest, ScorePart, TestAttempt } from "@/lib/tests/types";
 import { actions } from "@/hooks/use-app";
@@ -37,6 +38,8 @@ export function EmbedRunner({ test, onExit }: { test: EmbeddedTest; onExit: () =
   const [leaveOpen, setLeaveOpen] = useState(false);
   const [saved, setSaved] = useState(false);
   const frameRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => markStarted(test.id), [test.id]);
 
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
@@ -203,6 +206,7 @@ function SaveForm({
     actions.addAttempt(attempt);
     const snap = getSnapshot();
     if (!snap.attempts.some((a) => a.id === attempt.id)) return setError("The result could not be saved.");
+    clearStarted(test.id);
     toast(snap.storageError ? "Saved, but your browser may not keep it. Export a backup." : "Result saved to your history", snap.storageError ? "error" : "success");
     onSaved();
     onExit();

@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Clock, FileText, KeyRound, Play, RotateCcw, Search, Trash2 } from "lucide-react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import { Clock, FileText, KeyRound, Play, RotateCcw, Search, Trash2, X } from "lucide-react";
 import { formatBand, formatDuration } from "@/lib/tests/scoring";
 import { readDraft } from "@/lib/tests/draft";
+import { clearStarted, hasDraft, isStarted, notifyStarted, subscribeStarted } from "@/lib/tests/started";
 import { SECTION_INFO, TESTS, describeTest } from "@/lib/tests/registry";
 import { isEmbedded, isReading, isWriting, type Section, type TestAttempt, type TestDef } from "@/lib/tests/types";
 import { actions, useApp } from "@/hooks/use-app";
@@ -39,6 +40,9 @@ export function SectionPage({ section }: { section: Section }) {
   const [q, setQ] = useState("");
   const [essay, setEssay] = useState<TestAttempt | null>(null);
   const [warm, setWarm] = useState<TestDef | null>(null);
+  // Tests opened but not finished: a saved draft, or an embedded test that was opened and never saved.
+  const startedKey = useSyncExternalStore(subscribeStarted, () => tests.filter((t) => isStarted(t.id)).map((t) => t.id).join("|"), () => "");
+  const started = useMemo(() => new Set(startedKey ? startedKey.split("|") : []), [startedKey]);
 
   const bands = attempts.map((a) => a.band).filter((b): b is number => b !== null);
   const best = bands.length ? Math.max(...bands) : null;
@@ -47,10 +51,11 @@ export function SectionPage({ section }: { section: Section }) {
   const groups = useMemo(() => {
     const needle = q.trim().toLowerCase();
     const list = tests.filter((t) => !needle || `${t.title} ${describeTest(t)}`.toLowerCase().includes(needle));
-    const full = list.filter((t) => !isEmbedded(t) || t.group === "full");
-    const passages = list.filter((t) => isEmbedded(t) && t.group === "passage");
-    return [["Full tests", full], ["Single passages", passages]] as [string, TestDef[]][];
-  }, [tests, q]);
+    const rest = list.filter((t) => !started.has(t.id));
+    const full = rest.filter((t) => !isEmbedded(t) || t.group === "full");
+    const passages = rest.filter((t) => isEmbedded(t) && t.group === "passage");
+    return [["In progress", list.filter((t) => started.has(t.id))], ["Full tests", full], ["Single passages", passages]] as [string, TestDef[]][];
+  }, [tests, q, started]);
 
   const row = (t: TestDef) => {
     const mine = attempts.filter((a) => a.testId === t.id);
@@ -74,11 +79,16 @@ export function SectionPage({ section }: { section: Section }) {
               {isEmbedded(t) && t.localOnly && <Badge tone="warn">Local only · {t.sizeMB} MB</Badge>}
             </p>
           </div>
-          {/* A resumed draft goes straight back in; a fresh start offers the warm-up first. */}
-          {draft ? (
+          {/* A saved draft goes straight back in; an opened embedded test is reopened; a fresh start offers the warm-up first. */}
+          {draft || hasDraft(t.id) ? (
             <LinkButton href={hrefFor(t)} variant="primary"><RotateCcw className="size-4" />Resume</LinkButton>
+          ) : started.has(t.id) ? (
+            <span className="flex items-center gap-2">
+              <Button variant="ghost" size="icon" onClick={() => { clearStarted(t.id); notifyStarted(); }} aria-label={`Remove ${t.title} from in progress`} title="Remove from in progress"><X className="size-4" /></Button>
+              <LinkButton href={hrefFor(t)} variant="primary"><Play className="size-4" />Continue</LinkButton>
+            </span>
           ) : (
-            <Button variant="primary" onClick={() => setWarm(t)}><Play className="size-4" />{mine.length ? "Again" : "Start"}</Button>
+            <Button variant={mine.length ? "red" : "primary"} onClick={() => setWarm(t)}><Play className="size-4" />{mine.length ? "Again" : "Start"}</Button>
           )}
         </Card>
       </li>
@@ -106,7 +116,7 @@ export function SectionPage({ section }: { section: Section }) {
             {groups.map(([label, list]) =>
               list.length ? (
                 <div key={label}>
-                  {groups.filter(([, l]) => l.length).length > 1 && <h3 className="mb-3 text-sm font-medium text-muted">{label} <span className="num text-subtle">({list.length})</span></h3>}
+                  {(label === "In progress" || groups.filter(([, l]) => l.length).length > 1) && <h3 className="mb-3 text-sm font-medium text-muted">{label} <span className="num text-subtle">({list.length})</span></h3>}
                   <ul className="space-y-2.5">{list.map(row)}</ul>
                 </div>
               ) : null,
@@ -152,7 +162,7 @@ export function SectionPage({ section }: { section: Section }) {
                       {a.note && <p className="mt-0.5 max-w-[34ch] truncate text-xs text-subtle" title={a.note}>{a.note}</p>}
                     </td>
                     <td className="num whitespace-nowrap px-4 py-3">{formatDuration(a.durationSec)}</td>
-                    <td className="num px-4 py-3 font-medium">{scoreLabel(a)}</td>
+                    <td className="num px-4 py-3 font-semibold text-danger">{scoreLabel(a)}</td>
                     <td className="num px-4 py-3 font-semibold text-accent-ink">{formatBand(a.band)}</td>
                     <td className="whitespace-nowrap px-4 py-3 text-right">
                       {a.review.length > 0 && <Button size="sm" onClick={() => { setWrongOnly(false); setOpen(a); }}>Review</Button>}
