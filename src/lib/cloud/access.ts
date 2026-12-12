@@ -1,6 +1,6 @@
 import { PRIVACY_VERSION } from "../site";
 import { cloudConfigured, deviceLabel, getClient, getDeviceId } from "./client";
-import { getCloudState, setSyncAllowed, startCloud, subscribeCloud } from "./sync";
+import { adoptLocalData, getCloudState, setSyncAllowed, startCloud, subscribeCloud } from "./sync";
 
 /**
  * Whether this person may use the platform on this browser. The server decides (claim_device);
@@ -60,7 +60,11 @@ export function recheckAccess(): Promise<void> {
       if (error) throw error;
       const r = data as ClaimReply;
       checkedAt = Date.now();
-      if (r.ok) set({ status: "ok", accessUntil: r.access_until, isAdmin: r.is_admin });
+      if (r.ok) {
+        const userId = (await db.auth.getSession()).data.session?.user.id;
+        if (userId) await adoptLocalData(userId);
+        set({ status: "ok", accessUntil: r.access_until, isAdmin: r.is_admin });
+      }
       else if (r.reason === "consent") set({ status: "consent" });
       else if (r.reason === "device_limit") set({ status: "device_limit", maxDevices: r.max_devices, used: r.used });
       else set({ status: "no_access", accessUntil: r.access_until });
@@ -97,8 +101,7 @@ export function startAccess() {
   if (started || typeof window === "undefined") return;
   started = true;
   if (!cloudConfigured) {
-    state = { status: "local" };
-    setSyncAllowed(false);
+    set({ status: "local" });
     return;
   }
   startCloud();

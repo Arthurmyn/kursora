@@ -82,6 +82,25 @@ export function scheduleSync(delay = 3500) {
 
 interface Row { key: string; value: unknown; updated_at: string }
 
+/**
+ * Makes this browser's local data belong to the given account. If it belongs to another account,
+ * it is cleared: merging would copy one person's words, results and recordings into someone else's
+ * account. The access gate calls this before showing the app, so nobody sees the previous data.
+ * On a first sign-in (no owner yet) the local data was made by this person and is merged on sync.
+ */
+export async function adoptLocalData(userId: string): Promise<void> {
+  const meta = getSyncMeta();
+  if (meta.userId === userId) return;
+  if (meta.userId) {
+    resetStorage({ ...emptyData(), meta: { seeded: true, version: 1, plan: getSnapshot().meta.plan } });
+    await clearRecordings();
+    forgetSyncedRecordings();
+    saveSyncMeta({ userId, modified: {}, pushed: {}, force: [] });
+  } else {
+    saveSyncMeta({ userId, modified: meta.modified, pushed: {}, force: meta.force });
+  }
+}
+
 export async function syncNow(): Promise<void> {
   const db = getClient();
   if (!db || !session || !allowed) return;
@@ -93,20 +112,7 @@ export async function syncNow(): Promise<void> {
   set({ status: "syncing", error: null });
   try {
     const userId = session.user.id;
-    let meta = getSyncMeta();
-    if (meta.userId && meta.userId !== userId) {
-      // The data on this device belongs to another account. Merging it would copy one person's words,
-      // results and recordings into someone else's account, so start empty and pull this account's copy.
-      resetStorage({ ...emptyData(), meta: { seeded: true, version: 1, plan: getSnapshot().meta.plan } });
-      await clearRecordings();
-      forgetSyncedRecordings();
-      meta = { userId, modified: {}, pushed: {}, force: [] };
-      saveSyncMeta(meta);
-    } else if (!meta.userId) {
-      // First sign-in on this device: what is here was made by this person and is merged into the account.
-      meta = { userId, modified: meta.modified, pushed: {}, force: meta.force };
-      saveSyncMeta(meta);
-    }
+    await adoptLocalData(userId);
 
     const { data, error } = await db.from("user_data").select("key,value,updated_at");
     if (error) throw error;
