@@ -235,17 +235,42 @@ export function startCloud() {
  * Creates an account. Both consents were ticked on the form; they travel as user metadata and the
  * database trigger (handle_new_user) stores them in public.consents together with the policy version.
  */
-export async function signUp(email: string, password: string): Promise<{ error?: string; needsConfirm?: boolean }> {
+export async function signUp(
+  email: string,
+  password: string,
+  name: { first: string; last: string },
+): Promise<{ error?: string; needsConfirm?: boolean }> {
   const db = getClient();
   if (!db) return { error: "Accounts are not configured." };
+  const clip = (s: string) => s.trim().slice(0, NAME_MAX);
   const { data, error } = await db.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: `${window.location.origin}/app`, data: { consent_version: PRIVACY_VERSION, adult: true } },
+    options: {
+      emailRedirectTo: `${window.location.origin}/app`,
+      data: { consent_version: PRIVACY_VERSION, adult: true, first_name: clip(name.first), last_name: clip(name.last) },
+    },
   });
   if (error) return { error: error.message };
   if (!data.session) return { needsConfirm: true };
   return {};
+}
+
+/** Longest first or last name stored in the account metadata. */
+export const NAME_MAX = 60;
+
+/** Google sign-in is shown only when the provider is turned on in Supabase and in the build. */
+export const googleEnabled = process.env.NEXT_PUBLIC_AUTH_GOOGLE === "1";
+
+/**
+ * Signs in or creates an account with Google. Consents cannot travel through the redirect, so a new
+ * account arrives without them and the access gate asks for both before the platform opens.
+ */
+export async function signInWithGoogle(): Promise<string | null> {
+  const db = getClient();
+  if (!db) return "Accounts are not configured.";
+  const { error } = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/app` } });
+  return error ? error.message : null;
 }
 
 export async function signIn(email: string, password: string): Promise<{ error?: string }> {

@@ -3,20 +3,26 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LoaderCircle, MailCheck } from "lucide-react";
-import { signUp, startCloud } from "@/lib/cloud/sync";
+import { NAME_MAX, signUp, startCloud } from "@/lib/cloud/sync";
 import { cloudConfigured } from "@/lib/cloud/client";
 import { useCloud } from "@/hooks/use-cloud";
-import { AuthFrame } from "@/components/access/auth-frame";
+import { useT } from "@/lib/i18n/client";
+import { AuthSplit, splitInput } from "@/components/access/auth-split";
 import { ConsentChecks } from "@/components/access/consent-checks";
+import { GoogleButton } from "@/components/access/google-button";
 import { PasswordInput } from "@/components/access/password-input";
-import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/fields";
 
 const MIN_PASSWORD = 8;
+const link = "font-medium text-accent-ink underline";
 
 export default function SignUpPage() {
   const router = useRouter();
   const cloud = useCloud();
+  const t = useT().auth;
+  const s = t.signUp;
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [adult, setAdult] = useState(false);
@@ -31,41 +37,64 @@ export default function SignUpPage() {
   }, [cloud.email, router]);
 
   if (!cloudConfigured) {
-    return <AuthFrame title="Create an account" description="Accounts are not configured in this build."><a className="text-sm font-medium text-accent-ink underline" href="/app">Open Kursora</a></AuthFrame>;
+    return <AuthSplit title={s.title} lead={t.notConfigured}><a className={link} href="/app">{t.openApp}</a></AuthSplit>;
   }
 
   if (sentTo) {
     return (
-      <AuthFrame title="Check your email" description={<>We sent a confirmation link to <strong className="text-fg">{sentTo}</strong>. Open it to finish creating your account (check Spam too).</>}>
-        <p className="flex items-center gap-2 text-sm text-muted"><MailCheck className="size-4 text-accent" />After confirming, <a href="/signin" className="font-medium text-accent-ink underline">sign in</a>.</p>
-      </AuthFrame>
+      <AuthSplit title={s.checkTitle} lead={s.checkText(<strong className="text-fg">{sentTo}</strong>)}>
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <MailCheck className="size-4 shrink-0 text-accent" />
+          {s.checkThen(<a href="/signin" className={link}>{s.signInLink}</a>)}
+        </p>
+      </AuthSplit>
     );
   }
 
   const submit = async () => {
     setError("");
-    if (!email.includes("@")) return setError("Enter a valid email.");
-    if (password.length < MIN_PASSWORD) return setError(`Use a password of at least ${MIN_PASSWORD} characters.`);
-    if (!adult || !privacy) return setError("Please confirm both statements to continue.");
+    if (!firstName.trim()) return setError(s.needName);
+    if (!email.includes("@")) return setError(s.invalidEmail);
+    if (password.length < MIN_PASSWORD) return setError(s.shortPassword(MIN_PASSWORD));
+    if (!adult || !privacy) return setError(s.needConsent);
     setBusy(true);
-    const r = await signUp(email.trim(), password);
+    const r = await signUp(email.trim(), password, { first: firstName, last: lastName });
     setBusy(false);
-    if (r.error) setError(/already registered/i.test(r.error) ? "An account with this email already exists. Sign in instead." : r.error);
+    if (r.error) setError(/already registered/i.test(r.error) ? s.exists : r.error);
     else if (r.needsConfirm) setSentTo(email.trim());
   };
 
   return (
-    <AuthFrame title="Create an account" description={<>Already have one? <a href="/signin" className="font-medium text-accent-ink underline">Sign in</a></>}>
-      <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
-        <Field label="Email" htmlFor="su-email"><Input id="su-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></Field>
-        <Field label="Password" htmlFor="su-pw" hint={`At least ${MIN_PASSWORD} characters.`}>
-          <PasswordInput id="su-pw" autoComplete="new-password" minLength={MIN_PASSWORD} value={password} onChange={(e) => setPassword(e.target.value)} required />
+    <AuthSplit title={s.title} lead={<>{s.lead} <a href="/signin" className={link}>{s.leadLink}</a></>}>
+      <form className="space-y-4" noValidate onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label={s.firstName} htmlFor="su-first">
+            <Input id="su-first" className={splitInput} autoComplete="given-name" maxLength={NAME_MAX} value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
+          </Field>
+          <Field label={s.lastName} htmlFor="su-last">
+            <Input id="su-last" className={splitInput} autoComplete="family-name" maxLength={NAME_MAX} value={lastName} onChange={(e) => setLastName(e.target.value)} />
+          </Field>
+        </div>
+        <Field label={t.email} htmlFor="su-email">
+          <Input id="su-email" className={splitInput} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </Field>
-        <ConsentChecks adult={adult} privacy={privacy} onAdult={setAdult} onPrivacy={setPrivacy} />
+        <Field label={t.password} htmlFor="su-pw" hint={t.passwordHint(MIN_PASSWORD)}>
+          <PasswordInput id="su-pw" className={splitInput} autoComplete="new-password" minLength={MIN_PASSWORD} value={password} onChange={(e) => setPassword(e.target.value)} required />
+        </Field>
+        <div className="pt-1">
+          <ConsentChecks adult={adult} privacy={privacy} onAdult={setAdult} onPrivacy={setPrivacy} />
+        </div>
         {error && <p role="alert" className="text-sm text-danger">{error}</p>}
-        <Button type="submit" variant="primary" disabled={busy || !adult || !privacy}>{busy && <LoaderCircle className="size-4 animate-spin" />}Create account</Button>
-        <p className="text-xs text-subtle">After you sign up, the platform opens once a plan is paid. See <a href="/pricing" className="underline">pricing</a>.</p>
+        <button
+          type="submit"
+          disabled={busy || !adult || !privacy}
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent text-[15px] font-semibold text-accent-fg transition-colors hover:bg-accent-hover disabled:opacity-45"
+        >
+          {busy && <LoaderCircle className="size-4 animate-spin" />}{s.submit}
+        </button>
       </form>
-    </AuthFrame>
+      <GoogleButton onError={setError} />
+      <p className="mt-6 text-xs text-subtle">{s.afterNote(<a href="/pricing" className="underline">{s.pricing}</a>)}</p>
+    </AuthSplit>
   );
 }

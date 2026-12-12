@@ -7,6 +7,8 @@ import { acceptConsents, getAccess, getAccessServer, recheckAccess, startAccess,
 import { signOut } from "@/lib/cloud/sync";
 import { useCloud } from "@/hooks/use-cloud";
 import { SITE } from "@/lib/site";
+import { LOCALE_TAG } from "@/lib/i18n/config";
+import { useLocale, useT } from "@/lib/i18n/client";
 import { Button } from "@/components/ui/button";
 import { AuthFrame } from "./auth-frame";
 import { ConsentChecks } from "./consent-checks";
@@ -16,41 +18,44 @@ export function useAccess() {
   return useSyncExternalStore(subscribeAccess, getAccess, getAccessServer);
 }
 
-const formatDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 function Spinner() {
+  const t = useT().gate;
   return (
     <main className="grid min-h-dvh place-items-center bg-shell" aria-busy="true">
-      <p className="flex items-center gap-2 text-sm text-muted"><LoaderCircle className="size-4 animate-spin" />Checking your access…</p>
+      <p className="flex items-center gap-2 text-sm text-muted"><LoaderCircle className="size-4 animate-spin" />{t.checking}</p>
     </main>
   );
 }
 
 function SignOutButton() {
+  const t = useT().gate;
   const [busy, setBusy] = useState(false);
   return (
     <Button disabled={busy} onClick={() => { setBusy(true); void signOut().finally(() => setBusy(false)); }}>
-      Sign out
+      {t.signOut}
     </Button>
   );
 }
 
-function CheckAgain({ label = "Check again" }: { label?: string }) {
+function CheckAgain({ label }: { label?: string }) {
+  const t = useT().gate;
   const [busy, setBusy] = useState(false);
   return (
     <Button variant="primary" disabled={busy} onClick={() => { setBusy(true); void recheckAccess().finally(() => setBusy(false)); }}>
-      {busy ? <LoaderCircle className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}{label}
+      {busy ? <LoaderCircle className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}{label ?? t.checkAgain}
     </Button>
   );
 }
 
 function ConsentScreen() {
+  const t = useT().gate;
   const [adult, setAdult] = useState(false);
   const [privacy, setPrivacy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   return (
-    <AuthFrame title="Before you start" description="Please confirm the following to use Kursora. We updated our Privacy Policy, or your account was created for you.">
+    <AuthFrame title={t.consentTitle} description={t.consentText}>
       <form
         className="space-y-5"
         onSubmit={(e) => {
@@ -63,7 +68,7 @@ function ConsentScreen() {
         <ConsentChecks adult={adult} privacy={privacy} onAdult={setAdult} onPrivacy={setPrivacy} />
         {error && <p role="alert" className="text-sm text-danger">{error}</p>}
         <div className="flex flex-wrap gap-2">
-          <Button type="submit" variant="primary" disabled={!adult || !privacy || busy}>Continue</Button>
+          <Button type="submit" variant="primary" disabled={!adult || !privacy || busy}>{t.continue}</Button>
           <SignOutButton />
         </div>
       </form>
@@ -81,6 +86,10 @@ export function AccessGate({ children }: { children: ReactNode }) {
   const cloud = useCloud();
   const router = useRouter();
   const path = usePathname();
+  const t = useT().gate;
+  const locale = useLocale();
+  const formatDate = (iso: string) => new Date(iso).toLocaleDateString(LOCALE_TAG[locale], { day: "numeric", month: "long", year: "numeric" });
+  const email = <strong className="text-fg">{cloud.email}</strong>;
 
   useEffect(() => {
     startAccess();
@@ -103,16 +112,14 @@ export function AccessGate({ children }: { children: ReactNode }) {
       return (
         <AuthFrame
           wide
-          title={access.accessUntil ? "Your access has ended" : "Your account is ready"}
-          description={access.accessUntil
-            ? <>Access for <strong className="text-fg">{cloud.email}</strong> ended on {formatDate(access.accessUntil)}. Your words and results are kept: renew to continue where you stopped.</>
-            : <>Signed in as <strong className="text-fg">{cloud.email}</strong>. Choose a plan to open the platform.</>}
+          title={access.accessUntil ? t.endedTitle : t.planTitle}
+          description={access.accessUntil ? t.endedText(email, formatDate(access.accessUntil)) : t.planText(email)}
         >
           <PlanCards compact />
-          <h2 className="mt-6 text-[15px] font-semibold">How to pay</h2>
+          <h2 className="mt-6 text-[15px] font-semibold">{t.howToPay}</h2>
           <div className="mt-2"><PaymentSteps email={cloud.email} /></div>
           <div className="mt-6 flex flex-wrap gap-2">
-            <CheckAgain label="I have paid, check again" />
+            <CheckAgain label={t.paid} />
             <SignOutButton />
           </div>
         </AuthFrame>
@@ -120,8 +127,8 @@ export function AccessGate({ children }: { children: ReactNode }) {
     case "device_limit":
       return (
         <AuthFrame
-          title="Device limit reached"
-          description={<>This account is already used on {access.used} of {access.maxDevices} allowed devices. To use it here, ask us to free a device{SITE.telegram ? <> (<a className="font-medium text-accent-ink underline" href={`https://t.me/${SITE.telegram}`} target="_blank" rel="noreferrer">@{SITE.telegram}</a>)</> : null}.</>}
+          title={t.deviceTitle}
+          description={t.deviceText(access.used, access.maxDevices, SITE.telegram ? <> (<a className="font-medium text-accent-ink underline" href={`https://t.me/${SITE.telegram}`} target="_blank" rel="noreferrer">@{SITE.telegram}</a>)</> : null)}
         >
           <div className="flex flex-wrap gap-2">
             <CheckAgain />
@@ -131,9 +138,9 @@ export function AccessGate({ children }: { children: ReactNode }) {
       );
     case "error":
       return (
-        <AuthFrame title="Something went wrong" description={access.message}>
+        <AuthFrame title={t.errorTitle} description={access.message}>
           <div className="flex flex-wrap gap-2">
-            <CheckAgain label="Try again" />
+            <CheckAgain label={t.tryAgain} />
             <SignOutButton />
           </div>
         </AuthFrame>

@@ -1,20 +1,42 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import type { Locale } from "@/lib/i18n/config";
+import { LocaleProvider } from "@/lib/i18n/client";
+import { messages } from "@/lib/i18n/messages";
+import { LanguageSwitch } from "./language-switch";
 
 const BG_VIDEO = "/landing/hero.mp4";
 
-export interface LandingLink { href: string; label: string }
-
 const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
+/** Kursora mark and name, used in the header and the footer. */
+export function LandingLogo({ className = "", style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <Link href="/" className={`logo ${className}`} style={style} aria-label="Kursora">
+      {/* eslint-disable-next-line @next/next/no-img-element -- a 16 KB static mark, no optimisation needed */}
+      <img className="logo-mark" src="/kursora-mark.png" alt="" width={28} height={28} />
+      <span>Kursora</span>
+    </Link>
+  );
+}
+
 /**
- * Background layers, header and mobile menu of the landing page. The menu state lives here because
- * the stylesheet drives the open menu from a `menu-open` class on the `.landing` root.
+ * Background layers, header, mobile menu and footer of the public pages. The menu state lives here
+ * because the stylesheet drives the open menu from a `menu-open` class on the `.landing` root.
  */
-export function LandingFrame({ nav, cta, children, scroll = false }: { nav: LandingLink[]; cta: LandingLink; children: ReactNode; scroll?: boolean }) {
+export function LandingFrame({ locale, children, scroll = false }: { locale: Locale; children: ReactNode; scroll?: boolean }) {
+  const t = messages[locale];
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
+  const nav = [
+    { href: "/#features", label: t.nav.features },
+    { href: "/#how", label: t.nav.how },
+    { href: "/#pricing", label: t.nav.pricing },
+    { href: "/#faq", label: t.nav.faq },
+  ];
 
   // React does not reliably render the `muted` attribute, and browsers only autoplay muted video.
   useEffect(() => {
@@ -27,6 +49,24 @@ export function LandingFrame({ nav, cta, children, scroll = false }: { nav: Land
     v.play().catch(() => {
       // Autoplay refused (data saver, low power mode): the still gradient behind it is enough.
     });
+  }, []);
+
+  // A backdrop appears behind the header once the page scrolls. Below the first screen the sections
+  // cover the video, so it pauses there instead of decoding frames nobody sees.
+  useEffect(() => {
+    let wasPast = false;
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      const v = video.current;
+      const past = window.scrollY > window.innerHeight;
+      if (!v?.getAttribute("src") || past === wasPast) return;
+      wasPast = past;
+      if (past) v.pause();
+      else v.play().catch(() => {});
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -46,69 +86,71 @@ export function LandingFrame({ nav, cta, children, scroll = false }: { nav: Land
   }, [open]);
 
   return (
-    <div className={open ? "landing menu-open" : "landing"}>
-      <div className="grain" aria-hidden="true" />
-      <div className="hero-photo" aria-hidden="true">
-        <video ref={video} muted loop playsInline preload="none" />
+    <LocaleProvider locale={locale}>
+      <div className={open ? "landing menu-open" : "landing"}>
+        <div className="grain" aria-hidden="true" />
+        <div className="hero-photo" aria-hidden="true">
+          <video ref={video} muted loop playsInline preload="none" />
+        </div>
+
+        <div className={scroll ? "page page--scroll" : "page"}>
+          <div className="menu-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />
+
+          <header className={scrolled ? "header is-scrolled" : "header"}>
+            <LandingLogo className="appear appear--scale" style={delay(0.08)} />
+
+            <nav className="nav" id="site-nav" aria-label={t.nav.primary}>
+              {nav.map((l, i) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className={`nav-link appear ${i % 2 ? "appear--soft" : "appear--scale"}`}
+                  style={delay(0.16 + i * 0.08)}
+                  onClick={() => setOpen(false)}
+                >
+                  {l.label}
+                </a>
+              ))}
+              <LanguageSwitch className="nav-lang" />
+            </nav>
+
+            <div className="header-end appear appear--scale" style={delay(0.34)}>
+              <LanguageSwitch className="header-lang" />
+              <a href="/signin" className="btn btn-solid header-cta">{t.nav.signIn}</a>
+            </div>
+
+            <button
+              type="button"
+              className="burger appear appear--scale"
+              style={delay(0.34)}
+              aria-controls="site-nav"
+              aria-expanded={open}
+              aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <span className="burger-bar" />
+              <span className="burger-bar" />
+              <span className="burger-bar" />
+            </button>
+          </header>
+
+          {children}
+
+          <footer className="site-footer">
+            <div className="site-footer__row">
+              <LandingLogo />
+              <nav className="site-footer__links" aria-label={t.nav.legal}>
+                <a href="/pricing">{t.nav.pricing}</a>
+                <a href="/privacy">{t.nav.privacy}</a>
+                <a href="/signin">{t.nav.signIn}</a>
+              </nav>
+            </div>
+            <p className="site-footer__note">
+              © {new Date().getFullYear()} {t.footer.rights}. {t.footer.disclaimer}
+            </p>
+          </footer>
+        </div>
       </div>
-
-      <div className={scroll ? "page page--scroll" : "page"}>
-        <div className="menu-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />
-
-        <header className="header">
-          <a href="#top" className="logo appear appear--scale" style={delay(0.08)} aria-label="Kursora">
-            <svg className="logo-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <g transform="rotate(-30 12 12)">
-                <circle cx="7.3" cy="3.2" r="1.45" />
-                <rect x="5.5" y="4.7" width="3.6" height="14.6" rx="1.8" />
-                <rect x="14.9" y="4.7" width="3.6" height="14.6" rx="1.8" />
-                <circle cx="16.7" cy="20.8" r="1.45" />
-              </g>
-            </svg>
-            <span>Kursora</span>
-          </a>
-
-          <nav className="nav" id="site-nav" aria-label="Primary">
-            {nav.map((l, i) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className={`nav-link appear ${i % 2 ? "appear--soft" : "appear--scale"}`}
-                style={delay(0.16 + i * 0.12)}
-                onClick={() => setOpen(false)}
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
-
-          <a href={cta.href} className="btn btn-solid header-cta appear appear--scale" style={delay(0.34)}>
-            {cta.label}
-          </a>
-
-          <button
-            type="button"
-            className="burger appear appear--scale"
-            style={delay(0.34)}
-            aria-controls="site-nav"
-            aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <span className="burger-bar" />
-            <span className="burger-bar" />
-            <span className="burger-bar" />
-          </button>
-        </header>
-
-        {children}
-
-        <nav className="legal" aria-label="Legal">
-          <a href="/pricing">Pricing</a>
-          <a href="/privacy">Privacy Policy</a>
-          <a href="/signin">Sign in</a>
-        </nav>
-      </div>
-    </div>
+    </LocaleProvider>
   );
 }
