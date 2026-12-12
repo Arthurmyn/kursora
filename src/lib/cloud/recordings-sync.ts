@@ -19,6 +19,15 @@ const writeSynced = (s: Set<string>) => {
   }
 };
 
+/** Used when another account signs in on this device: its recordings have nothing to do with these ids. */
+export function forgetSyncedRecordings() {
+  try {
+    window.localStorage.removeItem(SYNCED);
+  } catch {
+    /* best effort */
+  }
+}
+
 interface Row { id: string; created_at: string; part: number; topic: string; question: string; duration_sec: number; mime: string; path: string }
 
 /**

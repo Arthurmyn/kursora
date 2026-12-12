@@ -19,6 +19,8 @@ import { RemindersSection } from "@/components/reminders-section";
 import { CloudSection } from "@/components/cloud-section";
 import { wipeCloud } from "@/lib/cloud/sync";
 import { useCloud } from "@/hooks/use-cloud";
+import { useAccess } from "@/components/access/access-gate";
+import { LinkButton } from "@/components/ui/button";
 
 const LEGACY_BACKUP_APP = "lexis";
 
@@ -40,6 +42,7 @@ export default function SettingsPage() {
   const [pending, setPending] = useState<{ data: AppData; name: string } | null>(null);
   const [importError, setImportError] = useState("");
   const cloud = useCloud();
+  const access = useAccess();
   const [alsoCloud, setAlsoCloud] = useState(true);
   const { settings } = app;
 
@@ -91,6 +94,11 @@ export default function SettingsPage() {
     <>
       <PageHeader title="Settings" />
       <div className="space-y-6">
+        {access.status === "ok" && access.isAdmin && (
+          <Section title="Admin" description="Turn on access after a payment, free devices and create accounts for students.">
+            <LinkButton href="/app/admin" variant="primary">Manage accounts</LinkButton>
+          </Section>
+        )}
         <Section title="Appearance">
           <div role="radiogroup" aria-label="Theme" className="inline-flex rounded-xl bg-surface-2 p-1">
             {themes.map((t) => (
@@ -127,7 +135,7 @@ export default function SettingsPage() {
           <p className="mt-3 text-[13px] text-subtle">Removing a custom topic does not change words already assigned to it.</p>
         </Section>
 
-        <Section title="Cloud backup" description="Optional. Signs you in so your progress, test results and recordings are saved online and shared between your devices.">
+        <Section title="Account" description="Your progress, test results and recordings are saved to your account and shared between your devices.">
           <CloudSection />
         </Section>
 
@@ -135,7 +143,7 @@ export default function SettingsPage() {
           <RemindersSection />
         </Section>
 
-        <Section title="Your data" description="Everything is kept in this browser first, so the app also works offline. Without cloud backup nothing syncs between devices, and clearing site data erases it, so export a backup regularly.">
+        <Section title="Your data" description="Everything is kept in this browser first, so the app also works offline. A JSON backup is a copy you keep yourself, in addition to your account.">
           <div className="flex flex-wrap gap-2">
             <Button onClick={exportJson}><Download className="size-4" />Export JSON backup</Button>
             <Button onClick={() => fileRef.current?.click()}><Upload className="size-4" />Import JSON backup</Button>

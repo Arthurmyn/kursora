@@ -143,6 +143,8 @@ export function subscribe(listener: () => void) {
     // Another tab changed the data: re-read it.
     window.addEventListener("storage", (e) => {
       if (e.key && !e.key.startsWith("kursora:")) return;
+      // The sync bookkeeping is cached too; a stale copy would re-upload what the other tab already sent.
+      if (!e.key || e.key === SYNC_STORAGE) syncMeta = null;
       loaded = false;
       ensureLoaded();
       emit();

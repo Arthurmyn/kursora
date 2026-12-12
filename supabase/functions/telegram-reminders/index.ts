@@ -2,7 +2,8 @@
 //
 // Two callers, each proving itself with its own secret:
 //   - Telegram (webhook): header x-telegram-bot-api-secret-token = TELEGRAM_WEBHOOK_SECRET.
-//     "/start <code>" links the chat to the account that generated <code> in Settings.
+//     "/start <code>" links the chat to the account that generated <code> in Settings (telegram_link_code,
+//     valid for 30 minutes). The browser can never write chat_id itself.
 //   - pg_cron (every 5 minutes): header x-cron-secret = CRON_SECRET. Sends the reminders that are due.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -43,7 +44,10 @@ async function onTelegram(update: { message?: { text?: string; chat: { id: numbe
       await send(chat, "Привет! Открой Kursora → Settings → Telegram и нажми «Подключить Telegram», чтобы связать этот чат с аккаунтом.", "/app/settings");
       return new Response("ok");
     }
-    const { data } = await db.from("reminders").update({ chat_id: chat, link_code: null, enabled: true }).eq("link_code", code).select("user_id");
+    const { data } = await db.from("reminders")
+      .update({ chat_id: chat, link_code: null, link_expires_at: null, enabled: true })
+      .eq("link_code", code).gt("link_expires_at", new Date().toISOString())
+      .select("user_id");
     await send(chat, data?.length ? "Готово ✅ Напоминания подключены. Время можно поменять в Kursora → Settings." : "Эта ссылка устарела. Создай новую в Kursora → Settings → Telegram.", "/app/settings");
   } else if (msg.text.startsWith("/stop")) {
     await db.from("reminders").update({ enabled: false }).eq("chat_id", chat);
@@ -141,8 +145,12 @@ function compose(o: { part: Part; first: boolean; seed: number; due: number; wor
 async function onCron() {
   const { data: rows, error } = await db.from("reminders").select("*").eq("enabled", true).not("chat_id", "is", null);
   if (error) return new Response(error.message, { status: 500 });
+  // Reminders are part of the paid platform: only accounts with access that has not ended get them.
+  const { data: active, error: accErr } = await db.from("accounts").select("user_id").or(`access_until.gt.${new Date().toISOString()},is_admin.eq.true`);
+  if (accErr) return new Response(accErr.message, { status: 500 });
+  const allowed = new Set((active ?? []).map((a) => a.user_id as string));
   let sent = 0;
-  for (const r of rows ?? []) {
+  for (const r of (rows ?? []).filter((x) => allowed.has(x.user_id))) {
     try {
       const times = ([...(r.times as string[])]).sort();
       const { date, minutes } = localNow(r.tz);

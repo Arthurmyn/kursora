@@ -1,8 +1,9 @@
 // Supabase Edge Function (Deno). Deploy with: supabase functions deploy transcribe
 //
 // Speech to text for Speaking recordings. The browser posts the raw audio; this function checks the caller
-// is a signed-in user, forwards the audio to Groq's hosted Whisper (free tier, no card) and returns the text
-// with word timings. The Groq key lives only in the function's secrets: GROQ_API_KEY.
+// is signed in, has access that has not ended, calls from a registered device and is under the daily limit,
+// then forwards the audio to Groq's hosted Whisper and returns the text with word timings.
+// The Groq key lives only in the function's secrets: GROQ_API_KEY. Optional: TRANSCRIBE_DAILY_LIMIT (default 30).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
@@ -11,10 +12,11 @@ const GROQ_KEY = env("GROQ_API_KEY");
 const MODEL = "whisper-large-v3-turbo";
 /** Groq's free tier accepts files up to 25 MB; a speaking answer is far smaller. */
 const MAX_BYTES = 20 * 1024 * 1024;
+const DAILY_LIMIT = Number(env("TRANSCRIBE_DAILY_LIMIT")) || 30;
 
 const CORS = {
   "access-control-allow-origin": "*",
-  "access-control-allow-headers": "authorization, x-client-info, apikey, content-type, x-audio-type, x-prompt",
+  "access-control-allow-headers": "authorization, x-client-info, apikey, content-type, x-audio-type, x-prompt, x-device-id",
   "access-control-allow-methods": "POST, OPTIONS",
 };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, "content-type": "application/json" } });
@@ -29,11 +31,28 @@ Deno.serve(async (req) => {
   // Only signed-in users: the anon key alone is not enough.
   const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
   const { data: auth } = await admin.auth.getUser(token);
-  if (!auth?.user) return json({ error: "Sign in under Cloud backup first." }, 401);
+  if (!auth?.user) return json({ error: "Sign in first." }, 401);
+  const userId = auth.user.id;
+
+  const [{ data: account }, { data: device }] = await Promise.all([
+    admin.from("accounts").select("access_until,is_admin").eq("user_id", userId).maybeSingle(),
+    admin.from("devices").select("device_id").eq("user_id", userId).eq("device_id", req.headers.get("x-device-id") ?? "").maybeSingle(),
+  ]);
+  const active = !!account && (account.is_admin || (account.access_until && new Date(account.access_until) > new Date()));
+  if (!active) return json({ error: "Your access has ended. Renew it to transcribe recordings." }, 403);
+  if (!device) return json({ error: "This device is not registered for your account. Reload the page." }, 403);
 
   const audio = await req.arrayBuffer();
   if (audio.byteLength === 0) return json({ error: "Empty recording." }, 400);
   if (audio.byteLength > MAX_BYTES) return json({ error: "The recording is too large to transcribe." }, 413);
+
+  // Counted before the call so parallel requests cannot slip past the limit.
+  const { data: allowed, error: quotaErr } = await admin.rpc("take_quota", { p_user: userId, p_kind: "transcribe", p_limit: DAILY_LIMIT });
+  if (quotaErr) {
+    console.error("quota check failed", quotaErr.message);
+    return json({ error: "Transcription is unavailable right now." }, 503);
+  }
+  if (!allowed) return json({ error: `You have used today's ${DAILY_LIMIT} transcriptions. More tomorrow.` }, 429);
 
   const mime = (req.headers.get("x-audio-type") ?? req.headers.get("content-type") ?? "audio/webm").split(";")[0];
   const form = new FormData();

@@ -51,9 +51,9 @@ export function analyse(reply: Reply, now = new Date()): Transcript {
 /** Sends the audio to the transcribe Edge Function (Groq Whisper) and returns the text with speaking stats. */
 export async function transcribe(blob: Blob): Promise<Transcript> {
   const db = getClient();
-  if (!db) throw new Error("Cloud backup is not configured.");
+  if (!db) throw new Error("Accounts are not configured.");
   const { data: session } = await db.auth.getSession();
-  if (!session.session) throw new Error("Sign in under Cloud backup first.");
+  if (!session.session) throw new Error("Sign in first.");
 
   const mime = blob.type || "audio/webm";
   const { data, error } = await db.functions.invoke("transcribe", { body: blob, headers: { "x-audio-type": mime, "content-type": mime } });

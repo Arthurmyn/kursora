@@ -67,6 +67,7 @@ function crumbs(path: string): string[] {
   if (path === APP_HOME) return ["Home"];
   if (path === "/app/library/import") return ["Library", "Import"];
   if (path === "/app/profile/level-check") return ["Profile", "Level check"];
+  if (path === "/app/admin") return ["Settings", "Accounts"];
   const hit = NAV.find((n) => n.href !== APP_HOME && path.startsWith(n.href));
   return [hit?.label ?? "Kursora"];
 }
