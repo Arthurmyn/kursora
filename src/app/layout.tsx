@@ -19,8 +19,13 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before first paint so the saved theme never flashes (the landing page ignores it).
-const themeScript = `(function(){try{var t=null;var s=localStorage.getItem('lexis:settings');if(s){t=JSON.parse(s).theme}
+// Runs before first paint and before any app code.
+// 1. Moves data saved under the product's former storage prefix to "kursora:" (once; existing keys win).
+// 2. Applies the saved theme so it never flashes (the landing page ignores it).
+const LEGACY_PREFIX = "lexis:";
+const themeScript = `(function(){try{var L=${JSON.stringify(LEGACY_PREFIX)};for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);
+if(k&&k.indexOf(L)===0){var n='kursora:'+k.slice(L.length);if(localStorage.getItem(n)===null)localStorage.setItem(n,localStorage.getItem(k));localStorage.removeItem(k)}}}catch(e){}
+try{var t=null;var s=localStorage.getItem('kursora:settings');if(s){t=JSON.parse(s).theme}
 var d=t==='dark'||((t!=='light')&&window.matchMedia('(prefers-color-scheme: dark)').matches);
 document.documentElement.dataset.theme=d?'dark':'light'}catch(e){}})()`;
 

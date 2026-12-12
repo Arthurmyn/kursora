@@ -1,9 +1,9 @@
 /**
- * Tests that were opened but not finished. Reading and Writing keep a draft under lexis:draft:<id>;
+ * Tests that were opened but not finished. Reading and Writing keep a draft under kursora:draft:<id>;
  * embedded tests have no draft, so opening one leaves a small marker until its result is saved.
  */
-const draftKey = (id: string) => `lexis:draft:${id}`;
-const markKey = (id: string) => `lexis:started:${id}`;
+const draftKey = (id: string) => `kursora:draft:${id}`;
+const markKey = (id: string) => `kursora:started:${id}`;
 
 const has = (key: string) => {
   try {

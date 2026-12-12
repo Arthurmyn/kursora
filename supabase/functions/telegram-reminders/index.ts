@@ -3,7 +3,7 @@
 // Two callers, each proving itself with its own secret:
 //   - Telegram (webhook): header x-telegram-bot-api-secret-token = TELEGRAM_WEBHOOK_SECRET.
 //     "/start <code>" links the chat to the account that generated <code> in Settings.
-//   - pg_cron (every 10 minutes): header x-cron-secret = CRON_SECRET. Sends the reminders that are due.
+//   - pg_cron (every 5 minutes): header x-cron-secret = CRON_SECRET. Sends the reminders that are due.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const env = (k: string) => Deno.env.get(k) ?? "";

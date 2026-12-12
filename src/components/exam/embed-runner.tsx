@@ -60,7 +60,7 @@ export function EmbedRunner({ test, onExit }: { test: EmbeddedTest; onExit: () =
     const onMsg = (e: MessageEvent) => {
       if (e.source !== frameRef.current?.contentWindow) return;
       const d = e.data as { source?: string; result?: Detected; type?: string; text?: string; context?: string };
-      if (d && d.source === "lexis-reporter" && d.result) setDetected(d.result);
+      if (d && d.source === "kursora-reporter" && d.result) setDetected(d.result);
       if (d && d.source === "kursora-ui" && d.type === "save-word") {
         const r = itemFromTest(getSnapshot().items, String(d.text ?? ""), String(d.context ?? ""), `Test: ${test.title}`);
         if ("item" in r) {

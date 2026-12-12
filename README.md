@@ -72,7 +72,7 @@ The browser reads each item aloud (British English voice); choose slow speed and
 Sidebar → **Tests**: Listening, Reading, Writing, Speaking and Full Mock Test. Each page has a test picker and a history with date, time used, score and band.
 
 - **Reading** has one test scored by Kursora (`src/data/tests/reading-full-1.json`: highlight, notes, contrast, timer, answer review, resumable draft) plus the imported tests below.
-- **Listening / Reading / Full Mock**: ~90 third-party HTML tests are run **unchanged** in a sandboxed frame (`/exam/embed`). The frame cannot touch Kursora data. A small injected script reads the score the test shows (`public/lexis-reporter.js`); you confirm it, or type it in, and Kursora saves it with the date and time spent. Each test keeps its author's own password screen.
+- **Listening / Reading / Full Mock**: ~90 third-party HTML tests are run **unchanged** in a sandboxed frame (`/exam/embed`). The frame cannot touch Kursora data. A small injected script reads the score the test shows (`public/kursora-reporter.js`); you confirm it, or type it in, and Kursora saves it with the date and time spent. Each test keeps its author's own password screen.
 - **Writing**: five mocks with Task 1 charts and Task 2 prompts, a 60-minute (or per-task) timer, live word count, resumable draft and saved essays. Kursora does not grade writing; you can add your own band estimate. Task 1 handbooks are under Study materials.
 - **Speaking**: Part 1 topics, Part 2 cue cards (1 min preparation, up to 2 min recorded) and Part 3 questions, with a voice recorder, level meter and playback. Recordings are stored in IndexedDB (this browser only, not part of the JSON backup). Original guide PDFs open from each topic.
 

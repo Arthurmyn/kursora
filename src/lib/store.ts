@@ -20,7 +20,7 @@ export interface SyncMeta {
   pushed: Partial<Record<SyncKey, string>>;
   force: SyncKey[];
 }
-const SYNC_STORAGE = "lexis:sync";
+const SYNC_STORAGE = "kursora:sync";
 const emptySync = (): SyncMeta => ({ userId: null, modified: {}, pushed: {}, force: [] });
 let syncMeta: SyncMeta | null = null;
 let applyingRemote = false;
@@ -142,7 +142,7 @@ export function subscribe(listener: () => void) {
     listening = true;
     // Another tab changed the data: re-read it.
     window.addEventListener("storage", (e) => {
-      if (e.key && !e.key.startsWith("lexis:")) return;
+      if (e.key && !e.key.startsWith("kursora:")) return;
       loaded = false;
       ensureLoaded();
       emit();

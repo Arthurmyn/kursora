@@ -21,8 +21,8 @@ import describe as D
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BIG = 4 * 1024 * 1024
-REPORTER = '<script src="/lexis-reporter.js"></script>'
-SHIM = '<script src="/lexis-shim.js"></script>'
+REPORTER = '<script src="/kursora-reporter.js"></script>'
+SHIM = '<script src="/kursora-shim.js"></script>'
 
 
 def fix_name(raw: str) -> str:

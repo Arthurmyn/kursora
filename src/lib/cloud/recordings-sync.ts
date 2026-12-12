@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { extensionFor, listRecordings, saveRecording, type Recording } from "../recordings";
 
-const SYNCED = "lexis:sync:rec";
+const SYNCED = "kursora:sync:rec";
 const BUCKET = "recordings";
 
 const readSynced = (): Set<string> => {

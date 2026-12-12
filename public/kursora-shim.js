@@ -1,4 +1,4 @@
-/* Loaded first in third-party test pages run inside Lexis. The pages are sandboxed away from the
+/* Loaded first in third-party test pages run inside Kursora. The pages are sandboxed away from the
    app's origin, so real storage is blocked; give them throwaway in-memory storage instead. */
 (function () {
   function make() {
@@ -27,7 +27,7 @@
   /* Interface tweaks for every test page: line icons instead of emoji, and one text-selection toolbar. */
   function loadUi() {
     var el = document.createElement("script");
-    el.src = "/lexis-ui.js";
+    el.src = "/kursora-ui.js";
     document.body.appendChild(el);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", loadUi);

@@ -20,6 +20,8 @@ import { CloudSection } from "@/components/cloud-section";
 import { wipeCloud } from "@/lib/cloud/sync";
 import { useCloud } from "@/hooks/use-cloud";
 
+const LEGACY_BACKUP_APP = "lexis";
+
 function Section({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
     <Card className="p-6 sm:p-7">
@@ -43,10 +45,10 @@ export default function SettingsPage() {
 
   const exportJson = () => {
     const payload = {
-      app: "lexis", version: 1, exportedAt: new Date().toISOString(),
+      app: "kursora", version: 1, exportedAt: new Date().toISOString(),
       data: { items: app.items, progress: app.progress, sentences: app.sentences, activity: app.activity, customTopics: app.customTopics, attempts: app.attempts, practice: app.practice, settings: app.settings },
     };
-    downloadText(`lexis-backup-${dayKey()}.json`, JSON.stringify(payload, null, 2), "application/json");
+    downloadText(`kursora-backup-${dayKey()}.json`, JSON.stringify(payload, null, 2), "application/json");
     toast("Backup downloaded");
   };
 
@@ -55,7 +57,8 @@ export default function SettingsPage() {
     if (!file) return;
     try {
       const json = JSON.parse(await file.text());
-      const d = json?.app === "lexis" ? json.data : null;
+      // Backups made before the rename carry the old app id.
+      const d = json?.app === "kursora" || json?.app === LEGACY_BACKUP_APP ? json.data : null;
       if (!d || !Array.isArray(d.items)) throw new Error("This file is not a Kursora backup.");
       const items = sanitizeItems(d.items);
       const ids = new Set(items.map((i) => i.id));

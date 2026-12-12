@@ -1,9 +1,9 @@
-/* Injected into third-party test pages that run inside Lexis (sandboxed iframe).
+/* Injected into third-party test pages that run inside Kursora (sandboxed iframe).
    It only reads the visible score elements and posts them to the parent window.
    It never reads answers, cookies or storage. */
 (function () {
-  if (window.__lexisReporter) return;
-  window.__lexisReporter = true;
+  if (window.__kursoraReporter) return;
+  window.__kursoraReporter = true;
 
   var SEL = {
     correct: ["#score-correct", "#resCorrect", "#userScore", "#mScore", "#score-display", "#score-big", ".score-big"],
@@ -73,7 +73,7 @@
     if (key !== last && key !== "{}") {
       last = key;
       try {
-        window.parent.postMessage({ source: "lexis-reporter", result: out }, "*");
+        window.parent.postMessage({ source: "kursora-reporter", result: out }, "*");
       } catch {
         /* parent not listening */
       }

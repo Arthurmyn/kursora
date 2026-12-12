@@ -4,8 +4,11 @@
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
 
+-- The job used to be called 'lexis-reminders'. Drop it so reminders are not sent twice.
+select cron.unschedule(jobname) from cron.job where jobname in ('lexis-reminders', 'kursora-reminders');
+
 select cron.schedule(
-  'lexis-reminders',
+  'kursora-reminders',
   '*/5 * * * *',
   $$
   select net.http_post(
@@ -16,4 +19,4 @@ select cron.schedule(
   $$
 );
 
--- To stop: select cron.unschedule('lexis-reminders');
+-- To stop: select cron.unschedule('kursora-reminders');

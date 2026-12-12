@@ -1,4 +1,4 @@
-const PREFIX = "lexis:";
+const PREFIX = "kursora:";
 
 export const KEYS = ["items", "progress", "sentences", "activity", "topics", "attempts", "practice", "settings", "meta"] as const;
 export type StorageKey = (typeof KEYS)[number];

@@ -27,7 +27,7 @@ function useResolvedTheme(theme: "system" | "light" | "dark") {
 }
 
 // Sidebar collapsed state: a per-viewer convenience, kept in localStorage.
-const SB_KEY = "lexis:ui:sidebar";
+const SB_KEY = "kursora:ui:sidebar";
 const sbSubs = new Set<() => void>();
 const readCollapsed = () => {
   try {
