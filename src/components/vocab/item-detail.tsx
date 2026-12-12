@@ -74,8 +74,8 @@ export function ItemDetailDialog({
             )}
           </dl>
           <div className="mt-4 flex flex-wrap gap-2 border-t border-line pt-4">
-            <LinkButton href={`/learn?word=${live.id}`} variant="primary" size="sm"><BookOpenCheck className="size-4" />Open in Learn</LinkButton>
-            <LinkButton href={`/practice?word=${live.id}`} size="sm"><PenLine className="size-4" />Practise sentence</LinkButton>
+            <LinkButton href={`/app/learn?word=${live.id}`} variant="primary" size="sm"><BookOpenCheck className="size-4" />Open in Learn</LinkButton>
+            <LinkButton href={`/app/practice?word=${live.id}`} size="sm"><PenLine className="size-4" />Practise sentence</LinkButton>
             <Button size="sm" onClick={() => actions.toggleFavorite(live.id)} aria-pressed={live.favorite}>
               <Star className={cn("size-4", live.favorite && "fill-warn text-warn")} />{live.favorite ? "Favourite" : "Add to favourites"}
             </Button>

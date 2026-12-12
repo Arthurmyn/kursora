@@ -1,7 +1,7 @@
 # Kursora: personal IELTS trainer
 
-A frontend-only vocabulary app built with Next.js (App Router), TypeScript and Tailwind CSS.
-Learn a word, read an example, write your own sentence, review with flashcards, repeat.
+A personal IELTS trainer built with Next.js (App Router), TypeScript and Tailwind CSS, with Supabase for accounts and sync.
+The landing page is at `/`, pricing at `/pricing`, the privacy policy at `/privacy`, and the platform at `/app`.
 
 ## Run
 
@@ -10,37 +10,51 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build && npm start   # production
 npm run lint
+npm run test:db    # database rules (schema.sql) in a throwaway Postgres container; needs Docker
 ```
 
-## Data and cloud backup
+Without the Supabase variables the app runs on this device only and `/app` opens without an account (useful for local work).
 
-Everything is stored in this browser first (`localStorage`, voice recordings in IndexedDB), so the app works offline.
-Optionally, **Settings → Cloud backup** signs you in and keeps your vocabulary, progress, sentences, test results,
-settings and voice recordings in a free [Supabase](https://supabase.com) project, so they are the same on every device.
+## Accounts and access
 
-Set it up once (about 5 minutes):
+`/app` opens only for a signed-in account that accepted the current privacy policy, confirmed being 18 or older, has an access
+period that has not ended and is within its device limit (1 or 2 browsers). The server decides (`claim_device` in `supabase/schema.sql`)
+and row level security applies the same rules to synced data, recordings and reminders. Sign-up is open; a new account sees the plans
+and how to pay until an admin turns access on.
 
-1. Create a free Supabase project.
-2. SQL Editor → paste `supabase/schema.sql` → Run. This creates the tables, a private `recordings` bucket and row level security rules, so each account only sees its own rows.
-3. Authentication → Providers → Email: turn **off** "Confirm email" (simplest for a personal app).
-4. Project Settings → API: copy the Project URL and the `anon` public key into `.env.local` (see `.env.example`):
-   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. On Vercel add the same two variables under Settings → Environment Variables and **redeploy** (they are baked in at build time).
-5. Open Settings → Cloud backup, create an account, and sign in on each device.
+- **Payment:** for now by Kaspi transfer. The student sends the receipt; you open **Settings → Admin → Manage accounts** (`/app/admin`)
+  and press +1, +3 or +12 months. The same page creates ready-made accounts, switches the device limit and frees devices.
+- **Make yourself admin** once, in the Supabase SQL editor:
+  `update public.accounts set is_admin = true where user_id = (select id from auth.users where email = 'you@example.com');`
+- **Prices and contact details** (Kaspi phone, Telegram, operator name for the privacy policy) live in `src/lib/site.ts`.
+  Empty values show as `[brackets]` on the privacy page: fill them before launch.
+- **Policy updates:** change the text in `src/app/privacy/page.tsx` and bump `PRIVACY_VERSION`; everyone is asked to accept it again.
+- **Delete account:** Settings → Account → Delete account (Edge Function `account`).
 
-How sync works: each data slice is uploaded a few seconds after it changes and fetched when you come back to the app.
-Reviews, test results, sentences and activity are merged by id, so nothing recorded on two devices is lost; for other edits the
-most recent one wins. A deletion made on one device can reappear after a merge. Without the two variables the app runs exactly as before.
+Set it up once:
 
-Without cloud backup, nothing syncs between devices and clearing site data erases everything, so export a JSON backup regularly (Settings).
+1. Create a Supabase project. SQL Editor → paste `supabase/schema.sql` → Run (safe to run again after every update).
+2. Authentication → Providers → Email: keep **Confirm email** on. Authentication → URL Configuration: Site URL `https://thekursora.vercel.app`,
+   Redirect URLs `https://thekursora.vercel.app/app` and `https://thekursora.vercel.app/reset-password`.
+3. Authentication → Emails → SMTP: set up your own SMTP (for example Resend). Supabase's built-in mailer sends only a few emails an hour.
+4. Project Settings → API: copy the Project URL and the `anon` key into `.env.local` (see `.env.example`) as
+   `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and into Vercel → Settings → Environment Variables, then redeploy.
+5. Deploy the functions: `supabase functions deploy account`, `supabase functions deploy transcribe`, and `telegram-reminders` (below).
+
+Data is stored in the browser first (`localStorage`, recordings in IndexedDB), so the app keeps working offline, and is synced to the account.
+Reviews, test results, sentences and activity are merged by id, so nothing recorded on two devices is lost; for other edits the most recent
+one wins. When a different account signs in on a browser, the previous account's local copy is cleared instead of merged.
 
 - **Your own words:** the library starts empty. Add words with **Add today's words** (one entry per line, `term - translation | example`) or import a PDF or CSV. Nothing is added for you.
 - JSON export/import, CSV export and a confirmed reset (with an option to erase the cloud copy) are in Settings.
+
+Operations (backups, error reports, analytics, incidents): see [docs/operations.md](docs/operations.md).
 
 ## Telegram reminders (spiral repetition)
 
 A newly learned word comes back after 3 h, then 4 h later, then on day-long intervals (see Settings → How review scheduling works).
 The bot messages you through the day with the number of words that are due. The "server" is a free Supabase Edge Function triggered by `pg_cron`; nothing else to host.
-Needs Cloud backup to be on (the function reads your synced progress).
+Needs an account with access (the function reads your synced progress and skips accounts whose access ended).
 
 **Shortcut:** after steps 1 and 2, `TELEGRAM_BOT_TOKEN=... PROJECT_REF=... APP_URL=... ./scripts/setup-telegram.sh` does steps 3 to 5 (it generates the secrets for you) and writes the cron SQL to paste into the editor. The manual steps are below.
 
@@ -72,7 +86,7 @@ The browser reads each item aloud (British English voice); choose slow speed and
 Sidebar → **Tests**: Listening, Reading, Writing, Speaking and Full Mock Test. Each page has a test picker and a history with date, time used, score and band.
 
 - **Reading** has one test scored by Kursora (`src/data/tests/reading-full-1.json`: highlight, notes, contrast, timer, answer review, resumable draft) plus the imported tests below.
-- **Listening / Reading / Full Mock**: ~90 third-party HTML tests are run **unchanged** in a sandboxed frame (`/exam/embed`). The frame cannot touch Kursora data. A small injected script reads the score the test shows (`public/lexis-reporter.js`); you confirm it, or type it in, and Kursora saves it with the date and time spent. Each test keeps its author's own password screen.
+- **Listening / Reading / Full Mock**: ~90 third-party HTML tests are run **unchanged** in a sandboxed frame (`/exam/embed`). The frame cannot touch Kursora data. A small injected script reads the score the test shows (`public/kursora-reporter.js`); you confirm it, or type it in, and Kursora saves it with the date and time spent. Each test keeps its author's own password screen.
 - **Writing**: five mocks with Task 1 charts and Task 2 prompts, a 60-minute (or per-task) timer, live word count, resumable draft and saved essays. Kursora does not grade writing; you can add your own band estimate. Task 1 handbooks are under Study materials.
 - **Speaking**: Part 1 topics, Part 2 cue cards (1 min preparation, up to 2 min recorded) and Part 3 questions, with a voice recorder, level meter and playback. Recordings are stored in IndexedDB (this browser only, not part of the JSON backup). Original guide PDFs open from each topic.
 
@@ -120,10 +134,10 @@ five of your own words before Reading and Writing. A test with an unfinished dra
 Under each recording on the Speaking page, **Transcribe** turns the audio into text and shows the word count, pace (words per minute),
 fillers, long pauses, often repeated words and which of your library words you used. It does not grade you: there is no band estimate.
 
-The audio goes to a Supabase Edge Function (`supabase/functions/transcribe`), which checks you are signed in under Cloud backup and
-forwards it to Groq's hosted Whisper (`whisper-large-v3-turbo`, free tier, no card). Nothing runs on your computer.
+The audio goes to a Supabase Edge Function (`supabase/functions/transcribe`), which checks the account has access, the device is registered and the daily limit
+(`TRANSCRIBE_DAILY_LIMIT`, 30 by default) is not used up, then forwards it to Groq's hosted Whisper (`whisper-large-v3-turbo`, free tier, no card). Nothing runs on your computer.
 
 1. Create a free key at console.groq.com/keys.
 2. `GROQ_API_KEY=gsk_... PROJECT_REF=<your ref> ./scripts/setup-transcribe.sh` stores it as a function secret and deploys the function.
 
-Transcripts are kept on the device that made them. The free tier allows roughly 2000 requests a day, enough for personal use.
+Transcripts are kept on the device that made them. The Groq free tier allows roughly 2000 requests a day in total; with many students, move to a paid Groq plan.

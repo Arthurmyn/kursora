@@ -5,7 +5,7 @@ export function canSpeak(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }
 
-const VOICE_KEY = "lexis:ui:voice";
+const VOICE_KEY = "kursora:ui:voice";
 
 /** Higher is better: British English first, then voices that name themselves natural/enhanced. */
 function score(v: SpeechSynthesisVoice): number {

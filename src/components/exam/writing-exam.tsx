@@ -18,7 +18,7 @@ const wc = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 const LIMIT: Record<Mode, number> = { full: 3600, "1": 1200, "2": 2400 };
 const MODE_LABEL: Record<Mode, string> = { full: "Full writing test · Task 1 and Task 2 · 60 min", "1": "Task 1 only · 20 min", "2": "Task 2 only · 40 min" };
-const dkey = (id: string) => `lexis:draft:${id}`;
+const dkey = (id: string) => `kursora:draft:${id}`;
 
 const CHECK: Record<1 | 2, string[]> = {
   1: ["An overview paragraph with the main trends or stages", "Key features selected and compared, not every number", "Figures and units are accurate", "No personal opinion", "At least 150 words"],

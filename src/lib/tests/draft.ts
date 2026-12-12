@@ -9,7 +9,7 @@ export interface Draft {
   part: number;
 }
 
-const key = (id: string) => `lexis:draft:${id}`;
+const key = (id: string) => `kursora:draft:${id}`;
 
 export function readDraft(id: string): Draft | null {
   try {

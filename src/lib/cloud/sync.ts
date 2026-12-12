@@ -5,8 +5,9 @@ import {
 import { emptyData } from "../validate";
 import { cloudConfigured, getClient } from "./client";
 import { mergeSlice } from "./merge";
-import { deleteRemoteRecording, syncRecordings, wipeRemoteRecordings } from "./recordings-sync";
-import { onRecordingsChange, setRecordingDeleteHook } from "../recordings";
+import { deleteRemoteRecording, forgetSyncedRecordings, syncRecordings, wipeRemoteRecordings } from "./recordings-sync";
+import { clearRecordings, onRecordingsChange, setRecordingDeleteHook } from "../recordings";
+import { PRIVACY_VERSION } from "../site";
 
 export type CloudStatus = "unconfigured" | "starting" | "signed-out" | "idle" | "syncing" | "error";
 export interface CloudState {
@@ -44,9 +45,16 @@ let rerun = false;
 let timer: ReturnType<typeof setTimeout> | null = null;
 let started = false;
 
+/**
+ * Timestamps come in two spellings: the browser writes "…:00.123Z", Postgres answers "…:00.123456+00:00".
+ * Comparing them as strings made every own upload look like a remote change, and merges then brought
+ * deleted entries back. Compare instants instead (microseconds are cut to what Date can read).
+ */
+export const toMs = (s: string | undefined): number => (s ? Date.parse(s.replace(/(\.\d{3})\d+/, "$1")) || 0 : 0);
+
 const dirty = (key: SyncKey) => {
   const m = getSyncMeta();
-  return !!m.modified[key] && (m.modified[key]! > (m.pushed[key] ?? "") || m.force.includes(key));
+  return !!m.modified[key] && (toMs(m.modified[key]) > toMs(m.pushed[key]) || m.force.includes(key));
 };
 const anyDirty = () => SYNC_KEYS.some(dirty);
 
@@ -58,17 +66,44 @@ function describe(e: unknown): string {
   return msg;
 }
 
+// Sync waits until the access check (claim_device) has registered this browser:
+// before that, row level security refuses every read and write.
+let allowed = false;
+export function setSyncAllowed(value: boolean) {
+  allowed = value;
+  if (value) scheduleSync(100);
+}
+
 export function scheduleSync(delay = 3500) {
-  if (!session) return;
+  if (!session || !allowed) return;
   if (timer) clearTimeout(timer);
   timer = setTimeout(() => void syncNow(), delay);
 }
 
 interface Row { key: string; value: unknown; updated_at: string }
 
+/**
+ * Makes this browser's local data belong to the given account. If it belongs to another account,
+ * it is cleared: merging would copy one person's words, results and recordings into someone else's
+ * account. The access gate calls this before showing the app, so nobody sees the previous data.
+ * On a first sign-in (no owner yet) the local data was made by this person and is merged on sync.
+ */
+export async function adoptLocalData(userId: string): Promise<void> {
+  const meta = getSyncMeta();
+  if (meta.userId === userId) return;
+  if (meta.userId) {
+    resetStorage({ ...emptyData(), meta: { seeded: true, version: 1, plan: getSnapshot().meta.plan } });
+    await clearRecordings();
+    forgetSyncedRecordings();
+    saveSyncMeta({ userId, modified: {}, pushed: {}, force: [] });
+  } else {
+    saveSyncMeta({ userId, modified: meta.modified, pushed: {}, force: meta.force });
+  }
+}
+
 export async function syncNow(): Promise<void> {
   const db = getClient();
-  if (!db || !session) return;
+  if (!db || !session || !allowed) return;
   if (running) {
     rerun = true;
     return;
@@ -77,12 +112,7 @@ export async function syncNow(): Promise<void> {
   set({ status: "syncing", error: null });
   try {
     const userId = session.user.id;
-    let meta = getSyncMeta();
-    if (meta.userId !== userId) {
-      // A different account: forget what was in step with the previous one.
-      meta = { userId, modified: meta.modified, pushed: {}, force: [] };
-      saveSyncMeta(meta);
-    }
+    await adoptLocalData(userId);
 
     const { data, error } = await db.from("user_data").select("key,value,updated_at");
     if (error) throw error;
@@ -97,7 +127,7 @@ export async function syncNow(): Promise<void> {
       const r = remote.get(key);
       const m = getSyncMeta();
       const isDirty = dirty(key);
-      const remoteChanged = !!r && r.updated_at !== m.pushed[key];
+      const remoteChanged = !!r && toMs(r.updated_at) !== toMs(m.pushed[key]);
       if (!r) {
         if (m.modified[key]) push.push(key);
       } else if (m.force.includes(key)) {
@@ -110,7 +140,7 @@ export async function syncNow(): Promise<void> {
       } else if (!remoteChanged) {
         push.push(key);
       } else {
-        const localNewer = (m.modified[key] ?? "") > r.updated_at;
+        const localNewer = toMs(m.modified[key]) > toMs(r.updated_at);
         merged[key] = mergeSlice(key, slice(key), r.value, localNewer);
         push.push(key);
       }
@@ -161,6 +191,7 @@ export async function syncNow(): Promise<void> {
 
 function setSession(s: Session | null) {
   session = s;
+  if (!s) allowed = false;
   if (s) {
     set({ status: "idle", email: s.user.email ?? null });
     scheduleSync(100);
@@ -200,10 +231,18 @@ export function startCloud() {
   setInterval(refresh, 120_000);
 }
 
+/**
+ * Creates an account. Both consents were ticked on the form; they travel as user metadata and the
+ * database trigger (handle_new_user) stores them in public.consents together with the policy version.
+ */
 export async function signUp(email: string, password: string): Promise<{ error?: string; needsConfirm?: boolean }> {
   const db = getClient();
-  if (!db) return { error: "Cloud backup is not configured." };
-  const { data, error } = await db.auth.signUp({ email, password, options: { emailRedirectTo: window.location.origin } });
+  if (!db) return { error: "Accounts are not configured." };
+  const { data, error } = await db.auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: `${window.location.origin}/app`, data: { consent_version: PRIVACY_VERSION, adult: true } },
+  });
   if (error) return { error: error.message };
   if (!data.session) return { needsConfirm: true };
   return {};
@@ -211,13 +250,29 @@ export async function signUp(email: string, password: string): Promise<{ error?:
 
 export async function signIn(email: string, password: string): Promise<{ error?: string }> {
   const db = getClient();
-  if (!db) return { error: "Cloud backup is not configured." };
+  if (!db) return { error: "Accounts are not configured." };
   const { error } = await db.auth.signInWithPassword({ email, password });
   return error ? { error: error.message } : {};
 }
 
+/** Uploads what is not in the cloud yet, then signs out. */
 export async function signOut() {
+  if (session && allowed && anyDirty()) await syncNow();
   await getClient()?.auth.signOut();
+}
+
+export async function requestPasswordReset(email: string): Promise<string | null> {
+  const db = getClient();
+  if (!db) return "Accounts are not configured.";
+  const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+  return error ? error.message : null;
+}
+
+export async function updatePassword(password: string): Promise<string | null> {
+  const db = getClient();
+  if (!db) return "Accounts are not configured.";
+  const { error } = await db.auth.updateUser({ password });
+  return error ? error.message : null;
 }
 
 /** Delete this account's cloud copy (data and recordings). Local data stays. */

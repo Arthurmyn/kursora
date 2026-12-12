@@ -91,8 +91,8 @@ export function ImportReview({
         <h2 className="text-2xl font-semibold">{result.ok ? `Imported ${result.count} ${result.count === 1 ? "entry" : "entries"}` : "Import did not complete"}</h2>
         <p className="mt-2 text-sm text-muted">{result.ok ? `Saved to your library with “${fileName}” as the source.` : result.message}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <LinkButton href="/library" variant="primary">Open library</LinkButton>
-          <LinkButton href="/learn">Start learning</LinkButton>
+          <LinkButton href="/app/library" variant="primary">Open library</LinkButton>
+          <LinkButton href="/app/learn">Start learning</LinkButton>
           <Button onClick={onReset}>Import another file</Button>
         </div>
       </Card>
@@ -144,7 +144,7 @@ export function ImportReview({
           <Button variant="primary" size="lg" disabled={selected.length === 0} onClick={doImport}>Import {selected.length}</Button>
         </div>
       </div>
-      <Link href="/library" className="sr-only">Library</Link>
+      <Link href="/app/library" className="sr-only">Library</Link>
     </div>
   );
 }

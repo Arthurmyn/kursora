@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { extensionFor, listRecordings, saveRecording, type Recording } from "../recordings";
 
-const SYNCED = "lexis:sync:rec";
+const SYNCED = "kursora:sync:rec";
 const BUCKET = "recordings";
 
 const readSynced = (): Set<string> => {
@@ -18,6 +18,15 @@ const writeSynced = (s: Set<string>) => {
     /* best effort */
   }
 };
+
+/** Used when another account signs in on this device: its recordings have nothing to do with these ids. */
+export function forgetSyncedRecordings() {
+  try {
+    window.localStorage.removeItem(SYNCED);
+  } catch {
+    /* best effort */
+  }
+}
 
 interface Row { id: string; created_at: string; part: number; topic: string; question: string; duration_sec: number; mime: string; path: string }
 

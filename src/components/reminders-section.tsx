@@ -14,7 +14,6 @@ const DEFAULT_TIMES = ["09:00", "12:30", "16:00", "19:30", "22:00"];
 
 interface Row { enabled: boolean; chat_id: number | null; link_code: string | null; times: string[]; tz: string }
 
-const newCode = () => crypto.randomUUID().replace(/-/g, "");
 const validTz = (z: string) => { try { new Intl.DateTimeFormat("en", { timeZone: z.trim() }); return true; } catch { return false; } };
 const deviceTz = () => Intl.DateTimeFormat().resolvedOptions().timeZone || "Europe/Moscow";
 
@@ -44,23 +43,66 @@ export function RemindersSection() {
     if (signedIn) void fetchRow()?.then(apply);
   }, [signedIn, apply]);
 
-  /** Applies the change on screen at once, then writes it; writes run one after another. */
-  const save = (patch: Partial<Row>): Promise<boolean> => {
-    const db = getClient();
-    if (!db) return Promise.resolve(false);
-    const next = { enabled: true, chat_id: null, link_code: newCode(), times: DEFAULT_TIMES, tz: deviceTz(), ...rowRef.current, ...patch };
-    setRow(next);
+  /** Runs server calls one after another and keeps the busy flag in step. */
+  const enqueue = (task: () => Promise<boolean>): Promise<boolean> => {
     setBusy(true);
-    const run = queue.current.then(async () => {
-      const userId = (await db.auth.getSession()).data.session?.user.id;
-      const { error: e } = await db.from("reminders").upsert({ user_id: userId, ...next }, { onConflict: "user_id" });
-      if (e) setError(e.message);
-      else setError("");
-      return !e;
-    });
+    const run = queue.current.then(task);
     queue.current = run.then(() => setBusy(false), () => setBusy(false));
     return run;
   };
+
+  /**
+   * Saves the settings the app may change. The chat itself is linked only by the bot (from a one-time
+   * code made by telegram_link_code) and unlinked by telegram_disconnect: the database refuses
+   * chat_id and link_code from the browser.
+   */
+  const save = (patch: Partial<Pick<Row, "enabled" | "times" | "tz">>): Promise<boolean> => {
+    const db = getClient();
+    if (!db) return Promise.resolve(false);
+    const base = rowRef.current ?? { enabled: true, chat_id: null, link_code: null, times: DEFAULT_TIMES, tz: deviceTz() };
+    const next = { ...base, ...patch };
+    setRow(next);
+    return enqueue(async () => {
+      // user_id is filled in by the database (auth.uid()); sending it would need a privilege the app does not have.
+      const { error: e } = await db.from("reminders").upsert({ enabled: next.enabled, times: next.times, tz: next.tz }, { onConflict: "user_id" });
+      setError(e ? e.message : "");
+      return !e;
+    });
+  };
+
+  const connect = () => enqueue(async () => {
+    const db = getClient();
+    if (!db) return false;
+    const isNew = !rowRef.current;
+    const { data, error: e } = await db.rpc("telegram_link_code");
+    if (e) {
+      setError(e.message);
+      return false;
+    }
+    setError("");
+    const base = rowRef.current ?? { enabled: true, chat_id: null, link_code: null, times: DEFAULT_TIMES, tz: deviceTz() };
+    setRow({ ...base, link_code: data as string });
+    // The server created the row with the default zone; use this device's zone instead.
+    if (isNew) {
+      const userId = (await db.auth.getSession()).data.session?.user.id;
+      const { error: tzError } = await db.from("reminders").update({ tz: base.tz }).eq("user_id", userId ?? "");
+      if (tzError) setError(tzError.message);
+    }
+    return true;
+  });
+
+  const disconnect = () => enqueue(async () => {
+    const db = getClient();
+    if (!db) return false;
+    const { error: e } = await db.rpc("telegram_disconnect");
+    if (e) {
+      setError(e.message);
+      return false;
+    }
+    setError("");
+    if (rowRef.current) setRow({ ...rowRef.current, chat_id: null, link_code: null });
+    return true;
+  });
 
   if (!BOT) {
     return (
@@ -70,7 +112,7 @@ export function RemindersSection() {
     );
   }
   if (!signedIn) {
-    return <p className="text-sm text-muted">Sign in under <strong className="text-fg">Cloud backup</strong> first: reminders use your synced progress to count the words that are due.</p>;
+    return <p className="text-sm text-muted">Reminders need an account: they use your synced progress to count the words that are due.</p>;
   }
   if (!loaded) return <p className="flex items-center gap-2 text-sm text-muted"><LoaderCircle className="size-4 animate-spin" />Loading…</p>;
 
@@ -103,7 +145,7 @@ export function RemindersSection() {
                 <Button onClick={() => void fetchRow()?.then(apply)}>I pressed Start</Button>
               </>
             ) : (
-              <Button variant="primary" disabled={busy} onClick={() => void save({ link_code: newCode() })}><Send className="size-4" />Connect Telegram</Button>
+              <Button variant="primary" disabled={busy} onClick={() => void connect()}><Send className="size-4" />Connect Telegram</Button>
             )}
           </div>
         </div>
@@ -112,7 +154,7 @@ export function RemindersSection() {
           <p className="text-sm font-medium text-success">Connected to Telegram</p>
           <div className="flex gap-2">
             <Button size="sm" disabled={busy} onClick={() => void save({ enabled: !row!.enabled }).then((ok) => ok && toast(row!.enabled ? "Reminders paused" : "Reminders on"))}>{row!.enabled ? "Pause reminders" : "Resume reminders"}</Button>
-            <Button size="sm" variant="danger" disabled={busy} onClick={() => void save({ chat_id: null, link_code: newCode() })}>Disconnect</Button>
+            <Button size="sm" variant="danger" disabled={busy} onClick={() => void disconnect()}>Disconnect</Button>
           </div>
         </div>
       )}
@@ -126,7 +168,7 @@ export function RemindersSection() {
               {times.length > 1 && <button onClick={() => edit({ times: times.filter((_, n) => n !== i) })} className="rounded p-1 text-subtle hover:text-fg" aria-label={`Remove reminder ${t}`}><X className="size-4" /></button>}
             </span>
           ))}
-          {times.length < 8 && <Button size="sm" onClick={() => edit({ times: [...times, "20:00"] })}><Plus className="size-4" />Add time</Button>}
+          {times.length < 12 && <Button size="sm" onClick={() => edit({ times: [...times, "20:00"] })}><Plus className="size-4" />Add time</Button>}
         </div>
         <p className="mt-2 text-[13px] text-subtle">The default gaps of 3–4 hours match the spiral: a new word returns after 3 h, then 4 h later, then the next day.</p>
       </div>

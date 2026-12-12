@@ -11,7 +11,7 @@ import { startCloud } from "@/lib/cloud/sync";
 import { Dialog } from "@/components/ui/dialog";
 import { PageSkeleton } from "@/components/ui/misc";
 import { Toaster } from "@/components/ui/toast";
-import { NAV, NAV_GROUPS, PROFILE_NAV } from "./nav";
+import { APP_HOME, NAV, NAV_GROUPS, PROFILE_NAV } from "./nav";
 
 function useResolvedTheme(theme: "system" | "light" | "dark") {
   useEffect(() => {
@@ -27,7 +27,7 @@ function useResolvedTheme(theme: "system" | "light" | "dark") {
 }
 
 // Sidebar collapsed state: a per-viewer convenience, kept in localStorage.
-const SB_KEY = "lexis:ui:sidebar";
+const SB_KEY = "kursora:ui:sidebar";
 const sbSubs = new Set<() => void>();
 const readCollapsed = () => {
   try {
@@ -58,16 +58,17 @@ function useCollapsed() {
 
 // The most specific nav entry wins, so /listening/training does not also light up /listening.
 const isActive = (path: string, href: string) => {
-  if (href === "/") return path === "/";
+  if (href === APP_HOME) return path === APP_HOME;
   if (!path.startsWith(href)) return false;
   return !NAV.some((n) => n.href.length > href.length && n.href.startsWith(href) && path.startsWith(n.href));
 };
 
 function crumbs(path: string): string[] {
-  if (path === "/") return ["Home"];
-  if (path === "/library/import") return ["Library", "Import"];
-  if (path === "/profile/level-check") return ["Profile", "Level check"];
-  const hit = NAV.find((n) => n.href !== "/" && path.startsWith(n.href));
+  if (path === APP_HOME) return ["Home"];
+  if (path === "/app/library/import") return ["Library", "Import"];
+  if (path === "/app/profile/level-check") return ["Profile", "Level check"];
+  if (path === "/app/admin") return ["Settings", "Accounts"];
+  const hit = NAV.find((n) => n.href !== APP_HOME && path.startsWith(n.href));
   return [hit?.label ?? "Kursora"];
 }
 
@@ -90,7 +91,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const trail = crumbs(path);
 
   // The exam is a full-screen experience outside the app chrome.
-  if (path.startsWith("/exam")) {
+  if (path.startsWith("/app/exam")) {
     return (
       <>
         <Suspense fallback={<PageSkeleton />}>{app.ready ? children : <PageSkeleton />}</Suspense>
@@ -109,7 +110,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       >
         <div className={cn("mb-6 flex items-center", collapsed ? "flex-col gap-3" : "justify-between px-2")}>
-          <Link href="/" className="flex items-center gap-2.5" aria-label="Kursora home">
+          <Link href={APP_HOME} className="flex items-center gap-2.5" aria-label="Kursora home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/kursora-mark.png" alt="" width={32} height={32} className="size-8 shrink-0 rounded-[9px]" />
             {!collapsed && <span className="text-[19px] font-semibold tracking-[-0.03em]">Kursora</span>}
@@ -139,7 +140,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     >
                       <n.icon className={cn("size-[19px] shrink-0", active && "text-accent")} strokeWidth={1.75} />
                       {!collapsed && <span className="flex-1">{n.label}</span>}
-                      {n.href === "/review" && due > 0 && (
+                      {n.href === "/app/review" && due > 0 && (
                         collapsed
                           ? <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-accent" />
                           : <span className="num rounded-full bg-accent px-2 text-xs font-semibold leading-5 text-accent-fg">{due}</span>
@@ -171,7 +172,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {/* Top bar */}
         <div className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-bg/90 px-4 backdrop-blur sm:px-8 md:static md:h-[72px] md:rounded-t-[28px] md:border-b-0 md:bg-transparent md:px-10 md:backdrop-blur-none">
           <div className="flex items-center gap-2 text-sm font-medium">
-            <Link href="/" className="mr-2 flex items-center gap-2 md:hidden" aria-label="Kursora home">
+            <Link href={APP_HOME} className="mr-2 flex items-center gap-2 md:hidden" aria-label="Kursora home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/kursora-mark.png" alt="" width={28} height={28} className="size-7 rounded-lg" />
               <span className="text-[17px] font-semibold tracking-[-0.03em]">Kursora</span>
@@ -187,7 +188,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Flame className={cn("size-4", streak > 0 ? "text-warn" : "text-subtle")} />
               <span className="num font-semibold">{streak}</span><span className="text-muted">day streak</span>
             </span>
-            <Link href="/review" className="relative rounded-full p-2.5 text-muted hover:bg-surface-2 hover:text-fg" aria-label={due > 0 ? `${due} words due for review` : "Review"}>
+            <Link href="/app/review" className="relative rounded-full p-2.5 text-muted hover:bg-surface-2 hover:text-fg" aria-label={due > 0 ? `${due} words due for review` : "Review"}>
               <Bell className="size-5" strokeWidth={1.75} />
               {due > 0 && <span className="absolute right-2 top-2 size-2 rounded-full bg-accent ring-2 ring-bg" />}
             </Link>
@@ -195,10 +196,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Sun className="hidden size-5 [[data-theme=dark]_&]:block" strokeWidth={1.75} />
               <Moon className="size-5 [[data-theme=dark]_&]:hidden" strokeWidth={1.75} />
             </button>
-            <Link href="/profile" className="rounded-full p-2.5 text-muted hover:bg-surface-2 hover:text-fg" aria-label="Profile">
+            <Link href="/app/profile" className="rounded-full p-2.5 text-muted hover:bg-surface-2 hover:text-fg" aria-label="Profile">
               <UserRound className="size-5" strokeWidth={1.75} />
             </Link>
-            <Link href="/settings" className="hidden rounded-full p-2.5 text-muted hover:bg-surface-2 hover:text-fg sm:block" aria-label="Settings">
+            <Link href="/app/settings" className="hidden rounded-full p-2.5 text-muted hover:bg-surface-2 hover:text-fg sm:block" aria-label="Settings">
               <SettingsIcon className="size-5" strokeWidth={1.75} />
             </Link>
           </div>
@@ -223,7 +224,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className={cn("relative flex flex-1 flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium", active ? "text-accent" : "text-muted")}>
               <n.icon className="size-5" strokeWidth={active ? 2.1 : 1.75} />
               {n.label}
-              {n.href === "/review" && due > 0 && <span className="num absolute right-[22%] top-1.5 rounded-full bg-accent px-1.5 text-[10px] font-semibold leading-4 text-accent-fg">{due}</span>}
+              {n.href === "/app/review" && due > 0 && <span className="num absolute right-[22%] top-1.5 rounded-full bg-accent px-1.5 text-[10px] font-semibold leading-4 text-accent-fg">{due}</span>}
             </Link>
           );
         })}

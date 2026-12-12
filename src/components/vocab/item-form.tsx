@@ -81,7 +81,7 @@ function ItemForm({ item, onClose }: { item: VocabItem | null; onClose: () => vo
           <AlertTriangle className="mt-0.5 size-4 shrink-0" />
           <span>
             “{duplicate.term}” is already in your library ({duplicate.translation}).{" "}
-            <Link href={`/library?q=${encodeURIComponent(duplicate.term)}`} className="underline" onClick={onClose}>View it</Link>. You can still save this one.
+            <Link href={`/app/library?q=${encodeURIComponent(duplicate.term)}`} className="underline" onClick={onClose}>View it</Link>. You can still save this one.
           </span>
         </p>
       )}

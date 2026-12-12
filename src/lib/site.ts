@@ -1,0 +1,43 @@
+/**
+ * Business details shown on the public pages. Fill in the empty strings before launch:
+ * an empty value hides the line it belongs to instead of showing a placeholder.
+ */
+export const SITE = {
+  name: "Kursora",
+  url: "https://thekursora.vercel.app",
+  /** Full name of the person responsible for the personal data (the operator), as in an ID document. */
+  operatorName: "",
+  /** Email for privacy requests and support. */
+  contactEmail: "",
+  /** Telegram username for payment receipts and support, without @. */
+  telegram: "",
+  /** Phone number linked to Kaspi for transfers, e.g. "+7 700 000 00 00". */
+  kaspiPhone: "",
+  /** Name the payer sees in Kaspi when entering the phone number, e.g. "Arman A.". */
+  kaspiRecipient: "",
+} as const;
+
+/** Bump when the privacy policy changes in substance: everyone is asked to accept it again. */
+export const PRIVACY_VERSION = "2026-12-13";
+export const PRIVACY_UPDATED = "13 декабря 2026 г.";
+
+export interface Plan {
+  id: "1m" | "3m" | "12m";
+  months: number;
+  label: string;
+  priceKzt: number;
+  days: number;
+  note?: string;
+}
+
+/** Half of the market reference price (11 990 ₸ / 16 990 ₸ / 46 990 ₸), rounded down to …90. */
+export const PLANS: Plan[] = [
+  { id: "1m", months: 1, label: "1 month", priceKzt: 5990, days: 30 },
+  { id: "3m", months: 3, label: "3 months", priceKzt: 8490, days: 90 },
+  { id: "12m", months: 12, label: "12 months", priceKzt: 23490, days: 365, note: "Lowest price per day" },
+];
+
+export const MAX_DEVICES = 2;
+
+export const formatKzt = (n: number) => `${new Intl.NumberFormat("ru-RU").format(n)} ₸`;
+export const perDay = (p: Plan) => Math.round(p.priceKzt / p.days);

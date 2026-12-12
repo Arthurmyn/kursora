@@ -23,7 +23,7 @@ export function SpeakingPage() {
   const [partFilter, setPartFilter] = useState<"all" | "1" | "2" | "3">("all");
   const { items, loading, error } = useRecordings();
 
-  const go = (part: Tab, nextId?: string, extra = "") => router.push(`/speaking?part=${part}${nextId ? `&id=${encodeURIComponent(nextId)}` : ""}${extra}`, { scroll: true });
+  const go = (part: Tab, nextId?: string, extra = "") => router.push(`/app/speaking?part=${part}${nextId ? `&id=${encodeURIComponent(nextId)}` : ""}${extra}`, { scroll: true });
   const needle = q.trim().toLowerCase();
 
   if (tab === "1" && id) {

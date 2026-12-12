@@ -99,14 +99,14 @@ export function RecordingItem({ rec, showQuestion = false }: { rec: Recording; s
         <span className="num">{new Date(rec.createdAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })} · {fmtClock(rec.durationSec)}</span>
         <span className="flex items-center gap-1">
           <a href={url} download={`speaking-part${rec.part}-${rec.createdAt.slice(0, 10)}.${extensionFor(rec.mime)}`} className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-muted hover:bg-surface-2 hover:text-fg"><Download className="size-3.5" />Download</a>
-          <Button variant="ghost" size="sm" onClick={() => void run()} disabled={busy || !signedIn} title={signedIn ? undefined : "Sign in under Cloud backup to transcribe"} aria-label={t ? "Transcribe again" : "Transcribe"}>
+          <Button variant="ghost" size="sm" onClick={() => void run()} disabled={busy || !signedIn} title={signedIn ? undefined : "Transcription needs an account"} aria-label={t ? "Transcribe again" : "Transcribe"}>
             {busy ? <LoaderCircle className="size-3.5 animate-spin" /> : <FileText className="size-3.5" />}{busy ? "Transcribing…" : t ? "Again" : "Transcribe"}
           </Button>
           <Button variant="ghost" size="sm" onClick={() => setConfirm(true)} aria-label="Delete recording"><Trash2 className="size-3.5" />Delete</Button>
         </span>
       </div>
       {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
-      {!t && !error && !signedIn && <p className="mt-2 text-xs text-subtle">Sign in under Cloud backup to turn this recording into text.</p>}
+      {!t && !error && !signedIn && <p className="mt-2 text-xs text-subtle">Transcription needs an account.</p>}
       {t && (
         <div className="mt-3 space-y-3 border-t border-line pt-3">
           <p className="whitespace-pre-wrap text-[15px] leading-relaxed">{t.text || <span className="text-subtle">(no speech found)</span>}</p>

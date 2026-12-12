@@ -50,3 +50,6 @@ supabase/*.generated.sql
 
 # Supabase CLI local state
 supabase/.temp/
+
+# Database dumps (contain personal data)
+backups/

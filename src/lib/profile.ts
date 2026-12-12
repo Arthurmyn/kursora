@@ -61,7 +61,7 @@ const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Satur
 const PAIRS: Record<"ls" | "rw", SkillKey[]> = { ls: ["listening", "speaking"], rw: ["reading", "writing"] };
 // Monday to Sunday. Listening always goes with Speaking, Reading always with Writing, so every day has a task.
 const WEEK: ("ls" | "rw")[] = ["ls", "rw", "ls", "rw", "ls", "rw", "ls"];
-const HREF: Record<SkillKey, string> = { listening: "/listening", reading: "/reading", writing: "/writing", speaking: "/speaking" };
+const HREF: Record<SkillKey, string> = { listening: "/app/listening", reading: "/app/reading", writing: "/app/writing", speaking: "/app/speaking" };
 
 /** Skills a finished attempt counts for: a full mock covers Listening and Reading. */
 const covers = (section: string): SkillKey[] => (section === "mock" ? ["listening", "reading"] : section === "listening" || section === "reading" || section === "writing" ? [section] : []);
