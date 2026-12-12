@@ -31,8 +31,6 @@ export const actions = {
   addTopic: (name: string) => update((d) => A.addTopic(d, name)),
   removeTopic: (name: string) => update((d) => A.removeTopic(d, name)),
   updateSettings: (patch: Partial<Settings>) => update((d) => A.updateSettings(d, patch)),
-  loadSamples: () => update(A.loadSamples),
-  loadPlan: () => update(A.loadPlan),
   resetAll: () => resetStorage(A.resetAll()),
   replaceAll: (next: Parameters<typeof A.replaceAll>[1]) => resetStorage(A.replaceAll(A.resetAll(), next), { force: true }),
 };

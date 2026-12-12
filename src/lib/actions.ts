@@ -1,7 +1,6 @@
 import { dayKey } from "./dates";
 import { uid } from "./cn";
-import { PLAN_VERSION, withPlan } from "./plan";
-import { SAMPLE_ITEMS } from "./sample-data";
+import { PLAN_VERSION } from "./plan";
 import { applyLearned, applyRating, newProgress } from "./srs";
 import { emptyData } from "./validate";
 import type { TestAttempt } from "./tests/types";
@@ -171,16 +170,6 @@ export function removeTopic(d: AppData, name: string): AppData {
 
 export function updateSettings(d: AppData, patch: Partial<Settings>): AppData {
   return { ...d, settings: { ...d.settings, ...patch } };
-}
-
-export function loadSamples(d: AppData): AppData {
-  const have = new Set(d.items.map((i) => i.id));
-  const add = SAMPLE_ITEMS.filter((i) => !have.has(i.id));
-  return add.length ? { ...d, items: [...d.items, ...add] } : d;
-}
-
-export function loadPlan(d: AppData): AppData {
-  return withPlan(d, { dropPristine: false });
 }
 
 export function replaceAll(d: AppData, next: AppData): AppData {
