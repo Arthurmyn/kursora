@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-// Hotlinked from the original landing export. Move it to our own storage before launch.
-const BG_VIDEO =
-  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4";
+const BG_VIDEO = "/landing/hero.mp4";
 
 export interface LandingLink { href: string; label: string }
 
@@ -22,6 +20,9 @@ export function LandingFrame({ nav, cta, children }: { nav: LandingLink[]; cta: 
   useEffect(() => {
     const v = video.current;
     if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // The video is decoration (about 9 MB): skip it when the visitor asked to save data.
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    v.src = BG_VIDEO;
     v.muted = true;
     v.play().catch(() => {
       // Autoplay refused (data saver, low power mode): the still gradient behind it is enough.
@@ -48,7 +49,7 @@ export function LandingFrame({ nav, cta, children }: { nav: LandingLink[]; cta: 
     <div className={open ? "landing menu-open" : "landing"}>
       <div className="grain" aria-hidden="true" />
       <div className="hero-photo" aria-hidden="true">
-        <video ref={video} src={BG_VIDEO} muted loop playsInline preload="metadata" />
+        <video ref={video} muted loop playsInline preload="none" />
       </div>
 
       <div className="page">
