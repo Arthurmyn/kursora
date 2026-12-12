@@ -12,7 +12,7 @@ const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
  * Background layers, header and mobile menu of the landing page. The menu state lives here because
  * the stylesheet drives the open menu from a `menu-open` class on the `.landing` root.
  */
-export function LandingFrame({ nav, cta, children }: { nav: LandingLink[]; cta: LandingLink; children: ReactNode }) {
+export function LandingFrame({ nav, cta, children, scroll = false }: { nav: LandingLink[]; cta: LandingLink; children: ReactNode; scroll?: boolean }) {
   const [open, setOpen] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
 
@@ -52,7 +52,7 @@ export function LandingFrame({ nav, cta, children }: { nav: LandingLink[]; cta: 
         <video ref={video} muted loop playsInline preload="none" />
       </div>
 
-      <div className="page">
+      <div className={scroll ? "page page--scroll" : "page"}>
         <div className="menu-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />
 
         <header className="header">
@@ -102,6 +102,12 @@ export function LandingFrame({ nav, cta, children }: { nav: LandingLink[]; cta: 
         </header>
 
         {children}
+
+        <nav className="legal" aria-label="Legal">
+          <a href="/pricing">Pricing</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/signin">Sign in</a>
+        </nav>
       </div>
     </div>
   );

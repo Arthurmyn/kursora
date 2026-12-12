@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { CookieNotice } from "@/components/cookie-notice";
 import "./globals.css";
 
 const ui = Inter({ variable: "--font-ui", subsets: ["latin", "latin-ext", "cyrillic"], display: "swap" });
@@ -36,7 +37,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <CookieNotice />
+      </body>
     </html>
   );
 }

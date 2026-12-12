@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Instrument_Serif } from "next/font/google";
-import { LandingFrame, type LandingLink } from "@/components/landing/landing-frame";
+import { LandingFrame } from "@/components/landing/landing-frame";
+import { LANDING_CTA, LANDING_NAV } from "@/components/landing/links";
 import "./landing.css";
 
 const display = Instrument_Serif({ weight: "400", style: "italic", subsets: ["latin"], variable: "--font-display", display: "swap" });
@@ -17,21 +18,12 @@ export const metadata: Metadata = {
   },
 };
 
-// Links into the platform are plain anchors: /app has its own layout, so a full load is expected.
-const NAV: LandingLink[] = [
-  { href: "/app/learn", label: "Vocabulary" },
-  { href: "/app/listening", label: "Listening" },
-  { href: "/app/speaking", label: "Speaking" },
-  { href: "/app/mock", label: "Mock test" },
-];
-const LEVEL_CHECK = "/app/profile/level-check";
-
 const delay = (s: number, extra?: CSSProperties) => ({ "--d": `${s}s`, ...extra }) as CSSProperties;
 
 export default function LandingPage() {
   return (
     <div className={display.variable}>
-      <LandingFrame nav={NAV} cta={{ href: "/app", label: "Open Kursora" }}>
+      <LandingFrame nav={LANDING_NAV} cta={LANDING_CTA}>
         <main className="hero" id="top">
           <div className="hero-copy">
             <div className="badge appear appear--pop" style={delay(0.22)}>
@@ -68,11 +60,11 @@ export default function LandingPage() {
             </div>
 
             <div className="hero-actions">
-              <a href={LEVEL_CHECK} className="btn btn-solid appear appear--btn" style={delay(0.96)}>
-                Take the level check
+              <a href="/signup" className="btn btn-solid appear appear--btn" style={delay(0.96)}>
+                Create an account
               </a>
-              <a href="/app" className="btn btn-ghost hero-ghost appear appear--side" style={delay(1.1)}>
-                Explore the platform
+              <a href="/pricing" className="btn btn-ghost hero-ghost appear appear--side" style={delay(1.1)}>
+                See pricing
               </a>
             </div>
           </div>

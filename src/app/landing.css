@@ -1,4 +1,6 @@
-/* Landing page styles, ported from the kursora-landing repo and scoped under .landing so they never reach /app. */
+/* Landing page styles, ported from the kursora-landing repo and scoped under .landing so they never reach /app.
+   The element reset (box-sizing, margins, links, buttons) comes from Tailwind's preflight: an unlayered reset here
+   would override Tailwind utilities used inside the landing pages. */
 
 .landing {
   --shell: #f4f4f1;
@@ -46,12 +48,6 @@
   --lede-max: 520px;
 }
 
-.landing *, .landing *::before, .landing *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 .landing {
   min-height: 100vh;
   min-height: 100dvh;
@@ -63,15 +59,6 @@
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
   position: relative;
-}
-
-.landing a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.landing button {
-  font-family: inherit;
 }
 
 .landing .hero-photo {
@@ -776,6 +763,27 @@
     height: 100dvh;
     overflow: hidden;
   }
+
+  /* Pages with more than one screen of content (pricing) scroll normally. */
+  .landing .page.page--scroll {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+}
+
+.landing .legal {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 20px max(14px, env(safe-area-inset-bottom));
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.landing .legal a:hover {
+  color: var(--fg);
+  text-decoration: underline;
 }
 
 @media (max-width: 900px) {
