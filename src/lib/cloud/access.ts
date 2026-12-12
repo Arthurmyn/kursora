@@ -1,5 +1,6 @@
 import { PRIVACY_VERSION } from "../site";
 import { cloudConfigured, deviceLabel, getClient, getDeviceId } from "./client";
+import { clearContentCookies, writeContentCookies } from "./content-cookie";
 import { adoptLocalData, getCloudState, setSyncAllowed, startCloud, subscribeCloud } from "./sync";
 
 /**
@@ -61,8 +62,12 @@ export function recheckAccess(): Promise<void> {
       const r = data as ClaimReply;
       checkedAt = Date.now();
       if (r.ok) {
-        const userId = (await db.auth.getSession()).data.session?.user.id;
-        if (userId) await adoptLocalData(userId);
+        const session = (await db.auth.getSession()).data.session;
+        if (session) {
+          await adoptLocalData(session.user.id);
+          // Before the app shows, so the first test opened already carries the cookie.
+          writeContentCookies(session.access_token, getDeviceId(), session.expires_at);
+        }
         set({ status: "ok", accessUntil: r.access_until, isAdmin: r.is_admin });
       }
       else if (r.reason === "consent") set({ status: "consent" });
@@ -105,6 +110,11 @@ export function startAccess() {
     return;
   }
   startCloud();
+  // Keeps the file-access cookies in step with the session: a refreshed token replaces the old one.
+  getClient()?.auth.onAuthStateChange((_event, session) => {
+    if (session) writeContentCookies(session.access_token, getDeviceId(), session.expires_at);
+    else clearContentCookies();
+  });
   const follow = () => {
     const c = getCloudState();
     if (c.status === "starting" || c.status === "unconfigured") return;

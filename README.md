@@ -30,6 +30,10 @@ and how to pay until an admin turns access on.
   Empty values show as `[brackets]` on the privacy page: fill them before launch.
 - **Policy updates:** change the text in `src/app/privacy/page.tsx` and bump `PRIVACY_VERSION`; everyone is asked to accept it again.
 - **Delete account:** Settings → Account → Delete account (Edge Function `account`).
+- **Test files are closed too:** `src/proxy.ts` runs before files in `public/tests`, `public/materials`, `public/speaking-guides`
+  and `public/writing` are served, and asks Supabase (`content_access`) whether the session cookie belongs to an account with access on a
+  registered device. A direct link without access gets a 401 page. Data of the Reading and Writing tests bundled in the app's
+  JavaScript is not covered by this; it opens only behind the sign-in screen.
 
 Set it up once:
 

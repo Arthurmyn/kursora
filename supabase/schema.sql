@@ -139,9 +139,10 @@ create trigger on_auth_user_created after insert on auth.users for each row exec
 -- Users who signed up before this section existed.
 insert into public.accounts (user_id) select id from auth.users on conflict (user_id) do nothing;
 
+-- Admins always count as having access (claim_device lets them in too), so their own data syncs.
 create or replace function public.has_access() returns boolean
 language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.accounts a where a.user_id = auth.uid() and a.access_until > now());
+  select exists (select 1 from public.accounts a where a.user_id = auth.uid() and (a.is_admin or a.access_until > now()));
 $$;
 
 -- The browser sends its device id in the x-device-id header (see src/lib/cloud/client.ts).
@@ -152,6 +153,12 @@ language sql stable security definer set search_path = '' as $$
     where d.user_id = auth.uid()
       and d.device_id = (coalesce(current_setting('request.headers', true), '{}')::json ->> 'x-device-id')
   );
+$$;
+
+-- Asked by src/proxy.ts before it serves a test, guide or material file from public/.
+create or replace function public.content_access() returns boolean
+language sql stable security definer set search_path = '' as $$
+  select public.has_access() and public.has_device();
 $$;
 
 create or replace function public.is_admin() returns boolean
@@ -344,6 +351,7 @@ revoke execute on function public.handle_new_user() from public, anon, authentic
 revoke execute on function public.take_quota(uuid, text, integer) from public, anon, authenticated;
 grant execute on function public.take_quota(uuid, text, integer) to service_role;
 revoke execute on function public.claim_device(text, text, text) from public, anon;
+revoke execute on function public.content_access() from public, anon;
 revoke execute on function public.accept_consents(text) from public, anon;
 revoke execute on function public.telegram_link_code() from public, anon;
 revoke execute on function public.telegram_disconnect() from public, anon;
