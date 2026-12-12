@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { useT } from "@/lib/i18n/client";
 
-/** Centered card for sign-in, sign-up and the access screens that stand in for the platform. */
+/** Centered card for password reset and the access screens that stand in for the platform. */
 export function AuthFrame({ title, description, children, wide = false }: { title: string; description?: ReactNode; children: ReactNode; wide?: boolean }) {
+  const t = useT().nav;
   return (
     <main className="grid min-h-dvh place-items-center bg-shell px-4 py-10">
       <div className={wide ? "w-full max-w-3xl" : "w-full max-w-md"}>
@@ -17,7 +21,7 @@ export function AuthFrame({ title, description, children, wide = false }: { titl
           <div className="mt-6">{children}</div>
         </section>
         <p className="mt-6 text-center text-xs text-subtle">
-          <a href="/privacy" className="underline">Privacy Policy</a> · <a href="/pricing" className="underline">Pricing</a>
+          <a href="/privacy" className="underline">{t.privacy}</a> · <a href="/pricing" className="underline">{t.pricing}</a>
         </p>
       </div>
     </main>

@@ -176,3 +176,73 @@ dialog.sheet.wide { width: min(760px, calc(100vw - 32px)); }
 }
 .rec-live { animation: rec-ring 1.4s var(--ease-out-expo) infinite; }
 @media (prefers-reduced-motion: reduce) { .rec-live { animation: none; } }
+
+/* EN / ҚАЗ / РУС switch on the public pages (components/landing/language-switch.tsx). */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.lang-switch__btn {
+  min-width: 40px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.lang-switch__btn:hover {
+  color: var(--fg);
+}
+
+.lang-switch__btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent-ink);
+  box-shadow: 0 1px 2px rgb(15 16 19 / 0.08);
+}
+
+.lang-switch__btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.lang-switch--dark {
+  background: rgb(255 255 255 / 0.14);
+}
+
+.lang-switch--dark .lang-switch__btn {
+  color: rgb(255 255 255 / 0.78);
+}
+
+.lang-switch--dark .lang-switch__btn:hover {
+  color: #fff;
+}
+
+.lang-switch--dark .lang-switch__btn[aria-pressed="true"] {
+  background: #fff;
+  color: var(--accent-ink);
+}
+
+.lang-switch[aria-busy="true"] {
+  opacity: 0.7;
+}
+
+/* Sign-in and sign-up panel (components/access/auth-split.tsx). */
+@keyframes auth-slide {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes auth-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}

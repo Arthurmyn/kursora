@@ -18,23 +18,23 @@ export const SITE = {
 } as const;
 
 /** Bump when the privacy policy changes in substance: everyone is asked to accept it again. */
-export const PRIVACY_VERSION = "2026-12-13";
+export const PRIVACY_VERSION = "2026-12-13.2";
 export const PRIVACY_UPDATED = "13 декабря 2026 г.";
 
 export interface Plan {
   id: "1m" | "3m" | "12m";
   months: number;
-  label: string;
   priceKzt: number;
   days: number;
-  note?: string;
+  /** Marked as the best value; its label and note come from the translations (i18n/messages.tsx). */
+  best?: boolean;
 }
 
 /** Half of the market reference price (11 990 ₸ / 16 990 ₸ / 46 990 ₸), rounded down to …90. */
 export const PLANS: Plan[] = [
-  { id: "1m", months: 1, label: "1 month", priceKzt: 5990, days: 30 },
-  { id: "3m", months: 3, label: "3 months", priceKzt: 8490, days: 90 },
-  { id: "12m", months: 12, label: "12 months", priceKzt: 23490, days: 365, note: "Lowest price per day" },
+  { id: "1m", months: 1, priceKzt: 5990, days: 30 },
+  { id: "3m", months: 3, priceKzt: 8490, days: 90 },
+  { id: "12m", months: 12, priceKzt: 23490, days: 365, best: true },
 ];
 
 export const MAX_DEVICES = 2;

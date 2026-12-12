@@ -37,6 +37,9 @@ do $$ begin perform public.take_quota(auth.uid(), 'transcribe', 100); raise exce
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000ad', 'devADMINADMINADMIN01');
 select pg_temp.check((public.claim_device('devADMINADMINADMIN01', 'Admin Mac', '2026-12-13') ->> 'ok')::boolean, 'admin gets in without access_until');
 select pg_temp.check((select count(*) from public.admin_list_accounts()) = 5, 'admin lists all accounts');
+insert into public.user_data (key, value) values ('settings', '{}');
+select pg_temp.check((select count(*) from public.user_data) = 1, 'admin without an access date can sync');
+select pg_temp.check(public.content_access(), 'admin may open content files');
 select public.admin_extend_access('00000000-0000-0000-0000-0000000000a1', 1) as got, now() as now_;
 select pg_temp.check((select access_until from public.admin_list_accounts() where email='student@x.kz') between now() + interval '27 days' and now() + interval '32 days', 'extend from today by 1 month');
 select public.admin_extend_access('00000000-0000-0000-0000-0000000000a1', 3) as got;
@@ -53,8 +56,10 @@ do $$ begin perform public.claim_device(null, '', '2026-12-13'); raise exception
 -- 5. synced data needs access + a registered device header
 insert into public.user_data (key, value) values ('items', '[]');
 select pg_temp.check((select count(*) from public.user_data) = 1, 'write from registered device');
+select pg_temp.check(public.content_access(), 'student with access may open content files');
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000a1', 'devCCCCCCCCCCCCCCCC3');
 select pg_temp.check((select count(*) from public.user_data) = 0, 'unregistered device reads nothing');
+select pg_temp.check(not public.content_access(), 'unregistered device may not open content files');
 do $$ begin insert into public.user_data (key, value) values ('progress', '{}'); raise exception 'FAIL write from 3rd device'; exception when insufficient_privilege then raise notice 'ok  unregistered device cannot write'; end $$;
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000a1', 'devAAAAAAAAAAAAAAAA1');
 do $$ begin insert into public.user_data (key, value) values ('anything', '{}'); raise exception 'FAIL unknown key'; exception when check_violation then raise notice 'ok  unknown data key refused'; end $$;
@@ -85,6 +90,7 @@ select pg_temp.check((select devices = 0 and max_devices = 1 from public.admin_l
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000a1', 'devAAAAAAAAAAAAAAAA1');
 select pg_temp.check(public.claim_device('devAAAAAAAAAAAAAAAA1', '', '2026-12-13') ->> 'reason' = 'no_access', 'expired: no_access');
 select pg_temp.check((select count(*) from public.user_data) = 0, 'expired: data not readable');
+select pg_temp.check(not public.content_access(), 'expired: content files closed');
 select pg_temp.check((select count(*) from storage.objects) = 0, 'expired: recordings not readable');
 do $$ begin perform public.telegram_link_code(); raise exception 'FAIL link without access'; exception when insufficient_privilege then raise notice 'ok  no Telegram link without access'; end $$;
 
@@ -97,6 +103,7 @@ select pg_temp.check(public.claim_device('devDDDDDDDDDDDDDDDD4', '', '2026-12-13
 -- 9. anon can do nothing
 reset role; set role anon;
 do $$ begin perform public.claim_device('devEEEEEEEEEEEEEEEE5', '', '2026-12-13'); raise exception 'FAIL anon claim'; exception when insufficient_privilege then raise notice 'ok  anon cannot claim'; end $$;
+do $$ begin perform public.content_access(); raise exception 'FAIL anon content'; exception when insufficient_privilege then raise notice 'ok  anon cannot ask for content'; end $$;
 
 -- 10. quota as service role
 reset role; set role service_role;
@@ -105,5 +112,5 @@ select pg_temp.check(public.take_quota('00000000-0000-0000-0000-0000000000a1', '
 reset role;
 -- 11. deleting the user removes everything
 delete from auth.users where id = '00000000-0000-0000-0000-0000000000a1';
-select pg_temp.check((select count(*) from public.accounts where user_id = '00000000-0000-0000-0000-0000000000a1') + (select count(*) from public.consents where user_id = '00000000-0000-0000-0000-0000000000a1') + (select count(*) from public.usage_daily) + (select count(*) from public.reminders) + (select count(*) from public.user_data) = 0, 'account deletion cascades');
+select pg_temp.check((select count(*) from public.accounts where user_id = '00000000-0000-0000-0000-0000000000a1') + (select count(*) from public.consents where user_id = '00000000-0000-0000-0000-0000000000a1') + (select count(*) from public.usage_daily) + (select count(*) from public.reminders) + (select count(*) from public.user_data where user_id = '00000000-0000-0000-0000-0000000000a1') = 0, 'account deletion cascades');
 \echo ALL TESTS PASSED

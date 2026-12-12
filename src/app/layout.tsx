@@ -4,7 +4,7 @@ import { CookieNotice } from "@/components/cookie-notice";
 import { SiteAnalytics } from "@/components/site-analytics";
 import "./globals.css";
 
-const ui = Inter({ variable: "--font-ui", subsets: ["latin", "latin-ext", "cyrillic"], display: "swap" });
+const ui = Inter({ variable: "--font-ui", subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"], display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "Kursora · Personal IELTS trainer", template: "%s · Kursora" },
