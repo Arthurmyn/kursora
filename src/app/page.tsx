@@ -1,209 +1,133 @@
-"use client";
+import type { CSSProperties } from "react";
+import type { Metadata } from "next";
+import { Instrument_Serif } from "next/font/google";
+import { LandingFrame, type LandingLink } from "@/components/landing/landing-frame";
+import "./landing.css";
 
-import Link from "next/link";
-import { useState } from "react";
-import { ArrowRight, BookText, Check, Plus, Target } from "lucide-react";
-import { cn } from "@/lib/cn";
-import { formatRelative } from "@/lib/dates";
-import { currentPlanDay, planDays } from "@/lib/plan";
-import { dueItems, needsPractice, statusCounts, todayCounts } from "@/lib/stats";
-import type { Activity, AppData } from "@/lib/types";
-import { useApp } from "@/hooks/use-app";
-import { GoalsDialog } from "@/components/goals-dialog";
-import { WeekPlan } from "@/components/week-plan";
-import { DailyAddDialog } from "@/components/vocab/daily-add";
-import { Button, LinkButton } from "@/components/ui/button";
-import { Card, EmptyState, PageHeader, Progress } from "@/components/ui/misc";
+const display = Instrument_Serif({ weight: "400", style: "italic", subsets: ["latin"], variable: "--font-display", display: "swap" });
 
-function describe(a: Activity, items: AppData["items"]): string {
-  const term = items.find((i) => i.id === a.itemId)?.term;
-  switch (a.kind) {
-    case "learned": return `Learned “${term ?? "a word"}”`;
-    case "review": return `Reviewed “${term ?? "a word"}” · ${a.rating === "again" ? "Again" : a.rating === "hard" ? "Hard" : "Easy"}`;
-    case "sentence": return `Saved a sentence for “${term ?? "a word"}”`;
-    case "session": return a.detail === "speaking" ? "Recorded a speaking answer" : a.detail === "listening" ? `Finished a listening drill (${a.count} correct)` : `Finished a ${a.detail === "review" ? "review" : "flashcard"} session (${a.count} cards)`;
-    case "test": return `Finished ${a.detail ?? "a test"}`;
-    case "import": return `Imported ${a.count} ${a.count === 1 ? "entry" : "entries"}${a.detail ? ` from ${a.detail}` : ""}`;
-  }
-}
+export const metadata: Metadata = {
+  title: { absolute: "Kursora · Personal IELTS trainer" },
+  description:
+    "Build your own IELTS vocabulary with spaced repetition and practise Listening, Reading, Writing and Speaking on full tests, with a weekly plan that tells you what to do next.",
+  openGraph: {
+    title: "Kursora · Personal IELTS trainer",
+    description: "Your own IELTS vocabulary with spaced repetition, full skill tests and a weekly study plan.",
+    type: "website",
+  },
+};
 
-export default function Dashboard() {
-  const app = useApp();
-  const [goals, setGoals] = useState(false);
-  const [adding, setAdding] = useState(false);
-  const now = new Date();
-  const due = dueItems(app, now);
-  const counts = statusCounts(app);
-  const today = todayCounts(app, now);
-  const practice = needsPractice(app);
-  const recent = [...app.activity].reverse().slice(0, 7);
-  const { dailyNewGoal, dailyReviewGoal } = app.settings;
-  const days = planDays(app);
-  const curDay = currentPlanDay(days);
-  const planStarted = days.reduce((a, d) => a + d.started, 0);
-  const planTotal = days.reduce((a, d) => a + d.total, 0);
+// Links into the platform are plain anchors: /app has its own layout, so a full load is expected.
+const NAV: LandingLink[] = [
+  { href: "/app/learn", label: "Vocabulary" },
+  { href: "/app/listening", label: "Listening" },
+  { href: "/app/speaking", label: "Speaking" },
+  { href: "/app/mock", label: "Mock test" },
+];
+const LEVEL_CHECK = "/app/profile/level-check";
 
-  if (app.items.length === 0) {
-    return (
-      <>
-        <PageHeader title="Welcome" description="Build your IELTS vocabulary one word at a time." />
-        <EmptyState
-          icon={<BookText />}
-          title="Add your first words"
-          description="Paste a list of words with translations, or bring in a PDF or CSV."
-          actions={
-            <>
-              <Button variant="primary" onClick={() => setAdding(true)}><Plus className="size-4" />Add words</Button>
-              <LinkButton href="/library/import">Import PDF or CSV</LinkButton>
-            </>
-          }
-        />
-        <div className="mt-10"><WeekPlan /></div>
-        <DailyAddDialog open={adding} onClose={() => setAdding(false)} />
-      </>
-    );
-  }
+const delay = (s: number, extra?: CSSProperties) => ({ "--d": `${s}s`, ...extra }) as CSSProperties;
 
-  // Where "Continue Learning" leads, and why.
-  const newLeft = counts.new;
-  let href = "/flashcards";
-  let hint = "Practise with flashcards";
-  if (curDay && (today.learned < dailyNewGoal || due.length === 0)) { href = `/learn?day=${curDay.day}`; hint = `Day ${curDay.day} of your plan · ${curDay.started} of ${curDay.total} words started`; }
-  else if (today.learned < dailyNewGoal && newLeft > 0) { href = "/learn"; hint = `Learn new words (${today.learned}/${dailyNewGoal} today)`; }
-  else if (due.length > 0) { href = "/review"; hint = `${due.length} ${due.length === 1 ? "word is" : "words are"} due for review`; }
-  else if (newLeft > 0) { href = "/learn"; hint = "Daily goal reached. Keep going with new words"; }
-
-  const stats = [
-    { label: "Vocabulary", value: app.items.length },
-    { label: "Learned today", value: today.learned },
-    { label: "Due for review", value: due.length },
-    { label: "Mastered", value: counts.mastered },
-  ];
-
+export default function LandingPage() {
   return (
-    <>
-      <section className="rise pb-8 pt-1">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <LinkButton href={href} variant="primary" size="lg">Continue Learning<ArrowRight className="size-4" /></LinkButton>
-          <Button size="lg" onClick={() => setAdding(true)}><Plus className="size-4" />Add today&apos;s words</Button>
-          {due.length > 0 && href !== "/review" && (
-            <Link href="/review" className="border-b-2 border-line-strong pb-0.5 font-medium hover:border-fg">Review {due.length} due {due.length === 1 ? "word" : "words"}</Link>
-          )}
-        </div>
-        <p className="mt-3 text-sm text-subtle">{hint}</p>
-      </section>
+    <div className={display.variable}>
+      <LandingFrame nav={NAV} cta={{ href: "/app", label: "Open Kursora" }}>
+        <main className="hero" id="top">
+          <div className="hero-copy">
+            <div className="badge appear appear--pop" style={delay(0.22)}>
+              <svg className="badge-star" width="17" height="19" viewBox="0 0 24 24" fill="#3745ff" aria-hidden="true">
+                <path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z" />
+              </svg>
+              <span>Personal IELTS trainer · Academic &amp; General Training</span>
+            </div>
 
-      <WeekPlan />
+            <h1>
+              <span className="headline-line">
+                <span className="headline-inner appear appear--mask" style={delay(0.42)}>
+                  Reach your target <em>IELTS band</em>
+                </span>
+              </span>
+              <span className="headline-line">
+                <span className="headline-inner appear appear--mask" style={delay(0.62)}>
+                  with structured daily practice.
+                </span>
+              </span>
+            </h1>
 
-      <dl className="mb-12 grid grid-cols-2 gap-px overflow-hidden rounded-[20px] border border-line bg-line sm:grid-cols-4">
-        {stats.map((s) => (
-          <div key={s.label} className="bg-surface px-5 py-4">
-            <dd className="num text-3xl font-semibold tracking-[-0.03em]">{s.value}</dd>
-            <dt className="text-[13px] text-muted">{s.label}</dt>
-          </div>
-        ))}
-      </dl>
-
-      {days.length > 0 && (
-        <section className="mb-12" aria-labelledby="plan-h">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
-            <h2 id="plan-h" className="max-w-[18ch] text-3xl font-semibold leading-[1.1] tracking-[-0.035em] sm:text-4xl">
-              {days.length} days, {planTotal} words.
-            </h2>
-            <span className="num text-sm text-muted">{planStarted} of {planTotal} started</span>
-          </div>
-          <ol className="grid grid-cols-6 gap-2 sm:grid-cols-10" aria-label="Plan days">
-            {days.map((d) => {
-              const done = d.started >= d.total;
-              const current = curDay?.day === d.day;
-              const pct = d.total ? (d.started / d.total) * 100 : 0;
-              return (
-                <li key={d.day}>
-                  <Link
-                    href={`/learn?day=${d.day}`}
-                    title={`Day ${d.day} · ${d.topics.join(", ")} · ${d.started}/${d.total} started`}
-                    aria-label={`Day ${d.day}, ${d.started} of ${d.total} started`}
-                    className={cn(
-                      "group relative flex aspect-square flex-col items-center justify-center overflow-hidden rounded-xl border text-sm font-semibold transition-colors",
-                      done ? "border-success bg-success text-white" : current ? "border-accent bg-accent-soft text-accent-ink" : "border-line bg-surface text-muted hover:bg-surface-2",
-                    )}
-                  >
-                    {done ? <Check className="size-5" strokeWidth={2.5} /> : <span className="num">{d.day}</span>}
-                    {!done && pct > 0 && <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-line"><span className="block h-full bg-accent" style={{ width: `${pct}%` }} /></span>}
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-          {curDay && (
-            <p className="mt-4 text-sm text-muted">
-              Next: <Link href={`/learn?day=${curDay.day}`} className="font-medium text-fg underline underline-offset-4">Day {curDay.day}</Link> · {curDay.topics.slice(0, 2).join(" · ")} · <span className="num">{curDay.started}/{curDay.total}</span> started
+            <p className="lede appear appear--soft" style={delay(0.82, { animationDuration: "1.25s" })}>
+              Build your own IELTS vocabulary with <mark>spaced repetition</mark> and practise all four skills on
+              full tests, with a weekly plan that tells you what to do next.
             </p>
-          )}
-        </section>
-      )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-[20px] border border-line bg-tint p-6" aria-labelledby="goal-h">
-          <div className="mb-5 flex items-center justify-between">
-            <h2 id="goal-h" className="text-xl font-semibold">Today&apos;s goal</h2>
-            <Button variant="ghost" size="sm" onClick={() => setGoals(true)}><Target className="size-4" />Edit</Button>
+            <div className="trainer-pillars appear appear--soft" style={delay(0.9)}>
+              <span><strong>Speaking:</strong> record answers, see pace, fillers and pauses</span>
+              <span className="pillar-sep" aria-hidden="true">·</span>
+              <span><strong>Writing:</strong> Task 1 &amp; 2 practice</span>
+              <span className="pillar-sep" aria-hidden="true">·</span>
+              <span><strong>Reading &amp; Listening:</strong> full tests with a band score</span>
+            </div>
+
+            <div className="hero-actions">
+              <a href={LEVEL_CHECK} className="btn btn-solid appear appear--btn" style={delay(0.96)}>
+                Take the level check
+              </a>
+              <a href="/app" className="btn btn-ghost hero-ghost appear appear--side" style={delay(1.1)}>
+                Explore the platform
+              </a>
+            </div>
           </div>
-          <div className="space-y-5">
-            {([["New words", today.learned, dailyNewGoal], ["Reviews", today.reviews, dailyReviewGoal]] as const).map(([label, v, max]) => {
-              const met = max > 0 && v >= max;
-              return (
-                <div key={label} className="flex items-center gap-3">
-                  <span className={cn("grid size-7 shrink-0 place-items-center rounded-full", met ? "bg-success text-white" : "bg-surface text-subtle ring-1 ring-line-strong")}>
-                    {met && <Check className="size-4" strokeWidth={2.5} />}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="mb-1.5 flex items-baseline justify-between text-sm">
-                      <span className="font-medium">{label}</span>
-                      <span className="num text-muted">{v} / {max}</span>
-                    </div>
-                    <Progress value={v} max={max} label={`${label} goal`} className="bg-surface ring-1 ring-line" />
-                  </div>
-                </div>
-              );
-            })}
+        </main>
+
+        <footer className="stats">
+          <div className="stat appear appear--stat" style={delay(1.12)}>
+            <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <defs>
+                <linearGradient id="pill-left" x1="3" y1="2" x2="14" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#3745ff" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="#2531d6" stopOpacity="0.45" />
+                </linearGradient>
+                <linearGradient id="pill-right" x1="3" y1="2" x2="14" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#0f1013" stopOpacity="0.35" />
+                  <stop offset="100%" stopColor="#3745ff" stopOpacity="0.85" />
+                </linearGradient>
+              </defs>
+              <rect x="3.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#pill-left)" />
+              <rect x="13.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#pill-right)" />
+              <rect x="9.2" y="10.9" width="5.6" height="2.2" rx="1.1" fill="#0f1013" />
+            </svg>
+            <span>New words come back after 3 hours, 4 hours, then days</span>
           </div>
-        </section>
 
-        <Card className="p-6">
-          <h2 className="mb-4 text-xl font-semibold">Needs more practice</h2>
-          {practice.length === 0 ? (
-            <p className="text-sm text-muted">Nothing flagged yet. Words show up here after failed reviews or sentences marked “needs improvement”.</p>
-          ) : (
-            <ul className="divide-y divide-line">
-              {practice.map(({ item, reason }) => (
-                <li key={item.id} className="flex items-center justify-between gap-3 py-2.5">
-                  <div className="min-w-0"><p className="truncate text-base font-semibold leading-tight">{item.term}</p><p className="text-xs text-subtle">{reason}</p></div>
-                  <LinkButton href={`/practice?word=${item.id}`} size="sm">Practise</LinkButton>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
+          <div className="stat appear appear--stat" style={delay(1.28)}>
+            <svg className="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="6.2" fill="#3745ff" />
+              <path d="M12 7.1v7.4M8.15 12.35L12 16.2l3.85-3.85" fill="none" stroke="#ffffff" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span>Each week pairs Listening with Speaking and Reading with Writing</span>
+          </div>
 
-        <Card className="p-6 lg:col-span-2">
-          <h2 className="mb-4 text-xl font-semibold">Recent activity</h2>
-          {recent.length === 0 ? (
-            <p className="text-sm text-muted">No activity yet. Learn a word or review a card and it will appear here.</p>
-          ) : (
-            <ul className="divide-y divide-line">
-              {recent.map((a) => (
-                <li key={a.id} className="flex items-baseline justify-between gap-4 py-2.5 text-sm">
-                  <span>{describe(a, app.items)}</span>
-                  <span className="shrink-0 text-xs text-subtle">{formatRelative(a.at, now)}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Card>
-      </div>
-      <GoalsDialog open={goals} onClose={() => setGoals(false)} />
-      <DailyAddDialog open={adding} onClose={() => setAdding(false)} />
-    </>
+          <div className="stat appear appear--stat" style={delay(1.44)}>
+            <svg className="stat-icon stat-icon-wide" viewBox="0 0 40 22" aria-hidden="true">
+              <circle cx="10.2" cy="11" r="9.2" fill="#0f1013" />
+              <polygon points="6.6,10.4 7.7,7.0 9.8,9.4" fill="#ffffff" />
+              <polygon points="13.8,10.4 12.7,7.0 10.6,9.4" fill="#ffffff" />
+              <ellipse cx="10.2" cy="12.1" rx="4.15" ry="3.7" fill="#ffffff" />
+              <circle cx="8.7" cy="11.8" r="0.7" fill="#0f1013" />
+              <circle cx="11.7" cy="11.8" r="0.7" fill="#0f1013" />
+              <circle cx="20.2" cy="11" r="9.2" fill="#ffffff" stroke="#c3cbdb" strokeWidth="1" />
+              <circle cx="17.8" cy="9.6" r="1.7" fill="#0f1013" />
+              <circle cx="22.6" cy="9.6" r="1.7" fill="#0f1013" />
+              <ellipse cx="20.2" cy="11.6" rx="1.25" ry="0.9" fill="#0f1013" />
+              <path d="M17.5 13.6q2.7 2.2 5.4 0" fill="none" stroke="#0f1013" strokeWidth="1.2" strokeLinecap="round" />
+              <circle cx="30.2" cy="11" r="9.2" fill="#3745ff" />
+              <text x="30.2" y="15.1" fontSize="12.5" fontWeight="700" fontFamily="Inter, system-ui, -apple-system, sans-serif" textAnchor="middle" fill="#ffffff">
+                k
+              </text>
+            </svg>
+            <span>Full mock test across all four skills</span>
+          </div>
+        </footer>
+      </LandingFrame>
+    </div>
   );
 }

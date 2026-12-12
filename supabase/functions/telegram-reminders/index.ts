@@ -17,7 +17,7 @@ type Btn = [label: string, path: string];
 
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-async function send(chatId: number, text: string, buttons: string | Btn[] = "/review") {
+async function send(chatId: number, text: string, buttons: string | Btn[] = "/app/review") {
   const body: Record<string, unknown> = { chat_id: chatId, text, parse_mode: "HTML", link_preview_options: { is_disabled: true } };
   const rows: Btn[] = typeof buttons === "string" ? [["Открыть Kursora", buttons]] : buttons;
   if (APP_URL.startsWith("https://") && rows.length) {
@@ -40,14 +40,14 @@ async function onTelegram(update: { message?: { text?: string; chat: { id: numbe
   if (start) {
     const code = start[1];
     if (!code) {
-      await send(chat, "Привет! Открой Kursora → Settings → Telegram и нажми «Подключить Telegram», чтобы связать этот чат с аккаунтом.", "/settings");
+      await send(chat, "Привет! Открой Kursora → Settings → Telegram и нажми «Подключить Telegram», чтобы связать этот чат с аккаунтом.", "/app/settings");
       return new Response("ok");
     }
     const { data } = await db.from("reminders").update({ chat_id: chat, link_code: null, enabled: true }).eq("link_code", code).select("user_id");
-    await send(chat, data?.length ? "Готово ✅ Напоминания подключены. Время можно поменять в Kursora → Settings." : "Эта ссылка устарела. Создай новую в Kursora → Settings → Telegram.", "/settings");
+    await send(chat, data?.length ? "Готово ✅ Напоминания подключены. Время можно поменять в Kursora → Settings." : "Эта ссылка устарела. Создай новую в Kursora → Settings → Telegram.", "/app/settings");
   } else if (msg.text.startsWith("/stop")) {
     await db.from("reminders").update({ enabled: false }).eq("chat_id", chat);
-    await send(chat, "Напоминания выключены. Включить обратно можно в Kursora → Settings.", "/settings");
+    await send(chat, "Напоминания выключены. Включить обратно можно в Kursora → Settings.", "/app/settings");
   }
   return new Response("ok");
 }
@@ -101,12 +101,12 @@ const partOf = (time: string): Part => {
 };
 
 const PRACTICE: { text: string; path: string; button: string }[] = [
-  { text: "🎧 Сделай Listening drills: цифры, имена по буквам, даты (10 минут).", path: "/listening/training", button: "Listening drills" },
-  { text: "🎧 Пройди одну часть Listening на время.", path: "/listening", button: "Listening" },
-  { text: "📖 Reading: один пассаж на время, потом разбери ошибки.", path: "/reading", button: "Reading" },
-  { text: "✍️ Writing: напиши Task 2 или хотя бы план эссе.", path: "/writing", button: "Writing" },
-  { text: "🗣 Speaking: запиши ответ на Part 2 и послушай себя.", path: "/speaking", button: "Speaking" },
-  { text: "📝 Мини-мок: проверь, где проседаешь.", path: "/mock", button: "Mock test" },
+  { text: "🎧 Сделай Listening drills: цифры, имена по буквам, даты (10 минут).", path: "/app/listening/training", button: "Listening drills" },
+  { text: "🎧 Пройди одну часть Listening на время.", path: "/app/listening", button: "Listening" },
+  { text: "📖 Reading: один пассаж на время, потом разбери ошибки.", path: "/app/reading", button: "Reading" },
+  { text: "✍️ Writing: напиши Task 2 или хотя бы план эссе.", path: "/app/writing", button: "Writing" },
+  { text: "🗣 Speaking: запиши ответ на Part 2 и послушай себя.", path: "/app/speaking", button: "Speaking" },
+  { text: "📝 Мини-мок: проверь, где проседаешь.", path: "/app/mock", button: "Mock test" },
 ];
 
 function compose(o: { part: Part; first: boolean; seed: number; due: number; words: Item[]; daysLeft: number | null }) {
@@ -123,10 +123,10 @@ function compose(o: { part: Part; first: boolean; seed: number; due: number; wor
       lines.push(`• <b>${esc(w.term)}</b>${w.translation ? ` — <tg-spoiler>${esc(w.translation)}</tg-spoiler>` : ""}`);
     }
     if (due > LIST_MAX) lines.push(`…и ещё ${due - LIST_MAX}`);
-    buttons.push(["Повторить в приложении", "/review"]);
+    buttons.push(["Повторить в приложении", "/app/review"]);
   } else {
     lines.push("Повторять сейчас нечего 🎉 Выучи новые слова.");
-    buttons.push(["Выучить новые слова", "/learn"]);
+    buttons.push(["Выучить новые слова", "/app/learn"]);
   }
   if (first && daysLeft !== null && daysLeft >= 0) lines.push("", `⏳ До экзамена ${daysLeft} ${plural(daysLeft, "день", "дня", "дней")}.`);
   if (part === "morning") lines.push("", "Начни с новых слов (Learn), потом повтори их через 3–4 часа.");

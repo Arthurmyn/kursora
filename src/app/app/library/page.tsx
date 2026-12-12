@@ -83,7 +83,7 @@ export default function LibraryPage() {
         description={`${app.items.length} ${app.items.length === 1 ? "entry" : "entries"} in your library.`}
         actions={
           <>
-            <LinkButton href="/library/import"><FileUp className="size-4" />Import</LinkButton>
+            <LinkButton href="/app/library/import"><FileUp className="size-4" />Import</LinkButton>
             <Button onClick={exportCsv} disabled={!filtered.length}><Download className="size-4" />CSV</Button>
             <Button variant="primary" onClick={() => setForm({ open: true, item: null })}><Plus className="size-4" />Add word</Button>
           </>
@@ -98,7 +98,7 @@ export default function LibraryPage() {
           actions={
             <>
               <Button variant="primary" onClick={() => setForm({ open: true, item: null })}><Plus className="size-4" />Add a word</Button>
-              <LinkButton href="/library/import"><FileUp className="size-4" />Import PDF or CSV</LinkButton>
+              <LinkButton href="/app/library/import"><FileUp className="size-4" />Import PDF or CSV</LinkButton>
             </>
           }
         />

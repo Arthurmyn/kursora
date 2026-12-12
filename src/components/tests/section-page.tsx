@@ -17,7 +17,7 @@ import { Card, EmptyState, PageHeader } from "@/components/ui/misc";
 import { toast } from "@/components/ui/toast";
 
 const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
-const hrefFor = (t: TestDef) => (isEmbedded(t) ? `/exam/embed?test=${encodeURIComponent(t.id)}` : `/exam/${t.section}?test=${encodeURIComponent(t.id)}`);
+const hrefFor = (t: TestDef) => (isEmbedded(t) ? `/app/exam/embed?test=${encodeURIComponent(t.id)}` : `/app/exam/${t.section}?test=${encodeURIComponent(t.id)}`);
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
 function scoreLabel(a: TestAttempt) {
@@ -211,7 +211,7 @@ export function SectionPage({ section }: { section: Section }) {
           </div>
         )}
       </Dialog>
-      <WarmupDialog open={!!warm} section={section} href={warm ? hrefFor(warm) : "/"} onClose={() => setWarm(null)} />
+      <WarmupDialog open={!!warm} section={section} href={warm ? hrefFor(warm) : "/app"} onClose={() => setWarm(null)} />
       <ConfirmDialog open={!!del} onClose={() => setDel(null)} danger confirmLabel="Delete" title="Delete this result?" description="The score and answers for this attempt will be removed from your history." onConfirm={() => { if (del) { actions.deleteAttempt(del.id); toast("Result deleted"); } }} />
     </>
   );

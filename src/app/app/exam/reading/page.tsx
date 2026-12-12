@@ -15,9 +15,9 @@ export default function ReadingExamPage() {
   if (!test || !isReading(test)) {
     return (
       <div className="mx-auto max-w-lg p-8">
-        <EmptyState title="Test not found" description="This test does not exist in your app." actions={<LinkButton href="/reading" variant="primary">Back to Reading</LinkButton>} />
+        <EmptyState title="Test not found" description="This test does not exist in your app." actions={<LinkButton href="/app/reading" variant="primary">Back to Reading</LinkButton>} />
       </div>
     );
   }
-  return <ReadingExam key={test.id} test={test} onExit={() => router.push("/reading")} />;
+  return <ReadingExam key={test.id} test={test} onExit={() => router.push("/app/reading")} />;
 }

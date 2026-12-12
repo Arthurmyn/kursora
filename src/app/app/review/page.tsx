@@ -28,7 +28,7 @@ export default function ReviewPage() {
           icon={<CheckCircle2 />}
           title="Nothing due today"
           description={app.items.length === 0 ? "Add some vocabulary to get started." : "You are all caught up. Learn new words or practise freely with flashcards."}
-          actions={<><LinkButton href="/learn" variant="primary"><BookOpenCheck className="size-4" />Learn new words</LinkButton><LinkButton href="/flashcards">Free practice</LinkButton></>}
+          actions={<><LinkButton href="/app/learn" variant="primary"><BookOpenCheck className="size-4" />Learn new words</LinkButton><LinkButton href="/app/flashcards">Free practice</LinkButton></>}
         />
       ) : (
         <div className="space-y-6">
@@ -45,7 +45,7 @@ export default function ReviewPage() {
           <ul className="overflow-hidden rounded-2xl border border-line bg-surface">
             {due.slice(0, 100).map((i) => (
               <li key={i.id} className="flex items-center justify-between gap-4 border-b border-line px-4 py-3 last:border-b-0">
-                <Link href={`/learn?word=${i.id}`} className="min-w-0 hover:underline">
+                <Link href={`/app/learn?word=${i.id}`} className="min-w-0 hover:underline">
                   <span className="text-lg font-semibold">{i.term}</span>
                   <span className="ml-3 text-sm text-muted">{i.translation}</span>
                 </Link>

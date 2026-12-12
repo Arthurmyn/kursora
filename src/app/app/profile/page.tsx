@@ -139,7 +139,7 @@ export default function ProfilePage() {
           <p className="min-w-0 flex-1 text-sm">
             {p.level ? <><strong>Level check:</strong> ≈ {p.level.band.toFixed(1)} ({p.level.cefr}), {formatDate(p.level.at)}. It is a rough guide to grammar and vocabulary only.</> : <><strong>Not sure where you are?</strong> A 24-question level check gives a starting estimate in about 10 minutes.</>}
           </p>
-          <LinkButton href="/profile/level-check" size="sm">{p.level ? "Retake" : "Take the level check"}</LinkButton>
+          <LinkButton href="/app/profile/level-check" size="sm">{p.level ? "Retake" : "Take the level check"}</LinkButton>
         </div>
       </Card>
 
@@ -153,7 +153,7 @@ export default function ProfilePage() {
       <Card className="p-6">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
           <H>Mistakes to work on</H>
-          {weakKinds.length > 0 && <LinkButton href={`/listening/training?kinds=${weakKinds.join(",")}`} size="sm" variant="primary">Drill my weak topics<ArrowRight className="size-4" /></LinkButton>}
+          {weakKinds.length > 0 && <LinkButton href={`/app/listening/training?kinds=${weakKinds.join(",")}`} size="sm" variant="primary">Drill my weak topics<ArrowRight className="size-4" /></LinkButton>}
         </div>
         {weak.length > 0 && (
           <ul className="mb-5 flex flex-wrap gap-2">

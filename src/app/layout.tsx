@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { AppShell } from "@/components/layout/app-shell";
 import "./globals.css";
 
 const ui = Inter({ variable: "--font-ui", subsets: ["latin", "latin-ext", "cyrillic"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Kursora · IELTS vocabulary", template: "%s · Kursora" },
-  description: "A personal, local-first IELTS vocabulary trainer with spaced repetition.",
+  title: { default: "Kursora · Personal IELTS trainer", template: "%s · Kursora" },
+  description:
+    "Kursora is a personal IELTS trainer: your own vocabulary with spaced repetition, Listening, Reading, Writing and Speaking practice, and a weekly study plan.",
 };
 
 export const viewport: Viewport = {
@@ -19,20 +19,19 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before first paint so the saved theme never flashes.
+// Runs before first paint so the saved theme never flashes (the landing page ignores it).
 const themeScript = `(function(){try{var t=null;var s=localStorage.getItem('lexis:settings');if(s){t=JSON.parse(s).theme}
 var d=t==='dark'||((t!=='light')&&window.matchMedia('(prefers-color-scheme: dark)').matches);
 document.documentElement.dataset.theme=d?'dark':'light'}catch(e){}})()`;
 
+/** The site root is the landing page; the platform lives under /app with its own layout (app/app/layout.tsx). */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={ui.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
-        <AppShell>{children}</AppShell>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

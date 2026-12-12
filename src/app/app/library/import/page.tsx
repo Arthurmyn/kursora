@@ -52,7 +52,7 @@ export default function ImportPage() {
 
   return (
     <>
-      <Link href="/library" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg"><ArrowLeft className="size-4" />Library</Link>
+      <Link href="/app/library" className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg"><ArrowLeft className="size-4" />Library</Link>
       <PageHeader title="Import vocabulary" description="Everything is processed in your browser. Files are never uploaded." />
 
       {phase.kind !== "review" && (

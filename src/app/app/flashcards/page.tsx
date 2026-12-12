@@ -59,7 +59,7 @@ export default function FlashcardsPage() {
     <>
       <PageHeader title="Flashcards" description="Flip, recall, then rate yourself. Your rating sets when the word comes back." />
       {app.items.length === 0 ? (
-        <EmptyState icon={<Layers />} title="No cards yet" description="Add vocabulary to the library to create flashcards." actions={<LinkButton href="/library" variant="primary">Open library</LinkButton>} />
+        <EmptyState icon={<Layers />} title="No cards yet" description="Add vocabulary to the library to create flashcards." actions={<LinkButton href="/app/library" variant="primary">Open library</LinkButton>} />
       ) : (
         <Card className="mx-auto max-w-2xl space-y-6 p-6 sm:p-8">
           <div className="space-y-2">

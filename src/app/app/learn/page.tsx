@@ -95,7 +95,7 @@ export default function LearnPage() {
 
   const filters = (
     <div className="mb-6 flex flex-wrap items-center gap-2">
-      <Segmented label="Words to show" value={scope} onChange={(v) => { setScope(v); if (wordParam || dayParam) router.replace("/learn"); }} options={[{ value: "new", label: "New words" }, { value: "all", label: "All words" }]} />
+      <Segmented label="Words to show" value={scope} onChange={(v) => { setScope(v); if (wordParam || dayParam) router.replace("/app/learn"); }} options={[{ value: "new", label: "New words" }, { value: "all", label: "All words" }]} />
       {days.length > 0 && (
         <div className="w-52">
           <Select value={day} onChange={(e) => setDay(e.target.value)} aria-label="Plan day">
@@ -115,7 +115,7 @@ export default function LearnPage() {
     return (
       <>
         <PageHeader title="Learn" actions={addButton} />
-        <EmptyState icon={<BookOpenCheck />} title="Nothing to learn yet" description="Add some vocabulary first." actions={<LinkButton href="/library">Open library</LinkButton>} />
+        <EmptyState icon={<BookOpenCheck />} title="Nothing to learn yet" description="Add some vocabulary first." actions={<LinkButton href="/app/library">Open library</LinkButton>} />
         <DailyAddDialog open={addOpen} onClose={() => setAddOpen(false)} />
       </>
     );
@@ -133,7 +133,7 @@ export default function LearnPage() {
           icon={<PartyPopper />}
           title={scope === "new" ? (day ? `Day ${day} is fully started` : "No new words left here") : "No words match these filters"}
           description={scope === "new" ? "Every word in this selection has been started. Pick another day, review with flashcards, or show all words." : "Try a different day, topic or level."}
-          actions={<><LinkButton href="/review" variant="primary">Go to review</LinkButton><Button onClick={() => setScope("all")}>Show all words</Button></>}
+          actions={<><LinkButton href="/app/review" variant="primary">Go to review</LinkButton><Button onClick={() => setScope("all")}>Show all words</Button></>}
         />
       ) : (
         <div className="grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">

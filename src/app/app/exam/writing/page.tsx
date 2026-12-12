@@ -13,9 +13,9 @@ export default function WritingExamPage() {
   if (!test || !isWriting(test)) {
     return (
       <div className="mx-auto max-w-lg p-8">
-        <EmptyState title="Task not found" description="This writing task is not in your app." actions={<LinkButton href="/writing" variant="primary">Back to Writing</LinkButton>} />
+        <EmptyState title="Task not found" description="This writing task is not in your app." actions={<LinkButton href="/app/writing" variant="primary">Back to Writing</LinkButton>} />
       </div>
     );
   }
-  return <WritingExam key={test.id} test={test} onExit={() => router.push("/writing")} />;
+  return <WritingExam key={test.id} test={test} onExit={() => router.push("/app/writing")} />;
 }

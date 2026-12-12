@@ -59,7 +59,7 @@ export default function LevelCheckPage() {
               ))}
             </ul>
           )}
-          <LinkButton href="/profile" variant="primary">Back to profile</LinkButton>
+          <LinkButton href="/app/profile" variant="primary">Back to profile</LinkButton>
         </Card>
       </>
     );
@@ -88,7 +88,7 @@ export default function LevelCheckPage() {
           ))}
         </div>
         <div className="flex justify-between">
-          <LinkButton href="/profile" variant="ghost"><X className="size-4" />Quit</LinkButton>
+          <LinkButton href="/app/profile" variant="ghost"><X className="size-4" />Quit</LinkButton>
           <Button variant="primary" onClick={next} disabled={chosen === null}>{n + 1 === LEVEL_QUESTIONS.length ? "Finish" : "Next"}</Button>
         </div>
       </Card>

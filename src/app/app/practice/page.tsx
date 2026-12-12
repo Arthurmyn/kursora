@@ -37,7 +37,7 @@ export default function PracticePage() {
   }, [app.items, topic, filter, needs, q]);
 
   const selected = app.items.find((i) => i.id === wordParam) ?? null;
-  const select = (id: string) => { setEditing(null); setShowTr(false); router.replace(`/practice?word=${id}`, { scroll: false }); };
+  const select = (id: string) => { setEditing(null); setShowTr(false); router.replace(`/app/practice?word=${id}`, { scroll: false }); };
   const attempts = selected ? app.sentences.filter((s) => s.itemId === selected.id) : [];
 
   return (

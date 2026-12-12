@@ -14,9 +14,9 @@ export default function EmbedPage() {
   if (!test || !isEmbedded(test)) {
     return (
       <div className="mx-auto max-w-lg p-8">
-        <EmptyState title="Test not found" description="This test is not in your app." actions={<LinkButton href="/reading" variant="primary">Back</LinkButton>} />
+        <EmptyState title="Test not found" description="This test is not in your app." actions={<LinkButton href="/app/reading" variant="primary">Back</LinkButton>} />
       </div>
     );
   }
-  return <EmbedRunner key={test.id} test={test} onExit={() => router.push(test.section === "mock" ? "/mock" : `/${test.section}`)} />;
+  return <EmbedRunner key={test.id} test={test} onExit={() => router.push(test.section === "mock" ? "/app/mock" : `/${test.section}`)} />;
 }

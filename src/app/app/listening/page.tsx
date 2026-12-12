@@ -9,7 +9,7 @@ export default function ListeningPage() {
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-5 py-4">
         <p className="text-sm text-muted"><strong className="text-fg">Warm up first:</strong> spelling, numbers, dates and phone numbers in short drills.</p>
-        <LinkButton href="/listening/training"><Headphones className="size-4" />Listening drills</LinkButton>
+        <LinkButton href="/app/listening/training"><Headphones className="size-4" />Listening drills</LinkButton>
       </div>
       <SectionPage section="listening" />
     </>
