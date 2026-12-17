@@ -48,7 +48,7 @@ function PanelCards() {
   return (
     <div aria-hidden="true" className="pointer-events-none relative mx-auto my-8 h-[190px] w-full max-w-[340px]">
       <div className="absolute left-0 top-2 w-[170px] animate-[auth-float_7s_ease-in-out_infinite] motion-reduce:animate-none rounded-2xl bg-white/95 p-4 text-fg shadow-[0_24px_48px_-24px_rgb(10_14_80/0.6)]">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-subtle">{t.listening}</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.04em] text-subtle">Listening</p>
         <p className="mt-1.5 flex items-baseline gap-1.5"><span className="num text-[26px] font-semibold leading-none tracking-[-0.03em]">8.0</span><span className="text-xs text-muted">{t.band}</span></p>
         <span className="mt-2.5 block h-1.5 overflow-hidden rounded-full bg-accent-soft"><span className="block h-full w-[90%] rounded-full bg-accent" /></span>
       </div>
