@@ -12,7 +12,6 @@ import { useLocale, useT } from "@/lib/i18n/client";
 import { Button } from "@/components/ui/button";
 import { AuthFrame } from "./auth-frame";
 import { ConsentChecks } from "./consent-checks";
-import { PaymentSteps, PlanCards } from "./payment";
 
 export function useAccess() {
   return useSyncExternalStore(subscribeAccess, getAccess, getAccessServer);
@@ -111,15 +110,11 @@ export function AccessGate({ children }: { children: ReactNode }) {
     case "no_access":
       return (
         <AuthFrame
-          wide
-          title={access.accessUntil ? t.endedTitle : t.planTitle}
-          description={access.accessUntil ? t.endedText(email, formatDate(access.accessUntil)) : t.planText(email)}
+          title={access.accessUntil ? t.endedTitle : t.inactiveTitle}
+          description={access.accessUntil ? t.endedText(email, formatDate(access.accessUntil)) : t.inactiveText(email)}
         >
-          <PlanCards compact />
-          <h2 className="mt-6 text-[15px] font-semibold">{t.howToPay}</h2>
-          <div className="mt-2"><PaymentSteps email={cloud.email} /></div>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <CheckAgain label={t.paid} />
+          <div className="flex flex-wrap gap-2">
+            <CheckAgain />
             <SignOutButton />
           </div>
         </AuthFrame>
