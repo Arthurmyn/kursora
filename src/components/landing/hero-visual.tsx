@@ -53,8 +53,6 @@ export function HeroVisual({ t }: { t: Messages["chips"] }) {
 
   return (
     <div className="visual" aria-hidden="true">
-      <div className="aurora" />
-
       <div className="vpos vpos--card appear appear--pop" style={at({ "--d": "0.5s" })}>
         <div className="vcard">
           <div className="vcard__top">

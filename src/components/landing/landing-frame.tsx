@@ -23,7 +23,7 @@ export function LandingLogo({ className = "", style }: { className?: string; sty
 }
 
 /**
- * Background layers, header, mobile menu and footer of the public pages. The menu state lives here
+ * Header, mobile menu and footer of the public pages. The menu state lives here
  * because the stylesheet drives the open menu from a `menu-open` class on the `.landing` root.
  */
 export function LandingFrame({ locale, children, scroll = false }: { locale: Locale; children: ReactNode; scroll?: boolean }) {
@@ -32,6 +32,8 @@ export function LandingFrame({ locale, children, scroll = false }: { locale: Loc
   const [scrolled, setScrolled] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const nav = [
+    { href: "/tools", label: t.nav.tools },
+    { href: "/mentors", label: t.nav.mentors },
     { href: "/#features", label: t.nav.features },
     { href: "/#how", label: t.nav.how },
     { href: "/#pricing", label: t.nav.pricing },
@@ -39,31 +41,53 @@ export function LandingFrame({ locale, children, scroll = false }: { locale: Loc
   ];
 
   // React does not reliably render the `muted` attribute, and browsers only autoplay muted video.
+  // The animation is decoration (about 9 MB): none for reduced motion or data saving, and it only
+  // plays while the first screen is in view.
   useEffect(() => {
     const v = video.current;
     if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // The video is decoration (about 9 MB): skip it when the visitor asked to save data.
     if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
     v.src = BG_VIDEO;
     v.muted = true;
-    v.play().catch(() => {
-      // Autoplay refused (data saver, low power mode): the still gradient behind it is enough.
+    const watch = new IntersectionObserver(([entry]) => {
+      // Autoplay can be refused (low power mode): the flat background is enough then.
+      if (entry.isIntersecting) v.play().catch(() => {});
+      else v.pause();
     });
+    watch.observe(v);
+    return () => watch.disconnect();
   }, []);
 
-  // A backdrop appears behind the header once the page scrolls. Below the first screen the sections
-  // cover the video, so it pauses there instead of decoding frames nobody sees.
+  // Blocks below the first screen rise in as they come into view, siblings a little after each other.
+  // Without JavaScript, or with reduced motion, they are simply shown.
   useEffect(() => {
-    let wasPast = false;
-    const onScroll = () => {
-      setScrolled(window.scrollY > 8);
-      const v = video.current;
-      const past = window.scrollY > window.innerHeight;
-      if (!v?.getAttribute("src") || past === wasPast) return;
-      wasPast = past;
-      if (past) v.pause();
-      else v.play().catch(() => {});
-    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const items = document.querySelectorAll<HTMLElement>(
+      ".sections .kicker, .sections .section-title, .sections .section-sub, .feature-card, .step, .memory-grid .panel, [data-reveal], .pricing-assure, .section-more, .faq-item, .final-cta, .tool-card, .tool-panel",
+    );
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add("is-in");
+          watch.unobserve(e.target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    items.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      const siblings = Array.from(el.parentElement?.children ?? []);
+      el.style.setProperty("--rd", `${Math.min(siblings.indexOf(el), 5) * 0.07}s`);
+      el.classList.add("reveal");
+      watch.observe(el);
+    });
+    return () => watch.disconnect();
+  }, []);
+
+  // A backdrop appears behind the header once the page scrolls.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -88,7 +112,6 @@ export function LandingFrame({ locale, children, scroll = false }: { locale: Loc
   return (
     <LocaleProvider locale={locale}>
       <div className={open ? "landing menu-open" : "landing"}>
-        <div className="grain" aria-hidden="true" />
         <div className="hero-photo" aria-hidden="true">
           <video ref={video} muted loop playsInline preload="none" />
         </div>
@@ -111,12 +134,14 @@ export function LandingFrame({ locale, children, scroll = false }: { locale: Loc
                   {l.label}
                 </a>
               ))}
+              <a href="/signin" className="nav-link nav-login" onClick={() => setOpen(false)}>{t.nav.signIn}</a>
               <LanguageSwitch className="nav-lang" />
             </nav>
 
             <div className="header-end appear appear--scale" style={delay(0.34)}>
               <LanguageSwitch className="header-lang" />
-              <a href="/signin" className="btn btn-solid header-cta">{t.nav.signIn}</a>
+              <a href="/signin" className="header-login">{t.nav.signIn}</a>
+              <a href="/signup" className="btn header-cta">{t.nav.start}</a>
             </div>
 
             <button
@@ -140,6 +165,8 @@ export function LandingFrame({ locale, children, scroll = false }: { locale: Loc
             <div className="site-footer__row">
               <LandingLogo />
               <nav className="site-footer__links" aria-label={t.nav.legal}>
+                <a href="/tools">{t.nav.tools}</a>
+                <Link href="/mentors">{t.nav.mentors}</Link>
                 <a href="/pricing">{t.nav.pricing}</a>
                 <a href="/privacy">{t.nav.privacy}</a>
                 <a href="/signin">{t.nav.signIn}</a>

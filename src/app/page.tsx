@@ -1,25 +1,26 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { Lora } from "next/font/google";
-import { ArrowRight, BookOpen, ClipboardCheck, Headphones, Layers, Mic, PenLine, Plus } from "lucide-react";
+import { Bad_Script } from "next/font/google";
+import { ArrowRight, BookOpen, ClipboardCheck, Headphones, Layers, Mic, PenLine, Plus, GraduationCap } from "lucide-react";
 import { LandingFrame } from "@/components/landing/landing-frame";
 import { HeroVisual } from "@/components/landing/hero-visual";
-import { PlanCards } from "@/components/access/payment";
+import { PlanAssurances, PlanCards } from "@/components/access/payment";
 import { getLocale } from "@/lib/i18n/server";
 import { messages } from "@/lib/i18n/messages";
+import Link from "next/link";
 import "./landing.css";
 
 // The accent face of the headline. It carries Cyrillic, including the Kazakh letters, so the
 // emphasised words look the same in every language.
-const display = Lora({ weight: ["500"], style: ["italic"], subsets: ["latin", "cyrillic", "cyrillic-ext"], variable: "--font-display", display: "swap" });
+const display = Bad_Script({ weight: "400", subsets: ["latin", "cyrillic"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   title: { absolute: "Kursora · Personal IELTS trainer" },
   description:
-    "Build your own IELTS vocabulary with spaced repetition and practise Listening, Reading, Writing and Speaking on full tests, with a weekly plan that tells you what to do next.",
+    "An online platform for IELTS preparation with vocabulary learning, practice tests, and a personalised study plan.",
   openGraph: {
     title: "Kursora · Personal IELTS trainer",
-    description: "Your own IELTS vocabulary with spaced repetition, full skill tests and a weekly study plan.",
+    description: "Vocabulary learning, practice tests and a personalised study plan for IELTS.",
     type: "website",
   },
 };
@@ -32,35 +33,27 @@ export default async function LandingPage() {
   const locale = await getLocale();
   const t = messages[locale];
   const [l1a, l1em, l1b] = t.hero.line1;
-  const [ledeA, ledeMark, ledeB] = t.hero.lede;
 
   return (
     <div className={display.variable} lang={locale}>
       <LandingFrame locale={locale}>
         <main className="hero" id="top">
           <div className="hero-copy">
-            <div className="badge appear appear--pop" style={delay(0.15)}>
-              <svg className="badge-star" width="17" height="19" viewBox="0 0 24 24" fill="#3745ff" aria-hidden="true">
-                <path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z" />
-              </svg>
-              <span>{t.hero.badge}</span>
-            </div>
-
             <h1>
               <span className="headline-line">
                 <span className="headline-inner appear appear--mask" style={delay(0.3)}>
-                  {l1a}<em>{l1em}</em>{l1b}
+                  {l1a}
                 </span>
               </span>
               <span className="headline-line">
                 <span className="headline-inner appear appear--mask" style={delay(0.48)}>
-                  {t.hero.line2}
+                  <em>{l1em}</em>{l1b} {t.hero.line2}
                 </span>
               </span>
             </h1>
 
             <p className="lede appear appear--soft" style={delay(0.7, { animationDuration: "1.25s" })}>
-              {ledeA}<mark>{ledeMark}</mark>{ledeB}
+              {t.hero.lede}
             </p>
 
             <div className="hero-actions">
@@ -77,6 +70,9 @@ export default async function LandingPage() {
         </main>
 
         <div className="sections">
+          <div className="sections-bg" aria-hidden="true">
+            <span /><span /><span /><span />
+          </div>
           <section className="section" id="features" aria-labelledby="features-title">
             <p className="kicker">{t.features.kicker}</p>
             <h2 id="features-title" className="section-title">{t.features.title}</h2>
@@ -145,6 +141,9 @@ export default async function LandingPage() {
             <h2 id="pricing-title" className="section-title">{t.pricingTeaser.title}</h2>
             <p className="section-sub">{t.pricingTeaser.sub}</p>
             <div className="pricing-cards"><PlanCards /></div>
+            <div className="pricing-assure">
+              <PlanAssurances />
+            </div>
             <p className="section-more">
               <a href="/pricing">{t.pricingTeaser.more}<ArrowRight aria-hidden="true" /></a>
             </p>
@@ -156,7 +155,7 @@ export default async function LandingPage() {
               {t.faq.items.map((f) => (
                 <details key={f.q} className="faq-item">
                   <summary>{f.q}</summary>
-                  <p>{f.a}</p>
+                  <div className="faq-body"><p>{f.a}</p></div>
                 </details>
               ))}
             </div>
@@ -164,9 +163,12 @@ export default async function LandingPage() {
 
           <section className="section">
             <div className="final-cta">
-              <h2>{t.final.title}</h2>
-              <p>{t.final.sub}</p>
-              <a href="/signup" className="btn btn-light">{t.final.cta}</a>
+              <span className="final-cta__icon" aria-hidden="true"><GraduationCap /></span>
+              <div className="final-cta__copy">
+                <h2>{t.final.title}</h2>
+                <p>{t.final.sub}</p>
+              </div>
+              <Link href="/mentors" className="final-cta__btn">{t.final.cta}<ArrowRight aria-hidden="true" /></Link>
             </div>
           </section>
         </div>
