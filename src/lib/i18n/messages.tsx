@@ -123,6 +123,8 @@ const en = {
     title: "Simple plans, no auto-renewal",
     sub: "Pay once for the time you need. The longer the plan, the less you pay per day.",
     more: "Pricing and how to pay",
+    usedBy: "Used by people who have used",
+    usedByNote: "Not affiliated with any of them. Obviously.",
   },
   faq: {
     title: "Questions",
@@ -459,6 +461,8 @@ const ru: Messages = {
     title: "Простые тарифы без автопродления",
     sub: "Платите один раз за нужный срок. Чем дольше тариф, тем дешевле день занятий.",
     more: "Тарифы и оплата",
+    usedBy: "Нами пользуются люди, которые пользовались",
+    usedByNote: "Мы с ними никак не связаны. Это шутка.",
   },
   faq: {
     title: "Вопросы",
@@ -787,6 +791,8 @@ const kk: Messages = {
     title: "Автоұзартусыз қарапайым тарифтер",
     sub: "Қажетті мерзім үшін бір рет төлейсіз. Тариф неғұрлым ұзақ болса, бір күн соғұрлым арзан.",
     more: "Тарифтер және төлем",
+    usedBy: "Бізді мыналарды қолданған адамдар пайдаланады",
+    usedByNote: "Олармен ешқандай байланысымыз жоқ. Бұл әзіл.",
   },
   faq: {
     title: "Сұрақтар",

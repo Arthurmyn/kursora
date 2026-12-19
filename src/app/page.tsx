@@ -4,6 +4,7 @@ import { Bad_Script } from "next/font/google";
 import { ArrowRight, BookOpen, ClipboardCheck, Headphones, Layers, Mic, PenLine, Plus, GraduationCap } from "lucide-react";
 import { LandingFrame } from "@/components/landing/landing-frame";
 import { HeroVisual } from "@/components/landing/hero-visual";
+import { UsedBy } from "@/components/landing/used-by";
 import { PlanAssurances, PlanCards } from "@/components/access/payment";
 import { getLocale } from "@/lib/i18n/server";
 import { messages } from "@/lib/i18n/messages";
@@ -147,6 +148,7 @@ export default async function LandingPage() {
             <p className="section-more">
               <a href="/pricing">{t.pricingTeaser.more}<ArrowRight aria-hidden="true" /></a>
             </p>
+            <UsedBy title={t.pricingTeaser.usedBy} note={t.pricingTeaser.usedByNote} />
           </section>
 
           <section className="section section--narrow" id="faq" aria-labelledby="faq-title">

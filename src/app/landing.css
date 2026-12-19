@@ -1448,6 +1448,45 @@
   height: 16px;
 }
 
+.landing .used-by {
+  margin-top: 56px;
+  text-align: center;
+}
+
+.landing .used-by__title {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.landing .used-by__list {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 44px;
+}
+
+.landing .used-by__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+
+.landing .used-by__item svg {
+  width: 28px;
+  height: 28px;
+}
+
+.landing .used-by__note {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--subtle);
+}
+
 .landing .faq {
   margin-top: 28px;
   display: grid;
