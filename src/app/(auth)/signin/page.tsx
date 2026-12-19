@@ -8,7 +8,7 @@ import { cloudConfigured } from "@/lib/cloud/client";
 import { useCloud } from "@/hooks/use-cloud";
 import { useT } from "@/lib/i18n/client";
 import { AuthSplit, splitInput } from "@/components/access/auth-split";
-import { GoogleButton } from "@/components/access/google-button";
+import { SocialButtons } from "@/components/access/social-buttons";
 import { PasswordInput, safeNext } from "@/components/access/password-input";
 import { Field, Input } from "@/components/ui/fields";
 
@@ -78,7 +78,7 @@ function SignInForm() {
           {busy && <LoaderCircle className="size-4 animate-spin" />}{s.submit}
         </button>
       </form>
-      <GoogleButton onError={(text) => setMsg({ tone: "error", text })} />
+      <SocialButtons />
     </AuthSplit>
   );
 }

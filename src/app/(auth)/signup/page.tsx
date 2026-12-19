@@ -9,7 +9,7 @@ import { useCloud } from "@/hooks/use-cloud";
 import { useT } from "@/lib/i18n/client";
 import { AuthSplit, splitInput } from "@/components/access/auth-split";
 import { ConsentChecks } from "@/components/access/consent-checks";
-import { GoogleButton } from "@/components/access/google-button";
+import { SocialButtons } from "@/components/access/social-buttons";
 import { PasswordInput } from "@/components/access/password-input";
 import { Field, Input } from "@/components/ui/fields";
 
@@ -93,7 +93,8 @@ export default function SignUpPage() {
           {busy && <LoaderCircle className="size-4 animate-spin" />}{s.submit}
         </button>
       </form>
-      <GoogleButton onError={setError} />
+      <SocialButtons />
+      <p className="mt-3 text-center text-xs text-subtle">{t.afterSocial}</p>
       <p className="mt-6 text-xs text-subtle">{s.afterNote(<a href="/pricing" className="underline">{s.pricing}</a>)}</p>
     </AuthSplit>
   );
