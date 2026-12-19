@@ -105,6 +105,19 @@ reset role; set role anon;
 do $$ begin perform public.claim_device('devEEEEEEEEEEEEEEEE5', '', '2026-12-13'); raise exception 'FAIL anon claim'; exception when insufficient_privilege then raise notice 'ok  anon cannot claim'; end $$;
 do $$ begin perform public.content_access(); raise exception 'FAIL anon content'; exception when insufficient_privilege then raise notice 'ok  anon cannot ask for content'; end $$;
 
+-- 9b. lesson requests: anyone may send, nobody may read; invalid input and floods are refused
+select public.request_lesson('aigerim-s', 'Test Student', 'Lead@X.kz', '+7 700 000 00 00', 6.0, 7.0, 'online', 'Exam in May', 'ru', '2026-12-19');
+do $$ begin perform count(*) from public.lesson_requests; raise exception 'FAIL anon read lesson_requests'; exception when insufficient_privilege then raise notice 'ok  anon cannot read lesson requests'; end $$;
+do $$ begin perform public.request_lesson('aigerim-s', 'Test', 'not-an-email', '+7 700 000 00 00', null, 7.0, 'online', '', 'en', '2026-12-19'); raise exception 'FAIL bad email accepted'; exception when invalid_parameter_value then raise notice 'ok  bad email refused'; end $$;
+do $$ begin perform public.request_lesson('aigerim-s', 'Test', 'a@x.kz', '123', null, 7.0, 'online', '', 'en', '2026-12-19'); raise exception 'FAIL bad phone accepted'; exception when invalid_parameter_value then raise notice 'ok  bad phone refused'; end $$;
+do $$ begin perform public.request_lesson('aigerim-s', 'Test', 'a@x.kz', '+77000000000', 7.0, 6.5, 'online', '', 'en', '2026-12-19'); raise exception 'FAIL target below current'; exception when invalid_parameter_value then raise notice 'ok  target below current refused'; end $$;
+select public.request_lesson('aigerim-s', 'Test Student', 'lead@x.kz', '+77000000000', null, 7.5, 'either', '', 'en', '2026-12-19');
+select public.request_lesson('aigerim-s', 'Test Student', 'lead@x.kz', '+77000000000', null, 7.5, 'either', '', 'en', '2026-12-19');
+do $$ begin perform public.request_lesson('aigerim-s', 'Test Student', 'LEAD@x.kz', '+77000000000', null, 7.5, 'either', '', 'en', '2026-12-19'); raise exception 'FAIL fourth request accepted'; exception when raise_exception then raise notice 'ok  fourth request from one email a day refused'; end $$;
+reset role;
+select pg_temp.check((select count(*) from public.lesson_requests where email = 'lead@x.kz' and user_id is null) = 3, 'lesson requests stored with a normalised email');
+set role anon;
+
 -- 10. quota as service role
 reset role; set role service_role;
 select pg_temp.check(public.take_quota('00000000-0000-0000-0000-0000000000a1', 'transcribe', 2) and public.take_quota('00000000-0000-0000-0000-0000000000a1', 'transcribe', 2), 'quota: first two allowed');
