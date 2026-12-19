@@ -178,71 +178,98 @@ dialog.sheet.wide { width: min(760px, calc(100vw - 32px)); }
 @media (prefers-reduced-motion: reduce) { .rec-live { animation: none; } }
 
 /* EN / ҚАЗ / РУС switch on the public pages (components/landing/language-switch.tsx). */
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.55);
+/* Language menu (components/landing/language-switch.tsx). */
+.lang-menu {
+  position: relative;
 }
 
-.lang-switch__btn {
-  min-width: 40px;
-  height: 28px;
-  padding: 0 9px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
+.lang-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--muted);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
-.lang-switch__btn:hover {
+.lang-menu__toggle svg {
+  width: 19px;
+  height: 19px;
+}
+
+.lang-menu__toggle:hover,
+.lang-menu__toggle[aria-expanded="true"] {
   color: var(--fg);
+  background: rgb(15 16 19 / 0.05);
 }
 
-.lang-switch__btn[aria-pressed="true"] {
+.lang-menu__list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 90;
+  min-width: 200px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
   background: var(--surface);
-  color: var(--accent-ink);
-  box-shadow: 0 1px 2px rgb(15 16 19 / 0.08);
+  box-shadow: 0 18px 40px -16px rgb(15 16 19 / 0.25);
+  animation: lang-menu-in 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top right;
 }
 
-.lang-switch__btn:focus-visible {
+.lang-menu__item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 15px;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lang-menu__item:hover,
+.lang-menu__item:focus-visible {
+  background: var(--surface-2);
+  outline: none;
+}
+
+.lang-menu__item svg {
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+}
+
+.lang-menu__toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 
-.lang-switch--dark {
-  background: rgb(255 255 255 / 0.14);
-}
-
-.lang-switch--dark .lang-switch__btn {
-  color: rgb(255 255 255 / 0.78);
-}
-
-.lang-switch--dark .lang-switch__btn:hover {
-  color: #fff;
-}
-
-.lang-switch--dark .lang-switch__btn[aria-pressed="true"] {
-  background: #fff;
-  color: var(--accent-ink);
-}
-
-.lang-switch[aria-busy="true"] {
+.lang-menu[aria-busy="true"] {
   opacity: 0.7;
+}
+
+@keyframes lang-menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-menu__list { animation: none; }
 }
 
 /* Sign-in and sign-up panel (components/access/auth-split.tsx). */
 @keyframes auth-slide {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
-}
-
-@keyframes auth-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
 }

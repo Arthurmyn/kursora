@@ -1,41 +1,73 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
-import { LOCALES } from "@/lib/i18n/config";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
+import { Check, Globe } from "lucide-react";
+import { LOCALES, type Locale } from "@/lib/i18n/config";
 import { saveLocale, useLocale, useT } from "@/lib/i18n/client";
-import { LOCALE_NAME, LOCALE_SHORT } from "@/lib/i18n/messages";
+import { LOCALE_NAME } from "@/lib/i18n/messages";
 
 /**
- * EN / ҚАЗ / РУС switch. Client text changes at once; the server-rendered parts of the page are
- * fetched again in the new language by `router.refresh()`.
+ * A globe button that opens the list of languages. Client text changes at once; the
+ * server-rendered parts of the page are fetched again in the new language by `router.refresh()`.
  */
-export function LanguageSwitch({ className = "", tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+export function LanguageSwitch({ className = "" }: { className?: string }) {
   const locale = useLocale();
   const t = useT();
   const router = useRouter();
   const [pending, start] = useTransition();
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      root.current?.querySelector<HTMLButtonElement>(".lang-menu__toggle")?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    root.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const choose = (l: Locale) => {
+    setOpen(false);
+    if (l === locale) return;
+    saveLocale(l);
+    start(() => router.refresh());
+  };
 
   return (
-    <div role="group" aria-label={t.langLabel} className={`lang-switch lang-switch--${tone} ${className}`} aria-busy={pending}>
-      {LOCALES.map((l) => (
-        <button
-          key={l}
-          type="button"
-          lang={l}
-          title={LOCALE_NAME[l]}
-          aria-label={LOCALE_NAME[l]}
-          aria-pressed={l === locale}
-          className="lang-switch__btn"
-          onClick={() => {
-            if (l === locale) return;
-            saveLocale(l);
-            start(() => router.refresh());
-          }}
-        >
-          {LOCALE_SHORT[l]}
-        </button>
-      ))}
+    <div ref={root} className={`lang-menu ${className}`} aria-busy={pending}>
+      <button
+        type="button"
+        className="lang-menu__toggle"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={`${t.langLabel}: ${LOCALE_NAME[locale]}`}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <Globe aria-hidden="true" />
+        <span>{locale.toUpperCase()}</span>
+      </button>
+      {open && (
+        <div id={menuId} role="menu" aria-label={t.langLabel} className="lang-menu__list">
+          {LOCALES.map((l) => (
+            <button key={l} type="button" role="menuitemradio" aria-checked={l === locale} lang={l} className="lang-menu__item" onClick={() => choose(l)}>
+              {LOCALE_NAME[l]}
+              {l === locale && <Check aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
