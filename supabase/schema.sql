@@ -361,3 +361,58 @@ revoke execute on function public.admin_set_access_until(uuid, timestamptz) from
 revoke execute on function public.admin_set_max_devices(uuid, smallint) from public, anon;
 revoke execute on function public.admin_reset_devices(uuid) from public, anon;
 revoke execute on function public.admin_set_note(uuid, text) from public, anon;
+
+-- Lesson requests from /mentors/<teacher>/request. Anyone, signed in or not, may send one through
+-- request_lesson(); nobody can read or change them through the API. Read them in the Supabase
+-- table editor (Table Editor -> lesson_requests). The teacher list itself lives in src/lib/mentors.ts.
+create table if not exists public.lesson_requests (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  mentor text not null,
+  full_name text not null,
+  email text not null,
+  phone text not null,
+  current_band numeric(2, 1),
+  target_band numeric(2, 1) not null,
+  format text not null,
+  message text not null default '',
+  locale text not null,
+  consent_version text not null,
+  user_id uuid references auth.users (id) on delete set null
+);
+create index if not exists lesson_requests_email_time on public.lesson_requests (email, created_at);
+alter table public.lesson_requests enable row level security;
+revoke all on public.lesson_requests from anon, authenticated;
+
+create or replace function public.request_lesson(
+  p_mentor text, p_name text, p_email text, p_phone text, p_current numeric, p_target numeric,
+  p_format text, p_message text, p_locale text, p_consent_version text
+) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  e text := lower(btrim(coalesce(p_email, '')));
+  n text := btrim(coalesce(p_name, ''));
+  ph text := btrim(coalesce(p_phone, ''));
+  digits integer := char_length(regexp_replace(coalesce(p_phone, ''), '\D', '', 'g'));
+begin
+  if coalesce(p_mentor, '') !~ '^[a-z0-9-]{1,60}$' then raise exception 'bad mentor' using errcode = '22023'; end if;
+  if char_length(n) not between 2 and 100 then raise exception 'bad name' using errcode = '22023'; end if;
+  if char_length(e) > 254 or e !~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$' then raise exception 'bad email' using errcode = '22023'; end if;
+  if ph !~ '^\+?[0-9 ()-]{7,24}$' or digits not between 7 and 15 then raise exception 'bad phone' using errcode = '22023'; end if;
+  if p_current is not null and (p_current not between 0 and 9 or p_current * 2 <> floor(p_current * 2)) then raise exception 'bad current band' using errcode = '22023'; end if;
+  if p_target is null or p_target not between 4 and 9 or p_target * 2 <> floor(p_target * 2) then raise exception 'bad target band' using errcode = '22023'; end if;
+  if p_current is not null and p_target <= p_current then raise exception 'target below current' using errcode = '22023'; end if;
+  if coalesce(p_format, '') not in ('online', 'offline', 'either') then raise exception 'bad format' using errcode = '22023'; end if;
+  if char_length(coalesce(p_message, '')) > 2000 then raise exception 'message too long' using errcode = '22023'; end if;
+  if coalesce(p_locale, '') not in ('en', 'ru', 'kk') then raise exception 'bad locale' using errcode = '22023'; end if;
+  if char_length(coalesce(p_consent_version, '')) not between 1 and 32 then raise exception 'consent missing' using errcode = '22023'; end if;
+  -- Spam brakes: 3 requests per email a day, 60 from everyone an hour.
+  if (select count(*) from public.lesson_requests where email = e and created_at > now() - interval '1 day') >= 3
+     or (select count(*) from public.lesson_requests where created_at > now() - interval '1 hour') >= 60 then
+    raise exception 'rate_limited' using errcode = 'P0001';
+  end if;
+  insert into public.lesson_requests (mentor, full_name, email, phone, current_band, target_band, format, message, locale, consent_version, user_id)
+  values (p_mentor, n, e, ph, p_current, p_target, p_format, btrim(coalesce(p_message, '')), p_locale, p_consent_version, auth.uid());
+end $$;
+revoke execute on function public.request_lesson(text, text, text, text, numeric, numeric, text, text, text, text) from public;
+grant execute on function public.request_lesson(text, text, text, text, numeric, numeric, text, text, text, text) to anon, authenticated;

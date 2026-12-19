@@ -8,7 +8,7 @@ export const SITE = {
   /** Full name of the person responsible for the personal data (the operator), as in an ID document. */
   operatorName: "",
   /** Email for privacy requests and support. */
-  contactEmail: "",
+  contactEmail: "arthurmynn@gmail.com",
   /** Telegram username for payment receipts and support, without @. */
   telegram: "",
   /** Phone number linked to Kaspi for transfers, e.g. "+7 700 000 00 00". */
@@ -18,8 +18,8 @@ export const SITE = {
 } as const;
 
 /** Bump when the privacy policy changes in substance: everyone is asked to accept it again. */
-export const PRIVACY_VERSION = "2026-12-13.2";
-export const PRIVACY_UPDATED = "13 декабря 2026 г.";
+export const PRIVACY_VERSION = "2026-12-19";
+export const PRIVACY_UPDATED = "19 декабря 2026 г.";
 
 export interface Plan {
   id: "1m" | "3m" | "12m";
@@ -41,3 +41,5 @@ export const MAX_DEVICES = 2;
 
 export const formatKzt = (n: number) => `${new Intl.NumberFormat("ru-RU").format(n)} ₸`;
 export const perDay = (p: Plan) => Math.round(p.priceKzt / p.days);
+/** What the same period costs when paid month by month: the honest "was" price next to a longer plan. */
+export const monthlyRateTotal = (p: Plan) => PLANS[0].priceKzt * p.months;

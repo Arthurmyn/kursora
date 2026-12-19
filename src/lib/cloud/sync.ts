@@ -259,18 +259,32 @@ export async function signUp(
 /** Longest first or last name stored in the account metadata. */
 export const NAME_MAX = 60;
 
-/** Google sign-in is shown only when the provider is turned on in Supabase and in the build. */
-export const googleEnabled = process.env.NEXT_PUBLIC_AUTH_GOOGLE === "1";
+export type OAuthProvider = "google" | "apple";
+
+/** Whether the provider is switched on in Supabase (a public setting). Unknown counts as on. */
+async function providerEnabled(provider: OAuthProvider): Promise<boolean> {
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/settings`, {
+      headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY! },
+    });
+    const settings = (await res.json()) as { external?: Record<string, boolean> };
+    return settings.external?.[provider] !== false;
+  } catch {
+    return true;
+  }
+}
 
 /**
- * Signs in or creates an account with Google. Consents cannot travel through the redirect, so a new
- * account arrives without them and the access gate asks for both before the platform opens.
+ * Signs in or creates an account with Google or Apple. Consents cannot travel through the redirect,
+ * so a new account arrives without them and the access gate asks for both before the platform opens.
+ * A switched-off provider is reported here: redirecting to it would end on a raw error page.
  */
-export async function signInWithGoogle(): Promise<string | null> {
+export async function signInWithProvider(provider: OAuthProvider): Promise<{ disabled?: boolean; error?: string }> {
   const db = getClient();
-  if (!db) return "Accounts are not configured.";
-  const { error } = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${window.location.origin}/app` } });
-  return error ? error.message : null;
+  if (!db) return { error: "Accounts are not configured." };
+  if (!(await providerEnabled(provider))) return { disabled: true };
+  const { error } = await db.auth.signInWithOAuth({ provider, options: { redirectTo: `${window.location.origin}/app` } });
+  return error ? { error: error.message } : {};
 }
 
 export async function signIn(email: string, password: string): Promise<{ error?: string }> {

@@ -28,6 +28,25 @@ export function estimateBand(correct: number): number | null {
   return correct >= 1 ? 2 : 0;
 }
 
+/** General Training Reading needs more correct answers than Academic for the same band (approximate). */
+const GENERAL_BANDS: [number, number][] = [
+  [40, 9], [39, 8.5], [37, 8], [36, 7.5], [34, 7], [32, 6.5], [30, 6], [27, 5.5], [23, 5], [19, 4.5], [15, 4], [12, 3.5], [9, 3], [6, 2.5],
+];
+
+export function estimateGeneralReadingBand(correct: number): number {
+  for (const [min, band] of GENERAL_BANDS) if (correct >= min) return band;
+  return correct >= 1 ? 2 : 0;
+}
+
+/** The lowest band needed in the one remaining section to reach `target` overall, or null if 9 is not enough. */
+export function neededBand(others: number[], target: number): number | null {
+  for (let half = 0; half <= 18; half++) {
+    const band = half / 2;
+    if ((overallBand([...others, band]) ?? 0) >= target) return band;
+  }
+  return null;
+}
+
 const LISTENING_BANDS: [number, number][] = [
   [39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5],
 ];
