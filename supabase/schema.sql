@@ -187,7 +187,9 @@ begin
   select count(*) into used from public.devices where user_id = uid;
   base := jsonb_build_object('access_until', acc.access_until, 'max_devices', acc.max_devices, 'used', used, 'is_admin', acc.is_admin);
 
-  if not (exists (select 1 from public.consents where user_id = uid and kind = 'privacy_policy' and version = p_consent_version)
+  -- Consent is asked once, at sign-up (or on first sign-in for accounts made by the admin or through
+  -- Google/Apple). A new policy version does not ask again; p_consent_version is kept for old clients.
+  if not (exists (select 1 from public.consents where user_id = uid and kind = 'privacy_policy')
           and exists (select 1 from public.consents where user_id = uid and kind = 'adult')) then
     return base || jsonb_build_object('ok', false, 'reason', 'consent');
   end if;
