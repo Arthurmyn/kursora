@@ -17,7 +17,7 @@ export const SITE = {
   kaspiRecipient: "",
 } as const;
 
-/** Bump when the privacy policy changes in substance: everyone is asked to accept it again. */
+/** Version shown on the policy and stored with each consent. Consent is asked once, at sign-up; a new version does not ask again. */
 export const PRIVACY_VERSION = "2026-12-19";
 export const PRIVACY_UPDATED = "19 декабря 2026 г.";
 

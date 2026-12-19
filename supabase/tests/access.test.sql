@@ -26,7 +26,7 @@ select pg_temp.as_user('00000000-0000-0000-0000-0000000000a1', 'devAAAAAAAAAAAAA
 select pg_temp.check(public.claim_device('devAAAAAAAAAAAAAAAA1', 'Chrome on macOS', '2026-12-13') ->> 'reason' = 'no_access', 'new account: no_access');
 select pg_temp.check((select count(*) from public.devices) = 0, 'no device registered without access');
 -- consent version bump asks again
-select pg_temp.check(public.claim_device('devAAAAAAAAAAAAAAAA1', '', '2027-01-01') ->> 'reason' = 'consent', 'new policy version: consent');
+select pg_temp.check(public.claim_device('devAAAAAAAAAAAAAAAA1', '', '2027-01-01') ->> 'reason' = 'no_access', 'new policy version does not ask for consent again');
 -- cannot make itself admin or extend access
 update public.accounts set is_admin = true, access_until = now() + interval '1 year';
 select pg_temp.check((select not is_admin and access_until is null from public.accounts where user_id = auth.uid()), 'user cannot change own account row');
